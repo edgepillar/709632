@@ -92,11 +92,18 @@ Copy
 - No all-caps labels, no eyebrows above headings, no arrows in buttons, no filler.
 
 Design
-- Tokens in `:root`: `--bg --ink --mute --line --panel`, `--or` #f7931a (Bitcoin orange wall),
-  `--orink`, `--gl` #3bda57 (stele green), `--ok --bad --warn`; light and dark via `light-dark()`.
-- Type: Archivo (headings wide 125%, heavy), Archivo for text, Inconsolata for glyphs, bytes, hashes.
-- The bold moments are the orange wall (hero, footer) and the black on-chain stele. Keep everything
-  else quiet: no new colours, gradients, card shadows or decorative motion.
+- Dark only (`color-scheme: dark`): a near-black room where the chain is the light source.
+- Tokens in `:root`: `--bg` #08090a, `--ink --mute --line --panel`, `--gl` #3bda57 (phosphor green:
+  glyphs, primary buttons, verified states), `--or` #f7931a (Bitcoin orange: string tags, keys, focus
+  ring, footer motto), `--orink`, `--ok --bad --warn`, `--glow`, `--edge` (the stele's green hairline
+  and halo), `--soft` (button borders).
+- Type: Inconsolata for headings (heavy, wide), buttons, labels, nav, glyphs, bytes and hashes;
+  Archivo for running text. Section headings carry a green `// ` prefix.
+- The bold moments are the black on-chain stele (green glow, faint scanlines), the hero's byte wall
+  (the 19 row transactions' raw hex, very dim) with its blinking cursor, and the orange footer motto.
+  Keep everything else quiet: no new colours, no shadows beyond `--edge` and the glows, 2-4 px
+  corners, and no motion besides the cursor blink and the dig animation, both off under reduced motion.
+- Icons and `og.png` share the look (black stele, green edge, orange tag); `scripts/assets.py` draws them.
 - Layout: two-column grids with `grid-template-areas`; side columns are sticky at >= 901 px
   (tray, derivation pipeline, lens column, meter result); one column at <= 900 px, with the mobile
   order set by the areas (instruction, then stele, then register; words, then pipeline, then history).
