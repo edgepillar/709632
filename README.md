@@ -46,4 +46,8 @@ with `.github/workflows/pages.yml`, which first rebuilds the page and runs both 
 Puzzle research: TminusZ's Master Solve and the zenon-developer-commons puzzle folder, the HyperCore
 One forum, and b10c's notes on F2Pool's first Taproot blocks. Links are in `docs/PUZZLE.md`.
 
-License: not chosen yet.
+## License
+
+MIT, see `LICENSE`. It covers this repository's own code and text. Material that belongs to others
+keeps its own terms: the on-chain inscription and transactions, the quoted clue posts, the BIP39
+word list (BIP-0039) and the research summarized in `docs/PUZZLE.md` (see Credits).

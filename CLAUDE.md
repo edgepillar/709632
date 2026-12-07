@@ -114,6 +114,8 @@ Repo hygiene
   person: no names, emails, locations or personal links.
 - Commit as `edgepillar` with the GitHub noreply email, and with UTC timestamps:
   `TZ=UTC git commit ...`.
+- License: MIT (`LICENSE`, copyright holder `edgepillar`). It covers this repo's own code and text,
+  not the on-chain data, quoted clues or third-party research; README says so.
 
 ## Deployment
 
@@ -145,5 +147,4 @@ Going live (each step needs the owner's go-ahead):
    proxy; keep the honest error path.
 2. Keyboard path for finding strings on the stele (today: click or tap, or "Show all").
 3. Check Firefox and Safari; so far tested in Chrome only.
-4. Choose a license before the repo goes public.
-5. Optional: self-host the two fonts so visitors make no request to Google, and add a 404 page.
+4. Optional: self-host the two fonts so visitors make no request to Google, and add a 404 page.
