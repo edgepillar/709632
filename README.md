@@ -1,4 +1,4 @@
-# Engraved 709632
+# 709632
 
 A treasure map engraved into Bitcoin's Taproot block. On 14 November 2021, 19 Bitcoin transactions
 wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hidden between the

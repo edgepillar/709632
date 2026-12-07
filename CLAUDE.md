@@ -1,4 +1,4 @@
-# Engraved 709632
+# 709632
 
 A single, self-contained web page that lets anyone re-solve the Bitcoin block 709632 "Taproot" puzzle
 in their own browser: verify the 19 on-chain row transactions, find the four Base64 strings in the
