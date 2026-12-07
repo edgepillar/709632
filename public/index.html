@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engraved 709632</title>
+<meta name="description" content="Re-solve the block 709,632 Taproot puzzle in your own browser: check the 19 on-chain rows, open the AES-GCM lock, derive the Zenon address and test second-layer patterns against chance.">
+<link rel="canonical" href="https://709632.com/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engraved 709632">
+<meta property="og:title" content="A treasure map engraved into Bitcoin's Taproot block">
+<meta property="og:description" content="Re-solve the block 709,632 puzzle in your own browser, with real cryptography and the chain's own data.">
+<meta property="og:url" content="https://709632.com/">
+<meta property="og:image" content="https://709632.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The 19-row ZN drawing from Bitcoin block 709,632, with its four Base64 strings tagged A, B, C and E.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
@@ -325,13 +342,13 @@ pre.rpc{background:var(--panel);border:1.5px solid var(--line);border-radius:10p
 @media(max-width:900px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer class="foot band"><div class="wrap">
- <div><p class="motto">Don't trust. Verify.</p><p>These words sit in the ExtraData field of Zenon's genesis. This draft works the same way: apart from the fonts it loads no outside files, and every calculation happens inside this page. It is an independent community draft, not an official Zenon Network site.</p></div>
+ <div><p class="motto">Don't trust. Verify.</p><p>These words sit in the ExtraData field of Zenon's genesis. This page works the same way: every calculation happens here, in your browser. Apart from the fonts, it fetches nothing from other sites unless you press the mempool.space button. It is an independent community project, not an official Zenon Network site.</p></div>
  <div><h3>Sources</h3><ul>
   <li><a href="https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle">zenon-developer-commons, puzzle folder</a></li>
   <li><a href="https://forum.hypercore.one/t/12-seed-word-treasure-hunt/421">HyperCore One forum, 12 seed word treasure hunt</a></li>
   <li><a href="https://github.com/zenon-network/go-zenon/blob/master/chain/genesis/embedded_genesis_string.go">go-zenon genesis file</a></li>
   <li><a href="https://b10c.me/observations/04-p2tr-spends-not-mined">b10c: F2Pool and the first Taproot blocks</a></li>
- </ul><p class="note" style="margin-top:14px">Draft version, December 2026.</p></div>
+ </ul><p class="note" style="margin-top:14px">Chain data last checked against mempool.space on 7 December 2026.</p></div>
 </div></footer>
 
 <script>
@@ -454,7 +471,7 @@ const flat=te.encode(ROWS.join("")),lf=te.encode(ROWS.map(r=>r+"\n").join("")),a
 line(a===ART722,`SHA-256 of the 722-byte canvas is ${short(a)}, the same value as in the Master Solve.`);line(b===ART741,`SHA-256 of the 741-byte version with line breaks is ${short(b)}.`);
 log.insertAdjacentHTML("beforeend",`<li class="note">Took ${Math.round(performance.now()-t0)} ms. The code lives in this page; no server was asked.</li>`)}
 $("#vBtn").onclick=()=>verify().catch(e=>{$("#vLog").textContent="Verification stopped: "+e.message});
-$("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`);if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent="Couldn't reach mempool.space. This preview blocks outside requests; when the page is hosted on its own domain, this button fetches the 19 transactions and compares them with the embedded copy."}};
+$("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`);if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent=`Couldn't reach mempool.space (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks above don't depend on it.`}};
 
 /* lock */
 const kt=tablet($("#kTab"),ROWS,22),found=new Set(["A"]);

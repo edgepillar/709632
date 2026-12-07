@@ -5,6 +5,7 @@ Run after every change:  python3 scripts/build.py && python3 tests/test_site.py
 """
 import asyncio
 import re
+import struct
 import sys
 
 from playwright.async_api import async_playwright
@@ -104,6 +105,20 @@ async def main():
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
+
+        # Head and footer: icons, link preview, launch copy
+        links = await pg.eval_on_selector_all("link[rel~=icon], link[rel=apple-touch-icon]",
+                                              "els => els.map(e => e.getAttribute('href'))")
+        check("icon files exist", len(links) == 3 and all((PAGE.parent / h).is_file() for h in links), str(links))
+        og = await pg.get_attribute("meta[property='og:image']", "content")
+        check("og:image points at https://709632.com/og.png", og == "https://709632.com/og.png", og)
+        png = (PAGE.parent / "og.png").read_bytes() if (PAGE.parent / "og.png").is_file() else b""
+        size = struct.unpack(">II", png[16:24]) if png[:8] == b"\x89PNG\r\n\x1a\n" else None
+        check("og.png is a 1200 x 630 PNG", size == (1200, 630), str(size))
+        foot = await pg.inner_text("footer")
+        check("footer says it is an independent community project",
+              "independent community project, not an official Zenon Network site" in foot)
+        check("no 'draft' left in the page text", "draft" not in (await pg.inner_text("body")).lower())
 
         check("no script errors", not errors, "; ".join(errors[:5]))
         await b.close()

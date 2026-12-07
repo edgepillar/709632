@@ -18,6 +18,7 @@ pip install -r requirements-dev.txt && python3 -m playwright install chromium   
 python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
+python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
 
 - If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
@@ -29,7 +30,9 @@ python3 tools/crosscheck.py               # independent Python re-derivation, mu
 src/template.html      the page source. Edit this, never public/index.html
 data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, BIP39 words
 scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __WORDS__ and writes public/index.html
+scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png (1200 x 630)
 public/index.html      built page, committed, served as-is by GitHub Pages
+public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
 tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher)
 tools/crosscheck.py    Python oracle for every fact the page proves
@@ -66,13 +69,15 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - No horizontal overflow at 1280, 720 and 400 px. No script errors.
+- Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630
+  PNG; the footer says "independent community project" and the page text never says "draft".
 
 ## Rules
 
 Safety and honesty
 - Never ask for, accept or store a visitor's own seed phrase or key. Only word boxes 9-12 are
   editable, and the "These words are public" warning stays visible next to them.
-- Keep "independent community draft, not an official Zenon Network site" in the footer. No Zenon
+- Keep "independent community project, not an official Zenon Network site" in the footer. No Zenon
   logos or brand assets, and no "zenon" in the domain name.
 - Never fake live data. A live call (mempool.space today, a Zenon node later) shows the real result
   or an honest error that says what failed.
@@ -99,7 +104,7 @@ Design
 
 Working agreements
 - After every change: build, `tests/test_site.py`, then screenshots, and look at them.
-- Keep the page one self-contained file; don't add frameworks or JS libraries.
+- Keep the page one self-contained file (icons and og.png aside); don't add frameworks or JS libraries.
 - If you change crypto or data, `tools/crosscheck.py` must still pass and agree with the page.
 - Ask before deploying, making the repo public, or pushing to a remote other than this repo's own.
 
@@ -141,4 +146,4 @@ Going live (each step needs the owner's go-ahead):
 2. Keyboard path for finding strings on the stele (today: click or tap, or "Show all").
 3. Check Firefox and Safari; so far tested in Chrome only.
 4. Choose a license before the repo goes public.
-5. Before launch: drop "draft" from the footer, add a favicon and social preview (Open Graph) image.
+5. Optional: self-host the two fonts so visitors make no request to Google, and add a 404 page.
