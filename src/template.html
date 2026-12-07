@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engraved 709632</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a museum room built around one inscription; calm catalogue prose, one loud wall
+   IDEA the exhibit hall: a Bitcoin-orange wall, the black on-chain stele, find tags, a conservator's bench for testing keys
+   PICTURE the real 19x38 inscription glyph by glyph, finds A B C E tagged in its margin
+   COLOUR white paper and ink; Bitcoin orange #f7931a wall; stele #000 with the official render's green #3bda57; red for a failed tag
+   TYPE Archivo, wide and heavy for titles, plain for text; Inconsolata for glyphs, bytes and hashes
+   LAYOUT laptop: stele left, title and catalogue label right; phone: title, stele, text, label */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141416);--ink:light-dark(#171615,#edebe6);--mute:light-dark(#5e5a53,#a7a39b);--line:light-dark(#e2dfd9,#303036);--panel:light-dark(#f3f2ef,#1c1c20);--or:#f7931a;--orink:#1c1000;--gl:#3bda57;--ok:light-dark(#0b7a34,#4bd471);--bad:light-dark(#c3262d,#ff7373);--warn:light-dark(#975100,#ffb45e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:16px}h3{font-size:19px;font-stretch:110%;font-weight:750;margin-bottom:8px}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+code,pre,.mono{font-family:Inconsolata,Consolas,Menlo,monospace}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.alt{background:var(--panel)}
+button{font:inherit;font-size:16px;font-weight:650;min-height:44px;padding:9px 18px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.badge{display:inline-block;font-size:13px;font-weight:650;line-height:1.5;padding:1px 9px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap;vertical-align:middle}
+.b-ok{color:var(--ok)}.b-mech{color:var(--mute)}.b-cond{color:var(--warn)}.b-no{color:var(--bad)}.note{font-size:14px;color:var(--mute)}
+.stele{background:#000;color:var(--gl);border-radius:8px;padding:clamp(14px,2.2vw,26px) clamp(10px,1.6vw,18px);box-shadow:0 0 0 1px var(--line);width:fit-content;max-width:100%;margin-inline:auto}
+.tab{position:relative;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;line-height:1.25;white-space:pre;user-select:none}
+.tab .r{display:block;height:1.25em}.tab span{display:inline-block;width:1ch;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:60px}
+.brand{font-weight:800;font-stretch:125%;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}.nav a{text-decoration:none;padding:8px 0;color:var(--mute)}.nav a:hover{color:var(--ink)}
+@media(min-width:900px){.top{position:sticky;top:0}}
+@media(max-width:600px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="#intro">Engraved 709632</a><nav class="nav" aria-label="Sections"><a href="#dig">Dig</a><a href="#lock">Lock</a><a href="#treasure">Treasure</a><a href="#rabbit-hole">Rabbit hole</a><a href="#workshop">Workshop</a><a href="#timeline">Timeline</a></nav></div></header>
+
+<style>
+.hero{background:var(--or);color:var(--orink)}
+.hero{padding-top:clamp(28px,3.4vw,48px)}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "st d" "st f";gap:0 clamp(28px,4vw,64px);align-items:start}
+.hero h1{grid-area:h;font-size:clamp(34px,4.4vw,58px);margin-bottom:clamp(18px,2.4vw,30px);max-width:21em}
+.hero .d{grid-area:d}.hero .st{grid-area:st;margin:0}.hero .facts{grid-area:f}
+.hero .dek{font-size:18px;line-height:1.55;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 26px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:10px;border:1.5px solid var(--orink);font-weight:650;text-decoration:none}.cta a.solid{background:var(--orink);color:var(--or)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1.5px solid var(--orink)}
+.facts dt,.facts dd{margin:0;padding:9px 0;border-bottom:1px solid rgba(28,16,0,.22)}.facts dt{padding-right:20px;font-weight:700}
+.hero .stele{box-shadow:none;margin-inline:0}
+#heroTab span.fd{color:#d2ffdb}
+.tag{position:absolute;font-weight:700;color:#000;background:var(--or);width:2ch;text-align:center;border-radius:3px;height:1.25em;line-height:1.25}
+.legend{font-size:14px;margin:12px 0 0;line-height:1.5;max-width:46ch}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "st" "d" "f"}.hero .st{margin:0 0 26px}.hero .stele{margin-inline:auto}.legend{margin-inline:auto;text-align:center}}
+</style>
+<section class="hero band" id="intro"><div class="wrap">
+ <h1>A treasure map engraved into Bitcoin's Taproot block</h1>
+ <div class="d">
+  <p class="dek">On 14 November 2021, 19 Bitcoin transactions wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hidden between the letters carried the key to an encrypted treasure. Here you can recompute every step in your own browser.</p>
+  <div class="cta"><a class="solid" href="#lock">Try the lock</a><a href="#dig">See the dig first</a></div>
+ </div>
+ <figure class="st"><div class="stele"><div class="tab" id="heroTab" role="img" aria-label="The 19-row ZN drawing in block 709632"></div></div><figcaption class="legend">The orange tags mark the drawing's four Base64 strings. You'll find out what they are in the Lock section.</figcaption></figure>
+ <dl class="facts">
+  <dt>Block</dt><dd>709,632, F2Pool</dd>
+  <dt>Time</dt><dd>14 November 2021, 05:15:27 UTC</dd>
+  <dt>Built from</dt><dd>1 funding, 19 row and 1 terminal transaction</dd>
+  <dt>Canvas</dt><dd>19 rows × 38 bytes = 722 cells</dd>
+  <dt>Prize</dt><dd>4,745.134 QSR, burned on 23 December 2021</dd>
+  <dt>Status</dt><dd>Main layer solved and verified. The second layer is still open.</dd>
+ </dl>
+</div></section>
+
+<style>
+.kz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"a t" "b t";gap:0 clamp(24px,4vw,56px);align-items:start}
+.kz .a{grid-area:a}.kz .b{grid-area:b}.kz .t{grid-area:t}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;margin:4px 0 24px}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tray{background:#000;color:var(--gl);border-radius:8px;padding:18px clamp(10px,1.6vw,18px);box-shadow:0 0 0 1px var(--line)}
+.tray ol{list-style:none;margin:0;padding:0;font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.3;font-size:15px}
+.tray li{display:flex;gap:1.5ch;white-space:pre;will-change:transform}.tray .m{color:#79a783}.tray li.term{color:#fff;margin-top:.5em}
+.fee{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.fee b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.console{margin-top:26px;border:1.5px solid var(--line);border-radius:10px;padding:16px}.console .ch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.log{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}.log li{padding:5px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}.log .y{color:var(--ok);font-weight:700}.log .n{color:var(--bad);font-weight:700}
+@media(min-width:901px){.kz .t{position:sticky;top:84px}}
+@media(max-width:900px){.kz{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "t" "b"}.kz .t{margin-bottom:28px}}
+@media(max-width:600px){.tray .tx{display:none}}
+</style>
+<section class="band" id="dig"><div class="wrap kz">
+ <div class="a">
+  <h2>The dig: in what order do the rows sit on chain?</h2>
+  <p>The drawing isn't one transaction; it's a construction. A funding transaction opens 19 outputs of 75,000 sats each, all to the same address. Each row transaction spends one of them and writes an OP_RETURN of exactly 38 bytes. At the end, a terminal transaction gathers the 19 outputs and writes ZENON NETWORK.</p>
+  <p>Inside a block, transactions are sorted by txid, so the drawing looks scrambled. The right order is stored in the transactions themselves: row N spends output N of the funding transaction.</p>
+  <div class="seg" role="group" aria-label="Order"><button id="oTx" aria-pressed="true">Block order</button><button id="oV" aria-pressed="false">Funding output order</button></div>
+ </div>
+ <div class="t tray"><ol id="tray" aria-label="19 row transactions and their OP_RETURN payloads"></ol></div>
+ <div class="b">
+  <h3>The fees are a timing trick</h3>
+  <div class="fee"><span>19 row txs</span><div class="bar"><i style="width:9.79%"></i></div><b>109,440 sats</b></div>
+  <div class="fee"><span>Terminal tx</span><div class="bar"><i style="width:90.21%"></i></div><b>1,008,000 sats</b></div>
+  <p class="note">The rows pay about 36 sat/vB and the terminal about 744 sat/vB, so the package averages about 255 sat/vB. The expensive child pulls its parents into the same block (CPFP). Block 709632 arrived about 18 minutes after the one before it. The fee and size figures match mempool.space's record of the block.</p>
+  <div class="console">
+   <div class="ch"><button class="solid" id="vBtn">Verify again</button><button id="liveBtn">Compare with mempool.space</button></div>
+   <ol class="log mono" id="vLog" aria-live="polite"></ol>
+   <p class="note" id="liveOut" style="margin:10px 0 0"></p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:40px;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px}
+.steps>li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:19px}
+.k1{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"t s" "r s";gap:0 24px;align-items:start}.k1 .kt{grid-area:t}.k1 .kr{grid-area:r}.k1 .stele{grid-area:s}
+#kTab span{cursor:pointer}#kTab span.hit{background:var(--gl);color:#000}#kTab span.miss{background:#6b1d1d}
+.finds{list-style:none;margin:0 0 18px;padding:0;border-top:1.5px solid var(--ink)}.finds li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.finds b{font-size:20px;font-stretch:115%}.finds .s{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;overflow-wrap:anywhere}.finds li:not(.on) .s{color:var(--mute)}.finds .w{font-size:13px;color:var(--mute);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px}.chip{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:var(--bg)}.chip b{font-size:20px;font-stretch:115%}
+.env{display:flex;height:58px;border-radius:8px;overflow:hidden;margin:18px 0 10px;font-size:14px;font-weight:650;max-width:720px}
+.env div{display:grid;place-items:center;padding:0 6px;text-align:center;line-height:1.2}.env .n1{background:#000;color:var(--gl)}.env .n2{background:var(--or);color:var(--orink)}.env .n3{background:var(--ink);color:var(--bg)}
+.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lock input{width:100%;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:22px;border-color:var(--ink)}
+.res{border-radius:10px;padding:18px;background:#000;color:var(--gl);font-family:Inconsolata,Consolas,Menlo,monospace;min-height:170px;font-size:15px;overflow-wrap:anywhere}
+.res .h{color:#9fd8ad}.res .st{margin-top:12px;font-weight:700}.res .st.bad{color:#ff8080}.res .pt{font-size:clamp(24px,3vw,34px);color:#fff;margin:12px 0;font-weight:700}
+.res .go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--or);color:#000;font-family:Archivo,Arial,sans-serif;font-weight:700;text-decoration:none}
+.hints{display:grid;gap:10px;margin-top:14px}.hints button{justify-self:start}.hint{border-left:3px solid var(--or);padding:2px 0 2px 12px}
+.near{margin-top:14px;padding:12px 14px;border:1.5px solid var(--or);border-radius:10px;background:var(--bg)}
+@media(max-width:900px){.k1,.lock{grid-template-columns:minmax(0,1fr)}.k1{grid-template-rows:auto;grid-template-areas:"t" "s" "r"}.k1 .stele{margin:4px 0 22px}}
+@media(max-width:600px){.steps>li{grid-template-columns:minmax(0,1fr)}.steps>li::before{margin-bottom:10px}.finds li{grid-template-columns:2em minmax(0,1fr);gap:2px 10px}.finds .w{grid-column:2}}
+</style>
+<section class="band alt" id="lock"><div class="wrap">
+ <h2>The lock: four finds, one envelope, one key</h2>
+ <p>The whole puzzle takes three steps, and every one of them runs on real cryptography in this page. Try it yourself, and take a hint if you get stuck.</p>
+ <ol class="steps">
+  <li><div class="k1">
+   <div class="kt"><h3>Find the four strings</h3><p>The drawing holds four Base64 strings made of letters, digits and = signs. Tap each one. A is already marked as an example.</p></div>
+   <div class="kr"><p><b id="kCount" aria-live="polite">1/4 found</b></p><ol class="finds" id="finds" aria-label="Find register"></ol><button id="showAll">Show all</button></div>
+   <div class="stele"><div class="tab" id="kTab" aria-label="Tap the drawing to find the strings"></div></div>
+  </div></li>
+  <li><div>
+   <h3>Weigh the bytes</h3><p>Decode the Base64 and each string turns into a pile of bytes. Do the numbers look familiar?</p>
+   <div class="chips" id="chips"></div>
+   <button id="mergeBtn" disabled>Join B and C</button>
+   <div id="envOut" hidden>
+    <div class="env" role="img" aria-label="16-byte nonce, 23-byte ciphertext, 16-byte tag"><div class="n1" style="width:29.09%">nonce<br>16 bytes</div><div class="n2" style="width:41.82%">ciphertext<br>23 bytes</div><div class="n3" style="width:29.09%">tag<br>16 bytes</div></div>
+    <p>16, 23 and 16 bytes: an AES-GCM envelope. B and C are really one text; the 32-character string didn't fit in a 24-column row, so it wrapped onto the next one. A 23-byte ciphertext means a 23-character plaintext. The key has to be 32 bytes, and the SHA-256 of a word is exactly that long.</p>
+   </div>
+  </div></li>
+  <li><div>
+   <h3>Try the key</h3>
+   <div class="lock">
+    <div>
+     <p>The GCM tag works like a lie detector: a wrong word, the wrong capitalization or a wrong split breaks it. Every word you type goes through SHA-256 and is tried as the key.</p>
+     <label for="key" class="note">Key word</label>
+     <input id="key" value="bitcoin" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <p class="note" id="tries" style="margin-top:8px"></p>
+     <div class="hints" id="hints"><button id="hintBtn">Give me a hint</button></div>
+     <div class="near" id="near" hidden><b>Very close.</b> In March 2024 someone on the HyperCore One forum suggested exactly this: AES-256 with “taproot” as the password. The key is the SHA-256 of “Taproot”, with a capital T.</div>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+   </div>
+  </div></li>
+ </ol>
+</div></section>
+
+<style>
+.hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"l r" "f r";gap:0 clamp(24px,4vw,56px);align-items:start}.hzl{grid-area:l}.hzr{grid-area:r}.hzf{grid-area:f}
+.words{list-style:none;margin:18px 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.words li{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;min-height:46px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;background:var(--bg)}
+.words .n{color:var(--mute);font-size:13px;min-width:1.4em;font-family:Archivo,Arial,sans-serif}
+.words input{border:0;padding:0;min-height:42px;width:100%;font-family:inherit;font-size:17px;background:transparent;border-radius:0}
+.words li.fresh{border-color:var(--or)}.words li.bad{border-color:var(--bad)}
+.pipe{list-style:none;margin:8px 0 0 8px;padding:0;border-left:3px solid var(--ink)}
+.pipe li{position:relative;padding:0 0 18px 22px}.pipe li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.pipe li.done::before{background:var(--gl)}.pipe b{display:block}.pipe code{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.addr{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:clamp(17px,2.1vw,23px);font-weight:700;overflow-wrap:anywhere;padding:14px 16px;border-radius:10px;background:#000;color:var(--gl);margin:10px 0}
+.warn{border:2px solid var(--bad);border-radius:10px;padding:12px 14px;margin:22px 0 0}
+.fate{list-style:none;padding:0;margin:12px 0 0}.fate li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.fate time{font-weight:700;white-space:nowrap}
+.src{font-size:13px;color:var(--mute);white-space:nowrap}
+pre.rpc{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:14px;overflow-x:auto;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:901px){.hzr{position:sticky;top:84px}}
+@media(max-width:900px){.hz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "f"}.hzr{margin-top:30px}}
+@media(max-width:600px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}.fate li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="treasure"><div class="wrap hz">
+ <div class="hzl">
+  <h2>The treasure: from twelve words to a Zenon address</h2>
+  <p>Earlier quests had given out the first eight words. The four words from the lock complete them. If all twelve pass the BIP39 checksum, they form a valid wallet seed.</p>
+  <ol class="words" id="words" aria-label="Twelve words"></ol>
+  <p id="cs" aria-live="polite"></p>
+  <button class="solid" id="deriveBtn">Derive the address</button>
+  <div class="warn"><b>These words are public.</b> Anything sent to this address is lost. This page never asks for your own words; only the last four boxes can be edited.</div>
+ </div>
+ <div class="hzf">
+  <h3 style="margin-top:30px">What happened to the treasure</h3>
+  <ol class="fate">
+   <li><time>24 November 2021</time><span>Zenon's genesis assigns this address 474,513,400,000 raw units of QSR, that is 4,745.134 QSR. <span class="src">go-zenon genesis file</span></span></li>
+   <li><time>21 December 2021</time><span>A poll opens on the unclaimed prize: 201 of 375 votes say “Burn”. <span class="src">Master Solve</span></span></li>
+   <li><time>23 December 2021</time><span>The burn at 14:55:10 UTC (ac3fb287…), its counterpart at 14:56:10 (c65cfdc5…). The Taproot block's mystery stays unsolved. <span class="src">Master Solve, forum record</span></span></li>
+  </ol>
+  <p class="note" style="margin-top:18px">To see the account's blocks on chain yourself, send this JSON-RPC request to a Zenon node. The page doesn't send it for you.</p>
+  <pre class="rpc" id="rpc">{"jsonrpc":"2.0","id":1,"method":"ledger.getAccountBlocksByHeight","params":["z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s",1,10]}</pre>
+  <button id="rpcCopy">Copy the request</button>
+ </div>
+ <div class="hzr">
+  <h3>Derivation pipeline</h3>
+  <ol class="pipe" id="pipe">
+   <li><b>PBKDF2-HMAC-SHA512, 2048 rounds</b><span class="note">12 words become a 64-byte seed</span><code>waiting</code></li>
+   <li><b>SLIP-0010, m/44'/73404'/0'</b><span class="note">Zenon's hardened Ed25519 path</span><code>waiting</code></li>
+   <li><b>Ed25519 public key</b><span class="note">The in-page math is checked against WebCrypto</span><code>waiting</code></li>
+   <li><b>SHA3-256</b><span class="note">0x00 plus the first 19 bytes of the hash</span><code>waiting</code></li>
+   <li><b>Bech32, prefix “z”</b><span class="note">Zenon address</span><code>waiting</code></li>
+  </ol>
+  <div class="addr" id="addr" aria-live="polite">No address derived yet</div>
+  <p id="match" class="note">Target: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</p>
+
+ </div>
+</div></section>
+
+<style>
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.lens button{font-size:15px;min-height:44px;padding:8px 14px}.lens button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tv{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}.tv .stele{margin-inline:0}.tv .lr{max-width:40em}
+.read{font-size:15px}.read p{margin:0 0 .8em}.read table{border-collapse:collapse;width:100%;margin:8px 0 12px}.read td,.read th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}.read th{font-weight:700}
+.key4{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 12px}.key4 span{display:inline-flex;align-items:center;gap:6px}.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+#lTab span.c0{color:var(--or)}#lTab span.c1{color:#7cc4ff}#lTab span.c2{color:var(--gl)}#lTab span.c3{color:#ff9cc4}#lTab span.dim{color:#24352a}
+#lTab span.fA,#lTab span.fB,#lTab span.fC,#lTab span.fE{background:var(--gl);color:#000}#lTab span.fC{background:#a6f0b6}
+#lTab span.u{background:#1f6b33}#lTab span.lo{background:var(--or)}#lTab span.roof{background:#fff}#lTab span.tun{background:#1f6b33}#lTab span.mv{background:var(--or);color:#000}
+.machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:48px}
+.machine>section{border-top:3px solid var(--ink);padding-top:14px}
+.g40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 10px;font-size:15px;font-family:Inconsolata,Consolas,Menlo,monospace;margin:8px 0 12px}.g40 b{color:var(--ink)}.g40 span{color:var(--mute)}
+.eq{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15px;line-height:1.5;margin:6px 0 12px;overflow-wrap:anywhere}.eq b{font-size:17px}
+.meter{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;border-top:3px solid var(--ink);padding-top:18px}
+.presets{display:grid;gap:8px;margin:12px 0 14px}.presets label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}.presets label:has(input:checked){border-color:var(--ink)}
+.presets input[type=radio]{min-height:auto;margin:4px 0 0;accent-color:var(--or)}.presets .t{font-weight:700}.presets .ds{grid-column:2;font-size:14px;color:var(--mute)}.presets .cw{grid-column:2;min-height:40px;max-width:14em}
+@media(min-width:901px){.meter>div:last-child,.tv .lr{position:sticky;top:84px}}
+.run{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.big{font-size:clamp(56px,8vw,96px);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rate{height:18px;background:var(--line);border-radius:4px;overflow:hidden;margin:14px 0}.rate i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
+.museum{list-style:none;margin:16px 0 0;padding:0}.museum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12em;gap:6px 26px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.museum li.hd{font-weight:700;padding:6px 0;border-top:0}.museum .fact{color:var(--mute)}.museum .v{display:grid;gap:8px;justify-items:start}.museum button{font-size:14px;min-height:40px;padding:6px 12px}
+@media(max-width:900px){.tv .stele{margin-inline:auto}.tv,.meter{grid-template-columns:minmax(0,1fr)}.machine{grid-template-columns:minmax(0,1fr)}.museum li{grid-template-columns:minmax(0,1fr)}.museum li.hd{display:none}}
+</style>
+<section class="band alt" id="rabbit-hole"><div class="wrap">
+ <h2>Rabbit hole: pattern or coincidence?</h2>
+ <p>The main layer is proven. In the months that followed, researchers found dozens of readings in the grid: punctuation scales, mirror symmetries, hidden words. None of them produced a second verified message. Try the lenses, then test any pattern you find against random universes.</p>
+ <div class="tv"><div class="stele"><div class="tab" id="lTab" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3>Lenses</h3><div class="lens" role="group" aria-label="Lenses"><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button></div><div class="read" id="lRead" aria-live="polite"></div></div></div>
+ <div class="machine">
+  <section><h3>The 40-word reading</h3><p class="note">55 bytes, 440 bits: forty 11-bit BIP39 indices. Words in bold are on the meter's “puzzle words” list.</p><div class="g40" id="g40"></div><span class="badge b-mech">Mechanical</span></section>
+  <section><h3>Leftovers and the ART shift</h3><div id="artx"></div><span class="badge b-mech">Mechanical</span></section>
+  <section><h3>The address twin</h3><div id="twin"></div><span class="badge b-cond">Conditional</span></section>
+ </div>
+ <div class="meter">
+  <div>
+   <h3>Apophenia meter</h3>
+   <p>It makes thousands of valid encryptions with the same key and the same plaintext, each with a random nonce. In what share of these parallel universes does the pattern you pick show up as well?</p>
+   <div class="presets" id="presets" role="radiogroup" aria-label="Patterns"></div>
+   <div class="run"><label for="n" class="note">Universes</label><select id="n"><option>500</option><option selected>2000</option><option>10000</option></select><button class="solid" id="runBtn">Run the meter</button></div>
+  </div>
+  <div aria-live="polite"><div class="big" id="pct">0%</div><div class="rate"><i id="rateBar"></i></div><p id="mOut" class="read"></p></div>
+ </div>
+ <h3 style="margin-top:52px">Museum of beautiful wrong theories</h3>
+ <ol class="museum" id="museum"></ol>
+</div></section>
+
+<style>
+.at{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"l r" "d r";gap:0 clamp(24px,4vw,56px);align-items:start}.atl{grid-area:l}.atd{grid-area:d}.at>.stele{grid-area:r}
+.form{display:grid;gap:14px;margin-top:6px}.form label{display:grid;gap:4px;font-weight:650;font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.at{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "d"}.at>.stele{margin-top:20px}}
+</style>
+<section class="band" id="workshop"><div class="wrap at">
+ <div class="atl">
+  <h2>Workshop: engrave your own</h2>
+  <p>The characters in the original drawing behave like an eight-step brightness ramp: space . , : ; 1 q z. Pick your letters, bury a message and share it in the same format. The second-layer clue the archive turned up says just that: TRY MAKE CUSTOM SCALE.</p>
+  <form class="form" id="atForm">
+   <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off"></label>
+   <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off"></label>
+   <label for="aK">Key word<input id="aK" value="Engraved" maxlength="40" autocomplete="off"></label>
+   <div class="row"><button class="solid" type="submit">Engrave</button><button type="button" id="aCopy">Copy the text</button></div>
+   <p class="note" id="aNote">The values in the boxes are examples.</p>
+  </form>
+ </div>
+ <div class="atd">
+  <h3 style="margin-top:24px">Decrypt your engraving</h3>
+  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button></div>
+  <p id="aOut" class="mono" aria-live="polite" style="margin-top:10px"></p>
+ </div>
+ <div class="stele"><div class="tab" id="aTab" role="img" aria-label="Your engraving"></div></div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:20px 0 0;padding:0}.tl li{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) auto;gap:4px 28px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl time{font-weight:800;font-stretch:115%;font-size:18px;line-height:1.3}
+@media(max-width:700px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="timeline"><div class="wrap">
+ <h2>Timeline</h2>
+ <ol class="tl">
+  <li><time>June 2021</time><span>Earlier quests themed on Voyager and the Golden Record. The community is used to encrypted clues.</span><span class="src">Master Solve</span></li>
+  <li><time>12–17 November 2021</time><span>A five-day clue campaign: “Quantum computers can't break it”, “Never doubt you can make history”, “The key to bitcoin smart contracts is _______”. The sources disagree on the dates.</span><span class="src">Forum record, Master Solve</span></li>
+  <li><time>14 November 2021, 05:15 UTC</time><span>Block 709632, mined by F2Pool. Taproot rules take effect; the 19 row transactions and the terminal land in the same block.</span><span class="src">Chain</span></li>
+  <li><time>14 November 2021, 21:53 UTC</time><span>The first eight words appear in a community tweet. Zenon's own original announcement hasn't been found.</span><span class="src">Master Solve</span></li>
+  <li><time>24 November 2021</time><span>Zenon genesis: 4,745.134 QSR to the prize address. The ExtraData field reads “We are all Satoshi” and “Don't trust. Verify”.</span><span class="src">go-zenon</span></li>
+  <li><time>21–23 December 2021</time><span>A community poll chooses the burn with 201 votes. The prize is burned with the puzzle unsolved.</span><span class="src">Forum record, Master Solve</span></li>
+  <li><time>14 November 2023</time><span>Zenon's anniversary post places the first Taproot transaction in 709636; chain records show 709635.</span><span class="src">Master Solve</span></li>
+  <li><time>23–25 March 2024</time><span>On the HyperCore One forum, someone suggests AES-256 with the password “taproot”.</span><span class="src">Forum record</span></li>
+  <li><time>1 August 2026</time><span>The puzzle is solved: AES-256-GCM with the key SHA-256(“Taproot”).</span><span class="src">README</span></li>
+  <li><time>6 November 2026</time><span>TminusZ's Master Solve: 174 pages, 8,024 sources. The second layer is still open.</span><span class="src">Master Solve</span></li>
+ </ol>
+</div></section>
+
+<style>
+.foot{background:var(--or);color:var(--orink)}.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(28px,4vw,64px)}
+.foot .motto{font-size:clamp(34px,4.4vw,56px);font-weight:800;font-stretch:125%;line-height:1.02;letter-spacing:-.025em;margin:0 0 14px}
+.foot ul{margin:0;padding-left:18px;line-height:1.9}.foot .note{color:var(--orink)}
+@media(max-width:900px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot band"><div class="wrap">
+ <div><p class="motto">Don't trust. Verify.</p><p>These words sit in the ExtraData field of Zenon's genesis. This draft works the same way: apart from the fonts it loads no outside files, and every calculation happens inside this page. It is an independent community draft, not an official Zenon Network site.</p></div>
+ <div><h3>Sources</h3><ul>
+  <li><a href="https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle">zenon-developer-commons, puzzle folder</a></li>
+  <li><a href="https://forum.hypercore.one/t/12-seed-word-treasure-hunt/421">HyperCore One forum, 12 seed word treasure hunt</a></li>
+  <li><a href="https://github.com/zenon-network/go-zenon/blob/master/chain/genesis/embedded_genesis_string.go">go-zenon genesis file</a></li>
+  <li><a href="https://b10c.me/observations/04-p2tr-spends-not-mined">b10c: F2Pool and the first Taproot blocks</a></li>
+ </ul><p class="note" style="margin-top:14px">Draft version, December 2026.</p></div>
+</div></footer>
+
+<script>
+{
+const D=document,$=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
+const ROWS=__ROWS__,TXIDS=__TXIDS__,RAW=__RAW__,WORDS="__WORDS__".split(" ");
+const FUND="dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d",TARGET="z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s",BTCADDR="bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end";
+const ART722="869020c3e598955bfc71244923c1fb557a5e0d4cadd89443012c8232bfa618d7",ART741="96534d9faf3b6260987939fdb6994cd5b97eed18a175b0620c4ea5256c0c5607";
+const PREFIX="oblige dilemma hurry disorder happy spoil shiver key".split(" ");
+const FIELDS=[["A",0,7,31],["B",1,7,31],["C",2,7,15],["E",8,7,31]];
+const te=new TextEncoder(),td=new TextDecoder();
+const H=u=>[...u].map(b=>b.toString(16).padStart(2,"0")).join("");
+const U=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64e=u=>btoa(String.fromCharCode(...u));
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
+const sha256=async u=>new Uint8Array(await crypto.subtle.digest("SHA-256",u));
+const dsha=async u=>sha256(await sha256(u));
+const hmac=async(k,d)=>new Uint8Array(await crypto.subtle.sign("HMAC",await crypto.subtle.importKey("raw",k,{name:"HMAC",hash:"SHA-512"},false,["sign"]),d));
+const u32be=n=>{const o=new Uint8Array(4);new DataView(o.buffer).setUint32(0,n);return o};
+const fmt=n=>n.toLocaleString("en-US");
+const pct=x=>(100*x).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const short=h=>h.slice(0,16)+"…"+h.slice(-8);
+const pc=x=>x.toString(2).replace(/0/g,"").length;
+const FA=ROWS[0].slice(7,31),FB=ROWS[1].slice(7,31),FC=ROWS[2].slice(7,15),FE=ROWS[8].slice(7,31);
+const NONCE=b64d(FA),CT=b64d(FB+FC),TAG=b64d(FE);
+const ORIG={A:NONCE,B:CT.slice(0,18),C:CT.slice(18),E:TAG};
+
+/* secp256k1 (verification only), ed25519 point math, RIPEMD-160, SHA3-256, bech32: written out here so nothing is loaded from elsewhere */
+const P=2n**256n-0x1000003d1n,N=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
+const md=(a,m=P)=>{a%=m;return a<0n?a+m:a};
+const pw=(b,e,m)=>{let r=1n;b=md(b,m);while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const inv=(a,m=P)=>pw(a,m-2n,m);
+const big=u=>u.length?BigInt("0x"+H(u)):0n;
+const G=[0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n,1n];
+const jd=([X,Y,Z])=>{if(Z===0n||Y===0n)return[0n,1n,0n];const A=X*X%P,B=Y*Y%P,C=B*B%P,d=md(2n*((X+B)**2n-A-C)),E=3n*A%P,X3=md(E*E-2n*d);return[X3,md(E*(d-X3)-8n*C),md(2n*Y*Z)]};
+const ja=(p,q)=>{if(p[2]===0n)return q;if(q[2]===0n)return p;const[X1,Y1,Z1]=p,[X2,Y2,Z2]=q,Z11=Z1*Z1%P,Z22=Z2*Z2%P,U1=X1*Z22%P,U2=X2*Z11%P,S1=Y1*Z2%P*Z22%P,S2=Y2*Z1%P*Z11%P,h=md(U2-U1),r=md(2n*(S2-S1));if(h===0n)return r===0n?jd(p):[0n,1n,0n];const I=4n*h*h%P,J=h*I%P,V=U1*I%P,X3=md(r*r-J-2n*V);return[X3,md(r*(V-X3)-2n*S1*J),md(((Z1+Z2)**2n-Z11-Z22)*h)]};
+const jm=(k,p)=>{let R=[0n,1n,0n];while(k>0n){if(k&1n)R=ja(R,p);p=jd(p);k>>=1n}return R};
+const lift=u=>{const x=big(u.slice(1)),y0=pw(x**3n+7n,(P+1n)/4n,P),y=(y0&1n)===BigInt(u[0]&1)?y0:P-y0;return[x,y,1n]};
+const der=s=>{const rl=s[3],sl=s[5+rl];return[big(s.slice(4,4+rl)),big(s.slice(6+rl,6+rl+sl))]};
+const ecdsa=(z,r,s,Q)=>{if(r<1n||r>=N||s<1n||s>=N)return false;const w=inv(s,N),R=ja(jm(z*w%N,G),jm(r*w%N,Q));if(R[2]===0n)return false;const zi=inv(R[2]);return md(R[0]*zi%P*zi%P,N)===r};
+const Q25=2n**255n-19n,D25=md(-121665n*inv(121666n,Q25),Q25);
+const B25=[15112221349535400772501151409588531511454012693041857206046113283949847762202n,46316835694926478169428394003475163141307993866256225615783033603165251855960n,1n];B25.push(md(B25[0]*B25[1],Q25));
+const ea=(p,q)=>{const m=x=>md(x,Q25),[X1,Y1,Z1,T1]=p,[X2,Y2,Z2,T2]=q,A=m((Y1-X1)*(Y2-X2)),B=m((Y1+X1)*(Y2+X2)),C=m(T1*2n*D25*T2),Dd=m(Z1*2n*Z2),E=B-A,F=Dd-C,Gg=Dd+C,Hh=B+A;return[m(E*F),m(Gg*Hh),m(F*Gg),m(E*Hh)]};
+async function edPub(seed){const h=new Uint8Array(await crypto.subtle.digest("SHA-512",seed)),a=h.slice(0,32);a[0]&=248;a[31]&=127;a[31]|=64;let k=0n;for(let i=31;i>=0;i--)k=(k<<8n)|BigInt(a[i]);let R=[0n,1n,1n,0n],Pt=B25;while(k>0n){if(k&1n)R=ea(R,Pt);Pt=ea(Pt,Pt);k>>=1n}const zi=inv(R[2],Q25),x=md(R[0]*zi,Q25);let y=md(R[1]*zi,Q25);const o=new Uint8Array(32);for(let i=0;i<32;i++){o[i]=Number(y&255n);y>>=8n}if(x&1n)o[31]|=128;return o}
+async function edPubWC(seed){const k=await crypto.subtle.importKey("pkcs8",cat(U("302e020100300506032b657004220420"),seed),{name:"Ed25519"},true,["sign"]),j=await crypto.subtle.exportKey("jwk",k),s=j.x.replace(/-/g,"+").replace(/_/g,"/");return b64d(s+"=".repeat((4-s.length%4)%4))}
+const RL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,7,4,13,1,10,6,15,3,12,0,9,5,2,14,11,8,3,10,14,4,9,15,8,1,2,7,0,6,13,11,5,12,1,9,11,10,0,8,12,4,13,3,7,15,14,5,6,2,4,0,5,9,7,12,2,10,14,1,3,8,11,6,15,13];
+const RR=[5,14,7,0,9,2,11,4,13,6,15,8,1,10,3,12,6,11,3,7,0,13,5,10,14,15,8,12,4,9,1,2,15,5,1,3,7,14,6,9,11,8,12,2,10,0,4,13,8,6,4,1,3,11,15,0,5,12,2,13,9,7,10,14,12,15,10,4,1,5,8,7,6,2,13,14,0,3,9,11];
+const SL=[11,14,15,12,5,8,7,9,11,13,14,15,6,7,9,8,7,6,8,13,11,9,7,15,7,12,15,9,11,7,13,12,11,13,6,7,14,9,13,15,14,8,13,6,5,12,7,5,11,12,14,15,14,15,9,8,9,14,5,6,8,6,5,12,9,15,5,11,6,8,13,12,5,12,13,14,11,8,5,6];
+const SR=[8,9,9,11,13,15,15,5,7,7,8,11,14,14,12,6,9,13,15,7,12,8,9,11,7,7,12,7,6,15,13,11,9,7,15,11,8,6,6,14,12,13,5,14,13,13,7,5,15,5,8,11,14,14,6,14,6,9,12,9,12,5,15,8,8,5,12,9,12,5,14,6,8,13,6,5,15,13,11,11];
+function rmd(m){const KL=[0,0x5a827999,0x6ed9eba1,0x8f1bbcdc,0xa953fd4e],KR=[0x50a28be6,0x5c4dd124,0x6d703ef3,0x7a6d76e9,0];const f=(j,x,y,z)=>j<16?x^y^z:j<32?(x&y)|(~x&z):j<48?(x|~y)^z:j<64?(x&z)|(y&~z):x^(y|~z);const rl=(x,n)=>(x<<n)|(x>>>(32-n));
+const len=m.length,tot=Math.ceil((len+9)/64)*64,b=new Uint8Array(tot);b.set(m);b[len]=128;const dv=new DataView(b.buffer);dv.setUint32(tot-8,len*8,true);let h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0];
+for(let o=0;o<tot;o+=64){const X=[];for(let i=0;i<16;i++)X.push(dv.getUint32(o+4*i,true));let[al,bl,cl,dl,el]=h,[ar,br,cr,dr,er]=h;
+for(let j=0;j<80;j++){let t=(rl((al+f(j,bl,cl,dl)+X[RL[j]]+KL[j>>4])|0,SL[j])+el)|0;al=el;el=dl;dl=rl(cl,10);cl=bl;bl=t;t=(rl((ar+f(79-j,br,cr,dr)+X[RR[j]]+KR[j>>4])|0,SR[j])+er)|0;ar=er;er=dr;dr=rl(cr,10);cr=br;br=t}
+h=[(h[1]+cl+dr)|0,(h[2]+dl+er)|0,(h[3]+el+ar)|0,(h[4]+al+br)|0,(h[0]+bl+cr)|0]}const out=new Uint8Array(20),ov=new DataView(out.buffer);h.forEach((x,i)=>ov.setUint32(4*i,x>>>0,true));return out}
+function sha3(msg){const M=(1n<<64n)-1n,rot=(v,n)=>n?((v<<BigInt(n))|(v>>BigInt(64-n)))&M:v,RO=[0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14],RC=[];
+for(let i=0,R=1;i<24;i++){let c=0n;for(let j=0;j<7;j++){R=((R<<1)^((R>>7)*0x71))&255;if(R&2)c^=1n<<BigInt((1<<j)-1)}RC.push(c)}
+const rate=136,st=Array(25).fill(0n),p=new Uint8Array(Math.ceil((msg.length+1)/rate)*rate);p.set(msg);p[msg.length]^=6;p[p.length-1]^=128;
+for(let o=0;o<p.length;o+=rate){for(let i=0;i<rate/8;i++){let v=0n;for(let b=7;b>=0;b--)v=(v<<8n)|BigInt(p[o+8*i+b]);st[i]^=v}
+for(let r=0;r<24;r++){const C=[0,1,2,3,4].map(x=>st[x]^st[x+5]^st[x+10]^st[x+15]^st[x+20]);for(let x=0;x<5;x++){const d=C[(x+4)%5]^rot(C[(x+1)%5],1);for(let y=0;y<25;y+=5)st[x+y]^=d}
+const B=Array(25);for(let x=0;x<5;x++)for(let y=0;y<5;y++)B[y+5*((2*x+3*y)%5)]=rot(st[x+5*y],RO[x+5*y]);for(let x=0;x<5;x++)for(let y=0;y<5;y++)st[x+5*y]=B[x+5*y]^((B[(x+1)%5+5*y]^M)&B[(x+2)%5+5*y]);st[0]^=RC[r]}}
+const out=new Uint8Array(32);for(let i=0;i<4;i++){let v=st[i];for(let b=0;b<8;b++){out[8*i+b]=Number(v&255n);v>>=8n}}return out}
+const CH="qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+const poly=v=>{const g=[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3];let c=1;for(const x of v){const b=c>>>25;c=((c&0x1ffffff)<<5)^x;for(let i=0;i<5;i++)if((b>>>i)&1)c^=g[i]}return c};
+const to5=u=>{let a=0,n=0;const o=[];for(const x of u){a=((a<<8)|x)&0xfff;n+=8;while(n>=5){n-=5;o.push((a>>n)&31)}}if(n)o.push((a<<(5-n))&31);return o};
+const bech=(hrp,d)=>{const e=[...hrp].map(c=>c.charCodeAt(0)),pm=poly([...e.map(c=>c>>5),0,...e.map(c=>c&31),...d,0,0,0,0,0,0])^1;return hrp+"1"+[...d,...[0,1,2,3,4,5].map(i=>(pm>>>(5*(5-i)))&31)].map(x=>CH[x]).join("")};
+const bits=u=>[...u].map(b=>b.toString(2).padStart(8,"0")).join("");
+const w11=s=>{const o=[];for(let i=0;i+11<=s.length;i+=11)o.push(WORDS[parseInt(s.slice(i,i+11),2)]);return o};
+const g40=u=>w11(bits(cat(u.A,u.B,u.C,u.E)));
+async function checksum(ws){const idx=ws.map(w=>WORDS.indexOf(w));if(idx.some(i=>i<0))return null;const b=idx.map(i=>i.toString(2).padStart(11,"0")).join(""),ent=Uint8Array.from(b.slice(0,128).match(/.{8}/g),x=>parseInt(x,2));return{have:b.slice(128),want:((await sha256(ent))[0]>>4).toString(2).padStart(4,"0"),ent}}
+
+/* tablets that fit their box */
+const fits=[];
+const ro=new ResizeObserver(es=>{for(const e of es){const f=fits.find(x=>x.box===e.target);if(f)fit(f)}});
+function fit(f){const cs=getComputedStyle(f.pad),w=f.box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(f.pad===f.box?0:parseFloat(getComputedStyle(f.box).paddingLeft)+parseFloat(getComputedStyle(f.box).paddingRight));if(w<=0||w===f.w)return;f.w=w;f.el.style.fontSize="100px";const mw=f.probe().scrollWidth;f.el.style.fontSize=Math.max(6,Math.min(f.max,w*100/mw*.995)).toFixed(2)+"px"}
+function fitter(el,max,probe,box,pad){const f={el,max,probe,box,pad,w:0};fits.push(f);ro.observe(box);fit(f);return f}
+D.fonts&&D.fonts.ready.then(()=>fits.forEach(f=>{f.w=0;fit(f)}));
+function tablet(el,rows,max){el.innerHTML=rows.map((row,r)=>`<div class="r">${[...row].map((ch,c)=>`<span data-r="${r}" data-c="${c}">${esc(ch)}</span>`).join("")}</div>`).join("");
+const st=el.parentElement;if(!el._f)el._f=fitter(el,max,()=>el.firstElementChild,st.parentElement,st);else{el._f.w=0;fit(el._f)}return{el,rows,cell:(r,c)=>el.children[r]&&el.children[r].children[c]}}
+const inField=(r,c)=>FIELDS.find(([,fr,c0,c1])=>fr===r&&c>=c0&&c<c1);
+
+/* hero */
+const ht=tablet($("#heroTab"),ROWS,21);
+for(const[n,r,c0,c1]of FIELDS){for(let c=c0;c<c1;c++)ht.cell(r,c).classList.add("fd");$("#heroTab").insertAdjacentHTML("beforeend",`<b class="tag" style="top:${r*1.25}em;left:33ch">${n}</b>`)}
+
+/* dig: order */
+const tray=$("#tray");
+const items=ROWS.map((row,v)=>{const li=D.createElement("li");li.dataset.v=v;li.innerHTML=`<span class="m">${String(v).padStart(2,"0")}<span class="tx"> ${TXIDS[v].slice(0,8)}</span></span><span>${esc(row)}</span>`;return li});
+const term=D.createElement("li");term.className="term";term.innerHTML=`<span class="m">tx<span class="tx"> 911dcb74</span></span><span>${"ZENON NETWORK".padEnd(38," ")}</span>`;
+const keyTx=v=>TXIDS[v].match(/../g).reverse().join("");
+const byTx=[...items].sort((a,b)=>keyTx(+a.dataset.v)<keyTx(+b.dataset.v)?-1:1);
+byTx.forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=true;
+fitter(tray,16,()=>tray.firstElementChild,tray.parentElement,tray.parentElement);
+function order(mode){const first=new Map(items.map(li=>[li,li.getBoundingClientRect().top]));(mode==="v"?items:byTx).forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=mode!=="v";
+for(const li of items){const dy=first.get(li)-li.getBoundingClientRect().top;li.style.transition="none";li.style.transform=dy?`translateY(${dy}px)`:""}
+requestAnimationFrame(()=>requestAnimationFrame(()=>items.forEach(li=>{li.style.transition="transform .8s cubic-bezier(.2,.75,.2,1)";li.style.transform=""})));
+$("#oTx").setAttribute("aria-pressed",String(mode!=="v"));$("#oV").setAttribute("aria-pressed",String(mode==="v"))}
+$("#oTx").onclick=()=>order("tx");$("#oV").onclick=()=>order("v");
+
+/* dig: verification */
+function parse(u){let i=4;const seg=u[4]===0&&u[5]===1;if(seg)i=6;const vi=()=>{const v=u[i++];if(v<0xfd)return v;const n=v===0xfd?2:v===0xfe?4:8;let x=0;for(let k=0;k<n;k++)x+=u[i+k]*2**(8*k);i+=n;return x};
+const body=i,nin=vi(),ins=[];for(let k=0;k<nin;k++){const op=u.slice(i,i+36);i+=36;const sl=vi();i+=sl;const seq=u.slice(i,i+4);i+=4;ins.push({op,seq,prev:H(op.slice(0,32).reverse()),vout:op[32]|op[33]<<8|op[34]<<16|op[35]<<24})}
+const nout=vi(),o0=i,outs=[];for(let k=0;k<nout;k++){const dv=new DataView(u.buffer,u.byteOffset+i,8),value=dv.getUint32(0,true)+dv.getUint32(4,true)*2**32;i+=8;const sl=vi();outs.push({value,spk:u.slice(i,i+sl)});i+=sl}
+const outBytes=u.slice(o0,i),end=i,wit=[];if(seg)for(let k=0;k<nin;k++){const n=vi(),it=[];for(let j=0;j<n;j++){const l=vi();it.push(u.slice(i,i+l));i+=l}wit.push(it)}
+const lock=u.slice(i,i+4);return{ver:u.slice(0,4),ins,outs,outBytes,wit,lock,legacy:cat(u.slice(0,4),u.slice(body,end),lock)}}
+const AMT=U("f824010000000000");
+async function verify(){const log=$("#vLog");log.innerHTML="";const line=(ok,txt)=>{log.insertAdjacentHTML("beforeend",`<li><span class="${ok?"y":"n"}">${ok?"✓":"✗"}</span> ${txt}</li>`)};const t0=performance.now();
+const txs=RAW.map(h=>parse(U(h)));line(txs.every(t=>t.ins.length===1&&t.outs.length===2&&t.wit[0].length===2),"19 raw transactions parsed: each has 1 input, 2 outputs and a 2-item witness.");
+let same=0;for(let v=0;v<19;v++)if(H((await dsha(txs[v].legacy)).reverse())===TXIDS[v])same++;line(same===19,`Txids computed from the raw hex match the README list: ${same}/19.`);
+const own=txs.filter((t,v)=>t.ins[0].prev===FUND&&t.ins[0].vout===v).length;line(own===19,`Row N spends output N of the funding transaction (dd3bbc56…): ${own}/19.`);
+const pay=txs.filter((t,v)=>{const s=t.outs[0].spk;return s[0]===0x6a&&s[1]===38&&td.decode(s.slice(2))===ROWS[v]}).length;line(pay===19,`OP_RETURN payloads are exactly 38 bytes and match the drawing: ${pay}/19.`);
+const Qb=txs[0].wit[0][1],Q=lift(Qb),h160=rmd(await sha256(Qb));let good=0,z0=0n,rs0=null;
+for(const t of txs){const[op,seq]=[t.ins[0].op,t.ins[0].seq],pre=cat(t.ver,await dsha(op),await dsha(seq),op,U("1976a914"),h160,U("88ac"),AMT,seq,await dsha(t.outBytes),t.lock,U("01000000")),z=big(await dsha(pre)),[r,s]=der(t.wit[0][0]);if(H(t.wit[0][1])===H(Qb)&&ecdsa(z,r,s,Q))good++;if(!rs0){z0=z;rs0=[r,s]}}
+line(good===19,`Signatures are valid under key Q per BIP143 (input 75,000 sats): ${good}/19.`);
+line(!ecdsa(z0^1n,rs0[0],rs0[1],Q),"Control: flip one bit of the signed digest and the signature fails.");
+const addr=bech("bc",[0,...to5(h160)]),prog=txs.every(t=>H(t.outs[1].spk)==="0014"+H(h160));line(addr===BTCADDR&&prog,`hash160(Q) matches the program in the outputs; its address is ${addr}.`);
+const flat=te.encode(ROWS.join("")),lf=te.encode(ROWS.map(r=>r+"\n").join("")),a=H(await sha256(flat)),b=H(await sha256(lf));
+line(a===ART722,`SHA-256 of the 722-byte canvas is ${short(a)}, the same value as in the Master Solve.`);line(b===ART741,`SHA-256 of the 741-byte version with line breaks is ${short(b)}.`);
+log.insertAdjacentHTML("beforeend",`<li class="note">Took ${Math.round(performance.now()-t0)} ms. The code lives in this page; no server was asked.</li>`)}
+$("#vBtn").onclick=()=>verify().catch(e=>{$("#vLog").textContent="Verification stopped: "+e.message});
+$("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`);if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent="Couldn't reach mempool.space. This preview blocks outside requests; when the page is hosted on its own domain, this button fetches the 19 transactions and compares them with the embedded copy."}};
+
+/* lock */
+const kt=tablet($("#kTab"),ROWS,22),found=new Set(["A"]);
+function markFound(){for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)kt.cell(r,c).classList.toggle("hit",found.has(n));$("#finds").innerHTML=FIELDS.map(([n,r,c0,c1])=>`<li class="${found.has(n)?"on":""}"><b>${n}</b><span class="s">${found.has(n)?esc(ROWS[r].slice(c0,c1)):"· · · · · ·"}</span><span class="w">row ${r}, columns ${c0}–${c1-1}</span></li>`).join("");$("#kCount").textContent=found.size===4?"4/4 found. Now weigh the bytes.":`${found.size}/4 found`;$("#mergeBtn").disabled=found.size<4}
+$("#kTab").addEventListener("click",e=>{const s=e.target.closest("span[data-r]");if(!s)return;const f=inField(+s.dataset.r,+s.dataset.c);if(f){found.add(f[0]);markFound()}else{s.classList.add("miss");setTimeout(()=>s.classList.remove("miss"),350)}});
+$("#showAll").onclick=()=>{FIELDS.forEach(f=>found.add(f[0]));markFound()};
+const chipData=[["A",FA],["B",FB],["C",FC],["E",FE]];
+$("#chips").innerHTML=chipData.map(([n,s])=>`<div class="chip" id="chip${n}"><b>${n}</b> ${s.length} characters, <b>${b64d(s).length}</b> bytes</div>`).join("");
+$("#mergeBtn").onclick=()=>{$("#chipB").innerHTML=`<b>B+C</b> 32 characters, <b>23</b> bytes`;$("#chipC").remove();$("#envOut").hidden=false;$("#mergeBtn").disabled=true;$("#mergeBtn").textContent="Joined"};
+markFound();
+let seq=0,hi=0,solvedOnce=false;const tries=new Set();
+const HINTS=["<b>“Quantum computers can't break it.”</b> Think of a 256-bit design.","<b>“Never doubt you can make history. You already have.”</b> The posts carried the #Taproot hashtag.","<b>“The key to bitcoin smart contracts is _______”</b> The blank has seven letters. The last piece is in block 709,632."];
+async function attempt(){const w=$("#key").value,my=++seq,k=await sha256(te.encode(w));let pt=null;try{const key=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);pt=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:NONCE,tagLength:128},key,cat(CT,TAG)))}catch(e){}
+if(my!==seq)return;if(w)tries.add(w);$("#tries").textContent=tries.size===1?"1 word tried.":`${tries.size} different words tried.`;
+$("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":"bad"}">${pt?"✓ Tag verified. The envelope is open.":"✗ Tag mismatch. Wrong key."}</div>${pt?`<div class="pt">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
+$("#near").hidden=!(!pt&&w.trim().toLowerCase()==="taproot");if(pt)solved(pt.split(" "))}
+$("#key").addEventListener("input",()=>{clearTimeout(attempt.t);attempt.t=setTimeout(attempt,110)});
+$("#hintBtn").onclick=()=>{if(hi<3){$("#hintBtn").insertAdjacentHTML("beforebegin",`<div class="hint">${HINTS[hi++]}</div>`);if(hi===3)$("#hintBtn").textContent="Show the answer"}else{$("#key").value="Taproot";attempt()}};
+
+/* treasure */
+$("#words").innerHTML=PREFIX.map((w,i)=>`<li><span class="n">${i+1}</span>${w}</li>`).join("")+[9,10,11,12].map(i=>`<li class="fresh"><span class="n">${i}</span><input id="w${i}" aria-label="Word ${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="locked"></li>`).join("");
+const wins=[9,10,11,12].map(i=>$("#w"+i));
+async function check(){const w=wins.map(x=>x.value.trim().toLowerCase()),cs=$("#cs");wins.forEach((x,i)=>x.parentElement.classList.toggle("bad",!!w[i]&&!WORDS.includes(w[i])));
+const miss=w.filter(x=>!x).length;if(miss){cs.textContent=`${miss} ${miss===1?"word":"words"} missing. Open the lock or type them yourself.`;return false}
+if(w.some(x=>!WORDS.includes(x))){cs.innerHTML=`<span style="color:var(--bad)">One of the words isn't on the BIP39 list.</span>`;return false}
+const c=await checksum([...PREFIX,...w]),ok=c.have===c.want;cs.innerHTML=`Checksum bits <b class="mono">${c.have}</b>, expected <b class="mono">${c.want}</b> <span class="badge ${ok?"b-ok":"b-no"}">${ok?"Valid":"Invalid"}</span>`;return ok}
+wins.forEach(x=>x.addEventListener("input",check));
+function solved(ws){if(solvedOnce)return;solvedOnce=true;ws.forEach((w,i)=>{if(!wins[i].value)wins[i].value=w});check()}
+const step=async(i,txt)=>{const li=$$("#pipe li")[i];li.querySelector("code").textContent=txt;li.classList.add("done");await sleep(160)};
+$("#deriveBtn").onclick=async()=>{const btn=$("#deriveBtn");if(!(await check())){$("#addr").textContent="First you need 12 words with a valid checksum";return}btn.disabled=true;
+try{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="…"});$("#addr").textContent="deriving…";
+const mn=[...PREFIX,...wins.map(x=>x.value.trim().toLowerCase())].join(" "),base=await crypto.subtle.importKey("raw",te.encode(mn),"PBKDF2",false,["deriveBits"]);
+const seed=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-512",salt:te.encode("mnemonic"),iterations:2048},base,512));await step(0,"seed "+short(H(seed)));
+let I=await hmac(te.encode("ed25519 seed"),seed),k=I.slice(0,32),c=I.slice(32);for(const i of[44,73404,0]){I=await hmac(c,cat([0],k,u32be((i|0x80000000)>>>0)));k=I.slice(0,32);c=I.slice(32)}await step(1,"key "+short(H(k)));
+const pub=await edPub(k);let wc=null;try{wc=await edPubWC(k)}catch(e){}await step(2,H(pub)+(wc?(H(wc)===H(pub)?" (matches WebCrypto)":" (WebCrypto differs!)"):" (no WebCrypto Ed25519 in this browser)"));
+const core=cat([0],sha3(pub).slice(0,19));await step(3,H(core));const addr=bech("z",to5(core));await step(4,addr);
+$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the address the puzzle published.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false};
+$("#rpcCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#rpc").textContent);$("#rpcCopy").textContent="Copied"}catch(e){$("#rpcCopy").textContent="Couldn't copy. Select the text and copy it."}};
+
+/* rabbit hole: lenses */
+const isCtl=(r,c,rows=ROWS)=>!inField(r,c)&&",.;:q1".includes(rows[r][c]);
+const code=ch=>{const o=ch.charCodeAt(0);return(pc(o&15)%2)*2+pc(o)%2};
+function rooms(rows){const id=rows.map(r=>[...r].map(()=>-1)),out=[];for(let r=0;r<19;r++)for(let c=0;c<38;c++){if(rows[r][c]!==" "||id[r][c]>=0)continue;const q=[[r,c]],cells=[];id[r][c]=out.length;while(q.length){const[y,x]=q.pop();cells.push([y,x]);for(const[dy,dx]of[[1,0],[-1,0],[0,1],[0,-1]]){const Y=y+dy,X=x+dx;if(Y>=0&&Y<19&&X>=0&&X<38&&rows[Y][X]===" "&&id[Y][X]<0){id[Y][X]=out.length;q.push([Y,X])}}}out.push(cells)}return{out,id}}
+const R0=rooms(ROWS),UP=R0.out[R0.id[11][15]],LO=R0.out[R0.id[18][12]];
+const MOVED=ROWS.map(r=>[...r]);[12,13,14,15].forEach((r,i)=>{MOVED[r+3][12]=ROWS[r][15];MOVED[r][15]=" "});const MV=MOVED.map(r=>r.join(""));
+const R1=rooms(MV),TUN=R1.out[R1.id[11][15]];
+const mapped=new Set(LO.map(([r,c])=>`${30-r},${37-c}`)),ROOF=UP.filter(([r,c])=>!mapped.has(`${r},${c}`)),inside=LO.every(([r,c])=>UP.some(([y,x])=>y===30-r&&x===37-c));
+const sizes=o=>o.map(x=>x.length).sort((a,b)=>b-a).join(", ");
+const CTL=[];for(let r=0;r<19;r++)for(let c=0;c<38;c++)if(isCtl(r,c))CTL.push([r,c]);
+const ctlBits=CTL.map(([r,c])=>code(ROWS[r][c]).toString(2).padStart(2,"0")).join(""),Q1=CTL.filter(([r,c])=>"q1".includes(ROWS[r][c])).map(([r,c])=>ROWS[r][c]==="q"?"0":"1").join("");
+let sha4="…";const body=Uint8Array.from(ctlBits.slice(0,192).match(/.{8}/g),x=>parseInt(x,2));
+const cnt={};for(const[r,c]of CTL)cnt[ROWS[r][c]]=(cnt[ROWS[r][c]]||0)+1;
+const COL=["var(--or)","#7cc4ff","var(--gl)","#ff9cc4"];
+const READ={
+rooms:()=>`<p>Join the blank cells in four directions and you get four regions: <b>${sizes(R0.out)}</b> cells. The two big ones are the margins. Inside there are two rooms: a closed <b>${UP.length}</b>-cell room at the top and a <b>${LO.length}</b>-cell room at the bottom that opens to the edge of the page.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+t30:()=>`<p>T30(r, c) = (30 − r, 37 − c): a half-turn around (15, 18.5). ${inside?"All":"Some"} of the ${LO.length} lower cells land inside the upper room. What remains is an <b>${ROOF.length}</b>-cell roof: row 11, columns 15–25 (white).</p><p>The fit is exact. Who chose it, and why, is unknown.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+qzzq:()=>`<p>Shift the four characters in rows 12–15, column 15 (q z z q) by (+3, −3) and the two rooms merge. Regions before: ${sizes(R0.out)}; after: <b>${sizes(R1.out)}</b>. A ${TUN.length}-cell tunnel appears.</p><p>The move really works, but nothing in the drawing asks for it.</p><p><span class="badge b-cond">Conditional</span></p>`,
+par:()=>`<div class="key4">${["00 :","01 ,","10 . and q","11 ; and 1"].map((t,i)=>`<span><i class="sw" style="background:${COL[i]}"></i>${t}</span>`).join("")}</div><p>The parity of each character's low nibble and of its whole byte gives two bits. ${CTL.length} control characters (punctuation, q, 1) make ${ctlBits.length} bits. The first four bits of the SHA-256 of the first 192 bits are <b class="mono">${sha4}</b>; the last four bits are <b class="mono">${ctlBits.slice(192)}</b>.</p><p>A real match, but only four bits long: the odds of a fluke are 1 in 16. On top of that, this reading can't tell z from a comma, q from a period, or 1 from a semicolon.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+q1:()=>`<p>Read q as 0 and 1 as 1 and you get ${Q1.length} bits: <b class="mono" style="overflow-wrap:anywhere">${Q1}</b> (0x${BigInt("0b"+Q1).toString(16)}). Count: ${cnt.q} q's and ${cnt["1"]} ones.</p><p>E's last byte is 0x1b, which is 27: the same as the number of q's. See the fourth theory in the museum, and try it in the meter.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+fields:()=>`<table><tr><th>String</th><th>Where</th><th>Bytes</th><th>Role</th></tr>${[["A",FA,"row 0","nonce"],["B",FB,"row 1","ciphertext"],["C",FC,"row 2","end of ciphertext"],["E",FE,"row 8","tag"]].map(([n,s,w,r])=>`<tr><td><b>${n}</b></td><td>${w}</td><td>${b64d(s).length}</td><td>${r}</td></tr>`).join("")}</table><p class="mono" style="overflow-wrap:anywhere;font-size:14px">${H(NONCE)}<br>${H(CT)}<br>${H(TAG)}</p><p><span class="badge b-ok">Verified</span> The GCM tag proves these roles.</p>`};
+let lt=null,cur="";
+function lens(name){cur=name;const rows=name==="qzzq"?MV:ROWS;if(!lt||lt.rows!==rows)lt=tablet($("#lTab"),rows,21);$$("#lTab span").forEach(s=>s.className="");const paint=(cells,cls)=>cells.forEach(([r,c])=>{const s=lt.cell(r,c);if(s)s.classList.add(cls)});
+if(name==="rooms"){paint(UP,"u");paint(LO,"lo")}
+if(name==="t30"){paint(LO,"lo");paint(LO.map(([r,c])=>[30-r,37-c]),"u");paint(ROOF,"roof")}
+if(name==="qzzq"){paint(TUN,"tun");paint([15,16,17,18].map(r=>[r,12]),"mv")}
+if(name==="par")for(let r=0;r<19;r++)for(let c=0;c<38;c++){const s=lt.cell(r,c);if(isCtl(r,c))s.classList.add("c"+code(ROWS[r][c]));else if(ROWS[r][c]!==" ")s.classList.add("dim")}
+if(name==="q1")for(let r=0;r<19;r++)for(let c=0;c<38;c++){const s=lt.cell(r,c),ch=ROWS[r][c];if(isCtl(r,c)&&"q1".includes(ch))s.classList.add(ch==="q"?"c0":"c2");else if(ch!==" ")s.classList.add("dim")}
+if(name==="fields")for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)lt.cell(r,c).classList.add("f"+n);
+$("#lRead").innerHTML=READ[name]();$$(".lens button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===name)))}
+$$(".lens button").forEach(b=>b.onclick=()=>lens(b.dataset.l));
+
+/* word machine */
+const MEANW=["address","version","key","secret","proof","verify","author","artist","final","scale","custom","follow","gold","giant","eye","glass","mirror","code","step","recall","table","answer","puzzle","picture","hidden","seed","zero","quantum","history","target","prize","reward","network","zone","unlock","open","door","wallet","coin","chain","block","bridge","signal","message","map","treasure","clue","cipher","decode","token","vault","mystery"].filter(w=>WORDS.includes(w)),MEANS=new Set(MEANW);
+$("#g40").innerHTML=g40(ORIG).map(w=>MEANS.has(w)?`<b>${w}</b>`:`<span>${w}</span>`).join("");
+const res=[NONCE,CT.slice(0,18),CT.slice(18),TAG].map(u=>{const b=bits(u);return b.slice(Math.floor(b.length/11)*11)}),resW=w11(res.join("")),wi=w=>WORDS.indexOf(w),tail=["wall","nation","drive","smoke"];
+const resOf=u=>w11([u.A,u.B,u.C,u.E].map(x=>{const b=bits(x);return b.slice(Math.floor(b.length/11)*11)}).join("")).join(" ");
+async function artBox(){const c=await checksum([...PREFIX,...tail]);$("#artx").innerHTML=`<p class="eq">A ${res[0]}, B ${res[1]}, C ${res[2]}, E ${res[3]}<br>22 bits = <b>${resW.join(" ")}</b></p><p class="eq">Last byte of the entropy: ${c.ent[15]} = <b>${WORDS[c.ent[15]]}</b><br>${tail.map(w=>`${w} ${wi(w)}`).join(", ")}<br>− 102 = <b>${tail.map(w=>WORDS[(wi(w)-102+2048)%2048]).join(" ")}</b></p>`}
+const tw=a=>{const d=a.split("1").slice(1).join("1").slice(0,3),b=[...d].map(x=>CH.indexOf(x).toString(2).padStart(5,"0")).join("");return{d,b,w:WORDS[parseInt(b.slice(0,11),2)]}};
+{const x=tw(BTCADDR),y=tw(TARGET);$("#twin").innerHTML=`<p class="eq">bc1<b>${x.d}</b>ldpdlq9…<br>z1<b>${y.d}</b>3jeapt8…<br>${y.d} = ${y.b.slice(0,5)} ${y.b.slice(5,10)} ${y.b.slice(10)}<br>first 11 bits = ${parseInt(y.b.slice(0,11),2)} = <b>${y.w}</b></p><p class="note">In both addresses the first “q” comes from the format; what they share is “rn”. This is the ABSTRACT in the guide's sentence ART IS ABSTRACT BY NATURE.</p>`}
+
+/* apophenia meter */
+const COUNTS=new Set([5,8,13,19,27,32,38,40,58,98]);
+const PRE=[
+{id:"sel",t:"One selector byte",d:"E holds exactly one byte smaller than B's length (18). The archive's “G3 kernel” theory rested on this.",f:u=>u.E.filter(b=>b<18).length===1},
+{id:"cnt",t:"Count match",d:"One of the drawing's counts (5, 8, 13, 19, 27, 32, 38, 40, 58, 98) equals the first or last byte of a string. In the original, E's last byte is 27, and so is the number of q's.",f:u=>[u.A,u.B,u.C,u.E].some(x=>COUNTS.has(x[0])||COUNTS.has(x[x.length-1]))},
+{id:"mean",t:"Puzzle word",d:`At least one word from a fixed list of “puzzle words” (${MEANW.length} words) shows up in the 40-word reading.`,f:u=>g40(u).some(w=>MEANS.has(w))},
+{id:"res",t:"Two words from the leftovers",d:"The 22 bits left over from the strings give two BIP39 words. In the original: RAZOR NATURE.",f:()=>true},
+{id:"word",t:"Your own word",d:"Does the word you type appear in the 40-word reading?",f:u=>g40(u).includes(($("#cw").value||"").trim().toLowerCase())}];
+$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" spellcheck="false">`:""}</label>`).join("");
+let running=false;
+async function run(){if(running)return;running=true;const btn=$("#runBtn");btn.disabled=true;try{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value),n=+$("#n").value;
+if(p.id==="word"&&!WORDS.includes(($("#cw").value||"").trim().toLowerCase())){$("#mOut").innerHTML=`<span style="color:var(--bad)">That word isn't on the BIP39 list. Type a word from the list, for example gold.</span>`;return}
+const key=await crypto.subtle.importKey("raw",await sha256(te.encode("Taproot")),"AES-GCM",false,["encrypt"]),pt=te.encode("wall nation drive smoke");let hit=0,done=0;const ex=[];
+for(let i=0;i<n;i+=250){const m=Math.min(250,n-i),batch=await Promise.all(Array.from({length:m},()=>{const iv=crypto.getRandomValues(new Uint8Array(16));return crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,pt).then(c=>{c=new Uint8Array(c);return{A:iv,B:c.slice(0,18),C:c.slice(18,23),E:c.slice(23)}})}));
+for(const u of batch){if(p.f(u))hit++;if(p.id==="res"&&ex.length<3)ex.push(resOf(u))}done+=m;$("#pct").textContent=pct(hit/done);$("#rateBar").style.width=(100*hit/done)+"%";await sleep(0)}
+const o=p.f(ORIG),r=hit/n,v=!o?"Since the original doesn't show it, this pattern says nothing about the drawing.":r>=.05?"So this pattern is no evidence of a hidden message: random GCM packets show it often.":"A rare pattern. But count how many patterns were tried: try enough of them and one is bound to look rare.";
+$("#mOut").innerHTML=`In the original: <b>${o?"present":"absent"}</b>. In random universes with the same key and plaintext: <b>${fmt(hit)}</b> of ${fmt(n)}. ${v}${ex.length?`<br><span class="note">Examples from random universes: ${ex.map(esc).join(", ")}</span>`:""}`}finally{running=false;btn.disabled=false}}
+$("#runBtn").onclick=run;
+
+/* museum */
+const MUS=[
+["C is a separate control field that sets the timer and the row order.","C is the last 8 characters of the ciphertext, wrapped because they didn't fit in 24 columns. Joined with B it makes 23 bytes, and the GCM tag verifies it.","b-no","Rejected"],
+["The rows have no order on chain; the right order has to be decoded from the drawing.","Row N spends output N of the funding transaction. The order is already written on chain.","b-no","Rejected"],
+["The single small byte in E (0x09) selects a “G3 kernel” inside B.","About a third of random GCM tags also have exactly one such byte.","b-mech","Consistent with chance","sel"],
+["The number of q's (27) equals E's last byte (0x1b); that can't be chance.","A single match has a 1 in 256 chance. But compare ten counts with eight bytes and about a quarter of random universes produce a match.","b-mech","Consistent with chance","cnt"],
+["Wallet derivation and SHA-256 paths were tried and ruled out; no need to look again.","The solution went exactly this way: SHA-256(“Taproot”), AES-256-GCM, BIP39 and a Zenon address.","b-no","Rejected"],
+["There is a second hidden sentence: ART IS ABSTRACT BY NATURE.","The pieces are real: ART = 102, “qrn” = abstract, string A starts with “By”, the leftovers give NATURE. No rule joins them.","b-cond","Conditional"]];
+$("#museum").innerHTML=`<li class="hd"><span>Claim</span><span>What was found</span><span>Status</span></li>`+MUS.map(([c,f,b,l,p])=>`<li><div>${c}</div><div class="fact">${f}</div><div class="v"><span class="badge ${b}">${l}</span>${p?`<button data-p="${p}">Test it in the meter</button>`:""}</div></li>`).join("");
+$("#museum").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;$(`input[name=pre][value=${b.dataset.p}]`).checked=true;$(".meter").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});run()});
+
+/* workshop */
+const RAMP=" .,:;1qz";let last=null;
+function band(ch){const cols=24,rows=8,cw=10,chh=25,cv=D.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;const x=cv.getContext("2d",{willReadFrequently:true});x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#fff";
+x.font="900 200px Archivo, Arial, sans-serif";x.textAlign="left";x.textBaseline="alphabetic";const m=x.measureText(ch),L=m.actualBoundingBoxLeft,Rr=m.actualBoundingBoxRight,A=m.actualBoundingBoxAscent,De=m.actualBoundingBoxDescent,sx=cv.width*.96/Math.max(1,L+Rr),sy=cv.height*.94/Math.max(1,A+De);
+x.setTransform(sx,0,0,sy,cv.width/2-sx*(Rr-L)/2,cv.height/2+sy*(A-De)/2);x.fillText(ch,0,0);x.setTransform(1,0,0,1,0,0);
+const d=x.getImageData(0,0,cv.width,cv.height).data,out=[];for(let r=0;r<rows;r++){let s="";for(let k=0;k<cols;k++){let sum=0;for(let y=0;y<chh;y++)for(let q=0;q<cw;q++)sum+=d[((r*chh+y)*cv.width+k*cw+q)*4];s+=RAMP[Math.min(7,Math.floor(sum/(cw*chh)/256*8))]}out.push(`      ,${s},      `)}return out}
+async function forge(e){if(e)e.preventDefault();let msg=$("#aM").value||" ";if(te.encode(msg).length%3===0)msg+=" ";const letters=[...($("#aL").value.trim()||"ZN")].slice(0,3),k=$("#aK").value;
+const key=await crypto.subtle.importKey("raw",await sha256(te.encode(k)),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(16)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,te.encode(msg)));
+last={iv,ct:c.slice(0,-16),tag:c.slice(-16)};const rows=[`      ;${b64e(iv)};      `,...b64e(last.ct).match(/.{1,24}/g).map(s=>`      ;${s.padEnd(24,"z")};      `)];
+letters.forEach((L,i)=>{rows.push(...band(L));if(i===0)rows.push(`      ,${b64e(last.tag)}.      `)});
+tablet($("#aTab"),rows,22);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent=""}
+$("#atForm").addEventListener("submit",forge);
+$("#aCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#aTab").dataset.text||"");$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
+$("#aDec").onclick=async()=>{if(!last)return;try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:last.iv,tagLength:128},key,cat(last.ct,last.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> ${esc(p.trim())}`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}};
+
+/* start in a working state */
+(async()=>{const go=async(f)=>{try{await f()}catch(e){console.error(e)}};
+await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
+await go(()=>lens("rooms"));await go(artBox);await go(check);await go(attempt);
+await go(verify);if(D.fonts)await D.fonts.ready;await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
+}
+</script>
+</body>
+</html>

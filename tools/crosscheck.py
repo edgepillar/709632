@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Independent re-derivation of every fact the page proves, in plain Python (no browser).
+
+Use it as an oracle when you change the page's in-browser crypto: both must agree.
+Needs: cryptography (AES-GCM, Ed25519). Optional: ecdsa (signature check is skipped without it).
+
+Usage: python3 tools/crosscheck.py
+"""
+import base64
+import hashlib
+import hmac
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+D = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
+ROWS, TXIDS, RAW, WORDS = D["rows"], D["txids"], D["raw"], D["words"].split()
+
+FUND = "dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d"
+BTCADDR = "bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end"
+TARGET = "z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"
+fails = 0
+
+
+def ok(name, cond, detail=""):
+    global fails
+    fails += not cond
+    print(("PASS " if cond else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
+
+
+def dsha(b):
+    return hashlib.sha256(hashlib.sha256(b).digest()).digest()
+
+
+def ripemd160(m):
+    try:
+        return hashlib.new("ripemd160", m).digest()
+    except ValueError:  # OpenSSL 3 builds may lack it; small pure-Python fallback
+        import struct
+        rl = lambda x, n: ((x << n) | (x >> (32 - n))) & 0xFFFFFFFF
+        f = [lambda x, y, z: x ^ y ^ z, lambda x, y, z: (x & y) | (~x & z), lambda x, y, z: (x | ~y) ^ z,
+             lambda x, y, z: (x & z) | (y & ~z), lambda x, y, z: x ^ (y | ~z)]
+        KL, KR = [0, 0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xA953FD4E], [0x50A28BE6, 0x5C4DD124, 0x6D703EF3, 0x7A6D76E9, 0]
+        RL = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,7,4,13,1,10,6,15,3,12,0,9,5,2,14,11,8,3,10,14,4,9,15,8,1,2,7,0,6,13,11,5,12,1,9,11,10,0,8,12,4,13,3,7,15,14,5,6,2,4,0,5,9,7,12,2,10,14,1,3,8,11,6,15,13]
+        RR = [5,14,7,0,9,2,11,4,13,6,15,8,1,10,3,12,6,11,3,7,0,13,5,10,14,15,8,12,4,9,1,2,15,5,1,3,7,14,6,9,11,8,12,2,10,0,4,13,8,6,4,1,3,11,15,0,5,12,2,13,9,7,10,14,12,15,10,4,1,5,8,7,6,2,13,14,0,3,9,11]
+        SL = [11,14,15,12,5,8,7,9,11,13,14,15,6,7,9,8,7,6,8,13,11,9,7,15,7,12,15,9,11,7,13,12,11,13,6,7,14,9,13,15,14,8,13,6,5,12,7,5,11,12,14,15,14,15,9,8,9,14,5,6,8,6,5,12,9,15,5,11,6,8,13,12,5,12,13,14,11,8,5,6]
+        SR = [8,9,9,11,13,15,15,5,7,7,8,11,14,14,12,6,9,13,15,7,12,8,9,11,7,7,12,7,6,15,13,11,9,7,15,11,8,6,6,14,12,13,5,14,13,13,7,5,15,5,8,11,14,14,6,14,6,9,12,9,12,5,15,8,8,5,12,9,12,5,14,6,8,13,6,5,15,13,11,11]
+        msg = m + b"\x80" + b"\x00" * ((55 - len(m)) % 64) + struct.pack("<Q", 8 * len(m))
+        h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]
+        for o in range(0, len(msg), 64):
+            X = struct.unpack("<16I", msg[o:o + 64])
+            al, bl, cl, dl, el = h
+            ar, br, cr, dr, er = h
+            for j in range(80):
+                t = (rl((al + f[j // 16](bl, cl, dl) + X[RL[j]] + KL[j // 16]) & 0xFFFFFFFF, SL[j]) + el) & 0xFFFFFFFF
+                al, el, dl, cl, bl = el, dl, rl(cl, 10), bl, t
+                t = (rl((ar + f[4 - j // 16](br, cr, dr) + X[RR[j]] + KR[j // 16]) & 0xFFFFFFFF, SR[j]) + er) & 0xFFFFFFFF
+                ar, er, dr, cr, br = er, dr, rl(cr, 10), br, t
+            h = [(h[1] + cl + dr) & 0xFFFFFFFF, (h[2] + dl + er) & 0xFFFFFFFF, (h[3] + el + ar) & 0xFFFFFFFF,
+                 (h[4] + al + br) & 0xFFFFFFFF, (h[0] + bl + cr) & 0xFFFFFFFF]
+        return struct.pack("<5I", *h)
+
+
+CH = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
+
+
+def bech32(hrp, data5):
+    def pm(v):
+        g, c = [0x3B6A57B2, 0x26508E6D, 0x1EA119FA, 0x3D4233DD, 0x2A1462B3], 1
+        for x in v:
+            b, c = c >> 25, ((c & 0x1FFFFFF) << 5) ^ x
+            for i in range(5):
+                c ^= g[i] if (b >> i) & 1 else 0
+        return c
+    p = pm([ord(x) >> 5 for x in hrp] + [0] + [ord(x) & 31 for x in hrp] + data5 + [0] * 6) ^ 1
+    return hrp + "1" + "".join(CH[x] for x in data5 + [(p >> 5 * (5 - i)) & 31 for i in range(6)])
+
+
+def to5(b):
+    acc = bits = 0
+    out = []
+    for x in b:
+        acc, bits = (acc << 8) | x, bits + 8
+        while bits >= 5:
+            bits -= 5
+            out.append((acc >> bits) & 31)
+    if bits:
+        out.append((acc << (5 - bits)) & 31)
+    return out
+
+
+def varint(b, i):
+    v = b[i]
+    if v < 0xFD:
+        return v, i + 1
+    n = {0xFD: 2, 0xFE: 4, 0xFF: 8}[v]
+    return int.from_bytes(b[i + 1:i + 1 + n], "little"), i + 1 + n
+
+
+def parse(h):
+    b = bytes.fromhex(h)
+    seg = b[4] == 0 and b[5] == 1
+    i = 6 if seg else 4
+    body = i
+    nin, i = varint(b, i)
+    ins = []
+    for _ in range(nin):
+        op = b[i:i + 36]; i += 36
+        sl, i = varint(b, i); i += sl
+        seq = b[i:i + 4]; i += 4
+        ins.append((op, seq))
+    nout, i = varint(b, i)
+    o0, outs = i, []
+    for _ in range(nout):
+        val = int.from_bytes(b[i:i + 8], "little"); i += 8
+        sl, i = varint(b, i); outs.append((val, b[i:i + sl])); i += sl
+    out_bytes, end = b[o0:i], i
+    wit = []
+    if seg:
+        for _ in range(nin):
+            n, i = varint(b, i); items = []
+            for _ in range(n):
+                l, i = varint(b, i); items.append(b[i:i + l]); i += l
+            wit.append(items)
+    lock = b[i:i + 4]
+    legacy = b[:4] + b[body:end] + lock
+    return dict(ver=b[:4], ins=ins, outs=outs, out_bytes=out_bytes, wit=wit, lock=lock, txid=dsha(legacy)[::-1].hex())
+
+
+# 1. Chain data
+txs = [parse(h) for h in RAW]
+ok("19 raw txs: 1 input, 2 outputs, 2-item witness",
+   all(len(t["ins"]) == 1 and len(t["outs"]) == 2 and len(t["wit"][0]) == 2 for t in txs))
+ok("txids from raw hex match data.txids", [t["txid"] for t in txs] == TXIDS)
+ok("row N spends funding output N",
+   all(t["ins"][0][0][:32][::-1].hex() == FUND and int.from_bytes(t["ins"][0][0][32:], "little") == v for v, t in enumerate(txs)))
+ok("OP_RETURN payloads are the 38-byte rows",
+   all(t["outs"][0][1][:2] == b"\x6a\x26" and t["outs"][0][1][2:].decode() == ROWS[v] for v, t in enumerate(txs)))
+Q = txs[0]["wit"][0][1]
+h160 = ripemd160(hashlib.sha256(Q).digest())
+ok("change outputs pay hash160(Q)", all(t["outs"][1][1] == b"\x00\x14" + h160 for t in txs), h160.hex())
+ok("bech32 of hash160(Q)", bech32("bc", [0] + to5(h160)) == BTCADDR)
+try:
+    from ecdsa import SECP256k1, BadSignatureError, VerifyingKey
+    from ecdsa.util import sigdecode_der
+    vk, good = VerifyingKey.from_string(Q, curve=SECP256k1), 0
+    for t in txs:
+        op, seq = t["ins"][0]
+        pre = (t["ver"] + dsha(op) + dsha(seq) + op + b"\x19\x76\xa9\x14" + h160 + b"\x88\xac"
+               + (75000).to_bytes(8, "little") + seq + dsha(t["out_bytes"]) + t["lock"] + (1).to_bytes(4, "little"))
+        try:
+            vk.verify_digest(t["wit"][0][0][:-1], dsha(pre), sigdecode=sigdecode_der); good += 1
+        except BadSignatureError:
+            pass
+    ok("BIP143 signatures valid under Q (75,000-sat inputs)", good == 19, f"{good}/19")
+except ImportError:
+    print("SKIP signatures (pip install ecdsa)")
+flat = "".join(ROWS).encode()
+ok("722-byte canvas SHA-256", hashlib.sha256(flat).hexdigest().startswith("869020c3e598955b"))
+ok("741-byte canvas SHA-256", hashlib.sha256("".join(r + "\n" for r in ROWS).encode()).hexdigest().startswith("96534d9faf3b6260"))
+
+# 2. Envelope
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+A, B, C, E = ROWS[0][7:31], ROWS[1][7:31], ROWS[2][7:15], ROWS[8][7:31]
+nonce, ct, tag = base64.b64decode(A), base64.b64decode(B + C), base64.b64decode(E)
+ok("envelope sizes 16/23/16", (len(nonce), len(ct), len(tag)) == (16, 23, 16))
+pt = AESGCM(hashlib.sha256(b"Taproot").digest()).decrypt(nonce, ct + tag, None).decode()
+ok("SHA-256('Taproot') decrypts", pt == "wall nation drive smoke", pt)
+try:
+    AESGCM(hashlib.sha256(b"taproot").digest()).decrypt(nonce, ct + tag, None); ok("'taproot' rejected", False)
+except InvalidTag:
+    ok("'taproot' rejected", True)
+
+# 3. Wallet
+mn = "oblige dilemma hurry disorder happy spoil shiver key".split() + pt.split()
+bits = "".join(f"{WORDS.index(w):011b}" for w in mn)
+ent = int(bits[:128], 2).to_bytes(16, "big")
+ok("BIP39 checksum 0110", bits[128:] == f"{hashlib.sha256(ent).digest()[0] >> 4:04b}" == "0110")
+seed = hashlib.pbkdf2_hmac("sha512", " ".join(mn).encode(), b"mnemonic", 2048)
+I = hmac.new(b"ed25519 seed", seed, hashlib.sha512).digest()
+k, c = I[:32], I[32:]
+for i in (44, 73404, 0):
+    I = hmac.new(c, b"\x00" + k + (i | 0x80000000).to_bytes(4, "big"), hashlib.sha512).digest()
+    k, c = I[:32], I[32:]
+pub = Ed25519PrivateKey.from_private_bytes(k).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+ok("Ed25519 public key", pub.hex().startswith("6c0acefcdd655294"), pub.hex())
+core = b"\x00" + hashlib.sha3_256(pub).digest()[:19]
+addr = bech32("z", to5(core))
+ok("Zenon address", addr == TARGET, addr)
+
+# 4. Second-layer mechanics
+fb = [base64.b64decode(x) for x in (A, B, C, E)]
+allbits = "".join(f"{x:08b}" for f in fb for x in f)
+g40 = [WORDS[int(allbits[i:i + 11], 2)] for i in range(0, 440, 11)]
+ok("40-word reading starts 'already excess color connect'", g40[:4] == ["already", "excess", "color", "connect"], " ".join(g40[:4]))
+res = "".join((lambda s: s[len(s) // 11 * 11:])("".join(f"{x:08b}" for x in f)) for f in fb)
+ok("leftover 22 bits = razor nature", [WORDS[int(res[:11], 2)], WORDS[int(res[11:], 2)]] == ["razor", "nature"])
+ok("ART = last entropy byte 102", ent[-1] == 102 and WORDS[102] == "art")
+ok("indices - 102 = try make custom scale", [WORDS[(WORDS.index(w) - 102) % 2048] for w in pt.split()] == "try make custom scale".split())
+
+print("\nALL PASS" if not fails else f"\n{fails} FAILED")
+sys.exit(1 if fails else 0)

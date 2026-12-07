@@ -1,0 +1,49 @@
+# Engraved 709632
+
+A treasure map engraved into Bitcoin's Taproot block. On 14 November 2021, 19 Bitcoin transactions
+wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hidden between the
+letters carried the key to an encrypted treasure. This page lets you recompute every step in your
+own browser.
+
+It is an independent community project, not an official Zenon Network site.
+
+## What's on the page
+
+- **Dig**: rebuild the drawing from the 19 transactions and verify txids, payloads and signatures.
+- **Lock**: find the four Base64 strings, weigh their bytes and try keys against the AES-GCM tag.
+- **Treasure**: complete the 12 words and derive the Zenon address step by step.
+- **Rabbit hole**: second-layer readings, an apophenia meter and a museum of wrong theories.
+- **Workshop**: engrave your own encrypted message in the same format.
+
+## Run it
+
+```bash
+python3 scripts/build.py                 # writes public/index.html
+python3 -m http.server -d public 8000    # open http://localhost:8000
+```
+
+Tests:
+
+```bash
+pip install -r requirements-dev.txt
+python3 -m playwright install chromium
+python3 tests/test_site.py               # browser checks
+python3 tools/crosscheck.py              # independent Python checks
+```
+
+## Deploy
+
+The page is one static file, so any static host works. This repo deploys `public/` to GitHub Pages
+with `.github/workflows/pages.yml`, which first rebuilds the page and runs both test suites.
+
+## Working with Claude Code
+
+`CLAUDE.md` is the brief for the agent: commands, architecture, invariants and rules.
+`docs/PUZZLE.md` holds the verified puzzle facts and sources.
+
+## Credits
+
+Puzzle research: TminusZ's Master Solve and the zenon-developer-commons puzzle folder, the HyperCore
+One forum, and b10c's notes on F2Pool's first Taproot blocks. Links are in `docs/PUZZLE.md`.
+
+License: not chosen yet.

@@ -1,0 +1,144 @@
+# Engraved 709632
+
+A single, self-contained web page that lets anyone re-solve the Bitcoin block 709632 "Taproot" puzzle
+in their own browser: verify the 19 on-chain row transactions, find the four Base64 strings in the
+ASCII drawing, open the AES-256-GCM envelope with SHA-256("Taproot"), derive the Zenon address from
+the 12 words, and test second-layer "patterns" against random universes. English UI.
+It is an independent community project, not an official Zenon Network site.
+
+Puzzle facts, data provenance and evidence labels live in `docs/PUZZLE.md`. Read it before changing
+any puzzle content, numbers or claims.
+
+## Commands
+
+```bash
+python3 scripts/build.py                  # src/template.html + data/data.json -> public/index.html
+python3 -m http.server -d public 8000     # preview at http://localhost:8000
+pip install -r requirements-dev.txt && python3 -m playwright install chromium   # once
+python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"
+python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
+python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
+```
+
+- If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
+- The only external request is Google Fonts; tests ignore font-loading failures in offline sandboxes.
+
+## Repo map
+
+```
+src/template.html      the page source. Edit this, never public/index.html
+data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, BIP39 words
+scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __WORDS__ and writes public/index.html
+public/index.html      built page, committed, served as-is by GitHub Pages
+.github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
+tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher)
+tools/crosscheck.py    Python oracle for every fact the page proves
+docs/PUZZLE.md         verified facts, sources, readings and their status
+```
+
+## How the page works
+
+- One HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end.
+- No JS libraries and no build tooling beyond `build.py`. Crypto is written out in the script:
+  secp256k1 ECDSA verify (BigInt, Jacobian), RIPEMD-160, SHA3-256 (Keccak-f), Ed25519 point math,
+  bech32, BIP39 checksum. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
+  (16-byte IVs). The in-page Ed25519 result is compared with WebCrypto Ed25519 when the browser has it.
+- Section ids: `#intro`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`.
+- Find code by its comment: `/* dig: order */` (FLIP animation between block order and funding
+  output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
+  `attempt()`, `HINTS`), `/* treasure */` (`check()`, derivation pipeline), `/* rabbit hole: lenses */`
+  (`READ`, `lens()`), `/* word machine */` (40-word reading, ART shift, address twin),
+  `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
+  (`band()` glyph ramp, `forge()`), `/* start in a working state */` (init order).
+- `tablet()` renders a 19 x 38 grid as spans; `fitter()` scales its font to the box with a ResizeObserver.
+- On load the page verifies the chain data, tries the default key, renders the lens, engraves a
+  sample and runs the meter once, so every panel shows real output without a click.
+
+## Invariants (the tests enforce these)
+
+- Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
+  BIP143 signatures 19/19 under Q, one-bit control fails, `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`,
+  canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).
+- `Taproot` opens the envelope to `wall nation drive smoke`; `taproot` shows the near-miss note.
+- Checksum `0110`; derived address `z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s`.
+- Lenses: rooms 149, 148, 33, 22; T30 roof 11 cells; qzzq 149, 148, 55; CONTROL98 1001 / 1001;
+  q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
+- Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
+  puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
+- No horizontal overflow at 1280, 720 and 400 px. No script errors.
+
+## Rules
+
+Safety and honesty
+- Never ask for, accept or store a visitor's own seed phrase or key. Only word boxes 9-12 are
+  editable, and the "These words are public" warning stays visible next to them.
+- Keep "independent community draft, not an official Zenon Network site" in the footer. No Zenon
+  logos or brand assets, and no "zenon" in the domain name.
+- Never fake live data. A live call (mempool.space today, a Zenon node later) shows the real result
+  or an honest error that says what failed.
+- Status labels follow the evidence: Verified (cryptographically proven), Mechanical (a real,
+  deterministic reading with no proof of intent), Conditional (needs an extra assumption),
+  Consistent with chance (the meter finds it often in random universes), Rejected. Don't upgrade a
+  label without new evidence, and don't present guesses about the author's identity as facts.
+
+Copy
+- English, sentence case, plain verbs, second person. Numbers in en-US style (709,632;
+  4,745.134 QSR; 38.3%). Dates like "14 November 2021". A button says what it does.
+- No all-caps labels, no eyebrows above headings, no arrows in buttons, no filler.
+
+Design
+- Tokens in `:root`: `--bg --ink --mute --line --panel`, `--or` #f7931a (Bitcoin orange wall),
+  `--orink`, `--gl` #3bda57 (stele green), `--ok --bad --warn`; light and dark via `light-dark()`.
+- Type: Archivo (headings wide 125%, heavy), Archivo for text, Inconsolata for glyphs, bytes, hashes.
+- The bold moments are the orange wall (hero, footer) and the black on-chain stele. Keep everything
+  else quiet: no new colours, gradients, card shadows or decorative motion.
+- Layout: two-column grids with `grid-template-areas`; side columns are sticky at >= 901 px
+  (tray, derivation pipeline, lens column, meter result); one column at <= 900 px, with the mobile
+  order set by the areas (instruction, then stele, then register; words, then pipeline, then history).
+- Keep visible focus, `aria-live` on results, `prefers-reduced-motion`, 44 px touch targets.
+
+Working agreements
+- After every change: build, `tests/test_site.py`, then screenshots, and look at them.
+- Keep the page one self-contained file; don't add frameworks or JS libraries.
+- If you change crypto or data, `tools/crosscheck.py` must still pass and agree with the page.
+- Ask before deploying, making the repo public, or pushing to a remote other than this repo's own.
+
+Repo hygiene
+- The repo is private for now and lives under the `edgepillar` GitHub account. Everything that
+  leaves the machine (code, copy, commit messages, issues, PRs) is in English and names no real
+  person: no names, emails, locations or personal links.
+- Commit as `edgepillar` with the GitHub noreply email, and with UTC timestamps:
+  `TZ=UTC git commit ...`.
+
+## Deployment
+
+GitHub Pages, custom domain `709632.com`. `.github/workflows/pages.yml` runs on every push to `main`
+and by hand:
+- `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs
+  `tools/crosscheck.py` and `tests/test_site.py`.
+- `deploy` uploads `public/` and publishes it. It runs only while the repository variable
+  `PAGES_LIVE` is `true`, so until the site is switched on, pushes only run the checks.
+
+No build step runs on the host, so rebuild and commit `public/index.html` with every change. The
+mempool.space comparison button works once the page is on a real domain; it is blocked in sandboxed
+previews.
+
+Going live (each step needs the owner's go-ahead):
+1. Pages for a private repo needs a paid GitHub plan. On GitHub Free, make the repo public first.
+   Either way the published site itself is public.
+2. DNS at the registrar: apex `A` records 185.199.108.153, 185.199.109.153, 185.199.110.153,
+   185.199.111.153; `AAAA` 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153,
+   2606:50c0:8003::153; `www` as a `CNAME` to `edgepillar.github.io`.
+3. Verify `709632.com` for the account (GitHub settings, Pages, verified domains; a TXT record).
+4. Pages source "GitHub Actions", custom domain `709632.com` (an Actions deploy ignores a CNAME
+   file), set `PAGES_LIVE` to `true`, run the workflow, then turn on Enforce HTTPS.
+
+## Backlog
+
+1. Live prize-address lookup on a Zenon node. Today the page only shows the JSON-RPC request
+   (`ledger.getAccountBlocksByHeight`). Needs a public node that allows CORS, or a small serverless
+   proxy; keep the honest error path.
+2. Keyboard path for finding strings on the stele (today: click or tap, or "Show all").
+3. Check Firefox and Safari; so far tested in Chrome only.
+4. Choose a license before the repo goes public.
+5. Before launch: drop "draft" from the footer, add a favicon and social preview (Open Graph) image.

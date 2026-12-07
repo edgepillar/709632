@@ -1,0 +1,57 @@
+# Checks every push. Deploys public/ to GitHub Pages only while the repository
+# variable PAGES_LIVE is "true" (Settings > Secrets and variables > Actions > Variables).
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Committed page matches the template and data
+        run: |
+          python scripts/build.py
+          git diff --exit-code public/index.html
+      - name: Install test tools
+        run: |
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Independent Python re-derivation
+        run: python tools/crosscheck.py
+      - name: Browser checks
+        run: python tests/test_site.py
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && vars.PAGES_LIVE == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
