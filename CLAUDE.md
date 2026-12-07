@@ -124,13 +124,15 @@ and by hand:
 - `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs
   `tools/crosscheck.py` and `tests/test_site.py`.
 - `deploy` uploads `public/` and publishes it. It runs only while the repository variable
-  `PAGES_LIVE` is `true`, so until the site is switched on, pushes only run the checks.
+  `PAGES_LIVE` is `true`. The site went live on 7 December 2026, so every push to `main` that
+  passes the checks is published at once. Set `PAGES_LIVE` to `false` to pause publishing.
 
 No build step runs on the host, so rebuild and commit `public/index.html` with every change. The
 mempool.space comparison button works once the page is on a real domain; it is blocked in sandboxed
-previews.
+previews. The page needs a secure context: over plain `http://` the browser hides WebCrypto and the
+checks fail, so Enforce HTTPS stays on.
 
-Going live (each step needs the owner's go-ahead):
+Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 1. Pages for a private repo needs a paid GitHub plan. On GitHub Free, make the repo public first.
    Either way the published site itself is public.
 2. DNS at the registrar: apex `A` records 185.199.108.153, 185.199.109.153, 185.199.110.153,
