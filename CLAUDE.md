@@ -70,7 +70,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - No horizontal overflow at 1280, 720 and 400 px. No script errors.
 - Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630
-  PNG; the footer says "independent community project" and the page text never says "draft".
+  PNG; the footer says "independent community project" and links to the GitHub repo, and the page
+  text never says "draft".
 
 ## Rules
 
@@ -113,10 +114,10 @@ Working agreements
 - After every change: build, `tests/test_site.py`, then screenshots, and look at them.
 - Keep the page one self-contained file (icons and og.png aside); don't add frameworks or JS libraries.
 - If you change crypto or data, `tools/crosscheck.py` must still pass and agree with the page.
-- Ask before deploying, making the repo public, or pushing to a remote other than this repo's own.
+- Ask before deploying, changing the repo's visibility, or pushing to a remote other than this repo's own.
 
 Repo hygiene
-- The repo is private for now and lives under the `edgepillar` GitHub account. Everything that
+- The repo is public (since 7 December 2026) at github.com/edgepillar/709632. Everything that
   leaves the machine (code, copy, commit messages, issues, PRs) is in English and names no real
   person: no names, emails, locations or personal links.
 - Commit as `edgepillar` with the GitHub noreply email, and with UTC timestamps:

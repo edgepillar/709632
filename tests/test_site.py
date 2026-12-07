@@ -118,6 +118,8 @@ async def main():
         foot = await pg.inner_text("footer")
         check("footer says it is an independent community project",
               "independent community project, not an official Zenon Network site" in foot)
+        repo = await pg.eval_on_selector_all("footer a[href='https://github.com/edgepillar/709632']", "els => els.length")
+        check("footer links to the GitHub repo", repo == 1, str(repo))
         check("no 'draft' left in the page text", "draft" not in (await pg.inner_text("body")).lower())
 
         check("no script errors", not errors, "; ".join(errors[:5]))

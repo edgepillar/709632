@@ -5,7 +5,7 @@ wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hi
 letters carried the key to an encrypted treasure. This page lets you recompute every step in your
 own browser.
 
-It is an independent community project, not an official Zenon Network site.
+Live at https://709632.com. It is an independent community project, not an official Zenon Network site.
 
 ## What's on the page
 
