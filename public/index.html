@@ -339,8 +339,8 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  <h2>Timeline</h2>
  <ol class="tl">
   <li><time>June 2021</time><span>Earlier quests themed on Voyager and the Golden Record. The community is used to encrypted clues.</span><span class="src">Master Solve</span></li>
-  <li><time>12–17 November 2021</time><span>A five-day clue campaign: “Quantum computers can't break it”, “Never doubt you can make history”, “The key to bitcoin smart contracts is _______”. The sources disagree on the dates.</span><span class="src">Forum record, Master Solve</span></li>
   <li><time>14 November 2021, 05:15 UTC</time><span>Block 709632, mined by F2Pool. Taproot rules take effect; the 19 row transactions and the terminal land in the same block.</span><span class="src">Chain</span></li>
+  <li><time>14–17 November 2021</time><span>Zenon posts three clues: “The key to #Bitcoin smart contracts is _______” (14 November), “Never doubt you can make history. You already have.” (15 November) and “Quantum computers can't break it.” (17 November).</span><span class="src">Archived posts</span></li>
   <li><time>14 November 2021, 21:53 UTC</time><span>The first eight words appear in a community tweet. Zenon's own original announcement hasn't been found.</span><span class="src">Master Solve</span></li>
   <li><time>24 November 2021</time><span>Zenon genesis: 4,745.134 QSR to the prize address. The ExtraData field reads “We are all Satoshi” and “Don't trust. Verify”.</span><span class="src">go-zenon</span></li>
   <li><time>21–23 December 2021</time><span>A community poll chooses the burn with 201 votes. The prize is burned with the puzzle unsolved.</span><span class="src">Forum record, Master Solve</span></li>
@@ -501,7 +501,7 @@ $("#chips").innerHTML=chipData.map(([n,s])=>`<div class="chip" id="chip${n}"><b>
 $("#mergeBtn").onclick=()=>{$("#chipB").innerHTML=`<b>B+C</b> 32 characters, <b>23</b> bytes`;$("#chipC").remove();$("#envOut").hidden=false;$("#mergeBtn").disabled=true;$("#mergeBtn").textContent="Joined"};
 markFound();
 let seq=0,hi=0,solvedOnce=false;const tries=new Set();
-const HINTS=["<b>“Quantum computers can't break it.”</b> Think of a 256-bit design.","<b>“Never doubt you can make history. You already have.”</b> The posts carried the #Taproot hashtag.","<b>“The key to bitcoin smart contracts is _______”</b> The blank has seven letters. The last piece is in block 709,632."];
+const HINTS=["<b>“Quantum computers can't break it.”</b> Think of a 256-bit design.","<b>“Never doubt you can make history. You already have.”</b> The post carried the #Taproot hashtag.","<b>“The key to #Bitcoin smart contracts is _______”</b> The blank has seven letters. The last piece is in block 709,632."];
 async function attempt(){const w=$("#key").value,my=++seq,k=await sha256(te.encode(w));let pt=null;try{const key=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);pt=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:NONCE,tagLength:128},key,cat(CT,TAG)))}catch(e){}
 if(my!==seq)return;if(w)tries.add(w);$("#tries").textContent=tries.size===1?"1 word tried.":`${tries.size} different words tried.`;
 $("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":"bad"}">${pt?"✓ Tag verified. The envelope is open.":"✗ Tag mismatch. Wrong key."}</div>${pt?`<div class="pt">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
@@ -596,7 +596,8 @@ const MUS=[
 ["The single small byte in E (0x09) selects a “G3 kernel” inside B.","About a third of random GCM tags also have exactly one such byte.","b-mech","Consistent with chance","sel"],
 ["The number of q's (27) equals E's last byte (0x1b); that can't be chance.","A single match has a 1 in 256 chance. But compare ten counts with eight bytes and about a quarter of random universes produce a match.","b-mech","Consistent with chance","cnt"],
 ["Wallet derivation and SHA-256 paths were tried and ruled out; no need to look again.","The solution went exactly this way: SHA-256(“Taproot”), AES-256-GCM, BIP39 and a Zenon address.","b-no","Rejected"],
-["There is a second hidden sentence: ART IS ABSTRACT BY NATURE.","The pieces are real: ART = 102, “qrn” = abstract, string A starts with “By”, the leftovers give NATURE. No rule joins them.","b-cond","Conditional"]];
+["There is a second hidden sentence: ART IS ABSTRACT BY NATURE.","The pieces are real: ART = 102, “qrn” = abstract, string A starts with “By”, the leftovers give NATURE. No rule joins them.","b-cond","Conditional"],
+["The way out of the drawing is cell 639, EXIT on the BIP39 list, and the missing words are DRAFT, EDIT, ENTER and EXIT.","The GCM tag proves the missing words are wall, nation, drive and smoke. Type DRAFT, EDIT, ENTER and EXIT into <a href='#treasure'>boxes 9 to 12</a> and the checksum passes, as it does for 1 in 16 sets of words, but the derived address isn't the prize address. Cell 639 holds one of the ten commas down the right edge.","b-no","Rejected"]];
 $("#museum").innerHTML=`<li class="hd"><span>Claim</span><span>What was found</span><span>Status</span></li>`+MUS.map(([c,f,b,l,p])=>`<li><div>${c}</div><div class="fact">${f}</div><div class="v"><span class="badge ${b}">${l}</span>${p?`<button data-p="${p}">Test it in the meter</button>`:""}</div></li>`).join("");
 $("#museum").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;$(`input[name=pre][value=${b.dataset.p}]`).checked=true;$(".meter").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});run()});
 

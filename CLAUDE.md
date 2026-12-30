@@ -64,14 +64,17 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).
 - `Taproot` opens the envelope to `wall nation drive smoke`; `taproot` shows the near-miss note.
 - Checksum `0110`; derived address `z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s`.
+- The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
+  `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
+- The timeline dates the three clue posts 14, 15 and 17 November 2021.
 - Lenses: rooms 149, 148, 33, 22; T30 roof 11 cells; qzzq 149, 148, 55; CONTROL98 1001 / 1001;
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - No horizontal overflow at 1280, 720 and 400 px. No script errors.
 - Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630
-  PNG; the footer says "independent community project" and links to the GitHub repo, and the page
-  text never says "draft".
+  PNG; the footer says "independent community project" and links to the GitHub repo, and only the
+  museum says "draft" (as one of the EXIT = 639 words).
 
 ## Rules
 

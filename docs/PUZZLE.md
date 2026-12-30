@@ -56,6 +56,18 @@ a single secondary source, it says so.
   -> bech32 with prefix "z" -> `z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s`.
 - The words are public. Anything sent to that address is lost; the page says so next to the boxes.
 
+## The clue posts
+
+| Posted (UTC) | Clue | What it points to |
+| - | - | - |
+| [14 November 2021, 12:39:24](https://web.archive.org/web/20211114123949/https://twitter.com/Zenon_Network/status/1459863534330957825) | "The key to #Bitcoin smart contracts is `_______`", then "Look for the final piece of the puzzle in block 709.632" | The key: seven blanks, `Taproot`. The data: block 709632 |
+| [15 November 2021, 13:35:49](https://web.archive.org/web/20211115133618/https://twitter.com/Zenon_Network/status/1460240120309760010) | "Never doubt you can make history. You already have." with #Bitcoin, #Taproot and the drawing | The key again. The drawing shows the rows in funding-output order |
+| [17 November 2021, 16:48:10](https://web.archive.org/web/20211117170905/https://twitter.com/Zenon_Network/status/1461013302369132544) | "Treasure hunt clue: Quantum computers can't break it." | A 256-bit cipher, AES-256 |
+
+The times come from the post IDs and match the time fields in the archived pages. The first clue
+came about 7 h 24 min after the block. The forum record dates the last one "Nov 12, 2021", which is
+wrong.
+
 ## The prize
 
 - Zenon's genesis (24 November 2021) assigned the address 474,513,400,000 raw QSR units, that is
@@ -91,10 +103,30 @@ plaintext (only the nonce, and so the bytes, change).
 | "C is a control field / timer" | C is just the wrapped ciphertext tail | Rejected |
 | "Row order must be decoded from the art" | The order is on chain (funding output index) | Rejected |
 | "Wallet and SHA-256 paths are falsified" (archive) | That is the actual solution path | Rejected |
+| EXIT = 639 | Cells 527, 563, 603 and 639 read as the missing words DRAFT, EDIT, ENTER and EXIT | Rejected (see below) |
 
 The meter's default custom word, `gold`, nods to the Master Solve's FOLLOW GOLD reading. Much of the
 older archive applies numerology to what are, cryptographically, random GCM bytes; treat any new
 "pattern" as unproven until it beats the meter by a wide margin and has a rule that explains it.
+
+### EXIT = 639
+
+Number the canvas cells from 0 (cell = 38 x row + column). Rows 9 and 10 begin at cells 348 and 386,
+rows 3 and 4 at cells 132 and 168. The rule 2b - 1 - i turns those four numbers into 527, 563, 603
+and 639, which are `draft`, `edit`, `enter` and `exit` on the BIP39 list. The reading takes them as
+the four missing words, and cell 639 as the way out of the drawing. It fails:
+
+- The GCM tag proves that the missing words are `wall nation drive smoke`.
+- After the eight-word prefix, 3 of the 24 orders of the four words pass the BIP39 checksum (chance
+  gives 1.5), and `draft edit enter exit` is one of them. None of the three derives the prize address.
+  The addresses they do derive had no blocks, no balance and nothing waiting to be received on
+  31 December 2026 (checked on a public Zenon node).
+- The rule moves printed cells onto blank ones: 527 and 603 are in the empty right margin. Cell 639
+  is one of ten commas in column 31.
+- 639 is also the last character of a [Reddit comment](https://web.archive.org/web/20211114094625/https://www.reddit.com/r/Bitcoin/comments/qtk492/someone_tried_to_put_some_ascii_art_into_the/hkkj0ij/)
+  from 14 November 2021, 09:39:54 UTC, once its line breaks are removed. The comment lists the rows
+  in another order, each with four leading spaces fewer, so its last character is the `;` in canvas
+  cell 107, not cell 639.
 
 ## Data provenance
 

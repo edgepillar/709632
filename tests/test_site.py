@@ -63,6 +63,20 @@ async def main():
         check("Ed25519 key agrees with WebCrypto (or WebCrypto absent)",
               "matches WebCrypto" in pipe[2] or "no WebCrypto Ed25519" in pipe[2], pipe[2])
 
+        # Treasure: the words of the museum's EXIT = 639 entry pass the checksum but miss the address
+        async def derive(four, verdict):
+            for i, w in zip((9, 10, 11, 12), four.split()):
+                await pg.fill(f"#w{i}", w)
+            await pg.click("#deriveBtn")
+            await pg.wait_for_function("v => document.querySelector('#match').textContent.startsWith(v)"
+                                       " && !document.querySelector('#deriveBtn').disabled", arg=verdict, timeout=30000)
+            return await pg.text_content("#cs"), await pg.text_content("#addr")
+        cs, addr = await derive("draft edit enter exit", "No match")
+        check("'draft edit enter exit' passes the checksum", "Valid" in cs, cs)
+        check("'draft edit enter exit' misses the prize address", addr == "z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4", addr)
+        cs, addr = await derive("wall nation drive smoke", "Match")
+        check("the solved words match again", addr == TARGET, addr)
+
         # Rabbit hole: lens readouts
         expect = {"rooms": "149, 148, 33, 22", "t30": "11-cell roof", "qzzq": "149, 148, 55",
                   "par": "1001", "q1": "0x8221175310", "fields": "Verified"}
@@ -72,6 +86,10 @@ async def main():
             check(f"lens '{lens}' shows {needle}", needle in txt, txt[:120])
         art = await pg.text_content("#artx")
         check("leftovers give 'razor nature' and the ART shift", "razor nature" in art and "try make custom scale" in art, art[:160])
+
+        exit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "EXIT" in t]
+        check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
+              and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
 
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
@@ -120,7 +138,12 @@ async def main():
               "independent community project, not an official Zenon Network site" in foot)
         repo = await pg.eval_on_selector_all("footer a[href='https://github.com/edgepillar/709632']", "els => els.length")
         check("footer links to the GitHub repo", repo == 1, str(repo))
-        check("no 'draft' left in the page text", "draft" not in (await pg.inner_text("body")).lower())
+        rest = await pg.evaluate("(() => { const b = document.body.cloneNode(true);"
+                                 " b.querySelectorAll('script,style,#museum').forEach(e => e.remove()); return b.textContent })()")
+        check("'draft' appears only in the museum", "draft" not in rest.lower())
+        clues = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "Quantum" in t]
+        check("timeline dates the clue posts 14, 15 and 17 November 2021", len(clues) == 1 and clues[0].startswith("14–17 November 2021")
+              and all(d in clues[0] for d in ("(14 November)", "(15 November)", "(17 November)")), str(clues))
 
         check("no script errors", not errors, "; ".join(errors[:5]))
         await b.close()

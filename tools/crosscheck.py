@@ -9,6 +9,7 @@ Usage: python3 tools/crosscheck.py
 import base64
 import hashlib
 import hmac
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -177,20 +178,32 @@ except InvalidTag:
     ok("'taproot' rejected", True)
 
 # 3. Wallet
-mn = "oblige dilemma hurry disorder happy spoil shiver key".split() + pt.split()
-bits = "".join(f"{WORDS.index(w):011b}" for w in mn)
-ent = int(bits[:128], 2).to_bytes(16, "big")
-ok("BIP39 checksum 0110", bits[128:] == f"{hashlib.sha256(ent).digest()[0] >> 4:04b}" == "0110")
-seed = hashlib.pbkdf2_hmac("sha512", " ".join(mn).encode(), b"mnemonic", 2048)
-I = hmac.new(b"ed25519 seed", seed, hashlib.sha512).digest()
-k, c = I[:32], I[32:]
-for i in (44, 73404, 0):
-    I = hmac.new(c, b"\x00" + k + (i | 0x80000000).to_bytes(4, "big"), hashlib.sha512).digest()
+PREFIX = "oblige dilemma hurry disorder happy spoil shiver key".split()
+
+
+def checksum(words):
+    """Entropy, checksum bits in the 12 words, and the bits SHA-256 asks for."""
+    bits = "".join(f"{WORDS.index(w):011b}" for w in words)
+    ent = int(bits[:128], 2).to_bytes(16, "big")
+    return ent, bits[128:], f"{hashlib.sha256(ent).digest()[0] >> 4:04b}"
+
+
+def wallet(words):
+    """Ed25519 public key and Zenon address at m/44'/73404'/0'."""
+    seed = hashlib.pbkdf2_hmac("sha512", " ".join(words).encode(), b"mnemonic", 2048)
+    I = hmac.new(b"ed25519 seed", seed, hashlib.sha512).digest()
     k, c = I[:32], I[32:]
-pub = Ed25519PrivateKey.from_private_bytes(k).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    for i in (44, 73404, 0):
+        I = hmac.new(c, b"\x00" + k + (i | 0x80000000).to_bytes(4, "big"), hashlib.sha512).digest()
+        k, c = I[:32], I[32:]
+    pub = Ed25519PrivateKey.from_private_bytes(k).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    return pub, bech32("z", to5(b"\x00" + hashlib.sha3_256(pub).digest()[:19]))
+
+
+ent, have, want = checksum(PREFIX + pt.split())
+ok("BIP39 checksum 0110", have == want == "0110")
+pub, addr = wallet(PREFIX + pt.split())
 ok("Ed25519 public key", pub.hex().startswith("6c0acefcdd655294"), pub.hex())
-core = b"\x00" + hashlib.sha3_256(pub).digest()[:19]
-addr = bech32("z", to5(core))
 ok("Zenon address", addr == TARGET, addr)
 
 # 4. Second-layer mechanics
@@ -202,6 +215,21 @@ res = "".join((lambda s: s[len(s) // 11 * 11:])("".join(f"{x:08b}" for x in f)) 
 ok("leftover 22 bits = razor nature", [WORDS[int(res[:11], 2)], WORDS[int(res[11:], 2)]] == ["razor", "nature"])
 ok("ART = last entropy byte 102", ent[-1] == 102 and WORDS[102] == "art")
 ok("indices - 102 = try make custom scale", [WORDS[(WORDS.index(w) - 102) % 2048] for w in pt.split()] == "try make custom scale".split())
+
+# 5. The rejected EXIT = 639 reading (docs/PUZZLE.md)
+exit4 = "draft edit enter exit".split()
+cells = sorted(2 * b - 1 - i for b in (348, 386) for i in (132, 168))
+ok("cells 527, 563, 603, 639 spell draft edit enter exit", cells == [527, 563, 603, 639] and [WORDS[i] for i in cells] == exit4)
+canvas = "".join(ROWS)
+ok("527 and 603 are blank; 639 is one of ten commas in column 31",
+   canvas[527] == canvas[603] == " " and canvas[639] == "," and sum(r[31] == "," for r in ROWS) == 10)
+good = [p for p in itertools.permutations(exit4) if len(set(checksum(PREFIX + list(p))[1:])) == 1]
+ok("3 of the 24 orders pass the checksum, draft edit enter exit among them", len(good) == 3 and tuple(exit4) in good, len(good))
+ok("none of them derives the prize address", all(wallet(PREFIX + list(p))[1] != TARGET for p in good))
+layout = [9, 3, 4, 5, 6, 7, *range(10, 19), 1, 0, 8, 2]  # row order of the Reddit comment
+comment = "".join(ROWS[r][4:] for r in layout).rstrip()
+ok("the Reddit comment has 640 characters and ends on canvas cell 107",
+   len(comment) == 640 and comment[-1] == canvas[107] == ";" and layout[-1] * 38 + 4 + (len(comment) - 1) % 34 == 107)
 
 print("\nALL PASS" if not fails else f"\n{fails} FAILED")
 sys.exit(1 if fails else 0)
