@@ -120,7 +120,7 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 - After the eight-word prefix, 3 of the 24 orders of the four words pass the BIP39 checksum (chance
   gives 1.5), and `draft edit enter exit` is one of them. None of the three derives the prize address.
   The addresses they do derive had no blocks, no balance and nothing waiting to be received on
-  31 December 2026 (checked on a public Zenon node).
+  30 December 2026 (checked on two public Zenon nodes).
 - The rule moves printed cells onto blank ones: 527 and 603 are in the empty right margin. Cell 639
   is one of ten commas in column 31.
 - 639 is also the last character of a [Reddit comment](https://web.archive.org/web/20211114094625/https://www.reddit.com/r/Bitcoin/comments/qtk492/someone_tried_to_put_some_ascii_art_into_the/hkkj0ij/)
