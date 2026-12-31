@@ -225,6 +225,11 @@ async def main():
         start_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "z1qq" in t]
         check("museum calls z1qq in row 7 a reading and says no address follows", len(start_row) == 1 and "Mechanical" in start_row[0]
               and "no address follows" in start_row[0], str(start_row))
+        end_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "it ends in “end”" in t]
+        check("museum calls the word at the end of the puzzle's address conditional", len(end_row) == 1 and end_row[0].rstrip().endswith("Conditional")
+              and "once in 503" in end_row[0] and "it opens nothing" in end_row[0], str(end_row))
+        twin = await pg.inner_text("#twin")
+        check("the address twin shows both ends", "bc1qrnldpdlq9…363end" in twin and "1 in 1,024" in twin and "once in 503" in twin, twin)
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
         told = await pg.inner_text("#lRead")

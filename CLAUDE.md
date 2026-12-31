@@ -112,6 +112,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Every Zenon address starts with z1q. Row 7 reads `z1qq`, because of the `1` at (7, 15). The museum calls it Mechanical:
   no address follows it, and none is written in the drawing.
 - The museum rejects the q and 1 bit stream: 35 of the 40 marks are the converter's own.
+- The puzzle's address ends in `end` and shares `rn` with the prize address. The museum calls it Conditional and gives the odds,
+  1 in 503 for a BIP39 word at the end, which the page works out from the list.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The museum rejects a second mark in block 709,828: the clue came an hour after it, at 13:35:49 UTC.

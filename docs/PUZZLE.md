@@ -127,7 +127,8 @@ December 2021, found no mention of another message in the block.
 ## The prize
 
 - Zenon's genesis (24 November 2021) assigned the address 474,513,400,000 raw QSR units, that is
-  4,745.134 QSR (go-zenon genesis file).
+  4,745.134 QSR (go-zenon genesis file). The amount is no clue: 14,088 addresses got QSR there, 3,158 of them with three
+  decimals like this one, and 19 got more.
 - The puzzle stayed unsolved. A community poll (21 December 2021) chose "Burn" with 201 of 375 votes;
   the burn followed on 23 December 2021 at 14:55:10 UTC (`ac3fb287…`), with its counterpart at
   14:56:10 (`c65cfdc5…`) (Master Solve, forum record).
@@ -321,7 +322,9 @@ one. Of five common libraries only JavaScript's bitcoinjs-lib works like that wh
 and bit start with version 1, and python-bitcoin-utils shortens R, as Bitcoin Core does. That fits a script in JavaScript.
 It is a hint and no proof, because each of them can be told otherwise. The JavaScript program with this ramp is
 image-to-ascii. By its own rule it gives 148 of 152 characters in rows 4 to 7 from the site's icon, and 337 of 344 in the
-lower half from the emblem drawn in the light green.
+lower half from the emblem drawn in the light green. Node's usual image library, sharp, shrinks a picture in two steps
+(whole pixels first, then Lanczos). Copied on the old homepage's last frame and the wallet's splash screen, that does no
+better: 147 at best in rows 4 to 7, with the same four missing.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -371,7 +374,8 @@ plaintext (only the nonce, and so the bytes, change).
 | 40-word reading (GLOBAL40) | 55 bytes = 440 bits = 40 BIP39 words, starting "already excess color connect" | Mechanical |
 | Leftovers | The 22 bits left after 11-bit chunking give "razor nature" | Mechanical (100% of universes have two such words) |
 | ART shift | Last entropy byte 102 = "art"; the last four word indices minus 102 give "try make custom scale" | Mechanical |
-| Address twin | Both addresses start "qrn" after the separator; the first 11 bits of "qrn" are 7 = "abstract" | Conditional |
+| Address twin | Both addresses start "qrn" after the separator; the q comes from the format, the first 11 bits of "qrn" are 7 = "abstract" | Conditional |
+| `end` | The puzzle's own address ends in `end` (see "An address picked by hand?") | Conditional |
 | ART IS ABSTRACT BY NATURE | ART, abstract, "By" at the start of A, NATURE from the leftovers | Conditional: the pieces are real, no rule joins them |
 | "C is a control field / timer" | C is just the wrapped ciphertext tail | Rejected |
 | "Row order must be decoded from the art" | The order is on chain (funding output index) | Rejected |
@@ -421,6 +425,24 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Telegram | About 6,800 posts in the project's two public groups, around the quests, the block, the clues, the deadline and the burn | The origin of the first eight words; no hint at another message |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
+### An address picked by hand?
+
+The puzzle's own address is `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`. It ends in `end`, and like the prize address,
+`z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s`, it has `rn` after the q that the format puts there.
+
+- **For it.** 765 of the 2,048 BIP39 words can be written in an address. A random address ends in one of them once in 503,
+  in `end` once in 32,768, and has those two letters once in 1,024. A key can be searched for until its address looks
+  right: `end` takes some 33,000 tries, seconds for a script, and [ready-made tools](https://github.com/JeanLucPons/VanitySearch)
+  existed. Zenon's developers write words into addresses too. The network's own contracts have stood at
+  `z1qxemdeddedxplasmaxxxxxxxxxxxxxxxxsctrp` and `z1qxemdeddedxpyllarxxxxxxxxxxxxxxxsy3fmg` since its first block, ten
+  days after the puzzle.
+- **Against it.** The pattern was seen first and the odds were worked out afterwards, so they count for less than they
+  seem to. The twin is thin: both patterns together cost 34 million tries, and for that effort one gets five equal letters
+  at the start instead of two. None of Zenon's 801 archived posts shows the address.
+
+So it is Conditional. If `end` was picked, it says what the wallet's count of three parts says too: the hunt ends here. It
+opens nothing.
+
 ### EXIT = 639
 
 Number the canvas cells from 0 (cell = 38 x row + column). Rows 9 and 10 begin at cells 348 and 386,
@@ -469,6 +491,7 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts
 - bitcoinjs-lib's defaults: https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/psbt.js and
   https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/ecpair.js
+- The addresses of Zenon's contracts: https://github.com/zenon-network/go-zenon/blob/master/common/types/address.go
 - Trezor's defaults: https://github.com/trezor/trezor-firmware/blob/main/common/protob/messages-bitcoin.proto (`SignTx`) and
   https://github.com/trezor/trezor-suite/blob/develop/suite-common/wallet-constants/src/sendForm.ts
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined

@@ -144,6 +144,11 @@ Q = txs[0]["wit"][0][1]
 h160 = ripemd160(hashlib.sha256(Q).digest())
 ok("change outputs pay hash160(Q)", all(t["outs"][1][1] == b"\x00\x14" + h160 for t in txs), h160.hex())
 ok("bech32 of hash160(Q)", bech32("bc", [0] + to5(h160)) == BTCADDR)
+spell = [w for w in WORDS if set(w) <= set(CH)]
+odds = 1 / sum(32.0 ** -len(w) for w in spell)
+ok("it ends in \"end\" and starts like the prize address; one random address in 503 ends in a BIP39 word",
+   BTCADDR[-3:] == "end" and "end" in spell and BTCADDR[3:6] == TARGET[2:5] == "qrn" and (len(spell), round(odds)) == (765, 503),
+   f"{len(spell)} of 2,048 words fit an address")
 
 # 1b. A message on testnet3 from 23 May 2021 and a payment into the puzzle's key from 13 November 2021 (docs/PUZZLE.md,
 # "A rehearsal on the test network?")
