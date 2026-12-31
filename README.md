@@ -1,10 +1,10 @@
 # 709632
 
 A treasure map engraved into Bitcoin's Taproot block. On 14 November 2021, 19 Bitcoin transactions
-wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hidden between the
-letters carried the key to an encrypted treasure. It was the last of three parts of a treasure hunt;
-the first two were quests in Zenon's test wallet. This page lets you recompute every step in your own
-browser.
+wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings between the letters
+hide, encrypted, the last four of the twelve words that open a treasure. The block was the last of three
+parts of a treasure hunt; the first two were quests in Zenon's test wallet. This page lets you recompute
+every step in your own browser.
 
 Live at https://709632.com. It is an independent community project, not an official Zenon Network site.
 
@@ -28,13 +28,13 @@ Earlier research solved the puzzle. This project adds:
   itself counted three parts. The block is the third.
 - **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
   program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. Three commands repeat it.
-- **Four characters that don't belong.** No converter prints them from a flat logo: the two edges of one stroke
-  contradict each other there. They were most likely changed by hand, and one of them makes row 7 read `z1qq`, the way
-  every Zenon address starts.
+- **Four characters that don't belong.** The two edges of one stroke contradict each other there. Of a million random
+  conversions of the flat logos, six came out like that. So they were most likely changed by hand, and one of them makes
+  row 7 read `z1qq`, the way every Zenon address starts.
 - **A likely rehearsal.** A month before the hunt began, someone wrote its line `WINNER TAKES IT ALL` into Bitcoin's test
   network. Much speaks for the puzzle's author, but it isn't proven.
-- **How it was set up.** The evening before, a wallet program split the coins into 19 parts. The rows themselves come from a
-  script, probably in JavaScript or Python.
+- **How it was set up.** The evening before, minutes after Zenon's account had counted down to Taproot, two payments began to
+  arrive and were split into 19 coins. That transaction looks like a wallet program's work, the rows like a script's.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
 - **The two greens in the posted picture.** They are a code editor's colours, not a message.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
@@ -57,7 +57,7 @@ python3 -m playwright install chromium firefox webkit
 python3 tests/test_site.py               # browser checks; BROWSER=firefox or webkit for the other engines
 swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/   # Mac only: Safari's own engine
 python3 tools/crosscheck.py              # independent Python checks
-python3 tools/converter_fit.py           # refit the converter from scratch, about two minutes
+python3 tools/converter_fit.py           # refit the converter from scratch, about three minutes
 python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
 python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted

@@ -220,7 +220,7 @@ async def main():
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
-        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "35 of the 40" in bit_row[0]
+        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "34 of the 40" in bit_row[0]
               and "no wallet the marks pick out was ever used" in bit_row[0], str(bit_row))
         start_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "z1qq" in t]
         check("museum calls z1qq in row 7 a reading and says no address follows", len(start_row) == 1 and "Mechanical" in start_row[0]
@@ -233,6 +233,7 @@ async def main():
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
         told = await pg.inner_text("#lRead")
+        check("the converter counts the marks it doesn't print", "15 marks" in told and "24 bits at most" in told, told[-420:])
         check("the converter says what its four misses are and shows why", "changed by hand" in told and "goes ,;1z, the right one ,qqq," in told
               and "row 7 read z1qq" in told, told[:900])
         tint_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "two greens" in t]
@@ -304,7 +305,7 @@ async def main():
               and all(d in clues[0] for d in ("(14 November)", "(15 November)", "(17 November)")), str(clues))
 
         early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 5).map(e => e.innerText)")
-        check("timeline starts with the test message, the first two parts of the hunt and the evening before the block", early == ["23 May 2021", "23 June 2021", "4 July 2021", "13 November 2021, 23:51 UTC",
+        check("timeline starts with the test message, the first two parts of the hunt and the evening before the block", early == ["23 May 2021", "23 June 2021", "4 July 2021", "13 November 2021",
               "14 November 2021, 05:15 UTC"], str(early))
         goal = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "missing words" in t or "Quest address" in t]
         check("timeline has Zenon's deadline and the quest address", len(goal) == 2 and goal[0].startswith("11 December 2021"), str(goal))

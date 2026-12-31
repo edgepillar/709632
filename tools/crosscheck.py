@@ -169,7 +169,7 @@ ok("one payment into Q", PAYMENT["txid"] == "61a9906aec4b0e4dba47ad3ba0666d3132d
 ok("the rows look like a script's work: version 2, lock time 0, sequence 0xffffffff, R values left as they fall", all(
    (t["ver"], t["lock"], t["ins"][0][1]) == (b"\2\0\0\0", bytes(4), b"\xff" * 4) for t in txs) and sum(t["wit"][0][0][3] == 33 for t in txs) == 8,
    "8 of 19 long")
-# 1c. The funding transaction, 13 November 2021, 23:51 UTC (docs/PUZZLE.md, "Which programs fit")
+# 1c. The funding transaction, 13 November 2021, 23:51 UTC (docs/PUZZLE.md, "A hint from the transactions")
 FUNDING = parse(
     "0200000000010202eed237978ff44f805d7b840f9ad632316d66a03bad47ba4d0e4bec6a90a9610000000000feffffff84ae01707517cdde3bf85290c8589f2d"
     "8b5cf14e85728d011a39f3d63cd9c1ea2000000000feffffff13f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000"
@@ -188,7 +188,7 @@ FUNDING = parse(
     "00")
 ok("the funding transaction pays 19 times 75,000 sats back to Q", FUNDING["txid"] == FUND and FUNDING["outs"] == [(75000, b"\x00\x14" + h160)] * 19
    and all(w[1] == Q for w in FUNDING["wit"]))
-ok("a wallet program built it, not the rows' script: lock time 709,593, sequence 0xfffffffe, short R values",
+ok("it is built the way wallet programs do it, unlike the rows: lock time 709,593, sequence 0xfffffffe, short R values",
    (FUNDING["ver"], int.from_bytes(FUNDING["lock"], "little")) == (b"\2\0\0\0", 709593)
    and all(seq == b"\xfe\xff\xff\xff" for _, seq in FUNDING["ins"]) and all(w[0][3] == 32 for w in FUNDING["wit"]))
 ok("both wallets set version 1, lock time 0 and sequence 0xfffffffd; the puzzle's own transactions don't", all(
@@ -366,7 +366,7 @@ ODD = {(4, 24): "q", (5, 21): "q", (6, 18): "q", (7, 15): "1"}
 plain = ["".join("z" if (r, c) in ODD else ch for c, ch in enumerate(row)) for r, row in enumerate(ROWS)]
 n_edges, z_edges = fades(ROWS, range(11, 19), 12, 25), fades(ROWS, range(4, 8), 0, 37)
 found = clashes(z_edges)
-ok("no converter prints rows 5, 6 and 7 from a flat picture: their two edges contradict each other", len(z_edges) == 8
+ok("in rows 5, 6 and 7 the two edges of a flat stroke contradict each other", len(z_edges) == 8
    and [r for r, s in found if r == s] == [5, 6, 7] and all(ROWS[r][c] == ch for (r, c), ch in ODD.items()), f"{len(found)} of 28 pairs of edges")
 ok("nothing contradicts once four characters are z, nor along the N's diagonal", not clashes(fades(plain, range(4, 8), 0, 37))
    and len(n_edges) == 9 and not clashes(n_edges), "28 and 36 pairs of edges")
@@ -385,8 +385,8 @@ ok("but no address is written in the drawing, by rows or columns, forwards or ba
 ok("half a turn puts the N's triangle on its notch (the T30 mirror)",
    sorted((50 - x, 120 - y) for x, y in GAP) == [(10, 53.75), (10, 80), (40, 80)])
 
-# 6b. Rows 4 to 7 fit a second run: the 2021 logo, flatter cells, a Lanczos-3 filter (the page does the same)
-LOGO21 = ([(49.98, 0), (0, 0), (0, 9.83), (32.16, 9.83), (0, 29.82), (0, 80.21), (8.72, 80.21), (8.72, 55.06), (41.11, 80.21), (50, 80.21),
+# 6b. Rows 4 to 7 fit a second run: the thinner logo of the site's icon, flatter cells, a Lanczos-3 filter (the page does the same)
+THIN = ([(49.98, 0), (0, 0), (0, 9.83), (32.16, 9.83), (0, 29.82), (0, 80.21), (8.72, 80.21), (8.72, 55.06), (41.11, 80.21), (50, 80.21),
            (50, 31.18), (16.41, 31.18), (49.98, 9.69)], [(41.11, 40.93), (41.13, 67.15), (8.72, 40.97), (8.72, 40.93)])
 X2, W2, Y2, H2 = -8.115, 1.943, -3.331, 3.745
 
@@ -413,7 +413,7 @@ def second(r):
     for j in range(240):
         d = (j + 0.5) / 40 - 3
         w, y = lanczos(d), Y2 + (r + 0.5 + d) * H2
-        xs = sorted(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) for q in LOGO21 for a, b in zip(q[-1:] + q[:-1], q) if (a[1] <= y) != (b[1] <= y))
+        xs = sorted(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) for q in THIN for a, b in zip(q[-1:] + q[:-1], q) if (a[1] <= y) != (b[1] <= y))
         weights += w
         for left_x, right_x in zip(xs[::2], xs[1::2]):
             for c in range(38):
@@ -427,8 +427,11 @@ high = {r: second(r) for r in range(4, 8)}
 miss = [(r, c) for r in high for c in range(38) if high[r][c] != ROWS[r][c]]
 ok("a second run redraws rows 4 to 7: 148 of 152 characters", len(miss) == 4, miss)
 ok("its four misses are the same four, the last z of each row", miss == list(ODD) and all(high[r][c] == "z" != high[r][c + 1] for r, c in miss))
-own = [(r, ch) for r, ch in marks if r > 7] + [(r, high[r][c]) for r in high for c in range(38) if high[r][c] in ".,:;1q" and high[r][c] == ROWS[r][c]]
-ok("84 of the 98 control characters and 35 of the 40 q/1 marks are the converter's own", (len(own), sum(ch in "1q" for _, ch in own)) == (84, 35))
+printed = {**made, **high}  # row 3 isn't counted: only its middle was kept
+own = [ROWS[r][c] for r in printed for c in range(38) if (r, c) not in field and ROWS[r][c] in ".,:;1q" and printed[r][c] == ROWS[r][c]]
+ok("83 of the 98 control characters and 34 of the 40 q/1 marks are printed by the converter as they are", (len(own), sum(ch in "1q" for ch in own)) == (83, 34))
+left = [ROWS[r][c] for r in range(19) for c in range(38) if (r, c) not in field and ROWS[r][c] in ".,:;1q" and printed.get(r, " " * 38)[c] != ROWS[r][c]]
+ok("the 15 that are left hold 24 bits at most", (len(left), sum(1 if ch in "1q" else 2 for ch in left)) == (15, 24))
 
 # 7. The block that burned the prize on Zenon: rebuild its hash, check its signature under the derived key
 from cryptography.exceptions import InvalidSignature

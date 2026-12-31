@@ -3,12 +3,13 @@
 
 Four numbers are free: where the ZN emblem sits under the grid (x, y) and how wide and tall a cell is.
 The outline, the ramp and the rounding are fixed (see docs/PUZZLE.md, "Where the drawing comes from").
+Every fit starts blind: thousands of random placements from the wide ranges in BOX, then the best few are refined.
 
   1. Fit rows 11 to 18.
   2. Hold-out: fit every other row and predict the rows in between.
   3. Shuffle: deal the q's and 1's of those rows out at random and fit again.
 
-Plain Python, no packages. Takes about two minutes with the default 20 shuffles.
+Plain Python, no packages. Takes about three minutes with the default 20 shuffles.
 Usage: python3 tools/converter_fit.py [shuffles]
 """
 import json
@@ -20,7 +21,8 @@ from pathlib import Path
 ROWS = json.loads((Path(__file__).resolve().parents[1] / "data" / "data.json").read_text(encoding="utf-8"))["rows"]
 STEPS = " .,:;q1qz"        # the stock ramp " .,:;i1tf" with its letters renamed
 LINES = 24                 # scan lines per row of cells
-START, SPREAD = (-13.7, 2.04, -5.5, 4.25), (0.5, 0.012, 1.0, 0.04)
+# A placement is measured at column 19 and row 15, the middle of the fitted rows: x there, cell width, y there, cell height.
+BOX, SPREAD = ((10.0, 40.0), (1.6, 2.6), (44.0, 72.0), (3.2, 5.4)), (0.5, 0.03, 0.7, 0.12)
 
 
 def inked(y):
@@ -37,11 +39,12 @@ def inked(y):
 
 
 def convert(place, r):
-    x0, w, y0, h = place
+    w, h = place[1], place[3]
+    x0, y0 = place[0] - 19 * w, place[2] - 15 * h
     part, full = [0.0] * 40, [0] * 40
     for k in range(LINES):
         for a, b in inked(y0 + (r + (k + 0.5) / LINES) * h):
-            a, b = (a - x0) / w, (b - x0) / w
+            a, b = min(38, max(0, (a - x0) / w)), min(38, max(0, (b - x0) / w))
             i, j = int(a), int(b)
             part[i] += i + 1 - a
             part[j] -= j + 1 - b
@@ -58,13 +61,15 @@ def score(place, rows, target):
     return sum(sum(map(str.__eq__, convert(place, r), target[r])) for r in rows)
 
 
-def fit(rows, target, rng, starts=12, steps=700):
+def fit(rows, target, rng, tries=4000, keep=12, steps=1200):
+    tried = []
+    for _ in range(tries):
+        p = [rng.uniform(lo, hi) for lo, hi in BOX]
+        tried.append((score(p, rows, target), p))
     best, where = -1, None
-    for _ in range(starts):
-        p = [m + rng.gauss(0, s) for m, s in zip(START, SPREAD)]
-        have = score(p, rows, target)
+    for have, p in sorted(tried, key=lambda x: -x[0])[:keep]:
         for t in range(steps):
-            size = 0.02 + math.exp(-t / (steps / 5))
+            size = 0.02 + 3 * math.exp(-t / (steps / 7))
             q = [v + rng.gauss(0, s) * size * (rng.random() < 0.6) for v, s in zip(p, SPREAD)]
             got = score(q, rows, target)
             if got >= have:
@@ -77,8 +82,8 @@ def fit(rows, target, rng, starts=12, steps=700):
 def main():
     rng, low = random.Random(709632), list(range(11, 19))
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 20
-    best, place = fit(low, ROWS, rng, starts=20)
-    print(f"1. rows 11 to 18: {best} of 304 characters. x {place[0]:.3f}, cell width {place[1]:.4f}, y {place[2]:.3f}, cell height {place[3]:.4f}")
+    best, place = fit(low, ROWS, rng)
+    print(f"1. rows 11 to 18: {best} of 304 characters. x {place[0] - 19 * place[1]:.3f}, cell width {place[1]:.4f}, y {place[2] - 15 * place[3]:.3f}, cell height {place[3]:.4f}")
     print(f"   row 9 follows: {convert(place, 9) == ROWS[9]}; edges of row 8: {convert(place, 8)[6]} {convert(place, 8)[31]} (drawing: , .)")
     for name, tuned, unseen in (("odd", low[::2], low[1::2]), ("even", low[1::2], low[::2])):
         got, where = fit(tuned, ROWS, rng)
@@ -91,7 +96,7 @@ def main():
         target = [list(r) for r in ROWS]
         for (r, c), ch in zip(spots, dealt):
             target[r][c] = ch
-        tops.append(fit(low, target, rng, starts=6, steps=500)[0])
+        tops.append(fit(low, target, rng, tries=2500, keep=5, steps=700)[0])
     if tops:
         print(f"3. q and 1 shuffled among their {len(spots)} places, {n} times: best {max(tops)}, average {sum(tops) / n:.1f} of 304")
 

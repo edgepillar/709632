@@ -21,7 +21,7 @@ SITE_URL=https://709632.com/ python3 tests/test_site.py   # the same checks agai
 swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/ 393 659   # Mac only: Safari's own engine
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
-python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
+python3 tools/converter_fit.py            # refits the converter from a blind start, hold-out and shuffle controls (~3 min)
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
 python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million (pillow)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
@@ -73,7 +73,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Find code by its comment: `/* hunt: the first two parts */` (the two riddles, re-enacted), `/* dig: order */` (FLIP animation between block order and funding
   output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
   `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
-  `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`; `LOGO21`, `RUN2`, `run2()` for rows 4 to 7),
+  `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`; `THIN`, `RUN2`, `run2()` for rows 4 to 7),
   `/* rabbit hole: lenses */` (`READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
@@ -94,7 +94,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   The node button checks every block it gets; a changed amount fails the check.
 - The converter recreates 303 of 304 characters in rows 11-18 (the miss is (17, 20)), row 9, and the edges
   `,` and `.` of row 8. A second run recreates 148 of 152 in rows 4-7; the misses are (4, 24), (5, 21), (6, 18) and
-  (7, 15). `EMBLEM`, `GAP`, `PLACE`, `LOGO21` and `RUN2` in the template equal the constants in crosscheck.py. The raw
+  (7, 15). `EMBLEM`, `GAP`, `PLACE`, `THIN` and `RUN2` in the template equal the constants in crosscheck.py. The raw
   letters of rows 4-7 equal what the public tool image2ascii prints from the site's icon (commands in PUZZLE.md).
   The second run also gives the seven z in the middle of row 3, so 47 characters count as not from the converter.
 - The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
@@ -107,11 +107,13 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   word rule. The museum rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
-- The four misses can't be a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
-  other, and nothing does once those cells are z (`clash()` in crosscheck.py). Say "most likely changed by hand", no more.
+- The four misses are hardly a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
+  other, and nothing does once those cells are z (`clash()` in crosscheck.py). Random conversions do that 6 times in a
+  million (`tools/edge_rule.py`), so say "most likely changed by hand", no more, and never "no converter can".
 - Every Zenon address starts with z1q. Row 7 reads `z1qq`, because of the `1` at (7, 15). The museum calls it Mechanical:
   no address follows it, and none is written in the drawing.
-- The museum rejects the q and 1 bit stream: 35 of the 40 marks are the converter's own.
+- The museum rejects the q and 1 bit stream: the converter prints 34 of the 40 marks as they are, and 83 of the 98 control
+  characters. (17, 20) isn't one of them: it prints `1` there, the chain has `q`.
 - The puzzle's address ends in `end` and shares `rn` with the prize address. The museum calls it Conditional and gives the odds,
   1 in 503 for a BIP39 word at the end, which the page works out from the list.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
@@ -179,6 +181,8 @@ Working agreements
 - Keep the page one self-contained file (icons, og.png and the two fonts aside); don't add frameworks or JS
   libraries, and don't load anything from other sites.
 - If you change crypto or data, `tools/crosscheck.py` must still pass and agree with the page.
+- A claim about a program in 2021 needs its source as it was in 2021. One claim here was false because a library had
+  changed since. And say what was tried, not what is possible.
 - Ask before deploying, changing the repo's visibility, or pushing to a remote other than this repo's own.
 
 Repo hygiene
