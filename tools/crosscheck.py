@@ -170,7 +170,7 @@ ok("the second donation pays 500,000 sats to Q", DONATION["txid"] == "61a9906aec
 ok("the rows look like a script's work: version 2, lock time 0, sequence 0xffffffff, R values left as they fall", all(
    (t["ver"], t["lock"], t["ins"][0][1]) == (b"\2\0\0\0", bytes(4), b"\xff" * 4) for t in txs) and sum(t["wit"][0][0][3] == 33 for t in txs) == 8,
    "8 of 19 long")
-# 1c. The funding transaction, 13 November 2021, 23:51 UTC (docs/PUZZLE.md, "A hint from the transactions")
+# 1c. The funding transaction, 13 November 2021, 23:51 UTC (docs/PUZZLE.md, "A hint from the tools")
 FUNDING = parse(
     "0200000000010202eed237978ff44f805d7b840f9ad632316d66a03bad47ba4d0e4bec6a90a9610000000000feffffff84ae01707517cdde3bf85290c8589f2d"
     "8b5cf14e85728d011a39f3d63cd9c1ea2000000000feffffff13f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000"

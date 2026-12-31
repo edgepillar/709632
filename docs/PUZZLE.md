@@ -13,7 +13,7 @@ statement rests on a single secondary source, it says so.
 - **Funding transaction** `dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d`
   (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two donations that had reached
   the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see "The evening before". It is built the way wallet programs
-  do it, unlike the rows (see "A hint from the transactions").
+  do it, unlike the rows (see "A hint from the tools").
 - **19 row transactions.** Row N spends funding output N and has two outputs:
   - an OP_RETURN with exactly 38 bytes, which is row N of the drawing;
   - 69,240 sats back to `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`, the P2WPKH of
@@ -362,27 +362,42 @@ but its green, (102, 255, 102), is brighter and lands on step 8.5: the program i
 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's
 small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
 
-**A hint from the transactions.** The author seems to have used at least two tools. The funding transaction looks like a
-wallet program's: its lock time is the height of the block before it (709,593), its sequence is `0xfffffffe`, and its R values are short.
-Electrum works like that when replace-by-fee is off, and it can pay one address 19 times, which Bitcoin Core refuses. The
-last sweep of the key, on 26 January 2022, looks the same.
+**A hint from the tools.** Nobody has said how the puzzle was made, but each part of it carries traces of its tools:
 
-The 19 rows and the terminal look like something else. They carry version 2, lock time 0 and sequence `0xffffffff`, and 16
-of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in their
-last version from before the puzzle, and three of them do exactly that when left to themselves: bitcoinjs-lib and
-bitcore-lib for JavaScript, and python-bitcoin-utils for Python. btcd, python-bitcoinlib, bit, bitcoinlib and pycoin start
-with version 1, and embit shortens R, as Bitcoin Core does. The envelope fits the same two languages: 12 bytes are usual for
-its nonce, but Python's PyCryptodome picks 16 by itself, and so does
-[an example for Node.js](https://gist.github.com/AndiDittrich/4629e7db04819244e843). That looks like a script in
-JavaScript or Python. It is a hint and no proof, because each of these libraries can be told otherwise.
+- **The funding transaction** looks like a wallet program's: its lock time is the height of the block before it (709,593),
+  its sequence is `0xfffffffe`, and its R values are short. Electrum works like that when replace-by-fee is off, and it can
+  pay one address 19 times, which Bitcoin Core refuses. The last sweep of the key, on 26 January 2022, looks the same.
+- **The 19 rows and the terminal** look like a script's. They carry version 2, lock time 0 and sequence `0xffffffff`, and 16
+  of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in their
+  last version from before the puzzle, and three of them do exactly that when left to themselves: python-bitcoin-utils for
+  Python, and bitcoinjs-lib and bitcore-lib for JavaScript. python-bitcoinlib, bit, bitcoinlib and pycoin start with version
+  1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version.
+- **The envelope** points to Python. These lines leave everything at the defaults of its library PyCryptodome, and they print
+  three strings of 24, 32 and 24 characters, like the ones in the drawing. With the puzzle's nonce they are the same strings:
 
-Of the two, Python has the better way to the drawing: Pillow with the usual grey prints both halves
-(`tools/draw_with_pillow.py`). In JavaScript, image-to-ascii has this ramp, but shrinks pictures differently. Worked out from
-its code of August 2020, it gets 144 of 152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140
-with GraphicsMagick, which takes a soft filter for palette files like this one. Only a true-colour copy of the icon gives
-the 148. In the lower half it gets 337 of 344 from the emblem drawn in the light green. Node's usual image library, sharp,
-shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on the old homepage's last frame and the wallet's
-splash screen, that does no better: 147 at best in rows 4 to 7, with the same four missing.
+  ```python
+  from base64 import b64encode
+  from hashlib import sha256
+  from Crypto.Cipher import AES
+
+  cipher = AES.new(sha256(b"Taproot").digest(), AES.MODE_GCM)
+  parts = cipher.encrypt_and_digest(b"wall nation drive smoke")
+  print(*(b64encode(x).decode() for x in (cipher.nonce, *parts)))
+  ```
+
+  A nonce usually has 12 bytes; this library picks 16. The tag comes apart from the ciphertext, while in Go and in browsers it
+  is glued to its end. Node.js keeps the two apart as well, but there the programmer has to choose the nonce's length;
+  [one example](https://gist.github.com/AndiDittrich/4629e7db04819244e843) takes 16.
+- **The drawing** fits Python, too. Pillow with the usual grey prints both halves (`tools/draw_with_pillow.py`). Its default
+  filter gives 303 of 304 characters in rows 11 to 18 and 147 of 152 in rows 4 to 7, where its Lanczos filter gives 148. In JavaScript, image-to-ascii has this ramp, but shrinks pictures differently. Worked out from its
+  code of August 2020, it gets 144 of 152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140
+  with GraphicsMagick, which takes a soft filter for palette files like this one. Only a true-colour copy of the icon gives
+  the 148. In the lower half it gets 337 of 344 from the emblem drawn in the light green. Node's usual image library, sharp,
+  shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on the old homepage's last frame and the wallet's
+  splash screen, that does no better: 147 at best in rows 4 to 7, with the same four missing.
+
+So one Python script could have made everything but the split, with its libraries left at their defaults or close to them. It is a hint and no
+proof: each of these libraries can be told otherwise, and image2ascii, which is written in Go, prints rows 4 to 7 as well.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -502,7 +517,7 @@ The puzzle's own address is `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`. It end
   days after the puzzle. But those were typed in, with no key behind them, so nobody had to search for them.
 - **Against it.** The pattern was seen first and the odds were worked out afterwards, so they count for less than they
   seem to. The twin is thin: both patterns together cost 34 million tries, and for that effort one gets five equal letters
-  at the start instead of two. The address was handed out on the evening before, and the key seems to have been in a wallet program (see "A hint from the transactions"), and such a program doesn't
+  at the start instead of two. The address was handed out on the evening before, and the key seems to have been in a wallet program (see "A hint from the tools"), and such a program doesn't
   choose its addresses; a key from a search would have been imported there. None of Zenon's 801 archived posts shows the
   address.
 
@@ -565,7 +580,11 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/bitcoin/bitcoin/blob/v22.0/src/wallet/rpcwallet.cpp
 - How GraphicsMagick picks its filter: http://www.graphicsmagick.org/GraphicsMagick.html, under `-filter`. How lwip shrinks:
   https://github.com/EyalAr/lwip/blob/master/src/lib/cimg/CImg.h (`get_resize`)
-- PyCryptodome's nonce: https://github.com/Legrandin/pycryptodome/blob/v3.11.0/lib/Crypto/Cipher/_mode_gcm.py
+- PyCryptodome 3.11.0 of 8 October 2021, its nonce and its manual's example, which prints nonce, ciphertext and tag like this:
+  https://github.com/Legrandin/pycryptodome/blob/v3.11.0/lib/Crypto/Cipher/_mode_gcm.py and
+  https://github.com/Legrandin/pycryptodome/blob/v3.11.0/Doc/src/cipher/modern.rst. Go's version:
+  https://github.com/golang/go/blob/go1.17.3/src/crypto/cipher/gcm.go. btcd's transactions:
+  https://github.com/btcsuite/btcd/blob/v0.22.0-beta/wire/msgtx.go
 - The addresses of Zenon's contracts: https://github.com/zenon-network/go-zenon/blob/master/common/types/address.go
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
 - The project's old homepage with the animated logo, archived on 12 October 2021:

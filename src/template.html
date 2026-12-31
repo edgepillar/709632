@@ -231,6 +231,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
    <div id="envOut" hidden>
     <div class="env" role="img" aria-label="16-byte nonce, 23-byte ciphertext, 16-byte tag"><div class="n1" style="width:29.09%">nonce<br>16 bytes</div><div class="n2" style="width:41.82%">ciphertext<br>23 bytes</div><div class="n3" style="width:29.09%">tag<br>16 bytes</div></div>
     <p>16, 23 and 16 bytes: an AES-GCM envelope. B and C are really one text; the 32-character string didn't fit in a 24-column row, so it wrapped onto the next one. A 23-byte ciphertext means a 23-character plaintext. AES takes a key of 16, 24 or 32 bytes, and the SHA-256 of a word is exactly as long as the longest.</p>
+    <p>The nonce is a clue about the author's tools. It usually has 12 bytes; Python's library PyCryptodome takes 16 when left to itself, and hands out nonce, text and tag as three pieces, just like these.</p>
    </div>
   </div></li>
   <li><div>
