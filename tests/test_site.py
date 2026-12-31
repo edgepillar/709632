@@ -6,6 +6,8 @@ Other browsers:          BROWSER=firefox (or webkit) python3 tests/test_site.py
 A deployed copy:         SITE_URL=https://709632.com/ python3 tests/test_site.py
 """
 import asyncio
+import base64
+import hashlib
 import json
 import os
 import re
@@ -14,7 +16,7 @@ import sys
 
 from playwright.async_api import async_playwright
 
-from browser import PAGE, ROOT, URL, launch, ready
+from browser import PAGE, ROOT, URL, launch, ready, until
 
 NODES = ("https://my.hc1node.com:35997/", "https://node.zenonhub.io:35997/")
 TARGET = "z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"
@@ -36,6 +38,7 @@ async def main():
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         pg.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
         pg.on("request", lambda r: asked.append(r.url))
+        await pg.add_init_script("window.refused = []; addEventListener('securitypolicyviolation', e => refused.push(e.effectiveDirective))")
         await pg.goto(URL)
         # WebKit draws no frames while the screen is off, and Playwright waits for frames before a click.
         frames = await pg.evaluate("Promise.race([new Promise(r => requestAnimationFrame(() => r(true))),"
@@ -48,6 +51,14 @@ async def main():
         check("loading the page asks no other site for anything", not outside, str(outside[:3]))
         fonts = await pg.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/\"/g, '')))")
         check("both fonts load from this site", sorted(set(fonts)) == ["Archivo", "Inconsolata"], str(fonts))
+
+        # Security policy: only the page's own script may run, recognized by its hash
+        html = await (await pg.context.request.get(URL)).text()
+        policy = dict(d.strip().split(" ", 1) for d in re.search(r'Security-Policy" content="([^"]+)"', html)[1].split(";"))
+        digest = hashlib.sha256(html[html.index("<script>") + 8:html.index("</script>")].encode()).digest()
+        check("the security policy allows this one script and three servers", policy["default-src"] == "'none'"
+              and policy["script-src"] == f"'sha256-{base64.b64encode(digest).decode()}'" and html.count("<script") == 1
+              and policy["connect-src"].split() == ["https://mempool.space", *(n.rstrip("/") for n in NODES)], str(policy))
 
         # Dig: in-page verification of the 19 row transactions
         log = await pg.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)")
@@ -79,9 +90,10 @@ async def main():
         cs = await pg.text_content("#cs")
         check("checksum is 0110 and valid", "0110, expected 0110" in cs and "Valid" in cs, cs)
         await click("#deriveBtn")
-        await pg.wait_for_function("document.querySelector('#match').textContent.includes('atch')", polling=100, timeout=30000)
+        await until(pg, "document.querySelector('#match').textContent.includes('atch')", timeout=30000)
         addr = await pg.text_content("#addr")
         check("derived address equals the published address", addr == TARGET, addr)
+        check("the match cites Zenon's own post", "“Quest address” in Zenon's post of 23 December 2021" in await pg.text_content("#match"))
         pipe = await pg.eval_on_selector_all("#pipe code", "els => els.map(e => e.textContent)")
         check("Ed25519 key agrees with WebCrypto (or WebCrypto absent)",
               "matches WebCrypto" in pipe[2] or "no WebCrypto Ed25519" in pipe[2], pipe[2])
@@ -90,13 +102,19 @@ async def main():
         check("the burn block's hash and signature are verified on load", burn.rstrip().endswith("Verified")
               and "23 December 2021, 14:55:10 UTC" in burn and "6c0acefcdd655294" in burn, burn)
 
+        # Treasure: the three parts of the hunt
+        parts = await pg.eval_on_selector_all("#parts li", "els => els.map(e => e.innerText)")
+        first8 = re.sub(r"\d+", " ", " ".join(await pg.eval_on_selector_all("#words li", "els => els.slice(0, 8).map(e => e.textContent)"))).split()
+        check("the hunt's first two parts gave the first eight words", len(parts) == 3 and "oblige dilemma hurry disorder" in parts[0]
+              and "happy spoil shiver key" in parts[1] and " ".join(first8) == "oblige dilemma hurry disorder happy spoil shiver key", f"{first8} | {parts}")
+
         # Treasure: the words of the museum's EXIT = 639 entry pass the checksum but miss the address
         async def derive(four, verdict):
             for i, w in zip((9, 10, 11, 12), four.split()):
                 await pg.fill(f"#w{i}", w)
             await click("#deriveBtn")
-            await pg.wait_for_function("v => document.querySelector('#match').textContent.startsWith(v)"
-                                       " && !document.querySelector('#deriveBtn').disabled", arg=verdict, polling=100, timeout=30000)
+            await until(pg, "v => document.querySelector('#match').textContent.startsWith(v)"
+                                       " && !document.querySelector('#deriveBtn').disabled", arg=verdict, timeout=30000)
             return await pg.text_content("#cs"), await pg.text_content("#addr")
         cs, addr = await derive("draft edit enter exit", "No match")
         other = await pg.text_content("#pipe li:last-child code")
@@ -122,7 +140,7 @@ async def main():
                 await pg.unroute(n)
                 await pg.route(n, answer)
             await click("#nodeBtn")
-            await pg.wait_for_function("!document.querySelector('#nodeBtn').disabled", polling=100, timeout=30000)
+            await until(pg, "!document.querySelector('#nodeBtn').disabled", timeout=30000)
             return await pg.inner_text("#nodeOut")
         out = await stand_in([block])
         check("a node's answer is checked and shown", "1 of 1 blocks from my.hc1node.com" in out and "4,745.134 QSR sent to be burned" in out, out)
@@ -152,7 +170,7 @@ async def main():
 
         # Rabbit hole: lens readouts
         expect = {"rooms": "149, 148, 33, 22", "t30": "11-cell roof", "qzzq": "149, 148, 55",
-                  "par": "1001", "q1": "0x8221175310", "fields": "Verified"}
+                  "par": "1001", "q1": "0x8221175310", "fields": "Verified", "greens": "explains 370 of 370 characters"}
         for lens, needle in expect.items():
             await click(f".lens button[data-l={lens}]"); await pg.wait_for_timeout(80)
             txt = await pg.text_content("#lRead")
@@ -161,19 +179,27 @@ async def main():
         check("leftovers give 'razor nature' and the ART shift", "razor nature" in art and "try make custom scale" in art, art[:160])
 
         exit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "EXIT" in t]
+        fourth = await pg.inner_text("#museum li:nth-child(2)")
+        check("museum opens with the hunt's own count of its parts", "one of the three parts" in fourth and fourth.rstrip().endswith("Rejected"), fourth)
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
         check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "22 of the 40" in bit_row[0], str(bit_row))
-        await click("#museum button[data-q]")
+        await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
+        tint_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "two greens" in t]
+        check("museum rejects a message in the posted picture", len(tint_row) == 1 and "Rejected" in tint_row[0]
+              and "all 370 characters" in tint_row[0], str(tint_row))
+        await click("#museum button[data-q=greens]")
+        shades = await pg.evaluate("['c2', 'c0'].map(c => document.querySelectorAll('#lTab span.' + c).length)")
+        check("the lens paints 296 characters in one green and 74 in the other", shades == [296, 74], str(shades))
 
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
         for pre, (lo, hi) in bands.items():
             await pg.check(f"input[name=pre][value={pre}]", force=not frames)
             await click("#runBtn")
-            await pg.wait_for_function("!document.querySelector('#runBtn').disabled", polling=100, timeout=60000)
+            await until(pg, "!document.querySelector('#runBtn').disabled", timeout=60000)
             pct = await pg.text_content("#pct")
             val = float(re.sub(r"[^0-9.]", "", pct) or -1)
             check(f"meter '{pre}' rate {pct} within {lo}-{hi}%", lo <= val <= hi)
@@ -274,6 +300,22 @@ async def main():
         clues = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "Quantum" in t]
         check("timeline dates the clue posts 14, 15 and 17 November 2021", len(clues) == 1 and clues[0].startswith("14–17 November 2021")
               and all(d in clues[0] for d in ("(14 November)", "(15 November)", "(17 November)")), str(clues))
+
+        early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 3).map(e => e.innerText)")
+        check("timeline starts with the first two parts of the hunt", early == ["23 June 2021", "4 July 2021", "14 November 2021, 05:15 UTC"], str(early))
+        goal = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "missing words" in t or "Quest address" in t]
+        check("timeline has Zenon's deadline and the quest address", len(goal) == 2 and goal[0].startswith("11 December 2021"), str(goal))
+
+        # Security policy again: the page never breaks it, and it stops what it should
+        check("nothing on the page breaks its own security policy", await pg.evaluate("refused.length") == 0, str(await pg.evaluate("refused")))
+        before = len(errors)
+        ran, sent, refused = await pg.evaluate("""(async () => {
+            const s = document.createElement('script'); s.textContent = 'window.ran = true'; document.body.append(s);
+            const sent = await fetch('https://example.org/').then(() => true, () => false);
+            await new Promise(r => setTimeout(r, 300));
+            return [!!window.ran, sent, refused.map(d => d.split('-')[0]).sort().join()] })()""")
+        check("an added script doesn't run and other sites can't be reached", not ran and not sent and refused == "connect,script", f"{ran} {sent} {refused}")
+        del errors[before:]  # the browser logs both refusals
 
         check("no script errors", not errors, "; ".join(errors[:5]))
         await b.close()

@@ -1,4 +1,5 @@
 """Shared helpers for the Playwright scripts: a local server for public/ and a browser that works on most machines."""
+import asyncio
 import functools
 import http.server
 import os
@@ -57,7 +58,17 @@ async def launch(p, name=None):
                            "or set CHROME_PATH to a Chrome/Chromium binary.") from first
 
 
+async def until(pg, test, arg=None, timeout=30000):
+    """Poll a condition. Playwright's own wait_for_function compiles text inside the page, which the page's
+    security policy forbids."""
+    for _ in range(timeout // 100):
+        if await pg.evaluate(test, arg):
+            return
+        await asyncio.sleep(0.1)
+    raise TimeoutError(f"gave up after {timeout} ms: {test}")
+
+
 async def ready(pg):
     """Wait until the page has finished its start-up work (verification log and first meter run)."""
-    await pg.wait_for_function("document.querySelectorAll('#vLog li').length >= 9", polling=100, timeout=60000)
-    await pg.wait_for_function("document.querySelector('#mOut').textContent.length > 10", polling=100, timeout=120000)
+    await until(pg, "document.querySelectorAll('#vLog li').length >= 9", timeout=60000)
+    await until(pg, "document.querySelector('#mOut').textContent.length > 10", timeout=120000)

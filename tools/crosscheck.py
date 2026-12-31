@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import itertools
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -335,6 +336,13 @@ try:
 except InvalidSignature:
     signed = False
 ok("the key from the twelve words signed it", signed and base64.b64decode(BURN["publicKey"]) == pub, pub.hex()[:16])
+
+# 8. The two greens of the picture posted on 15 November 2021 (measured by tools/official_picture.py)
+tint = {(r, c): g for r, row in enumerate(D["greens"]) for c, g in enumerate(row, 6) if g != " "}
+words = {(r, c) for r, row in enumerate(ROWS) for m in re.finditer(r"[A-Za-z]\w*", row) for c in range(*m.span())}
+ok("the two greens cover every printed character, 296 and 74", set(tint) == {(r, c) for r in range(19) for c in range(38) if ROWS[r][c] != " "}
+   and [list(tint.values()).count(g) for g in "w."] == [296, 74], len(tint))
+ok("a code editor's rule explains them all: one green inside words, the other outside", all((g == "w") == (k in words) for k, g in tint.items()))
 
 print("\nALL PASS" if not fails else f"\n{fails} FAILED")
 sys.exit(1 if fails else 0)

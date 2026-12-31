@@ -22,12 +22,15 @@ python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 72
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
 python3 tools/draw_with_pillow.py         # prints the lower half of the drawing with Pillow (pip install pillow)
+python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
 
 - If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
 - Loading the page asks no other site for anything; the tests enforce it. Only two buttons do, mempool.space
   and the Zenon node, and the tests replace the nodes with stand-ins.
+- The page's security policy forbids compiling text into code, so Playwright's `wait_for_function` can't run on it.
+  Use `until()` from `tests/browser.py`.
 - The tests serve `public/` on a free localhost port. WebKit draws no frames while the screen is off; the
   tests notice and skip the frame-based waits.
 
@@ -36,8 +39,10 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
 ```
 src/template.html      the page source. Edit this, never public/index.html
 src/404.html           the page for wrong addresses, copied to public/404.html by the build
-data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words
-scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ and writes public/index.html
+data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words,
+                       and the two greens measured from the posted picture
+scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ __GREENS__, hashes the script for the
+                       security policy (__SCRIPT_HASH__) and writes public/index.html
 scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png (1200 x 630)
 public/index.html      built page, committed, served as-is by GitHub Pages
 public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
@@ -47,12 +52,15 @@ tests/                 test_site.py (assertions), screenshots.py, browser.py (sh
 tools/crosscheck.py    Python oracle for every fact the page proves
 tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
+tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 docs/PUZZLE.md         verified facts, sources, readings and their status
 ```
 
 ## How the page works
 
 - One HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end.
+- A Content-Security-Policy meta tag allows only the page's own script, by its hash, and connections to
+  mempool.space and the two Zenon nodes. A new server or a second script has to be added there first.
 - No JS libraries and no build tooling beyond `build.py`. Crypto is written out in the script:
   secp256k1 ECDSA verify (BigInt, Jacobian), RIPEMD-160, SHA3-256 (Keccak-f), Ed25519 point math,
   bech32, BIP39 checksum, Zenon block hashing and Ed25519 verification. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
@@ -62,7 +70,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
   `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
   `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`),
-  `/* rabbit hole: lenses */` (`READ`, `lens()`), `/* word machine */` (40-word reading, ART shift, address twin),
+  `/* rabbit hole: lenses */` (`READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid as spans; `fitter()` scales its font to the box with a ResizeObserver.
@@ -80,6 +88,14 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   The node button checks every block it gets; a changed amount fails the check.
 - The converter recreates 303 of 304 characters in rows 11-18 (the miss is (17, 20)), row 9, and the edges
   `,` and `.` of row 8. `EMBLEM`, `GAP` and `PLACE` in the template equal the constants in crosscheck.py.
+- The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
+  `happy spoil shiver key` (4 July 2021) and the block. The treasure section lists them, the timeline starts with
+  them, and the museum's first entry rejects a fourth.
+- The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
+- The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
+  word rule. The museum rejects them as a message.
+- The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
+  the page breaks it.
 - The museum rejects the q and 1 bit stream: 22 of the 40 marks sit in rows 8-18.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
@@ -178,6 +194,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 ## Backlog
 
 1. The right ends of rows 4-7 are the only marks no converter setting explains. The source picture would settle
-   it: PUZZLE.md describes its size, colour and margins ("The source picture").
+   it: PUZZLE.md describes its size, colour and margins ("The source picture"). A glitch frame of the old logo
+   animation that isn't in the web version is the one lead left.
 2. Try the page on a real iPhone. WebKit with an iPhone's screen and touch passes every check, but no one
    has held it in their hand yet.

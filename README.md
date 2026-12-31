@@ -2,8 +2,9 @@
 
 A treasure map engraved into Bitcoin's Taproot block. On 14 November 2021, 19 Bitcoin transactions
 wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hidden between the
-letters carried the key to an encrypted treasure. This page lets you recompute every step in your
-own browser.
+letters carried the key to an encrypted treasure. It was the last of three parts of a treasure hunt;
+the first two were quests in Zenon's test wallet. This page lets you recompute every step in your own
+browser.
 
 Live at https://709632.com. It is an independent community project, not an official Zenon Network site.
 
@@ -12,9 +13,11 @@ Live at https://709632.com. It is an independent community project, not an offic
 - **Dig**: rebuild the drawing from the 19 transactions and verify txids, payloads and signatures.
 - **Lock**: find the four Base64 strings, weigh their bytes and try keys against the AES-GCM tag.
 - **Treasure**: complete the 12 words, derive the Zenon address step by step, and check that the same
-  key signed the prize's burn in 2021. One button asks a public Zenon node for the account's blocks.
+  key signed the prize's burn in 2021. One button asks a public Zenon node for the account's blocks. It also
+  tells where the first eight words came from.
 - **Rabbit hole**: second-layer readings, an apophenia meter and a museum of wrong theories. The first
-  lens recreates the lower half of the drawing with a stock image-to-text ramp.
+  lens recreates the lower half of the drawing with a stock image-to-text ramp, the last one shows the two
+  greens in the picture Zenon posted.
 - **Workshop**: engrave your own encrypted message in the same format.
 
 ## Run it
@@ -33,6 +36,17 @@ python3 tests/test_site.py               # browser checks; BROWSER=firefox or we
 python3 tools/crosscheck.py              # independent Python checks
 python3 tools/converter_fit.py           # refit the converter from scratch, about two minutes
 python3 tools/draw_with_pillow.py        # print the lower half of the drawing with Pillow
+python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
+```
+
+## Check the live page
+
+The page may run only its own script, which its security policy names by hash, and it can talk only to
+mempool.space and two Zenon nodes. To see that the live page is the one in this repo, compare:
+
+```bash
+curl -s https://709632.com/ | shasum -a 256
+shasum -a 256 public/index.html
 ```
 
 ## Deploy

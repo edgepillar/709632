@@ -35,6 +35,26 @@ a single secondary source, it says so.
   (matches the Master Solve). With a newline after each row: 741 bytes,
   SHA-256 `96534d9faf3b6260987939fdb6994cd5b97eed18a175b0620c4ea5256c0c5607`.
 
+## The hunt had three parts
+
+The block is the last part of a treasure hunt that began almost five months earlier. The first two parts were
+quests in Syrius, the wallet of Zenon's test network. Solving one brought up a notification with four words
+of a wallet seed. Two video guides from those days show the wallet's screen, quests and notifications included.
+
+| Part | When | Riddle | Answer | Words |
+| - | - | - | - | - |
+| 1 of 3 | [23 June 2021, 12:10 UTC](https://twitter.com/Zenon_Network/status/1407672390994309123) | "Engines require high plasma. Fusion capacity: MAX_MONEY / 10000" | Bitcoin's MAX_MONEY is 21,000,000 coins; fuse 2,100 QSR | `oblige dilemma hurry disorder` ([video, 1:50](https://www.youtube.com/watch?v=xFs4vUY2Nys&t=110s)) |
+| 2 of 3 | 4 July 2021, by 18:51 UTC | A gold-plated copper record, its diameter in inches, and the element on its cover that tells its age. It opens with "Remember, the winner takes it all!" | Voyager's Golden Record: 12 inches, uranium-238. Stake 238 ZNN for 12 days | `happy spoil shiver key` ([video, 1:55](https://www.youtube.com/watch?v=_5Z-j9iawAE&t=115s)) |
+| 3 of 3 | 14 November 2021 | "Look for the final piece of the puzzle in block 709.632", again with "The winner takes it all!" | The rest of this file | `wall nation drive smoke` |
+
+- **Zenon counted the parts itself.** Both notifications read "Expand this notification to see one of the three
+  parts that will lead you to the treasure." Three parts of four words make the twelve-word seed, and all three
+  are solved. The hunt has no fourth part, and it needs no second message in the drawing.
+- The community counted the same way. On 4 July 2021 someone asked if this was ["the second of three treasure hunt
+  quests"](https://t.me/zenonnetwork/128107). On 14 November 2021 at 10:31 UTC, two hours before Zenon's first clue,
+  someone saw the four strings and asked: ["the final four words of the treasure hunt ?"](https://t.me/zenon_community/143720)
+- The Master Solve calls the origin of the first eight words an open question. These videos answer it.
+
 ## The solve
 
 | String | Where | Base64 | Bytes | Role |
@@ -48,8 +68,8 @@ a single secondary source, it says so.
 - AES-256-GCM with key SHA-256("Taproot") (capital T) and the 16-byte IV gives
   `wall nation drive smoke`. Lower-case `taproot` fails the tag (it was suggested on the HyperCore
   One forum in March 2024).
-- The first eight words came from earlier quests: `oblige dilemma hurry disorder happy spoil shiver key`.
-  With the four new words the BIP39 checksum is `0110` and valid.
+- With the first eight words, `oblige dilemma hurry disorder happy spoil shiver key`, the four new ones give a
+  valid BIP39 checksum, `0110`.
 - Derivation: PBKDF2-HMAC-SHA512 (2,048 rounds, salt "mnemonic") -> SLIP-0010 ed25519 path
   m/44'/73404'/0' -> Ed25519 public key `6c0acefcdd655294d8fb7472517702b95f1f2170b359fbdf4766b0c5889a9f67`
   -> SHA3-256 -> 0x00 + first 19 bytes = `00e71967a159ea711911ed92acbae3319d0e96b4`
@@ -67,6 +87,18 @@ a single secondary source, it says so.
 The times come from the post IDs and match the time fields in the archived pages. The first clue
 came about 7 h 24 min after the block. The forum record dates the last one "Nov 12, 2021", which is
 wrong.
+
+Later posts from the same account:
+
+| Posted (UTC) | What it says | Why it matters |
+| - | - | - |
+| [11 December 2021, 18:18:11](https://twitter.com/Zenon_Network/status/1469733266093588483) | "Be the first to find the missing words", or the "quest prize" burns on 21 December | The goal is the missing words. Nothing else is asked for |
+| [21 December 2021, 12:37:31](https://twitter.com/Zenon_Network/status/1473271411192086533) | "Treasure Hunt is almost over!" | Opens the poll on the prize |
+| [23 December 2021, 18:40:36](https://twitter.com/Zenon_Network/status/1474087562142785537) | "Quest address: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"; the mystery "remains unsolved" | Zenon names the prize address, the one the twelve words derive |
+
+The texts come from a public archive of the account (801 posts, March 2019 to November 2023, retweets left out);
+the forum record quotes the first and the last. A keyword search through all of them, and a full read of October to
+December 2021, found no mention of another message in the block.
 
 ## The prize
 
@@ -86,7 +118,7 @@ wrong.
 ## Where the drawing comes from
 
 The lower half of the drawing is the output of an ordinary image-to-text converter, with its letters
-renamed. Someone then typed the four strings over it and redrew the part above by hand.
+renamed. Someone then typed the four strings over it and reworked the part above, most likely by hand.
 
 **The converter.** Lay the ZN emblem on the character grid, measure how much of each cell it covers,
 and take that shade from the ramp `` .,:;i1tfLCG08@`` (15 characters, starting with a space). This ramp is a
@@ -112,7 +144,7 @@ fits worse: 288 of 304 at best.
 | 8 | The two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for (1 of 2 with the Pillow recipe below) |
 | 10 | A bar with 15 paler cells; the drawing has `z` there | filled in by hand |
 | 0-2 | The top bar, but one row lower, in rows 1 to 3 | replaced by strings A, B and C between `;` marks |
-| 3-7 | The Z's diagonal, but not this one: none of the three logo versions tried matches it at any placement | redrawn by hand |
+| 3-7 | The Z's diagonal, but not this one: none of the three logo versions tried matches it at any placement | most likely redrawn by hand |
 
 The one miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
 pixels instead of exact areas gets all 304.
@@ -129,8 +161,15 @@ pixels instead of exact areas gets all 304.
 resized in colour to 38 columns with the default bicubic filter, turned grey, and mapped to the ramp with
 ordinary rounding. That prints 303 of the 304 characters and misses the same one. Nothing about the
 brightness is tuned: this green is 58% as bright as white, which is step 8.2 of 14, the letter `f`. Pure
-green does as well. The project's later greens don't: #3CFF5E gets 188 at best, #6FF34D 186. This shows a way
-to make the drawing, not that it was made this way.
+green does as well. In this recipe the project's later greens don't: #3CFF5E gets 188 at best, #6FF34D 186. This
+shows a way to make the drawing, not that it was made this way.
+
+**A second candidate.** The ramp is the default of image2ascii, a command-line converter from 2018. It measures
+brightness differently: red plus green plus blue, divided by 54. That puts #6FF34D, the flat green of the
+project's site icons in October 2021, on step 7.98, again `f`. With that rule and plain averaging, all 304
+characters match. The program itself shrinks pictures with a Lanczos filter, though. Its own library, run on a
+drawn emblem, got 301 at best and put q's into the solid bar of row 9. So if this was the program, someone cleaned
+up after it.
 
 **The source picture.** It is 1.55 times as wide as the emblem, about 779 pixels for an emblem of 501. The
 emblem sits in the middle, its top edge one and a half rows below the top. A cell is 2.10 times as tall as it is
@@ -144,8 +183,22 @@ converter ends rows 4 to 7 with `zqq:.`, `z1;,`, `zq1:.` and `z1;,`; the drawing
 `1qq,`. Plain averaging can't print those ends at any slope: a slanted edge leaves room for two `q`, not for
 three. Six other resize filters were tried as well, in every position, with eight cell shapes and about 40
 brightness levels. Rows 5 to 7 never came out. Row 4 did in a few settings, none of which fits the lower half.
+The outline of the newer logo gave the same result.
 
-**Not known:** which program and which image file were used, and why the right ends were changed.
+One other source could make such rows. The old homepage's animation has four frames with a glitch effect that slides
+slices of the logo sideways, and one of them has a clean N under a shifted Z. None prints rows 3 to 7 together, but
+single rows do come out: row 4 from one frame, rows 5 and 6 from another. A frame nobody has seen can't be ruled
+out. Still, the same ending on row after row looks typed, not random.
+
+**The posted picture.** The picture in the post of 15 November is a tinted screenshot of a code editor. Its letters
+are Consolas at 29.4 pixels on lines of 39.9 pixels: 2.1 times 14 and 19, which are Visual Studio Code's defaults on
+Windows. They come in two greens, (59, 218, 87) and (59, 212, 87), too close for the eye. That is no code either: a
+letter or digit that belongs to a word gets the first green, everything else the second, the way an editor colours
+source text. The rule explains all 370 characters. `tools/official_picture.py` checks your own copy of the picture,
+and that nothing else is stored in it.
+
+**Not known:** which program and which image file were used, and why the right ends were changed. None of the 228
+pictures in the archive of Zenon's posts, or of 66 logo files, prints the lower half when converted as a whole.
 
 **What it means for a second layer.** In rows 8 to 18 the q's, 1's and punctuation are shades of grey, so
 they can't carry a message. That covers 59 of the 98 control characters and 22 of the 40 q/1 marks.
@@ -179,6 +232,8 @@ plaintext (only the nonce, and so the bytes, change).
 | "C is a control field / timer" | C is just the wrapped ciphertext tail | Rejected |
 | "Row order must be decoded from the art" | The order is on chain (funding output index) | Rejected |
 | "Wallet and SHA-256 paths are falsified" (archive) | That is the actual solution path | Rejected |
+| Fourth part of the hunt | The drawing hides a further stage | Rejected: Zenon's wallet counted three parts, and the block is the third |
+| Two greens | The posted picture has letters in two shades; a code editor's word rule explains all 370 | Mechanical as a reading; rejected as a message |
 | EXIT = 639 | Cells 527, 563, 603 and 639 read as the missing words DRAFT, EDIT, ENTER and EXIT | Rejected (see below) |
 
 The meter's default custom word, `gold`, nods to the Master Solve's FOLLOW GOLD reading. Much of the
@@ -201,6 +256,9 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The 12 words elsewhere | Bitcoin (BIP44, 49, 84, 86), Ethereum and BSC addresses; Taproot outputs of Q tweaked with puzzle data | Never used |
 | Second-layer word lists | 133 candidates that pass the BIP39 checksum: windows of the 40-word reading, shifts, reorderings | Only the known solve has a Zenon account |
 | The 33 hand-drawn marks | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
+| The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
+| Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
+| Telegram | About 6,800 posts in the project's two public groups, around the quests, the block, the clues, the deadline and the burn | The origin of the first eight words; no hint at another message |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### EXIT = 639
@@ -232,6 +290,8 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   - `raw`: raw transaction hex per funding output, from the archive file "Raw Transaction Hexes.md".
   - `words`: the BIP39 English list.
   - `burn`: block 2 of the prize account, as two public Zenon nodes returned it on 31 December 2026.
+  - `greens`: the shade of every letter in the posted picture, columns 6 to 31: `w` for green 218, `.` for 212.
+    Measured by `tools/official_picture.py`.
 
 ## Sources
 
@@ -239,6 +299,14 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle
 - go-zenon genesis: https://github.com/zenon-network/go-zenon/blob/master/chain/genesis/embedded_genesis_string.go
 - HyperCore One forum, 12 seed word treasure hunt: https://forum.hypercore.one/t/12-seed-word-treasure-hunt/421
+- Video guides to the first two parts, by a community member: https://www.youtube.com/watch?v=xFs4vUY2Nys
+  (29 June 2021) and https://www.youtube.com/watch?v=_5Z-j9iawAE (5 July 2021)
+- Archive of the @Zenon_Network posts: https://github.com/ATSocy/Z-INDEX/tree/main/knowledge-base/znn_twitter_archive
+- Zenon's articles on the test wallet's quests, 28 May 2021:
+  https://medium.com/@zenon.network/zenon-public-incentivized-testnet-overview-591db5fc9bc9 and on steganography, 1 May 2022:
+  https://medium.com/@zenon.network/the-new-nft-standard-when-cryptography-meets-steganography-9e356007dcaa
+- Visual Studio Code's line height, version 1.62.3 of November 2021:
+  https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
 - The project's old homepage with the animated logo, archived on 12 October 2021:
   https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/

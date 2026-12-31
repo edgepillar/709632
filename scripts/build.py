@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html.
 
-The template holds five placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __BURN__, __WORDS__.
+The template holds six placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __BURN__, __WORDS__, __GREENS__.
+The page's security policy allows that one script by its hash; the build works it out and fills in __SCRIPT_HASH__.
 Never edit public/index.html by hand; edit the template and rebuild.
 
 Usage:
@@ -9,11 +10,13 @@ Usage:
   python3 scripts/build.py --out /tmp/page.html  # build somewhere else
 """
 import argparse
+import base64
+import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__BURN__", "__WORDS__")
+PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__BURN__", "__WORDS__", "__GREENS__")
 
 
 def build(template: Path, data: Path, out: Path) -> None:
@@ -28,7 +31,11 @@ def build(template: Path, data: Path, out: Path) -> None:
           .replace("__TXIDS__", json.dumps(d["txids"]))
           .replace("__RAW__", json.dumps(d["raw"]))
           .replace("__BURN__", json.dumps(d["burn"]))
-          .replace("__WORDS__", d["words"]))
+          .replace("__WORDS__", d["words"])
+          .replace("__GREENS__", json.dumps(d["greens"])))
+    assert t.count("<script>") == t.count("</script>") == t.count("__SCRIPT_HASH__") == 1, "need one <script> and one hash"
+    script = t[t.index("<script>") + len("<script>"):t.index("</script>")]
+    t = t.replace("__SCRIPT_HASH__", base64.b64encode(hashlib.sha256(script.encode()).digest()).decode())
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(t, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)}: {len(t.encode())} bytes, {t.count(chr(10))} lines")
