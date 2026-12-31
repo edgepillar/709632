@@ -189,7 +189,7 @@ async def main():
               and "148 of 152" in count, f"{missed} {count}")
         await click("#conv button[data-v=chain]")
         pink = await pg.evaluate("document.querySelectorAll('#lTab .hd').length")
-        check("54 characters on chain are marked as not from the converter", pink == 54, str(pink))
+        check("47 characters on chain are marked as not from the converter", pink == 47, str(pink))
         await click("#conv button[data-v=conv]")
         await pg.evaluate("(() => { const x = document.querySelector('#cvX'); x.value = 0.3; x.dispatchEvent(new Event('input')) })()")
         moved = int((await pg.inner_text("#cvN")).split()[0])

@@ -148,7 +148,7 @@ logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos fi
 | 8 | Run one: the two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for |
 | 10 | Run one: a bar with 15 paler cells; the drawing has `z` there | filled in by hand |
 | 4-7 | Run two: the Z's diagonal, all but one character in each row | 148 of 152 characters |
-| 3 | The lower edge of the top bar, then the diagonal; the drawing has only `.:1zzzzzzzzz.` | reworked |
+| 3 | Run two again: the lower edge of the top bar, then the diagonal | the middle, `zzzzzzz`; the ends reworked |
 | 0-2 | The top bar | replaced by strings A, B and C between `;` marks |
 
 Run one's miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
@@ -189,13 +189,20 @@ pixels (SHA-256 `c07fc90cc9a3a86d63b14a498d8dc970cbef919fa5d1513343dd3b1d49eacc7
 
 ```bash
 curl -L -o icon.png https://arquivo.pt/wayback/20211012141244id_/https://zenon.network/favicon/apple-touch-icon.png
-python3 -c "from PIL import Image; Image.open('icon.png').convert('RGB').crop((25, 6, 171, 94)).save('crop.png')"
-go run github.com/qeesung/image2ascii@v1.0.1 -f crop.png -w 38 -g 12 -c=false
+python3 -c "from PIL import Image; Image.open('icon.png').convert('RGB').crop((23, 8, 167, 110)).save('crop.png')"
+go run github.com/qeesung/image2ascii@v1.0.1 -f crop.png -w 38 -g 14 -c=false
 ```
 
 Counting from 0, rows 4 to 7 of the output are `.:itfffffti,`, `,;1ffffffti,`, `,;1ffffffti,` and `,;tffffffti,`, in the
 same columns as on the chain. Renamed, they match it in 148 of 152 characters: all but the four odd ones. This doesn't
 prove that the author used this program, but it is the first real one that prints them from a real file.
+
+**Row 3.** The same command prints `,:,::::::::,,,:1fffffffti,` in row 3, columns 5 to 30. The drawing has
+`.:1zzzzzzzzz.` in columns 18 to 30. So the leftover of the top bar on the left was blanked, `:1zzzzzzz` stayed, and
+the end, which would have become `qq,`, is `zz.`. The seven z in columns 21 to 27 follow in each of 168 placements that
+fit rows 4 to 7. The `:1` before them follows in only 6, so it isn't counted as explained. All but one of the
+differences in rows 3 to 7 sit on the Z's right-hand edge: two cells filled in row 3, one cell thinned in each row
+below. That looks like someone touching up an edge.
 
 **A recipe with drawn logos.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
 emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per

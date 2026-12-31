@@ -92,6 +92,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   `,` and `.` of row 8. A second run recreates 148 of 152 in rows 4-7; the misses are (4, 24), (5, 21), (6, 18) and
   (7, 15). `EMBLEM`, `GAP`, `PLACE`, `LOGO21` and `RUN2` in the template equal the constants in crosscheck.py. The raw
   letters of rows 4-7 equal what the public tool image2ascii prints from the site's icon (commands in PUZZLE.md).
+  The second run also gives the seven z in the middle of row 3, so 47 characters count as not from the converter.
 - The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
   `happy spoil shiver key` (4 July 2021) and the block. The hunt section re-enacts the first two (answers 2,100 QSR,
   and 238 ZNN for 12 days) and says so, the timeline starts with them, and the museum's first entry rejects a fourth.
