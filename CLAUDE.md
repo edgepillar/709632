@@ -23,6 +23,7 @@ python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 72
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
+python3 tools/edge_rule.py                # 100,000 random conversions: none contradicts itself in three rows (pillow)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
@@ -54,6 +55,7 @@ tests/                 test_site.py (assertions), screenshots.py, browser.py (sh
 tools/crosscheck.py    Python oracle for every fact the page proves
 tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
+tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 docs/PUZZLE.md         verified facts, sources, readings and their status
 ```

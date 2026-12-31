@@ -49,12 +49,17 @@ def show(raw, rows):
     return miss
 
 
-print("Run one, Pillow's default filter\nrow  converter" + " " * 31 + "letters renamed" + " " * 25 + "on chain")
-one = convert(OLD, 400, (622, 717), (110, 47), (38, 21))
-miss = [m for m in show(one, range(21)) if m[0] > 10]
-print(f"\nrows 11 to 18: {304 - len(miss)} of 304 characters match" + (f", all but (row, column) {miss}" if miss else ""))
+def main():
+    print("Run one, Pillow's default filter\nrow  converter" + " " * 31 + "letters renamed" + " " * 25 + "on chain")
+    one = convert(OLD, 400, (622, 717), (110, 47), (38, 21))
+    miss = [m for m in show(one, range(21)) if m[0] > 10]
+    print(f"\nrows 11 to 18: {304 - len(miss)} of 304 characters match" + (f", all but (row, column) {miss}" if miss else ""))
 
-print("\nRun two, flatter cells, the logo of 2021 and Pillow's Lanczos filter")
-two = [row[3:].ljust(38) for row in convert(NEW, 266, (368, 449), (82, 18), (35, 22), Image.LANCZOS)]
-miss = show(two, range(4, 8))
-print(f"\nrows 4 to 7: {152 - len(miss)} of 152 characters match" + (f", all but (row, column) {miss}" if miss else ""))
+    print("\nRun two, flatter cells, the logo of 2021 and Pillow's Lanczos filter")
+    two = [row[3:].ljust(38) for row in convert(NEW, 266, (368, 449), (82, 18), (35, 22), Image.LANCZOS)]
+    miss = show(two, range(4, 8))
+    print(f"\nrows 4 to 7: {152 - len(miss)} of 152 characters match" + (f", all but (row, column) {miss}" if miss else ""))
+
+
+if __name__ == "__main__":
+    main()

@@ -170,7 +170,7 @@ rows. Three rows is what strings A, B and C need, which may be why there was a s
 
 **A real tool and a real file.** Rows 4 to 7 come out of a public program and a picture from the project's own site,
 with nothing drawn and nothing tuned but the crop and the number of rows. The picture is `zenon.network/favicon/apple-touch-icon.png`,
-archived on 12 October 2021, a month before the puzzle: the logo in flat light green, #6FF34D, on black, 180 x 180
+archived on 12 October 2021, a month before the puzzle, and unchanged since June 2019: the logo in flat light green, #6FF34D, on black, 180 x 180
 pixels (SHA-256 `c07fc90cc9a3a86d63b14a498d8dc970cbef919fa5d1513343dd3b1d49eacc78`). The program is image2ascii, with its default letters:
 
 ```bash
@@ -198,8 +198,9 @@ edge has `z` where the right edge has `q` or `1`, so it has to lie further in. O
 12 contradict each other. With `z` in the four cells none does, and neither does any of the 36 pairs along the N's
 diagonal in the lower half (`tools/crosscheck.py`).
 
-A filter that ripples or blurs can bend this rule in a single row. In 120,000 random conversions of both logos, with
-five filters and any brightness, contrast and borders between the letters, three rows broke it at once only one time.
+A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test: in 100,000 random
+conversions of both logos, with five filters and any brightness, contrast and borders between the letters, 6.5% of the
+pictures have one row like that, 1% have two and none has three.
 Four things could make a converter treat the two edges differently. No picture or program found with any of them gets
 past 148 of 152:
 

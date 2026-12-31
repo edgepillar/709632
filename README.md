@@ -55,6 +55,7 @@ swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/  
 python3 tools/crosscheck.py              # independent Python checks
 python3 tools/converter_fit.py           # refit the converter from scratch, about two minutes
 python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
+python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
 ```
 
