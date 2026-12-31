@@ -33,6 +33,8 @@ Earlier research solved the puzzle. This project adds:
   every Zenon address starts.
 - **A likely rehearsal.** A month before the hunt began, someone wrote its line `WINNER TAKES IT ALL` into Bitcoin's test
   network. Much speaks for the puzzle's author, but it isn't proven.
+- **How it was set up.** The evening before, a wallet program split the coins into 19 parts. The rows themselves come from a
+  script, probably in JavaScript or Python.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
 - **The two greens in the posted picture.** They are a code editor's colours, not a message.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
