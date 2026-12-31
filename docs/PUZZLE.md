@@ -118,14 +118,14 @@ December 2021, found no mention of another message in the block.
 ## Where the drawing comes from
 
 The drawing is the output of an ordinary image-to-text converter with its letters renamed. It fits two runs: one
-for the lower half, one for rows 4 to 7. Someone then typed the four strings over it, filled in the bars and
-changed a few characters.
+for the lower half, one for rows 3 to 7. Someone then typed the four strings over it, filled in the bars and
+touched up an edge.
 
 **The converter.** Lay the ZN emblem on the character grid, measure how much of each cell it covers,
 and take that shade from the ramp `` .,:;i1tfLCG08@`` (15 characters, starting with a space). This ramp is a
 stock one. It goes back to jsAscii of 2008, and a GitHub code search on 31 December 2026 found it in more than
-3,000 files, among them three.js's AsciiEffect, image2ascii and ascii-camera. The emblem's solid colour lands on
-the ninth step, `f`, so a cell gets step `round(8 x coverage)`.
+3,000 files, most of them copies of three.js's AsciiEffect. The emblem's solid colour lands on the ninth step, `f`,
+so a cell gets step `round(8 x coverage)`.
 
 **The renaming.** `f` and anything darker became `z`, `i` and `t` became `q`, and digits and punctuation
 stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``. Z and Q are also the
@@ -154,13 +154,6 @@ logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos fi
 Run one's miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
 pixels instead of exact areas gets all 304.
 
-**Does the fit mean anything?** Four numbers are tuned: x, y, cell width and cell height.
-`tools/converter_fit.py` finds them from scratch for run one and tests them:
-
-- Tuned on every other row, they predict 149 and 150 of the 152 characters in the rows left out.
-- With the q's and 1's of rows 11 to 18 dealt out at random, 200 times, the best refit gets 300.
-- Moving the emblem by a tenth of a column drops the match to 285.
-
 **Rows 4 to 7: a second run.** With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
 exactly where the drawing has it, row by row. The four misses are always the same cells, in each of 342 placements
 that do equally well: (4, 24), (5, 21), (6, 18) and (7, 15). They form a straight line just inside the diagonal's
@@ -168,19 +161,6 @@ right edge. The converter prints `z` there, the drawing has `q`, `q`, `q` and `1
 row left or right by up to a column at random leaves at least 9 misses in 30 tries, and row ends dealt out at random
 from those a converter makes leave at least 5. Flatter cells make the Z taller, so that its top bar fills three
 rows. Three rows is what strings A, B and C need, which may be why there was a second run.
-
-**One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
-animation, in its own green and with the Lanczos filter, misses 5: the same four and (4, 18). Redrawn from the
-outline above it misses 6. That is too little to tell the two logos apart, so both halves may come from that one frame.
-
-**The four odd characters.** Six logo files miss exactly those four cells once their brightness is set free.
-Shading doesn't explain them either, although it looked promising. On the project's banners from 26 October 2021 the
-emblem fades towards the lower right, with lines of equal brightness parallel to the diagonal, and the grey weights
-0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the border between `t` and `f`. Fed with that shading, or
-with an even fade in any direction, a converter gains some of the four cells and loses others: four misses at best.
-A darker band along the diagonal's right edge would explain the three q's, but no logo found has one, and the `1` at
-(7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266 pixels and archived in
-February 2022, misses 9 characters here and 30 in rows 11 to 18. A change by hand is the simplest explanation left.
 
 **A real tool and a real file.** Rows 4 to 7 come out of a public program and a picture from the project's own site,
 with nothing drawn and nothing tuned but the crop and the number of rows. The picture is `zenon.network/favicon/apple-touch-icon.png`,
@@ -204,6 +184,27 @@ fit rows 4 to 7. The `:1` before them follows in only 6, so it isn't counted as 
 differences in rows 3 to 7 sit on the Z's right-hand edge: two cells filled in row 3, one cell thinned in each row
 below. That looks like someone touching up an edge.
 
+**The four odd characters.** Six logo files miss exactly those four cells once their brightness is set free.
+Shading doesn't explain them either, although it looked promising. On the project's banners from 26 October 2021 the
+emblem fades towards the lower right, with lines of equal brightness parallel to the diagonal, and the grey weights
+0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the border between `t` and `f`. Fed with that shading, or
+with an even fade in any direction, a converter gains some of the four cells and loses others: four misses at best.
+A darker band along the diagonal's right edge would explain the three q's, but no logo found has one, and the `1` at
+(7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266 pixels and archived in
+February 2022, misses 9 characters here and 30 in rows 11 to 18. A change by hand is the simplest explanation left.
+
+**One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
+animation, in its own green and with the Lanczos filter, misses 5 at best: the same four and (4, 18). Cropped at whole
+pixels, or redrawn from the outline above, it misses 6. That is too little to tell the two logos apart, so both halves
+may come from that one frame.
+
+**Does the fit mean anything?** Four numbers are tuned: x, y, cell width and cell height.
+`tools/converter_fit.py` finds them from scratch for run one and tests them:
+
+- Tuned on every other row, they predict 149 and 150 of the 152 characters in the rows left out.
+- With the q's and 1's of rows 11 to 18 dealt out at random, 200 times, the best refit gets 300.
+- Moving the emblem by a tenth of a column drops the match to 285.
+
 **A recipe with drawn logos.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
 emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per
 character, turned grey, and mapped to the ramp with ordinary rounding. Its default bicubic filter gives 303 of 304
@@ -223,16 +224,18 @@ drawing, not that it was made this way.
   31 characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive
   of Zenon's posts does it at 38 columns either.
 
-**Which programs fit.** A GitHub code search and the npm registry turned up about 80 source files with this ramp in
-projects older than the puzzle. What they do with a picture decides:
+**Which programs fit.** Those copies aside, the ramp is rare. It was looked for with a GitHub code search, in 1,495
+GitHub projects about pictures and ASCII that are older than the puzzle, in some 620 packages on npm, PyPI, crates.io,
+RubyGems and Packagist that had a version by then, and in the page code of 27 online converters. None of the online
+converters has it. For the programs that do, what they make of a picture decides:
 
 | Programs | How they pick a letter | Fit |
 | - | - | - |
 | jsAscii (2008) and its copies, ascii-camera, ascii-pixels, ascii-img-canvas-nodejs | They read every other row | No: 293 of 304 in rows 11 to 18 at best |
-| ascii-art, StringCamera, dialup-inc/ascii, ascii_movie | They round down | No: 333 of 344 in the lower half at best |
+| ascii-art, i2a, StringCamera, dialup-inc/ascii, ascii_movie | They round down, and i2a raises the contrast first | No: 333 of 344 in the lower half at best |
 | asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but wasn't run | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii) |
-| A script of one's own with the usual grey (0.299, 0.587, 0.114) | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
+| A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
 If one program made both halves, the usual grey is the better candidate, because it has a real file for each:
 
@@ -252,7 +255,8 @@ document leaves the drawing's production open. The stock ramp gets 35, because i
 of `1` and both became `q`.
 
 **The size.** In the lower half the emblem's bars are exactly 24 full characters wide, plus a faint one at each end.
-Sixteen bytes in Base64 take 24 characters, so strings A and E, and B with its first 24, fill a bar from edge to edge.
+Sixteen bytes in Base64 take 24 characters, so strings A and E fill a bar from edge to edge, and so does B, the first
+24 characters of the longer ciphertext.
 The size was probably picked for that. How wide the source picture was isn't known: the drawing is 26 characters wide
 with six blanks on each side, and those may be padding.
 

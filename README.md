@@ -20,6 +20,21 @@ Live at https://709632.com. It is an independent community project, not an offic
   the picture Zenon posted.
 - **Workshop**: engrave your own encrypted message in the same format.
 
+## What is new here
+
+Earlier research solved the puzzle. This project adds:
+
+- **The first eight words.** They came from two quests in Zenon's test wallet in June and July 2021, and the wallet
+  itself counted three parts. The block is the third.
+- **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
+  program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. Three commands repeat it.
+- **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
+- **The two greens in the posted picture.** They are a code editor's colours, not a message.
+- **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
+  empty. The searches are listed, so nobody has to repeat them.
+
+Details and sources are in [`docs/PUZZLE.md`](docs/PUZZLE.md).
+
 ## Run it
 
 ```bash
