@@ -58,6 +58,8 @@ who wrote under a pseudonym, asked the project's Telegram group for money to cov
 | 05:15 | Block 709632. A minute later the group has a link to the terminal transaction | chain, [post](https://t.me/zenonnetwork/176350) |
 | 05:39 | The developer thanks the community for making this possible | [post](https://t.me/zenonnetwork/176388) |
 
+Two days later a member of the other group [told the story the same way](https://t.me/zenon_community/152056) to a newcomer.
+
 So the puzzle's key was in the hands of Zenon's own people, which until now rested on the drawing and on the clues that came
 later. It also explains the fee of the terminal transaction: 1,008,000 sats is the million of the request. The 307,560 sats
 that were left stayed on the key until 26 January 2022. [A collection](https://github.com/0x3639/mr.kaine-tg-messages) of 1,383
@@ -119,6 +121,10 @@ wallet says nothing about the author.
 - AES-256-GCM with key SHA-256("Taproot") (capital T) and the 16-byte IV gives
   `wall nation drive smoke`. Lower-case `taproot` fails the tag (it was suggested on the HyperCore
   One forum in March 2024).
+- **The right idea came on the first day.** On 14 November 2021 at 16:48 UTC, four hours after the first clue, a member of
+  the community group [described the solution](https://t.me/zenon_community/144742): AES, with the answer to the clue as the
+  secret key. Two days later another had [tried taproot in all its spellings](https://t.me/zenon_community/152123), without
+  saying on what. The puzzle was solved in August 2026.
 - With the first eight words, `oblige dilemma hurry disorder happy spoil shiver key`, the four new ones give a
   valid BIP39 checksum, `0110`.
 - Derivation: PBKDF2-HMAC-SHA512 (2,048 rounds, salt "mnemonic") -> SLIP-0010 ed25519 path
@@ -473,7 +479,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
-| Telegram | About 6,800 posts of 2021 in the project's two public groups, around the quests, the block, the clues, the deadline and the burn. After the solve, the 32,659 posts that two public groups show from 29 July to 31 December 2026, by keyword, for a word from whoever made the puzzle | The origin of the first eight words and the request for donations; no hint at another message. In 2026 nobody turned up who speaks as its author or says how the drawing was made |
+| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, about 6,000 more of 2021 around the quests, the deadline and the burn, and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words and the request for donations; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### An address picked by hand?
