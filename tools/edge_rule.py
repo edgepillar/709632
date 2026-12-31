@@ -6,7 +6,9 @@ other. In rows 5, 6 and 7 they do (docs/PUZZLE.md, "The four odd characters"). F
 rule, so this script puts it to the test: it converts both logos again and again with a random filter, crop, cell size,
 brightness, contrast and borders between the letters, and counts the rows on the Z's diagonal that contradict themselves.
 
-Needs Pillow (pip install pillow). Takes about half a minute.
+The drawing has three such rows in one picture. A million random pictures (four minutes) have 6 like that.
+
+Needs Pillow (pip install pillow). Takes about half a minute for the default 100,000 pictures.
 Usage: python3 tools/edge_rule.py [pictures]
 """
 import random

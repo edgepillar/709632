@@ -198,9 +198,9 @@ edge has `z` where the right edge has `q` or `1`, so it has to lie further in. O
 12 contradict each other. With `z` in the four cells none does, and neither does any of the 36 pairs along the N's
 diagonal in the lower half (`tools/crosscheck.py`).
 
-A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test: in 100,000 random
-conversions of both logos, with five filters and any brightness, contrast and borders between the letters, 6.5% of the
-pictures have one row like that, 1% have two and none has three.
+A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test with random conversions of
+both logos, with five filters and any brightness, contrast and borders between the letters. In a million pictures 6.5%
+have one row like that, 1% have two, and 6 pictures have three.
 Four things could make a converter treat the two edges differently. No picture or program found with any of them gets
 past 148 of 152:
 
@@ -213,8 +213,10 @@ past 148 of 152:
 - A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
   most and then lose three others. They do as well or better when the four marks are moved to other cells.
 - Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.
-- A flat colour right on the border between `t` and `f`, where a ripple can tip a full cell. The picture of the
-  project's GitHub account, which was opened on 17 November 2021, has such a green: (0, 231, 0) on step 7.45. It gets 146.
+- A flat colour right on the border between `t` and `f`, where a ripple can tip a full cell. A single row like 5 or 6
+  can come out that way just above the middle bar, but not three in a row: with brightness, contrast curve and
+  background all free, the best is 148 again. The picture of the project's GitHub account, which was opened on 17
+  November 2021, has such a green: (0, 231, 0) on step 7.45. It gets 146.
 
 So a change by hand is the simplest explanation left, and two things fit it. With the three q's the right edge becomes
 an even staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one

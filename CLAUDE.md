@@ -23,7 +23,7 @@ python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 72
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
-python3 tools/edge_rule.py                # 100,000 random conversions: none contradicts itself in three rows (pillow)
+python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million (pillow)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
