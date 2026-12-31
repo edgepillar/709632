@@ -9,7 +9,8 @@ in full size (https://pbs.twimg.com/media/FEPPbXSXoAUgpN7?format=png&name=orig),
 
 The picture is a PNG, so anything stored in the lowest bits of its colours would have survived. Text drawn by a
 computer repeats exactly, so one changed bit would break a copy. The letters do come in two greens the eye can't
-tell apart. They are the colours of a code editor: one for words, one for everything else.
+tell apart. They are the colours of a code editor: one for words, one for everything else. Which language the editor
+was set to is a question for tools/editor_language.mjs.
 """
 import hashlib
 import json
@@ -74,6 +75,18 @@ def main(path):
     words = {(r, c) for r in range(19) for m in re.finditer(r"[A-Za-z]\w*", ROWS[r]) for c in range(*m.span())}
     check("a letter or digit inside a word gets the first green, everything else the second",
           all((green[k] == WORD) == (k in words) for k in letters), f"{len(letters)} of {len(letters)} letters")
+
+    # The digit 1 comes in both greens. Where its shape falls on the same quarter of a pixel, the edge pixels too dark for the
+    # tint show the colours from before it: green 220 against 212, less red, more blue. That fits #9CDCFE and #D4D4D4 on
+    # black, which the dark theme of Visual Studio Code gives to variables and to plain text.
+    ones = [k for k in letters if ROWS[k[0]][k[1]] == "1"]
+    both = [(pixels[w], pixels[o]) for w in ones for o in ones if green[w] == WORD and green[o] == REST]
+    both = [(w, o) for w, o in both if (w.any(2) == o.any(2)).all() and len(set(zip(o[..., 1].flat, w[..., 1].flat))) == len(set(o[..., 1].flat))]
+    w, o = (np.concatenate([p[i].reshape(-1, 3) for p in both]) for i in (0, 1))
+    edge = (w[:, 1] > 0) & (w[:, 1] < WORD)
+    check("before the tint the words had a green of 220 against 212, less red and more blue",
+          (abs(w[edge, 1] - o[edge, 1] * 220 / 212) <= 1).all() and (w[:, 0] <= o[:, 0]).all() and (w[:, 0] < o[:, 0]).any()
+          and (w[:, 2] >= o[:, 2]).all() and (w[:, 2] > o[:, 2]).any(), f"{len(both)} pairs of the digit 1, {int(edge.sum())} edge pixels")
 
     # Same letter, same green: at most four pictures, one for each quarter of a pixel the letter can start at.
     kinds = defaultdict(list)

@@ -331,7 +331,7 @@ drawing, not that it was made this way.
 **Which programs fit.** Those copies aside, the ramp is rare. It was looked for in these places:
 
 - a GitHub code search, public gists, and 1,495 GitHub projects about pictures and ASCII that are older than the puzzle
-- some 620 packages on npm, PyPI, crates.io, RubyGems and Packagist that had a version by then
+- some 710 packages on npm, PyPI, crates.io, RubyGems and Packagist that had a version by then
 - 414 older extensions for Visual Studio Code, because the picture Zenon posted is a screenshot of that editor. One
   carries ready-made text pictures in this ramp, none turns a picture into text with it
 - the page code of 27 online converters. None of them has it
@@ -343,6 +343,7 @@ For the programs that do have it, what they make of a picture decides:
 | jsAscii (2008) and its copies, ascii-camera, ascii-pixels, ascii-img-canvas-nodejs | They read every other row | No: 293 of 304 in rows 11 to 18 at best |
 | ascii-art, i2a, StringCamera, dialup-inc/ascii, ascii_movie | They round down, and i2a raises the contrast first | No: 333 of 344 in the lower half at best |
 | asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
+| [ascii](https://pypi.org/project/ascii/) (2016, for Python) | Like image-to-ascii below, with Pillow's filter, but its ramp has no blank | No: black comes out as `.`. With a blank added, 339 of 344 in the lower half and 148 of 152 in rows 4 to 7 at best |
 | A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it six characters in the lower half) |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
@@ -372,8 +373,9 @@ small icon, and in the desktop wallet's vector drawing and its application icon 
   last version from before the puzzle, and three of them do exactly that when left to themselves: python-bitcoin-utils for
   Python, and bitcoinjs-lib and bitcore-lib for JavaScript. python-bitcoinlib, bit, bitcoinlib and pycoin start with version
   1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version.
-- **The envelope** points to Python. These lines leave everything at the defaults of its library PyCryptodome, and they print
-  three strings of 24, 32 and 24 characters, like the ones in the drawing. With the puzzle's nonce they are the same strings:
+- **The envelope** fits Python and Node.js. Both snippets print three strings of 24, 32 and 24 characters, like the ones in the
+  drawing. With the puzzle's nonce they are the same strings. In Python, the library PyCryptodome does it with every setting
+  at its default:
 
   ```python
   from base64 import b64encode
@@ -385,19 +387,37 @@ small icon, and in the desktop wallet's vector drawing and its application icon 
   print(*(b64encode(x).decode() for x in (cipher.nonce, *parts)))
   ```
 
-  A nonce usually has 12 bytes; this library picks 16. The tag comes apart from the ciphertext, while in Go and in browsers it
-  is glued to its end. Node.js keeps the two apart as well, but there the programmer has to choose the nonce's length;
-  [one example](https://gist.github.com/AndiDittrich/4629e7db04819244e843) takes 16.
-- **The drawing** fits Python, too. Pillow with the usual grey prints both halves (`tools/draw_with_pillow.py`). Its default
-  filter gives 303 of 304 characters in rows 11 to 18 and 147 of 152 in rows 4 to 7, where its Lanczos filter gives 148. In JavaScript, image-to-ascii has this ramp, but shrinks pictures differently. Worked out from its
-  code of August 2020, it gets 144 of 152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140
-  with GraphicsMagick, which takes a soft filter for palette files like this one. Only a true-colour copy of the icon gives
-  the 148. In the lower half it gets 337 of 344 from the emblem drawn in the light green. Node's usual image library, sharp,
-  shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on the old homepage's last frame and the wallet's
-  splash screen, that does no better: 147 at best in rows 4 to 7, with the same four missing.
+  In Node.js, with nothing but its own library:
 
-So one Python script could have made everything but the split, with its libraries left at their defaults or close to them. It is a hint and no
-proof: each of these libraries can be told otherwise, and image2ascii, which is written in Go, prints rows 4 to 7 as well.
+  ```js
+  const crypto = require("crypto");
+  const key = crypto.createHash("sha256").update("Taproot").digest(), nonce = crypto.randomBytes(16);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, nonce);
+  const text = Buffer.concat([cipher.update("wall nation drive smoke"), cipher.final()]);
+  console.log(...[nonce, text, cipher.getAuthTag()].map(x => x.toString("base64")));
+  ```
+
+  A nonce usually has 12 bytes. PyCryptodome picks 16 by itself; in Node.js the programmer chooses, and 16 is a common choice:
+  [an example](https://gist.github.com/AndiDittrich/4629e7db04819244e843) from 2015 takes it, and in GitHub's code search it
+  turns up a third as often as 12 in JavaScript and a quarter as often in TypeScript. Both hand out the tag apart from the
+  ciphertext, while in Go and in browsers it is glued to its end.
+- **The drawing** fits both as well. Pillow with the usual grey prints both halves (`tools/draw_with_pillow.py`). Its default
+  filter gives 303 of 304 characters in rows 11 to 18 and 147 of 152 in rows 4 to 7, where its Lanczos filter gives 148. A
+  script for Node.js that shrinks whole cells the same way prints the same; the ready-made programs don't quite:
+  - image-to-ascii has this ramp, but shrinks pictures differently. Worked out from its code of August 2020, it gets 144 of
+    152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140 with GraphicsMagick, which takes a
+    soft filter for palette files like this one. Only a true-colour copy of the icon gives the 148. In the lower half it gets
+    337 of 344 from the emblem drawn in the light green.
+  - sharp, the usual image library of Node.js, shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on
+    the old homepage's last frame and the wallet's splash screen, that does no better: 147 at best in rows 4 to 7.
+  - A web page can let the browser do the shrinking. Chromium and Firefox did it with four real files and four drawn emblems,
+    reading every row or every other row: 340 of 344 and 146 of 152 at best, and again none of the four odd characters.
+- **The picture Zenon posted** the day after was taken in a JavaScript or TypeScript file. "The posted picture" below shows how that
+  can be told.
+
+So one script could have made everything but the split. The picture speaks for JavaScript. Python's libraries need the fewest
+settings, but that is all that speaks for them. Neither is proof: whoever took the picture need not have written the script,
+each of these libraries can be told otherwise, and image2ascii, which is written in Go, prints rows 4 to 7 as well.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -416,6 +436,29 @@ Windows. They come in two greens, (59, 218, 87) and (59, 212, 87), too close for
 letter or digit that belongs to a word gets the first green, everything else the second, the way an editor colours
 source text. The rule explains all 370 characters. `tools/official_picture.py` checks your own copy of the picture,
 and that nothing else is stored in it.
+
+The two greens even tell what kind of file it was:
+
+- **The colours before the tint.** The tint cut red off at 59, green at 218 and blue at 87, and left darker values alone.
+  The digit `1` comes in both greens, so the edges of the same shape can be compared: the words had a green of 220 where the
+  rest had 212, with less red and more blue. That fits `#9CDCFE` and `#D4D4D4`, which the dark theme of Visual Studio Code
+  gives to variables and to plain text. Skia, the engine that draws the editor's text, thins a letter's edge by its colour;
+  worked back through its formula, the words had red near 154, green near 220 and blue near 255, and `#9CDCFE` is
+  (156, 220, 254). The background was black, with no indentation lines. Pitch Black, a popular theme built on the dark one,
+  looks like that (version 1.3.0 of 20 October 2021).
+- **The language.** Few languages have all their words coloured as variables. `tools/editor_language.mjs` colours the 19 rows
+  with the editor's own rules of that month for each of its 62 languages. Only JavaScript and TypeScript give all 370
+  characters the colour they have in the picture. C# misses 73, R 77, Rust 84, plain text 296, Python 305 and Go 308. Among
+  the 128 languages of shiki, a collection of October 2021, only two more do it: Apex, which belongs to Salesforce, and
+  Pug, which has JavaScript inside.
+- **The place in the file.** By itself, JavaScript takes the three words before a colon (rows 13, 14 and 16) for labels, and the
+  theme gives those a third colour: 23 characters would differ. Not so once a `(` or `[` is open before the first row; then all
+  370 fit. None of 3,326 files in 525 theme extensions paints labels like variables. The result is the same with 13 versions of the editor, from
+  November 2019 to April 2022.
+
+So on 15 November the drawing stood in a JavaScript or TypeScript file, without quotes, after an open bracket or parenthesis.
+No such file would run, so the rows were pasted there, for the picture or on their way into a list. Nobody has said whether
+the puzzle was made in that file.
 
 **Not known:** which of the programs that fit was used, whether both halves come from one picture, and why the four
 characters in rows 4 to 7 were changed.
@@ -456,7 +499,7 @@ plaintext (only the nonce, and so the bytes, change).
 | "Wallet and SHA-256 paths are falsified" (archive) | That is the actual solution path | Rejected |
 | Fourth part of the hunt | The drawing hides a further stage | Rejected: Zenon's wallet counted three parts, and the block is the third |
 | Block 709828 | An [essay from 2024](https://medium.com/@coinselor/the-real-zenon-enigma-88bcf10500d0) takes it for a second mark by Zenon, made in the minute of the second clue | Rejected: the clue came an hour after the block (13:35:49 against 12:35:39 UTC), and the block holds nothing of Zenon's |
-| Two greens | The posted picture has letters in two shades; a code editor's word rule explains all 370 | Mechanical as a reading; rejected as a message |
+| Two greens | The posted picture has letters in two shades; a code editor's rules for JavaScript explain all 370 | Mechanical as a reading; rejected as a message |
 | EXIT = 639 | Cells 527, 563, 603 and 639 read as the missing words DRAFT, EDIT, ENTER and EXIT | Rejected (see below) |
 
 The meter's default custom word, `gold`, nods to the Master Solve's FOLLOW GOLD reading. Much of the
@@ -499,7 +542,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | A second wallet, by brute force | 72,267 seeds: every stretch of 128 to 256 bits in the strings, in any order and direction, the 98 control characters under every two-bit code, and hashes of 147 versions of the drawing. Compared with the 14,130 addresses in Zenon's genesis, and the first `bc1q` address of each looked up on Bitcoin | Only the controls: the prize wallet on Zenon, a well-known test phrase on Bitcoin |
 | The coins around the puzzle | The change of the second donor's wallet and what was left on the puzzle's key, followed until they reached a service | No other message |
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
-| The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
+| The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades: the colours a code editor gives to JavaScript. One changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
 | Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, about 6,000 more of 2021 around the quests, the deadline and the burn, and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words and the request for donations; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
@@ -568,8 +611,13 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 - Zenon's articles on the test wallet's quests, 28 May 2021:
   https://medium.com/@zenon.network/zenon-public-incentivized-testnet-overview-591db5fc9bc9 and on steganography, 1 May 2022:
   https://medium.com/@zenon.network/the-new-nft-standard-when-cryptography-meets-steganography-9e356007dcaa
-- Visual Studio Code's line height, version 1.62.3 of November 2021:
-  https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts
+- Visual Studio Code, version 1.62.3 of November 2021. The line height:
+  https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts, the dark theme:
+  https://github.com/microsoft/vscode/blob/1.62.3/extensions/theme-defaults/themes/dark_plus.json, the rules for JavaScript:
+  https://github.com/microsoft/vscode/blob/1.62.3/extensions/javascript/syntaxes/JavaScript.tmLanguage.json
+- Pitch Black, a theme for it: https://marketplace.visualstudio.com/items?itemName=viktorqvarfordt.vscode-pitch-black-theme.
+  shiki 0.9.12 of October 2021: https://www.npmjs.com/package/shiki/v/0.9.12. How Skia thins the edges of letters:
+  https://github.com/google/skia/blob/main/src/core/SkMaskGamma.cpp
 - bitcoinjs-lib's defaults: https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/psbt.js and
   https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/ecpair.js
 - The same in Python, python-bitcoin-utils 0.5.4 of 6 September 2021 (it started to shorten R later):

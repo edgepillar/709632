@@ -34,10 +34,10 @@ Earlier research solved the puzzle. This project adds:
 - **Who paid for it.** The evening before, a Zenon developer asked the project's public chat group for about a million sats
   to cover transaction fees. Two members sent them to the address that signed the drawing a few hours later. They
   watched the drawing leave eight minutes before the block.
-- **The tools.** The encrypted envelope, the rows' transactions and the drawing all fit one Python script with its libraries
-  left at their defaults, or close to them. It is a hint, not a proof.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
-- **The two greens in the posted picture.** They are a code editor's colours, not a message.
+- **The two greens in the posted picture.** They aren't a message. They are the colours a code editor gives to JavaScript and
+  TypeScript, and to hardly any other language, so that is what the drawing stood in the day after. The envelope and the
+  rows' transactions fit a script for Node.js, or one in Python.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
   empty. The searches are listed, so nobody has to repeat them.
 
@@ -62,6 +62,7 @@ python3 tools/converter_fit.py           # refit the converter from scratch, abo
 python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
 python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
+node tools/editor_language.mjs           # which language the picture's editor was set to; its header says what it needs
 ```
 
 ## Check the live page

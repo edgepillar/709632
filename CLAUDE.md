@@ -25,6 +25,7 @@ python3 tools/converter_fit.py            # refits the converter from a blind st
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
 python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million (pillow)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
+node tools/editor_language.mjs            # which language that picture's editor was set to; needs what its header lists
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
 
@@ -57,6 +58,7 @@ tools/converter_fit.py finds the converter's placement from scratch and tests th
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
+tools/editor_language.mjs  shows that its two greens are the colours of a JavaScript or TypeScript file
 docs/PUZZLE.md         verified facts, sources, readings and their status
 ```
 
@@ -106,7 +108,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   Its wallet looks like the second donor's, which says nothing about the author.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
-  word rule. The museum rejects them as a message.
+  word rule. They are the colours of a JavaScript or TypeScript file, with a bracket open before the rows. The museum
+  rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
 - The four misses are hardly a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
@@ -227,8 +230,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 1. Two things about the drawing's origin are open. The program is narrowed down to a private script with the usual grey
    (real files fit both halves) or image2ascii (its own command prints rows 4-7 from the site's icon, but no file fits
-   the lower half). The envelope, the rows' transactions and the drawing fit one Python script
-   with PyCryptodome, python-bitcoin-utils and Pillow at or near their defaults, which speaks for the first ("A hint from the tools").
+   the lower half). The posted picture was taken in a JavaScript or TypeScript file, and the envelope and the rows fit a
+   script for Node.js, or one in Python, which speaks for the first ("A hint from the tools").
    And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing
    comes from", lists what has been ruled out. New evidence would be the original file, word from its author, or an old
    picture of the thick-stemmed emblem in the light green #6FF34D. Another fit against the known logos won't be, nor
