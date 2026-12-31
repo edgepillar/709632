@@ -127,13 +127,19 @@ pixels instead of exact areas gets all 304.
 **A second hint at `f`.** The flat green of that last frame, (2, 239, 24), is 56% as bright as white by the
 usual formula. That is step 7.9 of 14, so `f` is what such a converter prints for it.
 
-**Not known:** which program and which image file were used. The diagonal in rows 3 to 7 can't come from a
-straight edge at all: in `zqqq,` three `q` stand in a row where a slanted edge leaves room for two.
+**Rows 3 to 7 up close.** The left edges (`.:1`, `.:qq`, `,;1`, `,;1`, `,;q`) are all edges the converter
+makes at the same cell size. They just don't line up with one placement, so the rows were moved or picked by
+hand. The right ends of rows 4 to 7 are a different matter: `qqq,` three times, then `1qq,`. No straight edge
+prints either of them, whatever its slope, because it leaves room for two `q` and not for three. Where the
+converter would have ended a row with `z1;.` or `zqq,`, someone typed `qqq,`.
+
+**Not known:** which program and which image file were used, and why the right ends were changed.
 
 **What it means for a second layer.** In rows 8 to 18 the q's, 1's and punctuation are shades of grey, so
 they can't carry a message. That covers 59 of the 98 control characters and 22 of the 40 q/1 marks.
-What remains are the 33 marks in the hand-drawn rows 3 to 7: 18 q's and 1's and 15 punctuation marks,
-48 bits at most. A 12-word seed needs 128.
+What remains are the 33 marks in rows 3 to 7: 18 q's and 1's and 15 punctuation marks, 48 bits at most. A
+12-word seed needs 128. Count only what the converter can't make, the right ends, and it is one pattern typed
+four times with a single `1` in it.
 
 ## Second layer: readings and their status
 

@@ -280,6 +280,21 @@ ok("59 of the 98 control characters and 22 of the 40 q/1 marks sit in rows 8 to 
    and sum(r > 7 for r, _ in marks) == 59 and [sum(ch in "1q" and r > n for r, ch in marks) for n in (-1, 7)] == [40, 22])
 hand = [ch for r, ch in marks if 3 <= r <= 7]
 ok("rows 3 to 7 hold 18 q/1 marks and 15 punctuation marks: 48 bits at most", (sum(ch in "1q" for ch in hand), len(hand)) == (18, 33))
+
+
+def slanted(slope, start):
+    """What the converter prints for a slanted edge with ink on its left that moves `slope` columns within a row."""
+    def filled(z):  # integral of clip(x, 0, 1) up to z
+        return 0 if z < 0 else z * z / 2 if z < 1 else z - 0.5
+    share = [(filled(start + slope - j) - filled(start - j)) / slope for j in range(-1, 15)]
+    return "".join(" .,:;q1qz"[int(8 * v + 0.5)] for v in share).strip().lstrip("z")
+
+
+right = {slanted(s / 25, u / 50) for s in range(5, 301) for u in range(50)}
+ok("no straight edge ends a row with 'qqq,' or '1qq,', as rows 4 to 7 do", not {"qqq,", "1qq,"} & right
+   and [ROWS[r].strip()[-4:] for r in range(4, 8)] == ["qqq,", "qqq,", "qqq,", "1qq,"] and {"qq,", "1;.", "1:."} <= right, f"{len(right)} edges")
+left = {slanted(1.6 * H / W, u / 50)[::-1] for u in range(50)}
+ok("the left edges of rows 3 to 7 are ones the converter makes", all(ROWS[r].strip().split("z")[0] in left for r in range(3, 8)))
 ok("half a turn puts the N's triangle on its notch (the T30 mirror)",
    sorted((50 - x, 120 - y) for x, y in GAP) == [(10, 53.75), (10, 80), (40, 80)])
 
