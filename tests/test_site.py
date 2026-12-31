@@ -67,6 +67,23 @@ async def main():
         for needle in ("19/19", "bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end", "869020c3e598955b", "96534d9faf3b6260"):
             check(f"verification log mentions {needle}", any(needle in l for l in log))
 
+        # Hunt: the first two parts, re-enacted
+        await pg.fill("#quest1 input", "21,000,000"); await click("#quest1 button.solid")
+        check("a wrong answer gets the wallet's reply", "You are getting closer!" in await pg.inner_text("#questOut1"))
+        for typed in ("2.100", "2,100"):
+            await pg.fill("#quest1 input", typed); await pg.press("#quest1 input", "Enter")
+            out = await pg.inner_text("#questOut1")
+            check(f"part one accepts {typed}", "one of the three parts" in out and re.sub(r"[\s\d]+", " ", out).count("oblige dilemma hurry disorder") == 1, out)
+        await pg.fill("#quest2 input >> nth=0", "238"); await click("#quest2 button.solid")
+        check("part two asks for both numbers", "both numbers" in await pg.inner_text("#questOut2"))
+        await pg.fill("#quest2 input >> nth=1", "12"); await click("#quest2 button.solid")
+        out = await pg.inner_text("#questOut2")
+        check("part two gives words five to eight", re.sub(r"[\s\d]+", " ", out).count("happy spoil shiver key") == 1, out)
+        await pg.reload(); await ready(pg)
+        await click("#quest2 button[type=button]")
+        check("'Show the answer' fills in both numbers", [await pg.input_value(f"#quest2 input >> nth={i}") for i in (0, 1)] == ["238", "12"]
+              and "shiver" in await pg.inner_text("#questOut2"))
+
         # Lock: the drawing works from the keyboard (one step right and Enter picks string B)
         await pg.focus("#kTab")
         await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("Enter")
@@ -101,12 +118,6 @@ async def main():
         burn = await pg.inner_text("#burnOut")
         check("the burn block's hash and signature are verified on load", burn.rstrip().endswith("Verified")
               and "23 December 2021, 14:55:10 UTC" in burn and "6c0acefcdd655294" in burn, burn)
-
-        # Treasure: the three parts of the hunt
-        parts = await pg.eval_on_selector_all("#parts li", "els => els.map(e => e.innerText)")
-        first8 = re.sub(r"\d+", " ", " ".join(await pg.eval_on_selector_all("#words li", "els => els.slice(0, 8).map(e => e.textContent)"))).split()
-        check("the hunt's first two parts gave the first eight words", len(parts) == 3 and "oblige dilemma hurry disorder" in parts[0]
-              and "happy spoil shiver key" in parts[1] and " ".join(first8) == "oblige dilemma hurry disorder happy spoil shiver key", f"{first8} | {parts}")
 
         # Treasure: the words of the museum's EXIT = 639 entry pass the checksum but miss the address
         async def derive(four, verdict):
@@ -162,6 +173,13 @@ async def main():
         same = [r for r in range(19) if out[r] == data["rows"][r]]
         check("recreated rows 9, 11 to 16 and 18 are identical", same == [9, 11, 12, 13, 14, 15, 16, 18], str(same))
         check("row 8 keeps the converter's two edge characters", out[8][6] + out[8][31] == ",.", out[8])
+        missed = [(r, c) for r in range(4, 8) for c in range(38) if out[r][c] != data["rows"][r][c]]
+        check("a second run recreates rows 4 to 7 but for one character each", missed == [(4, 24), (5, 21), (6, 18), (7, 15)]
+              and "148 of 152" in count, f"{missed} {count}")
+        await click("#conv button[data-v=chain]")
+        pink = await pg.evaluate("document.querySelectorAll('#lTab .hd').length")
+        check("54 characters on chain are marked as not from the converter", pink == 54, str(pink))
+        await click("#conv button[data-v=conv]")
         await pg.evaluate("(() => { const x = document.querySelector('#cvX'); x.value = 0.3; x.dispatchEvent(new Event('input')) })()")
         moved = int((await pg.inner_text("#cvN")).split()[0])
         check("moving the emblem 0.3 columns breaks the match", moved < 270, str(moved))
@@ -184,7 +202,7 @@ async def main():
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
-        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "22 of the 40" in bit_row[0], str(bit_row))
+        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "35 of the 40" in bit_row[0], str(bit_row))
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
         tint_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "two greens" in t]

@@ -117,78 +117,78 @@ December 2021, found no mention of another message in the block.
 
 ## Where the drawing comes from
 
-The lower half of the drawing is the output of an ordinary image-to-text converter, with its letters
-renamed. Someone then typed the four strings over it and reworked the part above, most likely by hand.
+The drawing is the output of an ordinary image-to-text converter with its letters renamed. It fits two runs: one
+for the lower half, one for rows 4 to 7. Someone then typed the four strings over it, filled in the bars and
+changed a few characters.
 
 **The converter.** Lay the ZN emblem on the character grid, measure how much of each cell it covers,
 and take that shade from the ramp `` .,:;i1tfLCG08@`` (15 characters, starting with a space). This ramp is a
-stock one: a GitHub code search on 31 December 2026 found it in more than 3,000 files, among them the
-converters image2ascii and ascii-camera. The emblem's solid colour lands on the ninth step, `f`, so a
-cell gets step `round(8 x coverage)`.
+stock one. It goes back to jsAscii of 2008, and a GitHub code search on 31 December 2026 found it in more than
+3,000 files, among them three.js's AsciiEffect, image2ascii and ascii-camera. The emblem's solid colour lands on
+the ninth step, `f`, so a cell gets step `round(8 x coverage)`.
 
-**The renaming.** `f` became `z`, the other letters (`i`, `t`) became `q`, and digits and punctuation
+**The renaming.** `f` and anything darker became `z`, `i` and `t` became `q`, and digits and punctuation
 stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``.
 
 **The emblem.** On a grid of 50 x 80 units every bar is 10 units thick. The outline is
 (0,0) (50,0) (50,10) (18,30) (50,30) (50,80) (40,80) (10,53.75) (10,80) (0,80) (0,30) (32,10) (0,10), with
 a triangular hole (10,40) (40,40) (40,66.25). It was measured from the last frame of the animated logo on
-the project's old homepage, archived in October 2021. The logo of the new site has thinner stems and
-fits worse: 288 of 304 at best.
+the project's old homepage, archived in October 2021. The logo of the new site has thinner stems.
 
-**The result.** With a cell of 2.04 x 4.251 units and the grid starting at (-13.67, -5.64):
+**The result.** Run one has cells of 2.04 x 4.251 units and starts at (-13.67, -5.64). Run two has the new site's
+logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos filter instead of plain averaging.
 
 | Rows | What the converter gives | Match |
 | - | - | - |
-| 11-18 | Everything: stems, diagonal, both gaps | 303 of 304 characters |
-| 9 | A full bar | 38 of 38, not tuned for |
-| 8 | The two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for (1 of 2 with the Pillow recipe below) |
-| 10 | A bar with 15 paler cells; the drawing has `z` there | filled in by hand |
-| 0-2 | The top bar, but one row lower, in rows 1 to 3 | replaced by strings A, B and C between `;` marks |
-| 3-7 | The Z's diagonal, but not this one: none of the three logo versions tried matches it at any placement | most likely redrawn by hand |
+| 11-18 | Run one: stems, diagonal, both gaps | 303 of 304 characters |
+| 9 | Run one: a full bar | 38 of 38, not tuned for |
+| 8 | Run one: the two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for |
+| 10 | Run one: a bar with 15 paler cells; the drawing has `z` there | filled in by hand |
+| 4-7 | Run two: the Z's diagonal, all but one character in each row | 148 of 152 characters |
+| 3 | The lower edge of the top bar, then the diagonal; the drawing has only `.:1zzzzzzzzz.` | reworked |
+| 0-2 | The top bar | replaced by strings A, B and C between `;` marks |
 
-The one miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
+Run one's miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
 pixels instead of exact areas gets all 304.
 
 **Does the fit mean anything?** Four numbers are tuned: x, y, cell width and cell height.
-`tools/converter_fit.py` finds them from scratch and tests them:
+`tools/converter_fit.py` finds them from scratch for run one and tests them:
 
 - Tuned on every other row, they predict 149 and 150 of the 152 characters in the rows left out.
 - With the q's and 1's of rows 11 to 18 dealt out at random, 200 times, the best refit gets 300.
 - Moving the emblem by a tenth of a column drops the match to 285.
 
-**A recipe that works.** Pillow, the Python imaging library, gets there with its default settings
-(`tools/draw_with_pillow.py`): the emblem in the green of the project's 2019 logo, (0, 247, 33), on black,
-resized in colour to 38 columns with the default bicubic filter, turned grey, and mapped to the ramp with
-ordinary rounding. That prints 303 of the 304 characters and misses the same one. Nothing about the
-brightness is tuned: this green is 58% as bright as white, which is step 8.2 of 14, the letter `f`. Pure
-green does as well. In this recipe the project's later greens don't: #3CFF5E gets 188 at best, #6FF34D 186. This
-shows a way to make the drawing, not that it was made this way.
+**Rows 4 to 7: a second run.** With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
+exactly where the drawing has it, row by row. The four misses are always the same cells, in each of 342 placements
+that do equally well: (4, 24), (5, 21), (6, 18) and (7, 15). They form a straight line just inside the diagonal's
+right edge. The converter prints `z` there, the drawing has `q`, `q`, `q` and `1`. The old outline misses 6 or 7,
+plain averaging 8. One-off controls: pushing each row left or right by up to a column at random leaves at least 9
+misses in 30 tries, and row ends dealt out at random from those a converter makes leave at least 5. Flatter cells
+make the Z taller, so that its top bar fills three rows. Three rows is what strings A, B and C need, which may be
+why there was a second run.
 
-**A second candidate.** The ramp is the default of image2ascii, a command-line converter from 2018. It measures
-brightness differently: red plus green plus blue, divided by 54. That puts #6FF34D, the flat green of the
-project's site icons in October 2021, on step 7.98, again `f`. With that rule and plain averaging, all 304
-characters match. The program itself shrinks pictures with a Lanczos filter, though. Its own library, run on a
-drawn emblem, got 301 at best and put q's into the solid bar of row 9. So if this was the program, someone cleaned
-up after it.
+**A recipe that works.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
+emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per
+character, turned grey, and mapped to the ramp with ordinary rounding. Its default bicubic filter gives 303 of 304
+characters, row 9 and both edges of row 8; its Lanczos filter gives the 148 of 152. This shows a way to make the
+drawing, not that it was made this way.
 
-**The source picture.** It is 1.55 times as wide as the emblem, about 779 pixels for an emblem of 501. The
-emblem sits in the middle, its top edge one and a half rows below the top. A cell is 2.10 times as tall as it is
-wide. The converter would have printed two more rows at the bottom, `,zzzzq            :1zzzzz,` and a row of
-dots. They were left out, which gives the drawing its 19 rows.
+**What kind of program.** The lower half narrows it down:
 
-**Rows 3 to 7 up close.** These rows weren't drawn from nothing. With the Pillow recipe the converter's own
-row 4 starts with `.:qq` and row 5 with `,;1`, exactly like the drawing, only two columns further right. So the
-converter's rows were pushed left, towards the top bar that had moved up. Their right ends were rewritten. The
-converter ends rows 4 to 7 with `zqq:.`, `z1;,`, `zq1:.` and `z1;,`; the drawing has `qqq,` three times, then
-`1qq,`. Plain averaging can't print those ends at any slope: a slanted edge leaves room for two `q`, not for
-three. Six other resize filters were tried as well, in every position, with eight cell shapes and about 40
-brightness levels. Rows 5 to 7 never came out. Row 4 did in a few settings, none of which fits the lower half.
-The outline of the newer logo gave the same result.
+- It looks at the whole cell. With ordinary rounding, plain averaging gets 304 of 304, bicubic 303 and Lanczos 302.
+  Programs that read only every other row, as jsAscii, three.js and ascii-camera do, get 293 at best. Rounding
+  down or up instead costs three characters or more.
+- The solid colour lies between steps 7.94 and 8.22. Two known recipes put it there. One is the usual grey
+  (0.299, 0.587, 0.114) with the 2019 green: 8.17. The other is the rule of image2ascii, red plus green plus blue
+  divided by 54, with #6FF34D, the green of the site's icons in 2021: 7.98.
+- The second is less likely. image2ascii shrinks with a Lanczos filter, and its own library, run on a drawn emblem,
+  got 301. Every logo found in #6FF34D has a thinner left stem, and that outline gets 285 at best.
+- No logo file prints the drawing as it is. 32 files were converted at every size that makes the emblem 20 to 31
+  characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive of
+  Zenon's posts does it at 38 columns either.
 
-One other source could make such rows. The old homepage's animation has four frames with a glitch effect that slides
-slices of the logo sideways, and one of them has a clean N under a shifted Z. None prints rows 3 to 7 together, but
-single rows do come out: row 4 from one frame, rows 5 and 6 from another. A frame nobody has seen can't be ruled
-out. Still, the same ending on row after row looks typed, not random.
+**The source picture.** The emblem is 24.5 characters wide in the lower half. Its margins are not known: the drawing
+is 26 characters wide with six blanks on each side, and those may be padding.
 
 **The posted picture.** The picture in the post of 15 November is a tinted screenshot of a code editor. Its letters
 are Consolas at 29.4 pixels on lines of 39.9 pixels: 2.1 times 14 and 19, which are Visual Studio Code's defaults on
@@ -197,14 +197,12 @@ letter or digit that belongs to a word gets the first green, everything else the
 source text. The rule explains all 370 characters. `tools/official_picture.py` checks your own copy of the picture,
 and that nothing else is stored in it.
 
-**Not known:** which program and which image file were used, and why the right ends were changed. None of the 228
-pictures in the archive of Zenon's posts, or of 66 logo files, prints the lower half when converted as a whole.
+**Not known:** which program and which image files were used, and why four characters in rows 4 to 7 were changed.
 
-**What it means for a second layer.** In rows 8 to 18 the q's, 1's and punctuation are shades of grey, so
-they can't carry a message. That covers 59 of the 98 control characters and 22 of the 40 q/1 marks.
-What remains are the 33 marks in rows 3 to 7: 18 q's and 1's and 15 punctuation marks, 48 bits at most. A
-12-word seed needs 128. Count only what no converter setting printed, the right ends, and it is one pattern
-typed four times with a single `1` in it.
+**What it means for a second layer.** The converter's q's, 1's and punctuation are shades of grey, so they can't
+carry a message. That covers 84 of the 98 control characters and 35 of the 40 q/1 marks. What remains are 14 marks:
+`q`, `q`, `q` and `1` in rows 4 to 7, four in row 3, and the six semicolons around strings A, B and C. That is
+23 bits at most. A 12-word seed needs 128.
 
 ## Second layer: readings and their status
 
@@ -216,12 +214,12 @@ plaintext (only the nonce, and so the bytes, change).
 | Reading | What it is | Status on the page |
 | - | - | - |
 | GCM roles of A, B+C, E | Proven by the tag | Verified |
-| Converter | Rows 11 to 18 are converter output (see "Where the drawing comes from") | Mechanical |
+| Converter | Rows 11 to 18 are converter output, and rows 4 to 7 all but four characters (see "Where the drawing comes from") | Mechanical |
 | Empty rooms | Blank cells joined 4-way: regions 149, 148, 33, 22. The 33 are the triangle in the N, the 22 the notch under its diagonal | Mechanical |
 | T30 mirror | (r, c) -> (30 - r, 37 - c) puts the 22-cell lower room inside the 33-cell upper room exactly, leaving an 11-cell roof (row 11, cols 15-25). An N looks the same after half a turn, and the roof would face row 19, which the drawing doesn't have | Mechanical, explained by the emblem |
 | qzzq move | Shifting rows 12-15, col 15 (q z z q) by (+3, -3) merges the rooms: 149, 148, 55. The four characters are where the N's diagonal crosses column 15 | Conditional |
-| CONTROL98 parity | 98 control characters (punctuation, q, 1) -> 196 bits; SHA-256 of the first 192 bits starts 1001, and the last 4 bits are 1001. The converter chose 59 of the 98 | Mechanical, 1-in-16 odds |
-| q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones. The converter chose 22 of the 40 | Mechanical as a reading; rejected as a message |
+| CONTROL98 parity | 98 control characters (punctuation, q, 1) -> 196 bits; SHA-256 of the first 192 bits starts 1001, and the last 4 bits are 1001. The converter chose 84 of the 98 | Mechanical, 1-in-16 odds |
+| q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones. The converter chose 35 of the 40 | Mechanical as a reading; rejected as a message |
 | q count = E's last byte | 27 = 0x1b | Consistent with chance (~1 in 4 universes show some count match) |
 | G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (~1 in 3) |
 | 40-word reading (GLOBAL40) | 55 bytes = 440 bits = 40 BIP39 words, starting "already excess color connect" | Mechanical |
@@ -255,7 +253,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Strings A and E, GCM internals (hash key, counter blocks, key stream), hashes of all of them | Used as wallet entropy and as raw private keys: 218 Bitcoin and 112 Zenon addresses | Never used |
 | The 12 words elsewhere | Bitcoin (BIP44, 49, 84, 86), Ethereum and BSC addresses; Taproot outputs of Q tweaked with puzzle data | Never used |
 | Second-layer word lists | 133 candidates that pass the BIP39 checksum: windows of the 40-word reading, shifts, reorderings | Only the known solve has a Zenon account |
-| The 33 hand-drawn marks | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
+| The 33 marks in rows 3 to 7 | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
 | Telegram | About 6,800 posts in the project's two public groups, around the quests, the block, the clues, the deadline and the burn | The origin of the first eight words; no hint at another message |
@@ -310,6 +308,7 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
 - The project's old homepage with the animated logo, archived on 12 October 2021:
   https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/
-- The ramp in public converters: https://github.com/qeesung/image2ascii and
-  https://github.com/idevelop/ascii-camera
+- The ramp in public converters: https://github.com/hassadee/jsascii (a copy of jsAscii),
+  https://github.com/mrdoob/three.js/blob/r134/examples/jsm/effects/AsciiEffect.js,
+  https://github.com/qeesung/image2ascii and https://github.com/idevelop/ascii-camera
 - Zenon block hashing: https://github.com/zenon-network/go-zenon/blob/master/chain/nom/account_block.go

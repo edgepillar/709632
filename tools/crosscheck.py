@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import itertools
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -298,6 +299,52 @@ left = {slanted(1.6 * H / W, u / 50)[::-1] for u in range(50)}
 ok("the left edges of rows 3 to 7 are ones the converter makes", all(ROWS[r].strip().split("z")[0] in left for r in range(3, 8)))
 ok("half a turn puts the N's triangle on its notch (the T30 mirror)",
    sorted((50 - x, 120 - y) for x, y in GAP) == [(10, 53.75), (10, 80), (40, 80)])
+
+# 6b. Rows 4 to 7 fit a second run: the 2021 logo, flatter cells, a Lanczos-3 filter (the page does the same)
+LOGO21 = ([(49.98, 0), (0, 0), (0, 9.83), (32.16, 9.83), (0, 29.82), (0, 80.21), (8.72, 80.21), (8.72, 55.06), (41.11, 80.21), (50, 80.21),
+           (50, 31.18), (16.41, 31.18), (49.98, 9.69)], [(41.11, 40.93), (41.13, 67.15), (8.72, 40.97), (8.72, 40.93)])
+X2, W2, Y2, H2 = -8.115, 1.943, -3.331, 3.745
+
+
+def lanczos(t):
+    sinc = lambda u: math.sin(math.pi * u) / (math.pi * u) if u else 1.0
+    return sinc(t) * sinc(t / 3) if abs(t) < 3 else 0.0
+
+
+total = [0.0]
+for i in range(1, 6001):
+    total.append(total[-1] + (lanczos(i / 1000 - 3.001) + lanczos(i / 1000 - 3)) / 2)
+
+
+def upto(t):
+    """Running total of the filter from -3 to t, as a share of the whole."""
+    u = (max(-3.0, min(3.0, t)) + 3) * 1000
+    i = min(5999, int(u))
+    return (total[i] + (u - i) * (total[i + 1] - total[i])) / total[-1]
+
+
+def second(r):
+    v, weights = [0.0] * 38, 0.0
+    for j in range(240):
+        d = (j + 0.5) / 40 - 3
+        w, y = lanczos(d), Y2 + (r + 0.5 + d) * H2
+        xs = sorted(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) for q in LOGO21 for a, b in zip(q[-1:] + q[:-1], q) if (a[1] <= y) != (b[1] <= y))
+        weights += w
+        for left_x, right_x in zip(xs[::2], xs[1::2]):
+            for c in range(38):
+                m = X2 + (c + 0.5) * W2
+                v[c] += w * (upto((right_x - m) / W2) - upto((left_x - m) / W2))
+    row = "".join(STOCK[max(0, int(8 * x / weights + 0.5))] for x in v)
+    return "".join("q" if ch in "it" else "z" if ch.isalpha() else ch for ch in row)
+
+
+high = {r: second(r) for r in range(4, 8)}
+miss = [(r, c) for r in high for c in range(38) if high[r][c] != ROWS[r][c]]
+ok("a second run redraws rows 4 to 7: 148 of 152 characters", len(miss) == 4, miss)
+ok("its four misses are the last z of each row; the drawing has q, q, q, 1", miss == [(4, 24), (5, 21), (6, 18), (7, 15)]
+   and all(high[r][c] == "z" != high[r][c + 1] for r, c in miss) and "".join(ROWS[r][c] for r, c in miss) == "qqq1")
+own = [(r, ch) for r, ch in marks if r > 7] + [(r, high[r][c]) for r in high for c in range(38) if high[r][c] in ".,:;1q" and high[r][c] == ROWS[r][c]]
+ok("84 of the 98 control characters and 35 of the 40 q/1 marks are the converter's own", (len(own), sum(ch in "1q" for _, ch in own)) == (84, 35))
 
 # 7. The block that burned the prize on Zenon: rebuild its hash, check its signature under the derived key
 from cryptography.exceptions import InvalidSignature

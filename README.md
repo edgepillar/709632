@@ -10,14 +10,14 @@ Live at https://709632.com. It is an independent community project, not an offic
 
 ## What's on the page
 
+- **Hunt**: solve the first two parts, the riddles that gave words one to eight.
 - **Dig**: rebuild the drawing from the 19 transactions and verify txids, payloads and signatures.
 - **Lock**: find the four Base64 strings, weigh their bytes and try keys against the AES-GCM tag.
 - **Treasure**: complete the 12 words, derive the Zenon address step by step, and check that the same
-  key signed the prize's burn in 2021. One button asks a public Zenon node for the account's blocks. It also
-  tells where the first eight words came from.
+  key signed the prize's burn in 2021. One button asks a public Zenon node for the account's blocks.
 - **Rabbit hole**: second-layer readings, an apophenia meter and a museum of wrong theories. The first
-  lens recreates the lower half of the drawing with a stock image-to-text ramp, the last one shows the two
-  greens in the picture Zenon posted.
+  lens recreates most of the drawing with a stock image-to-text ramp, the last one shows the two greens in
+  the picture Zenon posted.
 - **Workshop**: engrave your own encrypted message in the same format.
 
 ## Run it
@@ -35,7 +35,7 @@ python3 -m playwright install chromium firefox webkit
 python3 tests/test_site.py               # browser checks; BROWSER=firefox or webkit for the other engines
 python3 tools/crosscheck.py              # independent Python checks
 python3 tools/converter_fit.py           # refit the converter from scratch, about two minutes
-python3 tools/draw_with_pillow.py        # print the lower half of the drawing with Pillow
+python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
 ```
 

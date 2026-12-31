@@ -21,7 +21,7 @@ SITE_URL=https://709632.com/ python3 tests/test_site.py   # the same checks agai
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
-python3 tools/draw_with_pillow.py         # prints the lower half of the drawing with Pillow (pip install pillow)
+python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
@@ -65,11 +65,11 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   secp256k1 ECDSA verify (BigInt, Jacobian), RIPEMD-160, SHA3-256 (Keccak-f), Ed25519 point math,
   bech32, BIP39 checksum, Zenon block hashing and Ed25519 verification. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
   (16-byte IVs). The in-page Ed25519 result is compared with WebCrypto Ed25519 when the browser has it.
-- Section ids: `#intro`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`.
-- Find code by its comment: `/* dig: order */` (FLIP animation between block order and funding
+- Section ids: `#intro`, `#hunt`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`.
+- Find code by its comment: `/* hunt: the first two parts */` (the two riddles, re-enacted), `/* dig: order */` (FLIP animation between block order and funding
   output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
   `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
-  `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`),
+  `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`; `LOGO21`, `RUN2`, `run2()` for rows 4 to 7),
   `/* rabbit hole: lenses */` (`READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
@@ -87,16 +87,17 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The burn block (`ac3fb287…`, 23 December 2021, 14:55:10 UTC) hashes and verifies under the derived key.
   The node button checks every block it gets; a changed amount fails the check.
 - The converter recreates 303 of 304 characters in rows 11-18 (the miss is (17, 20)), row 9, and the edges
-  `,` and `.` of row 8. `EMBLEM`, `GAP` and `PLACE` in the template equal the constants in crosscheck.py.
+  `,` and `.` of row 8. A second run recreates 148 of 152 in rows 4-7; the misses are (4, 24), (5, 21), (6, 18) and
+  (7, 15). `EMBLEM`, `GAP`, `PLACE`, `LOGO21` and `RUN2` in the template equal the constants in crosscheck.py.
 - The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
-  `happy spoil shiver key` (4 July 2021) and the block. The treasure section lists them, the timeline starts with
-  them, and the museum's first entry rejects a fourth.
+  `happy spoil shiver key` (4 July 2021) and the block. The hunt section re-enacts the first two (answers 2,100 QSR,
+  and 238 ZNN for 12 days) and says so, the timeline starts with them, and the museum's first entry rejects a fourth.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
   word rule. The museum rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
-- The museum rejects the q and 1 bit stream: 22 of the 40 marks sit in rows 8-18.
+- The museum rejects the q and 1 bit stream: 35 of the 40 marks are the converter's own.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The timeline dates the three clue posts 14, 15 and 17 November 2021.
@@ -193,8 +194,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 ## Backlog
 
-1. The right ends of rows 4-7 are the only marks no converter setting explains. The source picture would settle
-   it: PUZZLE.md describes its size, colour and margins ("The source picture"). A glitch frame of the old logo
-   animation that isn't in the web version is the one lead left.
+1. Four characters in rows 4-7 (`q`, `q`, `q`, `1`, on a straight line) are the only ones there no converter setting
+   explains, and the program and pictures behind the drawing are unknown. PUZZLE.md, "Where the drawing comes from",
+   lists what has been ruled out.
 2. Try the page on a real iPhone. WebKit with an iPhone's screen and touch passes every check, but no one
    has held it in their hand yet.
