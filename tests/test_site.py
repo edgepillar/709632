@@ -190,6 +190,20 @@ async def main():
         await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
         check("workshop rejects the wrong key", "Tag mismatch" in await pg.text_content("#aOut"))
 
+        # Workshop: letters come from outlines, so browsers that scramble canvas reads still draw them
+        tor = await b.new_page()
+        await tor.add_init_script("CanvasRenderingContext2D.prototype.getImageData = function (x, y, w, h) {"
+                                  " const d = new ImageData(w, h); for (let i = 0; i < d.data.length; i++) d.data[i] = i * 97 % 256; return d }")
+        await tor.goto(URL)
+        await ready(tor)
+        art = (await tor.evaluate("document.querySelector('#aTab').dataset.text")).split("\n")
+        check("the workshop's Z survives a scrambled canvas", art[3] == "      ," + "z" * 24 + ",      " and art[5].strip().startswith(",") and ",;1zzzzzqq:." in art[5], art[5])
+        check("the workshop's N has two stems and a diagonal", art[-1] == "      ,zzzz1           :1zzzzzz,      ", art[-1])
+        await tor.evaluate("(() => { document.querySelector('#aL').value = 'λ'; document.querySelector('#atForm').requestSubmit() })()")
+        await tor.wait_for_timeout(300)
+        check("other characters explain why they can't be drawn", "A to Z and 0 to 9 always work" in await tor.inner_text("#aNote"))
+        await tor.close()
+
         # Dig: row order toggle
         await click("#oV"); await pg.wait_for_timeout(1000)
         first = await pg.eval_on_selector_all("#tray li", "els => els.slice(0,3).map(e => e.textContent.trim().slice(0,2))")

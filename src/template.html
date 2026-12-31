@@ -332,7 +332,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 <section class="band" id="workshop"><div class="wrap at">
  <div class="atl">
   <h2>Workshop: engrave your own</h2>
-  <p>The original drawing is a picture turned into nine shades: space . , : ; q 1 q z. Pick your letters, bury a message and share it in the same format. One of the archive's readings even asks for it: TRY MAKE CUSTOM SCALE.</p>
+  <p>The original drawing is a picture turned into nine shades: <code>space . , : ; q 1 q z</code>. Pick up to three letters or digits, bury a message and share it in the same format. One of the archive's readings even asks for it: TRY MAKE CUSTOM SCALE.</p>
   <form class="form" id="atForm">
    <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off"></label>
    <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off"></label>
@@ -596,8 +596,8 @@ const cnt={};for(const[r,c]of CTL)cnt[ROWS[r][c]]=(cnt[ROWS[r][c]]||0)+1;
 const EMBLEM=[[0,0],[50,0],[50,10],[18,30],[50,30],[50,80],[40,80],[10,53.75],[10,80],[0,80],[0,30],[32,10],[0,10]],GAP=[[10,40],[40,40],[40,66.25]],STOCK=" .,:;i1tfLCG08@",PLACE={x:-13.67,w:2.04,y:-5.64,h:4.251};
 const clip=(p,k,v,s)=>{const o=[];p.forEach((b,i)=>{const a=p[(i||p.length)-1],ia=s*(a[k]-v)>=0,ib=s*(b[k]-v)>=0;if(ia!==ib){const u=(v-a[k])/(b[k]-a[k]);o.push([a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])])}if(ib)o.push(b)});return o};
 const area=p=>Math.abs(p.reduce((s,b,i)=>{const a=p[(i||p.length)-1];return s+a[0]*b[1]-b[0]*a[1]},0))/2;
-const inked=(x,y,w,h)=>{const f=p=>area(clip(clip(clip(clip(p,0,x,1),0,x+w,-1),1,y,1),1,y+h,-1));return(f(EMBLEM)-f(GAP))/(w*h)};
-const share=(r,c,dx=0,dy=0)=>inked(PLACE.x+(c-dx)*PLACE.w,PLACE.y+(r-dy)*PLACE.h,PLACE.w,PLACE.h);
+const inked=([shape,...holes],x,y,w,h)=>{const f=p=>area(clip(clip(clip(clip(p,0,x,1),0,x+w,-1),1,y,1),1,y+h,-1));return holes.reduce((s,q)=>s-f(q),f(shape))/(w*h)};
+const share=(r,c,dx=0,dy=0)=>inked([EMBLEM,GAP],PLACE.x+(c-dx)*PLACE.w,PLACE.y+(r-dy)*PLACE.h,PLACE.w,PLACE.h);
 const rename=row=>row.replace(/[a-z]/gi,ch=>ch==="f"?"z":"q"),LOW=[11,12,13,14,15,16,17,18];
 const cv={v:"chain",dx:0,dy:0,raw:null,out:null};
 function recast(){cv.raw=ROWS.map((row,r)=>[...row].map((_,c)=>STOCK[Math.round(8*share(r,c,cv.dx,cv.dy))]).join(""));cv.out=cv.raw.map(rename);const all=LOW.length*38,ok=LOW.reduce((n,r)=>n+[...ROWS[r]].filter((ch,c)=>ch===cv.out[r][c]).length,0),home=!cv.dx&&!cv.dy;
@@ -671,14 +671,18 @@ $("#museum").addEventListener("click",e=>{const b=e.target.closest("button[data-
 
 /* workshop */
 const RAMP=rename(STOCK.slice(0,9));let last=null;
-function band(ch){const cols=24,rows=8,cw=10,chh=25,cv=D.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;const x=cv.getContext("2d",{willReadFrequently:true});x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.fillStyle="#fff";
+/* workshop: A to Z and 0 to 9 as outlines on a 50 x 40 grid, in the emblem's style: the shape, then its holes */
+const GLYPHS={A:"18 0 32 0 50 40 39 40 35 30 15 30 11 40 0 40|25 7 31 20 19 20",B:"0 0 41 0 47 6 47 15 43 20 50 25 50 34 44 40 0 40|10 10 35 10 37 12 37 14 36 15 10 15|10 25 38 25 40 26 40 29 38 30 10 30",C:"8 0 50 0 50 10 13 10 10 13 10 27 13 30 50 30 50 40 8 40 0 32 0 8",D:"0 0 38 0 50 11 50 29 38 40 0 40|10 10 34 10 40 15 40 25 34 30 10 30",E:"0 0 50 0 50 10 10 10 10 15 42 15 42 25 10 25 10 30 50 30 50 40 0 40",F:"0 0 50 0 50 10 10 10 10 15 42 15 42 25 10 25 10 40 0 40",G:"8 0 50 0 50 10 13 10 10 13 10 27 13 30 40 30 40 25 25 25 25 16 50 16 50 40 8 40 0 32 0 8",H:"0 0 10 0 10 15 40 15 40 0 50 0 50 40 40 40 40 25 10 25 10 40 0 40",I:"4 0 46 0 46 10 30 10 30 30 46 30 46 40 4 40 4 30 20 30 20 10 4 10",J:"15 0 50 0 50 32 42 40 8 40 0 32 0 24 10 24 10 27 13 30 37 30 40 27 40 10 15 10",K:"0 0 10 0 10 15 17 15 36 0 50 0 27 20 50 40 36 40 17 25 10 25 10 40 0 40",L:"0 0 10 0 10 30 50 30 50 40 0 40",M:"0 0 12 0 25 17 38 0 50 0 50 40 40 40 40 14 25 33 10 14 10 40 0 40",N:"0 0 12 0 40 26 40 0 50 0 50 40 38 40 10 14 10 40 0 40",O:"8 0 42 0 50 8 50 32 42 40 8 40 0 32 0 8|13 10 37 10 40 13 40 27 37 30 13 30 10 27 10 13",P:"0 0 42 0 50 7 50 18 42 25 10 25 10 40 0 40|10 10 37 10 40 12 40 13 37 15 10 15",Q:"8 0 42 0 50 8 50 40 8 40 0 32 0 8|13 10 37 10 40 13 40 22 32 30 13 30 10 27 10 13",R:"0 0 42 0 50 7 50 17 42 25 38 25 50 40 37 40 25 25 10 25 10 40 0 40|10 10 37 10 40 12 40 13 37 15 10 15",S:"8 0 49 0 49 10 13 10 10 12 10 13 13 15 42 15 50 22 50 32 42 40 1 40 1 30 37 30 40 28 40 27 37 25 8 25 0 18 0 8",T:"0 0 50 0 50 10 30 10 30 40 20 40 20 10 0 10",U:"0 0 10 0 10 27 13 30 37 30 40 27 40 0 50 0 50 32 42 40 8 40 0 32",V:"0 0 12 0 25 28 38 0 50 0 31 40 19 40",W:"0 0 10 0 14 23 20 9 30 9 36 23 40 0 50 0 42 40 32 40 25 21 18 40 8 40",X:"0 0 14 0 25 13 36 0 50 0 32 20 50 40 36 40 25 27 14 40 0 40 18 20",Y:"0 0 13 0 25 15 37 0 50 0 30 24 30 40 20 40 20 24",Z:"0 0 50 0 50 10 18 30 50 30 50 40 0 40 0 30 32 10 0 10","0":"11 0 39 0 47 8 47 32 39 40 11 40 3 32 3 8|16 10 34 10 37 13 37 27 34 30 16 30 13 27 13 13","1":"20 0 31 0 31 30 46 30 46 40 5 40 5 30 20 30 20 12 8 16 8 7","2":"2 0 42 0 50 7 50 18 42 25 13 25 10 27 10 30 50 30 50 40 0 40 0 22 8 15 37 15 40 13 40 12 37 10 2 10","3":"2 0 42 0 49 6 49 15 45 20 50 25 50 33 42 40 2 40 2 30 37 30 40 28 40 27 37 25 12 25 12 15 36 15 39 13 39 12 36 10 2 10","4":"26 0 40 0 40 20 50 20 50 30 40 30 40 40 30 40 30 30 0 30 0 21|30 9 30 20 15 20","5":"2 0 48 0 48 10 12 10 12 15 42 15 50 22 50 32 42 40 2 40 2 30 37 30 40 28 40 27 37 25 2 25","6":"9 0 46 0 46 10 14 10 10 13 10 15 42 15 50 22 50 33 42 40 8 40 0 32 0 8|10 25 37 25 40 27 40 28 37 30 13 30 10 28","7":"0 0 50 0 50 10 27 40 14 40 36 10 0 10","8":"9 0 41 0 48 6 48 15 44 20 50 25 50 34 43 40 7 40 0 34 0 25 6 20 2 15 2 6|15 10 35 10 38 12 38 13 35 15 15 15 12 13 12 12|13 25 37 25 40 27 40 28 37 30 13 30 10 28 10 27","9":"4 40 41 40 50 32 50 8 42 0 8 0 0 7 0 18 8 25 40 25 40 27 36 30 4 30|40 15 13 15 10 13 10 12 13 10 37 10 40 12"};
+function band(ch){const cols=24,rows=8,g=GLYPHS[ch.toUpperCase()],sh=g&&g.split("|").map(q=>q.match(/\S+ \S+/g).map(s=>s.split(" ").map(Number))),cell=sh?(r,k)=>inked(sh,k*50/cols,r*40/rows,50/cols,40/rows):pixels(ch,cols,rows);
+return Array.from({length:rows},(_,r)=>`      ,${Array.from({length:cols},(_,k)=>RAMP[Math.round(8*cell(r,k))]).join("")},      `)}
+/* workshop: any other character is drawn on a canvas and read back. Privacy browsers return noise there, so read the blank canvas first */
+function pixels(ch,cols,rows){const cw=10,chh=25,cv=D.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;const x=cv.getContext("2d",{willReadFrequently:true}),read=()=>x.getImageData(0,0,cv.width,cv.height).data;x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);if(read().some((v,i)=>i%4<3&&v>16))throw new Error("canvas");x.fillStyle="#fff";
 x.font="900 200px Archivo, Arial, sans-serif";x.textAlign="left";x.textBaseline="alphabetic";const m=x.measureText(ch),L=m.actualBoundingBoxLeft,Rr=m.actualBoundingBoxRight,A=m.actualBoundingBoxAscent,De=m.actualBoundingBoxDescent,sx=cv.width*.96/Math.max(1,L+Rr),sy=cv.height*.94/Math.max(1,A+De);
-x.setTransform(sx,0,0,sy,cv.width/2-sx*(Rr-L)/2,cv.height/2+sy*(A-De)/2);x.fillText(ch,0,0);x.setTransform(1,0,0,1,0,0);
-const d=x.getImageData(0,0,cv.width,cv.height).data,out=[];for(let r=0;r<rows;r++){let s="";for(let k=0;k<cols;k++){let sum=0;for(let y=0;y<chh;y++)for(let q=0;q<cw;q++)sum+=d[((r*chh+y)*cv.width+k*cw+q)*4];s+=RAMP[Math.round(sum/(cw*chh)/255*8)]}out.push(`      ,${s},      `)}return out}
-async function forge(e){if(e)e.preventDefault();let msg=$("#aM").value||" ";if(te.encode(msg).length%3===0)msg+=" ";const letters=[...($("#aL").value.trim()||"ZN")].slice(0,3),k=$("#aK").value;
+x.setTransform(sx,0,0,sy,cv.width/2-sx*(Rr-L)/2,cv.height/2+sy*(A-De)/2);x.fillText(ch,0,0);const d=read();return(r,k)=>{let sum=0;for(let y=0;y<chh;y++)for(let q=0;q<cw;q++)sum+=d[((r*chh+y)*cv.width+k*cw+q)*4];return sum/(cw*chh)/255}}
+async function forge(e){if(e)e.preventDefault();let bands;try{bands=[...($("#aL").value.trim()||"ZN")].slice(0,3).map(band)}catch(err){$("#aNote").textContent="This browser doesn't let a page read back its own canvas, and other characters need that. A to Z and 0 to 9 always work.";return}let msg=$("#aM").value||" ";if(te.encode(msg).length%3===0)msg+=" ";const k=$("#aK").value;
 const key=await crypto.subtle.importKey("raw",await sha256(te.encode(k)),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(16)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,te.encode(msg)));
 last={iv,ct:c.slice(0,-16),tag:c.slice(-16)};const rows=[`      ;${b64e(iv)};      `,...b64e(last.ct).match(/.{1,24}/g).map(s=>`      ;${s.padEnd(24,"z")};      `)];
-letters.forEach((L,i)=>{rows.push(...band(L));if(i===0)rows.push(`      ,${b64e(last.tag)}.      `)});
+bands.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(last.tag)}.      `)});
 tablet($("#aTab"),rows,22);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent=""}
 $("#atForm").addEventListener("submit",forge);
 $("#aCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#aTab").dataset.text||"");$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
@@ -688,7 +692,7 @@ $("#aDec").onclick=async()=>{if(!last)return;try{const key=await crypto.subtle.i
 (async()=>{const go=async(f)=>{try{await f()}catch(e){console.error(e)}};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
-await go(verify);if(D.fonts)await D.fonts.ready;await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
+await go(verify);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
 }
 </script>
 </body>

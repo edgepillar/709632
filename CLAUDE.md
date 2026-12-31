@@ -64,7 +64,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`),
   `/* rabbit hole: lenses */` (`READ`, `lens()`), `/* word machine */` (40-word reading, ART shift, address twin),
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
-  (`band()` glyph ramp, `forge()`), `/* start in a working state */` (init order).
+  (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid as spans; `fitter()` scales its font to the box with a ResizeObserver.
 - On load the page verifies the chain data, tries the default key, renders the lens, engraves a
   sample and runs the meter once, so every panel shows real output without a click.
@@ -84,6 +84,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The timeline dates the three clue posts 14, 15 and 17 November 2021.
+- The workshop draws A to Z and 0 to 9 from outlines, not from a canvas: Tor Browser and LibreWolf return noise
+  when a page reads a canvas back. Other characters use a canvas and say so when the browser blocks it.
 - Lenses: rooms 149, 148, 33, 22; T30 roof 11 cells; qzzq 149, 148, 55; CONTROL98 1001 / 1001;
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
