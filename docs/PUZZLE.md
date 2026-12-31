@@ -128,8 +128,14 @@ stock one. It goes back to jsAscii of 2008, and a GitHub code search on 31 Decem
 so a cell gets step `round(8 x coverage)`.
 
 **The renaming.** `f` and anything darker became `z`, `i` and `t` became `q`, and digits and punctuation
-stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``. Z and Q are also the
-initials of the network's two coins, ZNN and QSR. That may be why these two were picked; no one has confirmed it.
+stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``.
+
+**z, 1 and q.** Besides punctuation that leaves three characters, and every Zenon address starts with exactly these
+three: `z` is the prefix, `1` separates it from the data, and `q` follows because an address's first byte is always
+0 or 1. That may be why `z` and `q` were picked. Row 7 even spells it: `z1qq`, from column 14. It is the only `z1q` in
+any row, and it is there only because of the `1` at (7, 15), one of the four characters that no converter prints (see
+"The four odd characters"). No address follows it, and none is written anywhere in the drawing. Z and Q are also the
+initials of the network's two coins, ZNN and QSR. No one has confirmed either reading.
 
 **The emblem.** On a grid of 50 x 80 units every bar is 10 units thick. The outline is
 (0,0) (50,0) (50,10) (18,30) (50,30) (50,80) (40,80) (10,53.75) (10,80) (0,80) (0,30) (32,10) (0,10), with
@@ -184,14 +190,34 @@ fit rows 4 to 7. The `:1` before them follows in only 6, so it isn't counted as 
 differences in rows 3 to 7 sit on the Z's right-hand edge: two cells filled in row 3, one cell thinned in each row
 below. That looks like someone touching up an edge.
 
-**The four odd characters.** Six logo files miss exactly those four cells once their brightness is set free.
-Shading doesn't explain them either, although it looked promising. On the project's banners from 26 October 2021 the
-emblem fades towards the lower right, with lines of equal brightness parallel to the diagonal, and the grey weights
-0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the border between `t` and `f`. Fed with that shading, or
-with an even fade in any direction, a converter gains some of the four cells and loses others: four misses at best.
-A darker band along the diagonal's right edge would explain the three q's, but no logo found has one, and the `1` at
-(7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266 pixels and archived in
-February 2022, misses 9 characters here and 30 in rows 11 to 18. A change by hand is the simplest explanation left.
+**The four odd characters.** They didn't come out of the converter, and that can be seen without fitting anything. A
+straight stroke in one flat colour has two edges, and a converter fades both alike: read inwards the steps rise, and
+the right edge is the left one mirrored and shifted. In rows 5, 6 and 7 that is impossible. One cell in from the `,`
+the left edge has `;` where the right edge has `q`, so the right edge has to lie further out. Three cells in, the left
+edge has `z` where the right edge has `q` or `1`, so it has to lie further in. Of the 28 pairs of edges in rows 4 to 7,
+12 contradict each other. With `z` in the four cells none does, and neither does any of the 36 pairs along the N's
+diagonal in the lower half (`tools/crosscheck.py`).
+
+A filter that ripples or blurs can bend this rule in a single row. In 120,000 random conversions of both logos, with
+five filters and any brightness, contrast and borders between the letters, three rows broke it at once only one time.
+Four things could make a converter treat the two edges differently. No picture or program found with any of them gets
+past 148 of 152:
+
+- Shading. On the project's banners from 26 October 2021 the emblem fades towards the lower right, with lines of equal
+  brightness parallel to the diagonal, and the grey weights 0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the
+  border between `t` and `f`. Fed with that shading, or with an even fade in any direction, a converter gains some of
+  the four cells and loses others. A darker band along the right edge would explain the three q's and get 150, but no
+  logo found has one, and the `1` at (7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266
+  pixels and archived in February 2022, misses 9 characters here and 30 in rows 11 to 18.
+- A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
+  most and then lose three others. They do as well or better when the four marks are moved to other cells.
+- Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.
+- A flat colour right on the border between `t` and `f`, where a ripple can tip a full cell. The picture of the
+  project's GitHub account, which was opened on 17 November 2021, has such a green: (0, 231, 0) on step 7.45. It gets 146.
+
+So a change by hand is the simplest explanation left, and two things fit it. With the three q's the right edge becomes
+an even staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one
+column between the rows. And the `1` turns row 7 into `z1qq`.
 
 **One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
 animation, in its own green and with the Lanczos filter, misses 5 at best: the same four and (4, 18). Cropped at whole
@@ -247,7 +273,10 @@ If one program made both halves, the usual grey is the better candidate, because
 
 image2ascii would need the emblem with the thicker stems in the light green for the lower half. Drawn that way, it gives
 343 of 344 characters by the program's rule and 301 of 304 in rows 11 to 18 with its own library, but no such file is
-known: the light green logo has thin stems in every file, down to the wallet's own vector drawing.
+known. The nearest is the logo of the project's block explorer, archived on 19 October 2021. It has the thicker stems,
+but its green, (102, 255, 102), is brighter and lands on step 8.5: the program itself gets 334 of 344 from it at best, in
+1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's
+small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -268,7 +297,7 @@ source text. The rule explains all 370 characters. `tools/official_picture.py` c
 and that nothing else is stored in it.
 
 **Not known:** which of the programs that fit was used, whether both halves come from one picture, and why the four
-characters in rows 4 to 7 differ.
+characters in rows 4 to 7 were changed.
 
 **What it means for a second layer.** The converter's q's, 1's and punctuation are shades of grey, so they can't
 carry a message. That covers 84 of the 98 control characters and 35 of the 40 q/1 marks. What remains are 14 marks:
@@ -290,6 +319,7 @@ plaintext (only the nonce, and so the bytes, change).
 | T30 mirror | (r, c) -> (30 - r, 37 - c) puts the 22-cell lower room inside the 33-cell upper room exactly, leaving an 11-cell roof (row 11, cols 15-25). An N looks the same after half a turn, and the roof would face row 19, which the drawing doesn't have | Mechanical, explained by the emblem |
 | qzzq move | Shifting rows 12-15, col 15 (q z z q) by (+3, -3) merges the rooms: 149, 148, 55. The four characters are where the N's diagonal crosses column 15 | Conditional |
 | CONTROL98 parity | 98 control characters (punctuation, q, 1) -> 196 bits; SHA-256 of the first 192 bits starts 1001, and the last 4 bits are 1001. The converter chose 84 of the 98 | Mechanical, 1-in-16 odds |
+| `z1qq` in row 7 | Every Zenon address starts with `z1q`, and this is the only one in any row, thanks to a `1` that no converter prints | Mechanical; no address follows it |
 | q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones. The converter chose 35 of the 40 | Mechanical as a reading; rejected as a message |
 | q count = E's last byte | 27 = 0x1b | Consistent with chance (~1 in 4 universes show some count match) |
 | G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (~1 in 3) |
@@ -320,10 +350,11 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | - | - | - |
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
-| Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo |
+| Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo. The pictures of its Twitter and Telegram accounts at the time are three-dimensional |
 | The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |
+| An address written into the drawing | 56 reading orders (rows, columns, slants, fixed steps), forwards and backwards, all characters, the strings alone or the marks alone, against the checksums of Zenon and Bitcoin addresses | None of 246,750 stretches passes; chance would give 0.0005 |
 | Bitcoin's test networks | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
 | Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
 | Key Q | 800 derivations from the 12 words; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match |
@@ -396,7 +427,10 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 - The 2020 desktop wallet's splash screen, kept by Software Heritage (commit `5c0550ec`, 25 May 2020,
   `src/qt/res/images/splash.png`):
   https://archive.softwareheritage.org/swh:1:cnt:a14036555f0839b195ef055a5721633aef4cef01/
+- The block explorer's logo, archived on 19 October 2021:
+  https://arquivo.pt/wayback/20211019074645/https://explore.zenon.network/images/logo.png
 - The homepage's intro animation, archived on 2 February 2022:
   https://arquivo.pt/wayback/20220202020343/https://zenon.network/intro.json
 - The index of texts on Bitcoin: https://github.com/cirosantilli/bitcoin-inscription-indexer
 - Zenon block hashing: https://github.com/zenon-network/go-zenon/blob/master/chain/nom/account_block.go
+- Zenon's address format: https://github.com/zenon-network/go-zenon/blob/master/common/types/address.go

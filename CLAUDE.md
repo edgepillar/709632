@@ -103,6 +103,10 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   word rule. The museum rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
+- The four misses can't be a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
+  other, and nothing does once those cells are z (`clash()` in crosscheck.py). Say "most likely changed by hand", no more.
+- Every Zenon address starts with z1q. Row 7 reads `z1qq`, because of the `1` at (7, 15). The museum calls it Mechanical:
+  no address follows it, and none is written in the drawing.
 - The museum rejects the q and 1 bit stream: 35 of the 40 marks are the converter's own.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
@@ -202,11 +206,11 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 ## Backlog
 
-1. Four characters in rows 4-7 (`q`, `q`, `q`, `1`, on a straight line) are the only ones there no converter setting
-   explains. PUZZLE.md, "Where the drawing comes from", lists what has been ruled out: every logo file and animation
-   frame at hand, shading, brightness, rounding, overshoot and coarse sources. The program is narrowed down to a
-   private script with the usual grey (real files fit both halves) or image2ascii (its own command prints rows 4-7 from
-   the site's icon, but no file fits the lower half). New evidence would be the original file, word from its author, or
-   an old picture of the thick-stemmed emblem in the light green #6FF34D; another fit against the known logos won't be.
+1. Two things about the drawing's origin are open. The program is narrowed down to a private script with the usual grey
+   (real files fit both halves) or image2ascii (its own command prints rows 4-7 from the site's icon, but no file fits
+   the lower half). And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing
+   comes from", lists what has been ruled out. New evidence would be the original file, word from its author, or an old
+   picture of the thick-stemmed emblem in the light green #6FF34D. Another fit against the known logos won't be, nor
+   another search for programs: the wide one of 31 December 2026 found nothing new.
 2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.

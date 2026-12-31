@@ -216,8 +216,13 @@ async def main():
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
         check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "35 of the 40" in bit_row[0], str(bit_row))
+        start_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "z1qq" in t]
+        check("museum calls z1qq in row 7 a reading and says no address follows", len(start_row) == 1 and "Mechanical" in start_row[0]
+              and "no address follows" in start_row[0], str(start_row))
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
+        told = await pg.inner_text("#lRead")
+        check("the converter says what its four misses are", "changed by hand" in told and "row 7 read z1qq" in told, told[:200])
         tint_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "two greens" in t]
         check("museum rejects a message in the posted picture", len(tint_row) == 1 and "Rejected" in tint_row[0]
               and "all 370 characters" in tint_row[0], str(tint_row))

@@ -284,19 +284,49 @@ hand = [ch for r, ch in marks if 3 <= r <= 7]
 ok("rows 3 to 7 hold 18 q/1 marks and 15 punctuation marks: 48 bits at most", (sum(ch in "1q" for ch in hand), len(hand)) == (18, 33))
 
 
-def slanted(slope, start):
-    """What plain averaging prints for a slanted edge with ink on its left that moves `slope` columns within a row."""
-    def filled(z):  # integral of clip(x, 0, 1) up to z
-        return 0 if z < 0 else z * z / 2 if z < 1 else z - 0.5
-    share = [(filled(start + slope - j) - filled(start - j)) / slope for j in range(-1, 15)]
-    return "".join(" .,:;q1qz"[int(8 * v + 0.5)] for v in share).strip().lstrip("z")
+# A straight stroke in one flat colour has two edges, and a converter fades both alike, whatever its filter, ramp, brightness,
+# crop and size: read inwards the steps never fall, and the right edge is the left one mirrored and shifted.
+STEP = {" ": (0, 0), ".": (1, 1), ",": (2, 2), ":": (3, 3), ";": (4, 4), "q": (5, 7), "1": (6, 6), "z": (8, 14)}
 
 
-right = {slanted(s / 25, u / 50) for s in range(5, 301) for u in range(50)}
-ok("with plain averaging no straight edge ends a row with 'qqq,' or '1qq,', as rows 4 to 7 do", not {"qqq,", "1qq,"} & right
-   and [ROWS[r].strip()[-4:] for r in range(4, 8)] == ["qqq,", "qqq,", "qqq,", "1qq,"] and {"qq,", "1;.", "1:."} <= right, f"{len(right)} edges")
-left = {slanted(1.6 * H / W, u / 50)[::-1] for u in range(50)}
-ok("the left edges of rows 3 to 7 are ones the converter makes", all(ROWS[r].strip().split("z")[0] in left for r in range(3, 8)))
+def fades(rows, span, lo, hi):
+    """The edges that start from a blank between columns lo and hi, each read inwards up to its first z."""
+    out = []
+    for r in span:
+        for c in range(lo, hi + 1):
+            for d in (1, -1):
+                if rows[r][c] == " " and lo <= c + d <= hi and rows[r][c + d] != " ":
+                    n = next(n for n in range(1, 9) if rows[r][c + n * d] == "z")
+                    out.append((r, "".join(rows[r][c + k * d] for k in range(n + 1))))
+    return out
+
+
+def clash(a, b):
+    """True if no shift between a and b makes them samples of one fade that never falls."""
+    def ahead(a, b):  # b's fade has to be further along than a's by more than this many columns
+        return max((i - j for i, x in enumerate(a) for j, y in enumerate(b) if STEP[x][1] < STEP[y][0]), default=-99)
+    return ahead(a, b) >= -ahead(b, a)
+
+
+def clashes(edges):
+    return [(r, s) for i, (r, a) in enumerate(edges) for s, b in edges[i + 1:] if clash(a, b)]
+
+
+ODD = {(4, 24): "q", (5, 21): "q", (6, 18): "q", (7, 15): "1"}
+plain = ["".join("z" if (r, c) in ODD else ch for c, ch in enumerate(row)) for r, row in enumerate(ROWS)]
+n_edges, z_edges = fades(ROWS, range(11, 19), 12, 25), fades(ROWS, range(4, 8), 0, 37)
+found = clashes(z_edges)
+ok("no converter prints rows 5, 6 and 7 from a flat picture: their two edges contradict each other", len(z_edges) == 8
+   and [r for r, s in found if r == s] == [5, 6, 7] and all(ROWS[r][c] == ch for (r, c), ch in ODD.items()), f"{len(found)} of 28 pairs of edges")
+ok("nothing contradicts once four characters are z, nor along the N's diagonal", not clashes(fades(plain, range(4, 8), 0, 37))
+   and len(n_edges) == 9 and not clashes(n_edges), "28 and 36 pairs of edges")
+ok("every Zenon address starts with z1q; row 7 reads z1qq, thanks to one of the four", all(
+   bech32("z", to5(bytes([kind]) + rest * 19)).startswith("z1q") for kind in (0, 1) for rest in (b"\0", b"\xff"))
+   and [(r, row.find("z1q")) for r, row in enumerate(ROWS) if "z1q" in row] == [(7, 14)] and ROWS[7][14:18] == "z1qq" and "z1q" not in plain[7])
+texts = ["".join(ROWS), "".join(row[c] for c in range(38) for row in ROWS)]
+texts = ["".join(ch for ch in s.lower() if ch in CH) for t in texts for s in (t, t[::-1])]
+ok("but no address is written in the drawing, by rows or columns, forwards or backwards", not any(
+   bech32("z", [CH.index(ch) for ch in s[i:i + 32]]) == "z1" + s[i:i + 38] for s in texts for i in range(len(s) - 37)), f"{sum(len(s) - 37 for s in texts)} stretches")
 ok("half a turn puts the N's triangle on its notch (the T30 mirror)",
    sorted((50 - x, 120 - y) for x, y in GAP) == [(10, 53.75), (10, 80), (40, 80)])
 
@@ -341,8 +371,7 @@ def second(r):
 high = {r: second(r) for r in range(4, 8)}
 miss = [(r, c) for r in high for c in range(38) if high[r][c] != ROWS[r][c]]
 ok("a second run redraws rows 4 to 7: 148 of 152 characters", len(miss) == 4, miss)
-ok("its four misses are the last z of each row; the drawing has q, q, q, 1", miss == [(4, 24), (5, 21), (6, 18), (7, 15)]
-   and all(high[r][c] == "z" != high[r][c + 1] for r, c in miss) and "".join(ROWS[r][c] for r, c in miss) == "qqq1")
+ok("its four misses are the same four, the last z of each row", miss == list(ODD) and all(high[r][c] == "z" != high[r][c + 1] for r, c in miss))
 own = [(r, ch) for r, ch in marks if r > 7] + [(r, high[r][c]) for r in high for c in range(38) if high[r][c] in ".,:;1q" and high[r][c] == ROWS[r][c]]
 ok("84 of the 98 control characters and 35 of the 40 q/1 marks are the converter's own", (len(own), sum(ch in "1q" for _, ch in own)) == (84, 35))
 

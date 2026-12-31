@@ -28,6 +28,9 @@ Earlier research solved the puzzle. This project adds:
   itself counted three parts. The block is the third.
 - **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
   program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. Three commands repeat it.
+- **Four characters that don't belong.** No converter prints them from a flat logo: the two edges of one stroke
+  contradict each other there. They were most likely changed by hand, and one of them makes row 7 read `z1qq`, the way
+  every Zenon address starts.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
 - **The two greens in the posted picture.** They are a code editor's colours, not a message.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
