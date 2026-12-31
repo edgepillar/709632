@@ -90,7 +90,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   The node button checks every block it gets; a changed amount fails the check.
 - The converter recreates 303 of 304 characters in rows 11-18 (the miss is (17, 20)), row 9, and the edges
   `,` and `.` of row 8. A second run recreates 148 of 152 in rows 4-7; the misses are (4, 24), (5, 21), (6, 18) and
-  (7, 15). `EMBLEM`, `GAP`, `PLACE`, `LOGO21` and `RUN2` in the template equal the constants in crosscheck.py.
+  (7, 15). `EMBLEM`, `GAP`, `PLACE`, `LOGO21` and `RUN2` in the template equal the constants in crosscheck.py. The raw
+  letters of rows 4-7 equal what the public tool image2ascii prints from the site's icon (commands in PUZZLE.md).
 - The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
   `happy spoil shiver key` (4 July 2021) and the block. The hunt section re-enacts the first two (answers 2,100 QSR,
   and 238 ZNN for 12 days) and says so, the timeline starts with them, and the museum's first entry rejects a fourth.
@@ -198,8 +199,10 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 ## Backlog
 
 1. Four characters in rows 4-7 (`q`, `q`, `q`, `1`, on a straight line) are the only ones there no converter setting
-   explains, and the program behind the drawing is unknown. PUZZLE.md, "Where the drawing comes from", lists what has
-   been ruled out: every logo file and animation frame at hand, shading, brightness and rounding. New evidence would
-   be the original file, the program, or word from its author; another fit against the known logos won't be.
+   explains. PUZZLE.md, "Where the drawing comes from", lists what has been ruled out: every logo file and animation
+   frame at hand, shading, brightness, rounding, overshoot and coarse sources. The program is narrowed down to
+   image-to-ascii, image2ascii (its own command prints rows 4-7 from the site's icon, 148 of 152) or a private script
+   with the usual grey. New evidence would be the original file or word from its author, or an old picture of the
+   thick-stemmed emblem in the light green #6FF34D; another fit against the known logos won't be.
 2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.

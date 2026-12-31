@@ -182,7 +182,22 @@ A darker band along the diagonal's right edge would explain the three q's, but n
 (7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266 pixels and archived in
 February 2022, misses 9 characters here and 30 in rows 11 to 18. A change by hand is the simplest explanation left.
 
-**A recipe that works.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
+**A real tool and a real file.** Rows 4 to 7 come out of a public program and a picture from the project's own site,
+with nothing drawn and nothing tuned but the crop and the number of rows. The picture is `zenon.network/favicon/apple-touch-icon.png`,
+archived on 12 October 2021, a month before the puzzle: the logo in flat light green, #6FF34D, on black, 180 x 180
+pixels (SHA-256 `c07fc90cc9a3a86d63b14a498d8dc970cbef919fa5d1513343dd3b1d49eacc78`). The program is image2ascii, with its default letters:
+
+```bash
+curl -L -o icon.png https://arquivo.pt/wayback/20211012141244id_/https://zenon.network/favicon/apple-touch-icon.png
+python3 -c "from PIL import Image; Image.open('icon.png').convert('RGB').crop((25, 6, 171, 94)).save('crop.png')"
+go run github.com/qeesung/image2ascii@v1.0.1 -f crop.png -w 38 -g 12 -c=false
+```
+
+Counting from 0, rows 4 to 7 of the output are `.:itfffffti,`, `,;1ffffffti,`, `,;1ffffffti,` and `,;tffffffti,`, in the
+same columns as on the chain. Renamed, they match it in 148 of 152 characters: all but the four odd ones. This doesn't
+prove that the author used this program, but it is the first real one that prints them from a real file.
+
+**A recipe with drawn logos.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
 emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per
 character, turned grey, and mapped to the ramp with ordinary rounding. Its default bicubic filter gives 303 of 304
 characters, row 9 and both edges of row 8; its Lanczos filter gives the 148 of 152. This shows a way to make the
@@ -196,14 +211,27 @@ drawing, not that it was made this way.
 - One program is enough for both halves. With the 2019 green and the usual grey, Lanczos and bicubic get 343 of the
   344 characters in rows 11 to 18, row 9 and the edges of row 8. In rows 4 to 7 Lanczos gets 148, bicubic 147 and
   plain averaging 144 of 152. That is too close to pick a filter.
-- The solid colour lies between steps 7.94 and 8.22. Two known recipes put it there. One is the usual grey
-  (0.299, 0.587, 0.114) with the 2019 green: 8.17. The other is the rule of image2ascii, red plus green plus blue
-  divided by 54, with #6FF34D, the green of the site's icons in 2021: 7.98.
-- The second is less likely. image2ascii shrinks with a Lanczos filter, and its own library, run on a drawn emblem,
-  got 301. Every logo found in #6FF34D has a thinner left stem, and that outline gets 285 at best.
-- No logo file prints the drawing as it is. 32 files were converted at every size that makes the emblem 20 to 31
-  characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive of
-  Zenon's posts does it at 38 columns either.
+- The solid colour lies between steps 7.94 and 8.22 in the lower half.
+- No logo file prints the drawing without a crop. 32 files were converted at every size that makes the emblem 20 to
+  31 characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive
+  of Zenon's posts does it at 38 columns either.
+
+**Which programs fit.** A GitHub code search and the npm registry turned up about 80 source files with this ramp in
+projects older than the puzzle. What they do with a picture decides:
+
+| Programs | How they pick a letter | Fit |
+| - | - | - |
+| jsAscii (2008) and its copies, ascii-camera, ascii-pixels, ascii-img-canvas-nodejs | They read every other row | No: 293 of 304 in rows 11 to 18 at best |
+| ascii-art, StringCamera, dialup-inc/ascii, ascii_movie | They round down | No: 333 of 344 in the lower half at best |
+| asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
+| image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but wasn't run | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii) |
+| A script of one's own with the usual grey (0.299, 0.587, 0.114) | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
+
+The lower half doesn't settle it. image2ascii would need the emblem with the thicker stems in the light green. Drawn
+that way, it gives 343 of 344 characters by the program's rule and 301 of 304 in rows 11 to 18 with its own library,
+but no such file is known. The usual grey has a real file. The last frame of the old homepage's animation, cropped to
+590 x 675 pixels at (666, 128) and shrunk to 38 x 21 characters with Pillow's box filter, gives 341 of 344. Crops of
+the same frame give 146 of 152 in rows 4 to 7.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -220,7 +248,8 @@ letter or digit that belongs to a word gets the first green, everything else the
 source text. The rule explains all 370 characters. `tools/official_picture.py` checks your own copy of the picture,
 and that nothing else is stored in it.
 
-**Not known:** which program and which image files were used, and why the four characters in rows 4 to 7 differ.
+**Not known:** which of the programs that fit was used, whether both halves come from one picture, and why the four
+characters in rows 4 to 7 differ.
 
 **What it means for a second layer.** The converter's q's, 1's and punctuation are shades of grey, so they can't
 carry a message. That covers 84 of the 98 control characters and 35 of the 40 q/1 marks. What remains are 14 marks:
@@ -273,6 +302,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
 | Logo files, animations and banners, for rows 4 to 7 | 15 larger logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With its own colour the old homepage's last frame comes closest, with 5 misses; its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo |
+| The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |
 | Bitcoin's test networks | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
@@ -340,7 +370,10 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/
 - The ramp in public converters: https://github.com/hassadee/jsascii (a copy of jsAscii),
   https://github.com/mrdoob/three.js/blob/r134/examples/jsm/effects/AsciiEffect.js,
-  https://github.com/qeesung/image2ascii and https://github.com/idevelop/ascii-camera
+  https://github.com/qeesung/image2ascii, https://github.com/IonicaBizau/image-to-ascii and
+  https://github.com/idevelop/ascii-camera
+- The icon that prints rows 4 to 7, archived on 12 October 2021:
+  https://arquivo.pt/wayback/20211012141244/https://zenon.network/favicon/apple-touch-icon.png
 - The homepage's intro animation, archived on 2 February 2022:
   https://arquivo.pt/wayback/20220202020343/https://zenon.network/intro.json
 - The index of texts on Bitcoin: https://github.com/cirosantilli/bitcoin-inscription-indexer

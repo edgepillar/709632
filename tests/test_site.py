@@ -174,12 +174,17 @@ async def main():
         await click("#conv button[data-v=raw]")
         raw = await pg.eval_on_selector_all("#lTab .r", "els => els.map(e => e.textContent)")
         check("raw converter letters are f, t and i", raw[14] == "      ,ffffi:1ffffft;.    1ffff,      ", raw[14])
+        # What image2ascii prints from the icon of Zenon's site; docs/PUZZLE.md has the commands.
+        tool = {4: ".:itfffffti,", 5: ",;1ffffffti,", 6: ",;1ffffffti,", 7: ",;tffffffti,"}
+        check("raw rows 4 to 7 are what image2ascii prints from the site's icon",
+              all(raw[r] == (" " * (28 - 3 * r) + s).ljust(38) for r, s in tool.items()), "\n".join(raw[4:8]))
         await click("#conv button[data-v=conv]")
         out = await pg.eval_on_selector_all("#lTab .r", "els => els.map(e => e.textContent)")
         same = [r for r in range(19) if out[r] == data["rows"][r]]
         check("recreated rows 9, 11 to 16 and 18 are identical", same == [9, 11, 12, 13, 14, 15, 16, 18], str(same))
         check("row 8 keeps the converter's two edge characters", out[8][6] + out[8][31] == ",.", out[8])
         missed = [(r, c) for r in range(4, 8) for c in range(38) if out[r][c] != data["rows"][r][c]]
+        check("the lens names the tool that prints rows 4 to 7", "image2ascii" in await pg.inner_text("#lRead"))
         check("a second run recreates rows 4 to 7 but for one character each", missed == [(4, 24), (5, 21), (6, 18), (7, 15)]
               and "148 of 152" in count, f"{missed} {count}")
         await click("#conv button[data-v=chain]")
