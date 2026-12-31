@@ -214,6 +214,9 @@ async def main():
         check("museum opens with the hunt's own count of its parts", "one of the three parts" in fourth and fourth.rstrip().endswith("Rejected"), fourth)
         made = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "709,828" in t]
         check("museum rejects a second mark in block 709,828", len(made) == 1 and made[0].rstrip().endswith("Rejected") and "13:35:49" in made[0], str(made))
+        trial = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "WINNER TAKES IT ALL" in t]
+        check("museum calls the rehearsal on the test network conditional", len(trial) == 1 and trial[0].rstrip().endswith("Conditional")
+              and "nothing ties the two wallets together" in trial[0], str(trial))
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
@@ -294,8 +297,8 @@ async def main():
         check("timeline dates the clue posts 14, 15 and 17 November 2021", len(clues) == 1 and clues[0].startswith("14–17 November 2021")
               and all(d in clues[0] for d in ("(14 November)", "(15 November)", "(17 November)")), str(clues))
 
-        early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 3).map(e => e.innerText)")
-        check("timeline starts with the first two parts of the hunt", early == ["23 June 2021", "4 July 2021", "14 November 2021, 05:15 UTC"], str(early))
+        early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 4).map(e => e.innerText)")
+        check("timeline starts with the test message and the first two parts of the hunt", early == ["23 May 2021", "23 June 2021", "4 July 2021", "14 November 2021, 05:15 UTC"], str(early))
         goal = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "missing words" in t or "Quest address" in t]
         check("timeline has Zenon's deadline and the quest address", len(goal) == 2 and goal[0].startswith("11 December 2021"), str(goal))
 

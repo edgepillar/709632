@@ -55,6 +55,30 @@ of a wallet seed. Two video guides from those days show the wallet's screen, que
   someone saw the four strings and asked: ["the final four words of the treasure hunt ?"](https://t.me/zenon_community/143720)
 - The Master Solve calls the origin of the first eight words an open question. These videos answer it.
 
+### A rehearsal on the test network?
+
+On 23 May 2021 at 22:16 UTC, a month before part one, someone wrote `WINNER TAKES IT ALL` into Bitcoin's test network:
+transaction [`55004f76…`](https://mempool.space/testnet/tx/55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0)
+in testnet3 block 1,976,410. The hunt uses this line twice, in part two ("Remember, the winner takes it all!") and in the
+first clue for the block. Zenon's first public use that turned up is part two, on 4 July 2021, so nobody can have copied
+it from there. It is likely that the puzzle's author was trying out how to write into Bitcoin, but it isn't proven.
+
+What speaks for it:
+
+- **The line is rare on chain.** No other text has it in 365,001 blocks of testnet3 (8 October 2020 to 28 April 2022, about
+  2,000 different texts typed by people). The index of texts on the main network, 1.1 million entries up to February 2024,
+  has it once, inside a longer text from 2015.
+- **The wallet.** It builds transactions the way Trezor's wallet app does: version 1, lock time 0, sequence `0xfffffffd`.
+  So does a wallet that paid 500,000 sats into the puzzle's key on 13 November 2021 (`61a9906a…`). In the 52 blocks before
+  the puzzle, 1.3% of the transactions that spend this kind of output looked like that. On testnet3, wallets like these
+  wrote 11 texts between May and 20 November 2021, and this is one of them.
+- **The timing.** Its coins had come from what looks like a test faucet, two days earlier. On 8 July, four days after part two, it sent what
+  was left to an address that only collects, which looks like a faucet's return address.
+
+What speaks against it: the line is a common saying and the title of a famous song, the wallet wrote nothing else, and no
+key or payment ties it to the puzzle. It wouldn't change the solution either way. It would only show that part three was in
+the making before part one came out. `tools/crosscheck.py` checks both transactions.
+
 ## The solve
 
 | String | Where | Base64 | Bytes | Role |
@@ -365,7 +389,9 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |
 | An address written into the drawing | 56 reading orders (rows, columns, slants, fixed steps), forwards and backwards, all characters, the strings alone or the marks alone, against the checksums of Zenon and Bitcoin addresses | None of 246,750 stretches passes; chance would give 0.0005 |
-| Bitcoin's test networks | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
+| Bitcoin's test networks, every block | signet from its first block to 20 November 2021 (64,952 blocks) and testnet3 from 8 October 2020 to 28 April 2022 (365,001), fetched from ordinary nodes: the rows, the converter's raw letters, every readable text and anything that looks like a text drawing. The same reader finds all 19 rows in block 709632 | No row and no draft of the drawing. Several drawings by other people, and one line of the hunt (see "A rehearsal on the test network?") |
+| Zenon's own chain | Every block from its start on 24 November 2021 to 3 January 2022, 330,000 momentums with 197,751 account blocks, from two public nodes: all readable text | No payment between two people carries a message. 35 tokens and some 60 pillars got names, none about the hunt |
+| Bitcoin's test networks, addresses | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
 | Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
 | Key Q | 800 derivations from the 12 words; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match |
 | Signatures of Q | 42 signatures compared for a repeated nonce | 42 different r values |
@@ -425,6 +451,8 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://medium.com/@zenon.network/the-new-nft-standard-when-cryptography-meets-steganography-9e356007dcaa
 - Visual Studio Code's line height, version 1.62.3 of November 2021:
   https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts
+- Trezor's defaults: https://github.com/trezor/trezor-firmware/blob/main/common/protob/messages-bitcoin.proto (`SignTx`) and
+  https://github.com/trezor/trezor-suite/blob/develop/suite-common/wallet-constants/src/sendForm.ts
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
 - The project's old homepage with the animated logo, archived on 12 October 2021:
   https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/

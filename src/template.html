@@ -400,6 +400,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 <section class="band alt" id="timeline"><div class="wrap">
  <h2>Timeline</h2>
  <ol class="tl">
+  <li><time>23 May 2021</time><span>Someone writes WINNER TAKES IT ALL into Bitcoin's test network. The hunt will use this line in July and again in November, so this may have been a rehearsal. It isn't proven.</span><span class="src"><a href="https://mempool.space/testnet/tx/55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0">Test transaction</a></span></li>
   <li><time>23 June 2021</time><span>Part one of a treasure hunt opens in Zenon's test wallet. The answer, 2,100 QSR, gives four words and a note: “one of the three parts that will lead you to the treasure.”</span><span class="src">Zenon's post, video guide</span></li>
   <li><time>4 July 2021</time><span>Part two, a riddle about Voyager's Golden Record, gives words five to eight.</span><span class="src">Video guide</span></li>
   <li><time>14 November 2021, 05:15 UTC</time><span>Block 709632, mined by F2Pool. Taproot rules take effect; the 19 row transactions and the terminal land in the same block.</span><span class="src">Chain</span></li>
@@ -731,6 +732,7 @@ $("#runBtn").onclick=run;
 const MUS=[
 ["The drawing hides a fourth part of the treasure hunt.","Zenon's own wallet counted the parts in June and July 2021: “one of the three parts that will lead you to the treasure”. <a href='#hunt'>Two were quests in the wallet</a>, the third is this block, and all three are solved.","b-no","Rejected"],
 ["Zenon made history a second time, in block 709,828.","An essay from 2024 matched that block to the minute of Zenon's second clue. The clue came an hour later: 13:35:49 UTC, against 12:35:39 for the block. None of its 3,310 transactions names Zenon or uses the puzzle's key.","b-no","Rejected"],
+["Zenon rehearsed on Bitcoin's test network before the hunt began.","On 23 May 2021 someone wrote WINNER TAKES IT ALL there, the hunt's own line, six weeks before Zenon used it in public. No other text in 365,001 blocks has it, and the wallet builds its transactions like one that later paid for the puzzle. But it is a song title too, and nothing ties the two wallets together. <a href='https://mempool.space/testnet/tx/55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0'>See the transaction</a>","b-cond","Conditional"],
 ["C is a separate control field that sets the timer and the row order.","C is the last 8 characters of the ciphertext, wrapped because they didn't fit in 24 columns. Joined with B it makes 23 bytes, and the GCM tag verifies it.","b-no","Rejected"],
 ["The rows have no order on chain; the right order has to be decoded from the drawing.","Row N spends output N of the funding transaction. The order is already written on chain.","b-no","Rejected"],
 ["The single small byte in E (0x09) selects a “G3 kernel” inside B.","About a third of random GCM tags also have exactly one such byte.","b-mech","Consistent with chance","sel"],

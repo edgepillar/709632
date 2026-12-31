@@ -99,7 +99,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   The second run also gives the seven z in the middle of row 3, so 47 characters count as not from the converter.
 - The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
   `happy spoil shiver key` (4 July 2021) and the block. The hunt section re-enacts the first two (answers 2,100 QSR,
-  and 238 ZNN for 12 days) and says so, the timeline starts with them, and the museum's first entry rejects a fourth.
+  and 238 ZNN for 12 days) and says so, the timeline has them, and the museum's first entry rejects a fourth.
+- `WINNER TAKES IT ALL`, the hunt's own line, stands on testnet3 since 23 May 2021. The timeline opens with it and the museum
+  calls the rehearsal Conditional: likely, not proven. Both raw transactions behind the comparison are in crosscheck.py.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
   word rule. The museum rejects them as a message.

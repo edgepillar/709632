@@ -31,6 +31,8 @@ Earlier research solved the puzzle. This project adds:
 - **Four characters that don't belong.** No converter prints them from a flat logo: the two edges of one stroke
   contradict each other there. They were most likely changed by hand, and one of them makes row 7 read `z1qq`, the way
   every Zenon address starts.
+- **A likely rehearsal.** A month before the hunt began, someone wrote its line `WINNER TAKES IT ALL` into Bitcoin's test
+  network. Much speaks for the puzzle's author, but it isn't proven.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
 - **The two greens in the posted picture.** They are a code editor's colours, not a message.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
