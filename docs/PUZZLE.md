@@ -25,6 +25,7 @@ statement rests on a single secondary source, it says so.
   Fee 1,008,000 sats, about 744 sat/vB. A miner counts a child together with its parents (CPFP), so the
   package averages about 255 sat/vB and stands at the front of the block. The rows didn't need that to
   get in: they paid more per vbyte than 1,910 of the other 2,022 transactions, and some of those paid 1 sat/vB.
+  But it made sure, and nobody could know how full the block would be (see "The evening before").
 - **Order.** Inside the block the rows sit in txid order (internal byte order, which is how Bitcoin
   Core sorts a package's members of equal ancestor count), so the drawing looks scrambled there. The
   true order is the funding output index each row spends. The page's "Block order" view sorts by
@@ -55,10 +56,16 @@ who wrote under a pseudonym, asked the project's Telegram group for money to cov
 | 22:54 | The second donation is mined: 500,000 sats, `61a9906a…` | chain |
 | 23:23 | The developer thanks for the donations | [post](https://t.me/zenonnetwork/176104) |
 | 23:51 | The funding transaction splits them into 19 coins | chain |
-| 05:15 | Block 709632. A minute later the group has a link to the terminal transaction | chain, [post](https://t.me/zenonnetwork/176350) |
+| 04:57 | Block 709631 is mined. Whatever is sent before it could end up in it, so the drawing has to wait until now | chain |
+| 05:07 | Members who watch the donation address see it send, and post its link | [post](https://t.me/zenonnetwork/176333) |
+| 05:14 | A link to the terminal transaction, and a count: he sent 19 | [post](https://t.me/zenon_community/143058), [post](https://t.me/zenon_community/143060) |
+| 05:15 | Block 709632 | chain |
 | 05:39 | The developer thanks the community for making this possible | [post](https://t.me/zenonnetwork/176388) |
 
 Two days later a member of the other group [told the story the same way](https://t.me/zenon_community/152056) to a newcomer.
+
+The drawing went out about ten minutes after block 709631 at the latest, and at least eight before the next. That is what
+the high fee was good for: the package had to be in the very next block, whenever it came.
 
 So the puzzle's key was in the hands of Zenon's own people, which until now rested on the drawing and on the clues that came
 later. It also explains the fee of the terminal transaction: 1,008,000 sats is the million of the request. The 307,560 sats

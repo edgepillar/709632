@@ -310,6 +310,8 @@ async def main():
         early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 4).map(e => e.innerText)")
         check("timeline starts with the first two parts of the hunt and the evening before the block", early == ["23 June 2021", "4 July 2021", "13 November 2021",
               "14 November 2021, 05:15 UTC"], str(early))
+        dig = await pg.inner_text("#dig")
+        check("the dig says who paid and when the drawing went out", "at 05:07 they saw it send" in dig and "asked the group" in dig and "more than 94%" in dig, dig[-900:])
         guess = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "goes to bed" in t]
         check("timeline tells of the right guess on the first day", len(guess) == 1 and guess[0].startswith("14 November 2021, 10:31 UTC") and "AES" in guess[0], str(guess))
         asked = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "about a million sats" in t]
