@@ -227,11 +227,17 @@ projects older than the puzzle. What they do with a picture decides:
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but wasn't run | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii) |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114) | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
-The lower half doesn't settle it. image2ascii would need the emblem with the thicker stems in the light green. Drawn
-that way, it gives 343 of 344 characters by the program's rule and 301 of 304 in rows 11 to 18 with its own library,
-but no such file is known. The usual grey has a real file. The last frame of the old homepage's animation, cropped to
-590 x 675 pixels at (666, 128) and shrunk to 38 x 21 characters with Pillow's box filter, gives 341 of 344. Crops of
-the same frame give 146 of 152 in rows 4 to 7.
+If one program made both halves, the usual grey is the better candidate, because it has a real file for each:
+
+- Lower half: the last frame of the old homepage's animation, cropped to 590 x 675 pixels at (666, 128) and shrunk to
+  38 x 21 characters with Pillow's box filter, gives 341 of 344. Crops of the same frame give 146 of 152 in rows 4 to 7.
+- Rows 4 to 7: the splash screen of the project's 2020 desktop wallet, 300 x 400 pixels with the logo in
+  (0, 243, 54), cropped to 210 x 169 at (55, 80) and shrunk to 38 x 16 with Pillow's Lanczos filter, gives 148 of 152:
+  the same four misses.
+
+image2ascii would need the emblem with the thicker stems in the light green for the lower half. Drawn that way, it gives
+343 of 344 characters by the program's rule and 301 of 304 in rows 11 to 18 with its own library, but no such file is
+known: the light green logo has thin stems in every file, down to the wallet's own vector drawing.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -301,7 +307,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | - | - | - |
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
-| Logo files, animations and banners, for rows 4 to 7 | 15 larger logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With its own colour the old homepage's last frame comes closest, with 5 misses; its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo |
+| Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo |
 | The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |
@@ -374,6 +380,9 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/idevelop/ascii-camera
 - The icon that prints rows 4 to 7, archived on 12 October 2021:
   https://arquivo.pt/wayback/20211012141244/https://zenon.network/favicon/apple-touch-icon.png
+- The 2020 desktop wallet's splash screen, kept by Software Heritage (commit `5c0550ec`, 25 May 2020,
+  `src/qt/res/images/splash.png`):
+  https://archive.softwareheritage.org/swh:1:cnt:a14036555f0839b195ef055a5721633aef4cef01/
 - The homepage's intro animation, archived on 2 February 2022:
   https://arquivo.pt/wayback/20220202020343/https://zenon.network/intro.json
 - The index of texts on Bitcoin: https://github.com/cirosantilli/bitcoin-inscription-indexer
