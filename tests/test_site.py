@@ -203,6 +203,27 @@ async def main():
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
 
+        # A phone with touch: same page, taps instead of clicks
+        phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True)
+        hand = await phone.new_page()
+        await hand.goto(URL)
+        await ready(hand)
+
+        async def tap(selector):
+            x, y = await hand.evaluate("s => { const e = document.querySelector(s); e.scrollIntoView({block: 'center'});"
+                                       " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", selector)
+            await hand.wait_for_timeout(100)
+            await hand.touchscreen.tap(x, y)
+            await hand.wait_for_timeout(200)
+        await tap("#kTab .r:nth-child(9) span:nth-child(12)")
+        check("a tap on the drawing finds string E", (await hand.text_content("#kCount")) == "2/4 found")
+        await tap("#conv button[data-v=raw]")
+        check("a tap switches the converter's view", "ffffffffff1:" in await hand.text_content("#lTab"))
+        small = await hand.evaluate("[...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent"
+                                    " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
+        check("touch targets are at least 44 px high", not small, str(small[:4]))
+        await phone.close()
+
         # The page for wrong addresses
         lost = await b.new_page(viewport={"width": 400, "height": 800})
         answer = await lost.goto(URL.rstrip("/") + "/no/such/page")
@@ -213,6 +234,11 @@ async def main():
         await lost.click("text=Go to the front page", force=not frames)
         check("the 404 page leads back home", lost.url == URL, lost.url)
         await lost.close()
+
+        # Landmarks for screen readers
+        marks = await pg.evaluate("['header', 'nav', 'main', 'footer'].map(t => document.querySelectorAll(t).length)")
+        check("one header, nav, main and footer, and every section is in main", marks == [1, 1, 1, 1]
+              and await pg.evaluate("[...document.querySelectorAll('section.band')].every(s => s.closest('main'))"), str(marks))
 
         # Head and footer: icons, link preview, launch copy
         links = await pg.eval_on_selector_all("link[rel~=icon], link[rel=apple-touch-icon]",

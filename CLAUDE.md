@@ -87,7 +87,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - No horizontal overflow at 1280, 720 and 400 px. No script errors.
-- Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter).
+- Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter) and by
+  touch. Everything you can press is at least 44 px high, and every section sits inside `<main>`.
 - Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630
   PNG; the footer says "independent community project" and links to the GitHub repo, and only the
   museum says "draft" (as one of the EXIT = 639 words).
@@ -174,4 +175,5 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 1. The drawing's rows 3-7 are the only part the converter doesn't explain. Finding the image file and the
    program that made the drawing would settle whether they were drawn by hand.
-2. Try the page on a real iPhone. WebKit passes every check, but no one has looked at it on a phone.
+2. Try the page on a real iPhone. WebKit with an iPhone's screen and touch passes every check, but no one
+   has held it in their hand yet.

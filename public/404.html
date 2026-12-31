@@ -13,8 +13,8 @@
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:dark;--bg:#08090a;--ink:#dfe6e0;--gl:#3bda57;--or:#f7931a;--glow:rgba(59,218,87,.32)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;gap:clamp(24px,5vw,40px);padding:24px 16px;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif}
-.stele{position:relative;margin:0 auto;max-width:100%;background:#000;color:var(--gl);border-radius:4px;padding:clamp(14px,3vw,26px) clamp(6px,2vw,18px);box-shadow:0 0 0 1px #17301f,0 0 44px rgba(59,218,87,.06)}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;padding:24px 16px;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif}
+.stele{position:relative;width:fit-content;margin:0 auto clamp(24px,5vw,40px);max-width:100%;text-align:left;background:#000;color:var(--gl);border-radius:4px;padding:clamp(14px,3vw,26px) clamp(6px,2vw,18px);box-shadow:0 0 0 1px #17301f,0 0 44px rgba(59,218,87,.06)}
 .stele::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
 pre{margin:0;font:min(4.3vw,21px)/1.25 Inconsolata,Consolas,Menlo,monospace;text-shadow:0 0 7px rgba(59,218,87,.42)}
 main{text-align:center}
@@ -25,6 +25,7 @@ a:hover{box-shadow:0 0 22px var(--glow)}a:focus-visible{outline:2px solid var(--
 </style>
 </head>
 <body>
+<main>
 <div class="stele"><pre role="img" aria-label="404">
       .1q1      :q11q:     1qq.       
       ;zzq:z,  qzzqqzzq   ,zz1,z:     
@@ -35,7 +36,6 @@ a:hover{box-shadow:0 0 22px var(--glow)}a:focus-visible{outline:2px solid var(--
     1qqqqzzzzq.zzq  qzz.qqqqqzzzz1    
          1zz,  qzzzzzzq      qzz:     
          ;qq.   :q11q:       :qq,     </pre></div>
-<main>
 <h1>Nothing is engraved here</h1>
 <p>This address has no page. The drawing, the lock and the treasure are all on the front page.</p>
 <a href="/">Go to the front page</a>
