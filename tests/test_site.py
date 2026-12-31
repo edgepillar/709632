@@ -44,14 +44,14 @@ async def main():
         # The screen can go off in the middle of a run, so ask before each click until it does.
         drawing = True
 
-        async def frames():
+        async def frames(page):
             nonlocal drawing
-            drawing = drawing and await pg.evaluate("Promise.race([new Promise(r => requestAnimationFrame(() => r(true))),"
+            drawing = drawing and await page.evaluate("Promise.race([new Promise(r => requestAnimationFrame(() => r(true))),"
                                                     " new Promise(r => setTimeout(() => r(false), 1500))])")
             return drawing
 
         async def click(selector):
-            await pg.click(selector, force=not await frames())
+            await pg.click(selector, force=not await frames(pg))
         await ready(pg)
         outside = [u for u in asked if not u.startswith((URL, "data:", "blob:"))]
         check("loading the page asks no other site for anything", not outside, str(outside[:3]))
@@ -228,7 +228,7 @@ async def main():
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
         for pre, (lo, hi) in bands.items():
-            await pg.check(f"input[name=pre][value={pre}]", force=not await frames())
+            await pg.check(f"input[name=pre][value={pre}]", force=not await frames(pg))
             await click("#runBtn")
             await until(pg, "!document.querySelector('#runBtn').disabled", timeout=60000)
             pct = await pg.text_content("#pct")
@@ -247,20 +247,6 @@ async def main():
         await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
         check("workshop rejects the wrong key", "Tag mismatch" in await pg.text_content("#aOut"))
 
-        # Workshop: letters come from outlines, so browsers that scramble canvas reads still draw them
-        tor = await b.new_page()
-        await tor.add_init_script("CanvasRenderingContext2D.prototype.getImageData = function (x, y, w, h) {"
-                                  " const d = new ImageData(w, h); for (let i = 0; i < d.data.length; i++) d.data[i] = i * 97 % 256; return d }")
-        await tor.goto(URL)
-        await ready(tor)
-        art = (await tor.evaluate("document.querySelector('#aTab').dataset.text")).split("\n")
-        check("the workshop's Z survives a scrambled canvas", art[3] == "      ," + "z" * 24 + ",      " and art[5].strip().startswith(",") and ",;1zzzzzqq:." in art[5], art[5])
-        check("the workshop's N has two stems and a diagonal", art[-1] == "      ,zzzz1           :1zzzzzz,      ", art[-1])
-        await tor.evaluate("(() => { document.querySelector('#aL').value = 'λ'; document.querySelector('#atForm').requestSubmit() })()")
-        await tor.wait_for_timeout(300)
-        check("other characters explain why they can't be drawn", "A to Z and 0 to 9 always work" in await tor.inner_text("#aNote"))
-        await tor.close()
-
         # Dig: row order toggle
         await click("#oV"); await pg.wait_for_timeout(1000)
         first = await pg.eval_on_selector_all("#tray li", "els => els.slice(0,3).map(e => e.textContent.trim().slice(0,2))")
@@ -269,58 +255,10 @@ async def main():
         # Layout: no horizontal overflow
         for w in (1280, 720, 400, 280):
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
-            if not await frames():  # resize observers wait for frames as well, so start over at this width
+            if not await frames(pg):  # resize observers wait for frames as well, so start over at this width
                 await pg.reload(); await ready(pg)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
-
-        # A phone with touch: same page, taps instead of clicks
-        phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True)
-        hand = await phone.new_page()
-        await hand.goto(URL)
-        await ready(hand)
-
-        async def tap(selector):
-            x, y = await hand.evaluate("s => { const e = document.querySelector(s); e.scrollIntoView({block: 'center'});"
-                                       " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", selector)
-            await hand.wait_for_timeout(100)
-            await hand.touchscreen.tap(x, y)
-            await hand.wait_for_timeout(200)
-        await tap("#kTab .r:nth-child(9) span:nth-child(12)")
-        check("a tap on the drawing finds string E", (await hand.text_content("#kCount")) == "2/4 found")
-        await tap("#conv button[data-v=raw]")
-        check("a tap switches the converter's view", "ffffffffff1:" in await hand.text_content("#lTab"))
-        small = await hand.evaluate("[...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent"
-                                    " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
-        check("touch targets are at least 44 px high", not small, str(small[:4]))
-        await phone.close()
-
-        # With JavaScript off, as in Tor Browser's safest mode: the drawing and the story stay, and nothing pretends to work
-        plain = await b.new_context(java_script_enabled=False, viewport={"width": 320, "height": 800})
-        off = await plain.new_page()
-        await off.goto(URL)
-        drawn = await off.text_content("#heroTab")
-        check("without JavaScript the drawing is on the page", drawn == "\n".join(data["rows"]) + "ABCE", drawn[:80])
-        dead = [e for e in await off.query_selector_all("main button, main input, main select, .stele") if await e.is_visible()]
-        check("without JavaScript no tool pretends to work", len(dead) == 1 and await off.is_visible("#heroTab"), str(len(dead)))
-        check("without JavaScript the page says so and keeps the answer behind a click",
-              await off.is_visible(".nojs") and not await off.is_visible(".nojs a"))
-        await off.locator(".nojs summary").click(force=True)
-        check("the answer opens without JavaScript", await off.is_visible(".nojs a") and "wall nation drive smoke" in await off.inner_text(".nojs"))
-        wide = await off.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
-        check("the page without JavaScript fits a 320 px phone", wide[0] <= wide[1], str(wide))
-        await plain.close()
-
-        # The page for wrong addresses
-        lost = await b.new_page(viewport={"width": 400, "height": 800})
-        answer = await lost.goto(URL.rstrip("/") + "/no/such/page")
-        check("wrong addresses get the 404 page", answer.status == 404 and await lost.inner_text("h1") == "Nothing is engraved here", str(answer.status))
-        await lost.evaluate("document.fonts.ready")
-        check("the 404 page uses the site's fonts and fits a phone", await lost.evaluate(
-            "[...document.fonts].filter(f => f.status === 'loaded').length === 2 && document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
-        await lost.click("text=Go to the front page", force=not await frames())
-        check("the 404 page leads back home", lost.url == URL, lost.url)
-        await lost.close()
 
         # Landmarks for screen readers
         marks = await pg.evaluate("['header', 'nav', 'main', 'footer'].map(t => document.querySelectorAll(t).length)")
@@ -356,15 +294,80 @@ async def main():
         # Security policy again: the page never breaks it, and it stops what it should
         check("nothing on the page breaks its own security policy", await pg.evaluate("refused.length") == 0, str(await pg.evaluate("refused")))
         before = len(errors)
-        ran, sent, refused = await pg.evaluate("""(async () => {
+        await pg.evaluate("""(() => {
             const s = document.createElement('script'); s.textContent = 'window.ran = true'; document.body.append(s);
-            const sent = await fetch('https://example.org/').then(() => true, () => false);
-            await new Promise(r => setTimeout(r, 300));
-            return [!!window.ran, sent, refused.map(d => d.split('-')[0]).sort().join()] })()""")
+            fetch('https://example.org/').then(() => window.sent = true, () => window.sent = false) })()""")
+        await until(pg, "'sent' in window && refused.length > 1", timeout=10000)
+        ran, sent, refused = await pg.evaluate("[!!window.ran, window.sent, refused.map(d => d.split('-')[0]).sort().join()]")
         check("an added script doesn't run and other sites can't be reached", not ran and not sent and refused == "connect,script", f"{ran} {sent} {refused}")
         del errors[before:]  # the browser logs both refusals
 
         check("no script errors", not errors, "; ".join(errors[:5]))
+        await b.close()
+
+        # Other visitors get a browser of their own: WebKit on a Mac puts a page to sleep that stays in the background
+        b = await launch(p)
+
+        # Workshop: letters come from outlines, so browsers that scramble canvas reads still draw them
+        tor = await b.new_page()
+        await tor.add_init_script("CanvasRenderingContext2D.prototype.getImageData = function (x, y, w, h) {"
+                                  " const d = new ImageData(w, h); for (let i = 0; i < d.data.length; i++) d.data[i] = i * 97 % 256; return d }")
+        await tor.goto(URL)
+        await ready(tor)
+        art = (await tor.evaluate("document.querySelector('#aTab').dataset.text")).split("\n")
+        check("the workshop's Z survives a scrambled canvas", art[3] == "      ," + "z" * 24 + ",      " and art[5].strip().startswith(",") and ",;1zzzzzqq:." in art[5], art[5])
+        check("the workshop's N has two stems and a diagonal", art[-1] == "      ,zzzz1           :1zzzzzz,      ", art[-1])
+        await tor.evaluate("(() => { document.querySelector('#aL').value = 'λ'; document.querySelector('#atForm').requestSubmit() })()")
+        await tor.wait_for_timeout(300)
+        check("other characters explain why they can't be drawn", "A to Z and 0 to 9 always work" in await tor.inner_text("#aNote"))
+        await tor.close()
+
+        # A phone with touch: same page, taps instead of clicks
+        phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True)
+        hand = await phone.new_page()
+        await hand.goto(URL)
+        await ready(hand)
+
+        async def tap(selector):
+            x, y = await hand.evaluate("s => { const e = document.querySelector(s); e.scrollIntoView({block: 'center'});"
+                                       " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", selector)
+            await hand.wait_for_timeout(100)
+            await hand.touchscreen.tap(x, y)
+            await hand.wait_for_timeout(200)
+        await tap("#kTab .r:nth-child(9) span:nth-child(12)")
+        check("a tap on the drawing finds string E", (await hand.text_content("#kCount")) == "2/4 found")
+        await tap("#conv button[data-v=raw]")
+        check("a tap switches the converter's view", "ffffffffff1:" in await hand.text_content("#lTab"))
+        small = await hand.evaluate("[...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent"
+                                    " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
+        check("touch targets are at least 44 px high", not small, str(small[:4]))
+        await phone.close()
+
+        # The page for wrong addresses
+        lost = await b.new_page(viewport={"width": 400, "height": 800})
+        answer = await lost.goto(URL.rstrip("/") + "/no/such/page")
+        check("wrong addresses get the 404 page", answer.status == 404 and await lost.inner_text("h1") == "Nothing is engraved here", str(answer.status))
+        await lost.evaluate("document.fonts.ready")
+        check("the 404 page uses the site's fonts and fits a phone", await lost.evaluate(
+            "[...document.fonts].filter(f => f.status === 'loaded').length === 2 && document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
+        await lost.click("text=Go to the front page", force=not await frames(lost))
+        check("the 404 page leads back home", lost.url == URL, lost.url)
+        await lost.close()
+
+        # With JavaScript off, as in Tor Browser's safest mode: the drawing and the story stay, and nothing pretends to work
+        plain = await b.new_context(java_script_enabled=False, viewport={"width": 320, "height": 800})
+        off = await plain.new_page()
+        await off.goto(URL)
+        drawn = await off.text_content("#heroTab")
+        check("without JavaScript the drawing is on the page", drawn == "\n".join(data["rows"]) + "ABCE", drawn[:80])
+        dead = [e for e in await off.query_selector_all("main button, main input, main select, .stele") if await e.is_visible()]
+        check("without JavaScript no tool pretends to work", len(dead) == 1 and await off.is_visible("#heroTab"), str(len(dead)))
+        check("without JavaScript the page says so and keeps the answer behind a click",
+              await off.is_visible(".nojs") and not await off.is_visible(".nojs a"))
+        await off.locator(".nojs summary").click(force=True)
+        check("the answer opens without JavaScript", await off.is_visible(".nojs a") and "wall nation drive smoke" in await off.inner_text(".nojs"))
+        wide = await off.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+        check("the page without JavaScript fits a 320 px phone", wide[0] <= wide[1], str(wide))
         await b.close()
 
     failed = [r for r in results if not r[1]]

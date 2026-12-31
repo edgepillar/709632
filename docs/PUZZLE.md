@@ -251,8 +251,10 @@ eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q
 document leaves the drawing's production open. The stock ramp gets 35, because its `i` and `t` stand on both sides
 of `1` and both became `q`.
 
-**The source picture.** The emblem is 24.5 characters wide in the lower half. Its margins are not known: the drawing
-is 26 characters wide with six blanks on each side, and those may be padding.
+**The size.** In the lower half the emblem's bars are exactly 24 full characters wide, plus a faint one at each end.
+Sixteen bytes in Base64 take 24 characters, so strings A and E, and B with its first 24, fill a bar from edge to edge.
+The size was probably picked for that. How wide the source picture was isn't known: the drawing is 26 characters wide
+with six blanks on each side, and those may be padding.
 
 **The posted picture.** The picture in the post of 15 November is a tinted screenshot of a code editor. Its letters
 are Consolas at 29.4 pixels on lines of 39.9 pixels: 2.1 times 14 and 19, which are Visual Studio Code's defaults on
