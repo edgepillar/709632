@@ -161,6 +161,9 @@ ok("the test network's WINNER TAKES IT ALL", MESSAGE["txid"] == "55004f76f5dfb99
    and MESSAGE["outs"][0] == (0, b"\x6a\x13WINNER TAKES IT ALL"))
 ok("one payment into Q", PAYMENT["txid"] == "61a9906aec4b0e4dba47ad3ba0666d3132d69a0f847b5d804ff48f9737d2ee02"
    and PAYMENT["outs"][0] == (500000, b"\x00\x14" + h160))
+ok("the rows carry bitcoinjs-lib's defaults: version 2, lock time 0, sequence 0xffffffff, R values left as they fall", all(
+   (t["ver"], t["lock"], t["ins"][0][1]) == (b"\2\0\0\0", bytes(4), b"\xff" * 4) for t in txs) and sum(t["wit"][0][0][3] == 33 for t in txs) == 8,
+   "8 of 19 long")
 ok("both wallets set version 1, lock time 0 and sequence 0xfffffffd; the puzzle's own transactions don't", all(
    (t["ver"], t["lock"], [seq for _, seq in t["ins"]]) == (b"\1\0\0\0", bytes(4), [b"\xfd\xff\xff\xff"]) for t in (MESSAGE, PAYMENT))
    and not any(t["ver"] == b"\1\0\0\0" for t in txs))
@@ -340,6 +343,11 @@ ok("no converter prints rows 5, 6 and 7 from a flat picture: their two edges con
    and [r for r, s in found if r == s] == [5, 6, 7] and all(ROWS[r][c] == ch for (r, c), ch in ODD.items()), f"{len(found)} of 28 pairs of edges")
 ok("nothing contradicts once four characters are z, nor along the N's diagonal", not clashes(fades(plain, range(4, 8), 0, 37))
    and len(n_edges) == 9 and not clashes(n_edges), "28 and 36 pairs of edges")
+ok("rows 5, 6 and 7 consist of the same characters, thanks to the four", len({"".join(sorted(ROWS[r])) for r in (5, 6, 7)}) == 1
+   and len({"".join(sorted(plain[r])) for r in (5, 6, 7)}) == 2)
+count = [[sum(rows[r][c] == ch for r in range(19) for c in range(38) if (r, c) not in field) for ch in "q1"] for rows in (ROWS, plain)]
+ok("40 marks for the 40 words in the strings; without the four they are 24 q's and 12 ones", count == [[27, 13], [24, 12]]
+   and len(nonce + ct + tag) * 8 == 40 * 11, count)
 ok("every Zenon address starts with z1q; row 7 reads z1qq, thanks to one of the four", all(
    bech32("z", to5(bytes([kind]) + rest * 19)).startswith("z1q") for kind in (0, 1) for rest in (b"\0", b"\xff"))
    and [(r, row.find("z1q")) for r, row in enumerate(ROWS) if "z1q" in row] == [(7, 14)] and ROWS[7][14:18] == "z1qq" and "z1q" not in plain[7])

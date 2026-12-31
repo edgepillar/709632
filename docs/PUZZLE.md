@@ -242,9 +242,13 @@ past 148 of 152:
   background all free, the best is 148 again. The picture of the project's GitHub account, which was opened on 17
   November 2021, has such a green: (0, 231, 0) on step 7.45. It gets 146.
 
-So a change by hand is the simplest explanation left, and two things fit it. With the three q's the right edge becomes
+So a change by hand is the simplest explanation left, and three things fit it. With the three q's the right edge becomes
 an even staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one
-column between the rows. And the `1` turns row 7 into `z1qq`.
+column between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row 7 is row 6 with its `1` and a `q`
+exchanged, which the Master Solve had noticed. And the `1` turns row 7 into `z1qq`.
+
+The four also bring the q and 1 marks from 36, 24 q's and 12 ones, to 40, and the four strings hold exactly forty 11-bit
+words. That looked like a choice, one mark for each word. It leads nowhere: see "What was searched".
 
 **One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
 animation, in its own green and with the Lanczos filter, misses 5 at best: the same four and (4, 18). Cropped at whole
@@ -293,7 +297,7 @@ For the programs that do have it, what they make of a picture decides:
 | ascii-art, i2a, StringCamera, dialup-inc/ascii, ascii_movie | They round down, and i2a raises the contrast first | No: 333 of 344 in the lower half at best |
 | asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
 | A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
-| image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but wasn't run | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii) |
+| image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it six characters in the lower half) |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
 If one program made both halves, the usual grey is the better candidate, because it has a real file for each:
@@ -310,6 +314,14 @@ known. The nearest is the logo of the project's block explorer, archived on 19 O
 but its green, (102, 255, 102), is brighter and lands on step 8.5: the program itself gets 334 of 344 from it at best, in
 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's
 small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
+
+**A hint from the transactions.** The author's tools left a trace in the 19 rows and the terminal. They carry version 2,
+lock time 0 and sequence `0xffffffff`, and 16 of their 38 signatures have a long R value, so nobody looked for a shorter
+one. Of five common libraries only JavaScript's bitcoinjs-lib works like that when left to itself: btcd, python-bitcoinlib
+and bit start with version 1, and python-bitcoin-utils shortens R, as Bitcoin Core does. That fits a script in JavaScript.
+It is a hint and no proof, because each of them can be told otherwise. The JavaScript program with this ramp is
+image-to-ascii. By its own rule it gives 148 of 152 characters in rows 4 to 7 from the site's icon, and 337 of 344 in the
+lower half from the emblem drawn in the light green.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -389,6 +401,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |
 | An address written into the drawing | 56 reading orders (rows, columns, slants, fixed steps), forwards and backwards, all characters, the strings alone or the marks alone, against the checksums of Zenon and Bitcoin addresses | None of 246,750 stretches passes; chance would give 0.0005 |
+| Short texts on Bitcoin | That index leaves out texts under 20 characters, and `WINNER TAKES IT ALL` has 19. So every readable OP_RETURN was read in blocks 709,500 to 710,300, the week of the three clues, and 714,866 to 715,621, the days of the deadline and the burn | Only the puzzle's own |
 | Bitcoin's test networks, every block | signet from its first block to 20 November 2021 (64,952 blocks) and testnet3 from 8 October 2020 to 28 April 2022 (365,001), fetched from ordinary nodes: the rows, the converter's raw letters, every readable text and anything that looks like a text drawing. From May to November 2021 also the puzzle's skeleton, whatever its texts: equal outputs to one address, spent with a text each and gathered by a last transaction with a text. The same readers find the 19 rows and the skeleton on the main network | No row, no draft of the drawing and no such skeleton. Several drawings by other people, and one line of the hunt (see "A rehearsal on the test network?") |
 | Zenon's own chain | Every block from its start on 24 November 2021 to 3 January 2022, 330,000 momentums with 197,751 account blocks, from two public nodes: all readable text | No payment between two people carries a message. 35 tokens and some 60 pillars got names, none about the hunt |
 | Bitcoin's test networks, addresses | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
@@ -399,6 +412,9 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The 12 words elsewhere | Bitcoin (BIP44, 49, 84, 86), Ethereum and BSC addresses; Taproot outputs of Q tweaked with puzzle data | Never used |
 | Second-layer word lists | 133 candidates that pass the BIP39 checksum: windows of the 40-word reading, shifts, reorderings | Only the known solve has a Zenon account |
 | The 33 marks in rows 3 to 7 | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
+| The q and 1 marks as a choice among the forty words | 312 ways to lay the 40 marks over the 40 words (every order of the strings, six reading orders, each also backwards), taking the words under the ones, under the q's or under the four changed marks. 1,967 lists pass the BIP39 checksum, as many as chance predicts | None was ever used, on Zenon (two accounts each) or on Bitcoin (four types of address) |
+| A second wallet, by brute force | 72,267 seeds: every stretch of 128 to 256 bits in the strings, in any order and direction, the 98 control characters under every two-bit code, and hashes of 147 versions of the drawing. Compared with the 14,130 addresses in Zenon's genesis | Only the prize wallet, put in as a control |
+| The coins around the puzzle | The change of the wallet that paid for it and what was left on the puzzle's key, followed until they reached a service | No other message |
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
@@ -451,6 +467,8 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://medium.com/@zenon.network/the-new-nft-standard-when-cryptography-meets-steganography-9e356007dcaa
 - Visual Studio Code's line height, version 1.62.3 of November 2021:
   https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts
+- bitcoinjs-lib's defaults: https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/psbt.js and
+  https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/ecpair.js
 - Trezor's defaults: https://github.com/trezor/trezor-firmware/blob/main/common/protob/messages-bitcoin.proto (`SignTx`) and
   https://github.com/trezor/trezor-suite/blob/develop/suite-common/wallet-constants/src/sendForm.ts
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined

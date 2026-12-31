@@ -217,7 +217,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 1. Two things about the drawing's origin are open. The program is narrowed down to a private script with the usual grey
    (real files fit both halves) or image2ascii (its own command prints rows 4-7 from the site's icon, but no file fits
-   the lower half). And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing
+   the lower half). The puzzle's own transactions carry the defaults of bitcoinjs-lib, which speaks for a script in JavaScript.
+   And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing
    comes from", lists what has been ruled out. New evidence would be the original file, word from its author, or an old
    picture of the thick-stemmed emblem in the light green #6FF34D. Another fit against the known logos won't be, nor
    another search for programs: the wide one of 31 December 2026 (GitHub, gists, five package registries, Visual Studio
