@@ -295,6 +295,22 @@ async def main():
         check("touch targets are at least 44 px high", not small, str(small[:4]))
         await phone.close()
 
+        # With JavaScript off, as in Tor Browser's safest mode: the drawing and the story stay, and nothing pretends to work
+        plain = await b.new_context(java_script_enabled=False, viewport={"width": 320, "height": 800})
+        off = await plain.new_page()
+        await off.goto(URL)
+        drawn = await off.text_content("#heroTab")
+        check("without JavaScript the drawing is on the page", drawn == "\n".join(data["rows"]) + "ABCE", drawn[:80])
+        dead = [e for e in await off.query_selector_all("main button, main input, main select, .stele") if await e.is_visible()]
+        check("without JavaScript no tool pretends to work", len(dead) == 1 and await off.is_visible("#heroTab"), str(len(dead)))
+        check("without JavaScript the page says so and keeps the answer behind a click",
+              await off.is_visible(".nojs") and not await off.is_visible(".nojs a"))
+        await off.locator(".nojs summary").click(force=True)
+        check("the answer opens without JavaScript", await off.is_visible(".nojs a") and "wall nation drive smoke" in await off.inner_text(".nojs"))
+        wide = await off.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+        check("the page without JavaScript fits a 320 px phone", wide[0] <= wide[1], str(wide))
+        await plain.close()
+
         # The page for wrong addresses
         lost = await b.new_page(viewport={"width": 400, "height": 800})
         answer = await lost.goto(URL.rstrip("/") + "/no/such/page")

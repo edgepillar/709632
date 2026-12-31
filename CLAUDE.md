@@ -42,7 +42,7 @@ src/template.html      the page source. Edit this, never public/index.html
 src/404.html           the page for wrong addresses, copied to public/404.html by the build
 data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words,
                        and the two greens measured from the posted picture
-scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ __GREENS__, hashes the script for the
+scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ __GREENS__ __DRAWING__, hashes the script for the
                        security policy (__SCRIPT_HASH__) and writes public/index.html
 scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png (1200 x 630)
 public/index.html      built page, committed, served as-is by GitHub Pages
@@ -76,6 +76,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid as spans; `fitter()` scales its font to the box with a ResizeObserver.
+- With JavaScript off (Tor Browser's safest mode) the `<noscript>` styles hide the tools and a box says so, with the
+  answer behind a click. The drawing is in the page itself. Give anything that needs the script the class `js`.
 - On load the page verifies the chain data, tries the default key, renders the lens, engraves a
   sample and runs the meter once, so every panel shows real output without a click.
 
@@ -113,6 +115,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - No horizontal overflow at 1280, 720, 400 and 280 px (the outer screen of a folding phone). No script errors.
+- Without JavaScript the drawing is there, no button or box is visible, and the page fits 320 px.
 - Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter) and by
   touch. Everything you can press is at least 44 px high, and every section sits inside `<main>`.
 - Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630

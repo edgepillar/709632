@@ -68,6 +68,12 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<noscript><style>
+/* without JavaScript the story stays and the tools go */
+.js,main button,main form,main input,main select,.seg,.tray,.k1 .stele,.k1 .kr,.lock label,.res,.bell,.tv,.machine,.meter,.museum,.console,.pipe code,.addr,#words,#burnOut,#rpc{display:none!important}
+.hero .tab{font-size:min(16px,3.8vw)}.k1,.lock{display:block}
+.nojs{border:1px solid var(--or);border-radius:3px;background:#000;padding:14px 18px;margin:0 0 30px}.nojs p{margin:0 0 8px}.nojs summary{min-height:44px;padding:9px 0;cursor:pointer;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:700}
+</style></noscript>
 </head>
 <body>
 
@@ -107,8 +113,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
  <div class="d">
   <p class="dek">On 14 November 2021, 19 Bitcoin transactions wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings hidden between the letters carried the key to an encrypted treasure. Here you can recompute every step in your own browser.</p>
   <div class="cta"><a class="solid" href="#lock">Try the lock</a><a href="#hunt">Start at the beginning</a></div>
+  <noscript><div class="nojs"><p><b>JavaScript is off.</b> Every check on this page runs in your browser, so the tools are hidden. The drawing and the story are still here.</p><details><summary>Show the answer</summary><p>The key word is Taproot. It opens “wall nation drive smoke”. After “oblige dilemma hurry disorder happy spoil shiver key”, those four words complete a wallet seed. Its address is <span class="mono" style="overflow-wrap:anywhere">z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</span>, the one Zenon named in December 2021.</p><p><a href="https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md">The full notes</a></p></details></div></noscript>
  </div>
- <figure class="st"><div class="stele"><div class="tab" id="heroTab" role="img" aria-label="The 19-row ZN drawing in block 709632"></div></div><figcaption class="legend">The orange tags mark the drawing's four Base64 strings. You'll find out what they are in the Lock section.</figcaption></figure>
+ <figure class="st"><div class="stele"><div class="tab" id="heroTab" role="img" aria-label="The 19-row ZN drawing in block 709632">__DRAWING__<b class="tag" style="top:0em;left:33ch">A</b><b class="tag" style="top:1.25em;left:33ch">B</b><b class="tag" style="top:2.5em;left:33ch">C</b><b class="tag" style="top:10em;left:33ch">E</b></div></div><figcaption class="legend">The orange tags mark the drawing's four Base64 strings. You'll find out what they are in the Lock section.</figcaption></figure>
  <dl class="facts">
   <dt>Block</dt><dd>709,632, F2Pool</dd>
   <dt>Time</dt><dd>14 November 2021, 05:15:27 UTC</dd>
@@ -276,10 +283,10 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
    <li><time>21 December 2021</time><span>A poll opens on the unclaimed prize: 201 of 375 votes say “Burn”. <span class="src">Master Solve</span></span></li>
    <li><time>23 December 2021</time><span>The burn at 14:55:10 UTC (ac3fb287…), its counterpart at 14:56:10 (c65cfdc5…). At 18:40 Zenon announces it and names the “Quest address”, the one this page derives. The puzzle stays unsolved. <a class="src" href="https://twitter.com/Zenon_Network/status/1474087562142785537">Zenon's post</a></span></li>
   </ol>
-  <h3 style="margin-top:28px">Who signed the burn?</h3>
+  <h3 class="js" style="margin-top:28px">Who signed the burn?</h3>
   <p id="burnOut">Checking the signature…</p>
-  <h3 style="margin-top:28px">Ask a Zenon node</h3>
-  <p>The button sends one request to a public node, run by someone else, and checks every block it returns: the hash is rebuilt here and the signature is verified.</p>
+  <h3 class="js" style="margin-top:28px">Ask a Zenon node</h3>
+  <p class="js">The button sends one request to a public node, run by someone else, and checks every block it returns: the hash is rebuilt here and the signature is verified.</p>
   <div class="row"><button class="solid" id="nodeBtn">Ask a Zenon node</button><button id="rpcCopy">Copy the request</button></div>
   <div id="nodeOut" class="read" aria-live="polite"></div>
   <pre class="rpc" id="rpc">{"jsonrpc":"2.0","id":1,"method":"ledger.getAccountBlocksByHeight","params":["z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s",1,50]}</pre>
@@ -353,7 +360,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
   </div>
   <div aria-live="polite"><div class="big" id="pct">0%</div><div class="rate"><i id="rateBar"></i></div><p id="mOut" class="read"></p></div>
  </div>
- <h3 style="margin-top:52px">Museum of beautiful wrong theories</h3>
+ <h3 class="js" style="margin-top:52px">Museum of beautiful wrong theories</h3>
  <ol class="museum" id="museum"></ol>
 </div></section>
 
@@ -374,12 +381,12 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
    <p class="note" id="aNote">The values in the boxes are examples.</p>
   </form>
  </div>
- <div class="atd">
+ <div class="atd js">
   <h3 style="margin-top:24px">Decrypt your engraving</h3>
   <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button></div>
   <p id="aOut" class="mono" aria-live="polite" style="margin-top:10px"></p>
  </div>
- <div class="stele"><div class="tab" id="aTab" role="img" aria-label="Your engraving"></div></div>
+ <div class="stele js"><div class="tab" id="aTab" role="img" aria-label="Your engraving"></div></div>
 </div></section>
 
 <style>
