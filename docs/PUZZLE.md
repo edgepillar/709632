@@ -10,7 +10,9 @@ a single secondary source, it says so.
   05:15:27 UTC (the puzzle README's 00:15:27 is US Eastern time). It came about 18 minutes after the
   previous block.
 - **Funding transaction** `dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d`
-  (block 709594): 19 outputs of 75,000 sats each.
+  (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two payments that had reached
+  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats). A wallet program built it, not the script that made the rows
+  (see "A hint from the transactions").
 - **19 row transactions.** Row N spends funding output N and has two outputs:
   - an OP_RETURN with exactly 38 bytes, which is row N of the drawing;
   - 69,240 sats back to `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`, the P2WPKH of
@@ -68,12 +70,13 @@ What speaks for it:
 - **The line is rare on chain.** No other text has it in 365,001 blocks of testnet3 (8 October 2020 to 28 April 2022, about
   2,000 different texts typed by people). The index of texts on the main network, 1.1 million entries up to February 2024,
   has it once, inside a longer text from 2015.
-- **The wallet.** It builds transactions the way Trezor's wallet app does: version 1, lock time 0, sequence `0xfffffffd`.
-  So does a wallet that paid 500,000 sats into the puzzle's key on 13 November 2021 (`61a9906a…`). In the 52 blocks before
-  the puzzle, 1.3% of the transactions that spend this kind of output looked like that. On testnet3, wallets like these
-  wrote 11 texts between May and 20 November 2021, and this is one of them.
-- **The timing.** Its coins had come from what looks like a test faucet, two days earlier. On 8 July, four days after part two, it sent what
-  was left to an address that only collects, which looks like a faucet's return address.
+- **The wallet.** It builds transactions the way Trezor's wallet app did at the time: version 1, lock time 0, sequence
+  `0xfffffffd`. That app has a field for such texts. A wallet that paid 500,000 sats into the puzzle's key on 13 November
+  2021 (`61a9906a…`) works the same way. In the 52 blocks before the puzzle, 1.3% of the transactions that spend this kind
+  of output looked like that. On testnet3, wallets like these wrote 11 texts between May and 20 November 2021, and this is
+  one of them.
+- **The timing.** Its coins had come from what looks like a test faucet, two days earlier. On 8 July, four days after part
+  two, it sent what was left to an address that only collects, which looks like a faucet's return address.
 
 What speaks against it: the line is a common saying and the title of a famous song, the wallet wrote nothing else, and no
 key or payment ties it to the puzzle. It wouldn't change the solution either way. It would only show that part three was in
@@ -420,14 +423,14 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Zenon's own chain | Every block from its start on 24 November 2021 to 3 January 2022, 330,000 momentums with 197,751 account blocks, from two public nodes: all readable text | No payment between two people carries a message. 35 tokens and some 60 pillars got names, none about the hunt |
 | Bitcoin's test networks, addresses | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
 | Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
-| Key Q | 800 derivations from the 12 words; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match |
+| Key Q | 800 derivations from the 12 words; 112,000 from ten phrases of the hunt with 14 passphrases, the usual way and Electrum's, since a wallet like Electrum held the key; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match. A key planted among the 112,000 was found |
 | Signatures of Q | 42 signatures compared for a repeated nonce | 42 different r values |
 | Strings A and E, GCM internals (hash key, counter blocks, key stream), hashes of all of them | Used as wallet entropy and as raw private keys: 218 Bitcoin and 112 Zenon addresses | Never used |
 | The 12 words elsewhere | Bitcoin (BIP44, 49, 84, 86), Ethereum and BSC addresses; Taproot outputs of Q tweaked with puzzle data | Never used |
 | Second-layer word lists | 133 candidates that pass the BIP39 checksum: windows of the 40-word reading, shifts, reorderings | Only the known solve has a Zenon account |
 | The 33 marks in rows 3 to 7 | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
 | The q and 1 marks as a choice among the forty words | 312 ways to lay the 40 marks over the 40 words (every order of the strings, six reading orders, each also backwards), taking the words under the ones, under the q's or under the four changed marks. 1,967 lists pass the BIP39 checksum, as many as chance predicts | None was ever used, on Zenon (two accounts each) or on Bitcoin (four types of address) |
-| A second wallet, by brute force | 72,267 seeds: every stretch of 128 to 256 bits in the strings, in any order and direction, the 98 control characters under every two-bit code, and hashes of 147 versions of the drawing. Compared with the 14,130 addresses in Zenon's genesis | Only the prize wallet, put in as a control |
+| A second wallet, by brute force | 72,267 seeds: every stretch of 128 to 256 bits in the strings, in any order and direction, the 98 control characters under every two-bit code, and hashes of 147 versions of the drawing. Compared with the 14,130 addresses in Zenon's genesis, and the first `bc1q` address of each looked up on Bitcoin | Only the controls: the prize wallet on Zenon, a well-known test phrase on Bitcoin |
 | The coins around the puzzle | The change of the wallet that paid for it and what was left on the puzzle's key, followed until they reached a service | No other message |
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
@@ -511,8 +514,11 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/bitcoin/bitcoin/blob/v22.0/src/wallet/rpcwallet.cpp
 - PyCryptodome's nonce: https://github.com/Legrandin/pycryptodome/blob/v3.11.0/lib/Crypto/Cipher/_mode_gcm.py
 - The addresses of Zenon's contracts: https://github.com/zenon-network/go-zenon/blob/master/common/types/address.go
-- Trezor's defaults: https://github.com/trezor/trezor-firmware/blob/main/common/protob/messages-bitcoin.proto (`SignTx`) and
-  https://github.com/trezor/trezor-suite/blob/develop/suite-common/wallet-constants/src/sendForm.ts
+- Trezor's defaults at the time: https://github.com/trezor/trezor-firmware/blob/core/v2.4.0/common/protob/messages-bitcoin.proto
+  (`SignTx`), and the wallet app as of 20 May 2021,
+  https://github.com/trezor/trezor-suite/blob/a7b30017426099918850f5a883a501fcc78ae230/packages/suite/src/constants/wallet/sendForm.ts and
+  https://github.com/trezor/trezor-suite/blob/a7b30017426099918850f5a883a501fcc78ae230/packages/suite/src/hooks/wallet/useSendForm.ts.
+  The app of 12 November 2021 (`86ae63ece5`) does the same
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
 - The project's old homepage with the animated logo, archived on 12 October 2021:
   https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/
