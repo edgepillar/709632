@@ -13,6 +13,8 @@ import os
 import re
 import struct
 import sys
+import tempfile
+from pathlib import Path
 
 from playwright.async_api import async_playwright
 
@@ -355,6 +357,18 @@ async def main():
         clips = re.findall(r"(?<!overflow-x:hidden;)overflow-x:clip", html)
         check("the styles have a fallback for older browsers", not newer and not clips, f"{newer} {clips}")
 
+        # A saved copy, opened without a connection
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "709632.html"
+            copy.write_bytes(html.encode())
+            cut = await b.new_context(offline=True)
+            kept = await cut.new_page()
+            await kept.goto(copy.as_uri())
+            await ready(kept)
+            passed = [t for t in await kept.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)") if t.startswith("✓")]
+            check("a saved copy works without the internet", len(passed) == 9, str(len(passed)))
+            await cut.close()
+
         # A phone with touch: same page, taps instead of clicks
         phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True)
         hand = await phone.new_page()
@@ -375,6 +389,19 @@ async def main():
                                     " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
         check("touch targets are at least 44 px high", not small, str(small[:4]))
         await phone.close()
+
+        # Colour is never the only sign: the changed characters are underlined too, and Windows' high contrast mode keeps the lenses
+        firm = await b.new_context(**({"forced_colors": "active"} if os.environ.get("BROWSER", "chromium") == "chromium" else {}))
+        calm = await firm.new_page()
+        await calm.goto(URL)
+        await ready(calm)
+        lines = await calm.evaluate("[...document.querySelectorAll('#lTab .hd')].every(e => getComputedStyle(e).textDecorationLine === 'underline')")
+        paint = await calm.evaluate("""(() => {
+            const see = (s, p) => getComputedStyle(document.querySelector(s))[p];
+            return [see('#lTab .hd', 'color'), see('#lTab .ps', 'color'), see('#lTab span:not(.hd, .ps, .xx)', 'color'),
+                    see('.lens [aria-pressed=true]', 'backgroundColor'), see('.lens [aria-pressed=false]', 'backgroundColor')] })()""")
+        check("the lenses and pressed buttons stay readable in high contrast", lines and len(set(paint[:3])) == 3 and paint[3] != paint[4], str(paint))
+        await firm.close()
 
         # The page for wrong addresses
         lost = await b.new_page(viewport={"width": 400, "height": 800})

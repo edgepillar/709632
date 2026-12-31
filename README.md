@@ -61,6 +61,8 @@ python3 tools/official_picture.py FILE   # check your own copy of the picture Ze
 
 ## Check the live page
 
+Save the page and your copy works without the internet, all but the two buttons that ask a server.
+
 The page may run only its own script, which its security policy names by hash, and it can talk only to
 mempool.space and two Zenon nodes. To see that the live page is the one in this repo, compare:
 
