@@ -310,6 +310,8 @@ async def main():
         early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 5).map(e => e.innerText)")
         check("timeline starts with the test message, the first two parts of the hunt and the evening before the block", early == ["23 May 2021", "23 June 2021", "4 July 2021", "13 November 2021",
               "14 November 2021, 05:15 UTC"], str(early))
+        anchor = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "710,968" in t]
+        check("timeline names the Bitcoin block in Zenon's genesis", len(anchor) == 1 and anchor[0].startswith("24 November 2021") and "1,337th" in anchor[0], str(anchor))
         goal = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "missing words" in t or "Quest address" in t]
         check("timeline has Zenon's deadline and the quest address", len(goal) == 2 and goal[0].startswith("11 December 2021"), str(goal))
 

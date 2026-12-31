@@ -138,6 +138,10 @@ December 2021, found no mention of another message in the block.
   4,745.134 QSR (go-zenon genesis file). The amount is no clue. Zenon's posts of 14 and 17 November give the prize as 4,745,134 PP, the
   points of its test network, and a thousand points became one QSR. Of the 14,088 addresses that got QSR in the genesis,
   3,158 have three decimals like this one, and 19 got more.
+- **The genesis looks back at the puzzle's block.** Its ExtraData field is the hash of Bitcoin block 710,968 (23 November 2021,
+  11:01:13 UTC), then "We are all Satoshi" and "Don't trust. Verify". With block 709,632 as number one, 710,968 is the 1,337th
+  block under Taproot's rules; the plain difference is 1,336. Hackers write "leet" as 1337, so this may be a nod. It is
+  Conditional: nobody has confirmed it, and a genesis had to name some recent block. A community group noticed it in October 2026.
 - The puzzle stayed unsolved. A community poll (21 December 2021) chose "Burn" with 201 of 375 votes
   (counts from the Master Solve alone). The burn followed on 23 December 2021 at 14:55:10 UTC (`ac3fb287…`),
   with its counterpart at 14:56:10 (`c65cfdc5…`), both on Zenon's chain.
@@ -450,7 +454,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
-| Telegram | About 6,800 posts in the project's two public groups, around the quests, the block, the clues, the deadline and the burn | The origin of the first eight words; no hint at another message |
+| Telegram | About 6,800 posts of 2021 in the project's two public groups, around the quests, the block, the clues, the deadline and the burn. After the solve, the 32,659 posts that two public groups show from 29 July to 31 December 2026, by keyword, for a word from whoever made the puzzle | The origin of the first eight words; no hint at another message. In 2026 nobody turned up who speaks as its author or says how the drawing was made |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### An address picked by hand?
@@ -470,7 +474,7 @@ The puzzle's own address is `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`. It end
   choose its addresses; a key from a search would have been imported there. None of Zenon's 801 archived posts shows the
   address.
 
-So it is Conditional. If `end` was picked, it says what the wallet's count of three parts says too: the hunt ends here. It
+So it is Conditional. A community group noticed the ending in October 2026 as well. If `end` was picked, it says what the wallet's count of three parts says too: the hunt ends here. It
 opens nothing.
 
 ### EXIT = 639

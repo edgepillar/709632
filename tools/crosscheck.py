@@ -456,6 +456,13 @@ ok("blocks 8221, 175310 and 175314 carry the times 12:47:33, 02:21:20 and 02:36:
    datetime.datetime.fromtimestamp(int.from_bytes(h[68:72], "little"), datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S") == when
    and int.from_bytes(dsha(h), "little") < int.from_bytes(h[72:75], "little") * 256 ** (h[75] - 3) for when, h in heads.items()))
 
+# 6d. Zenon's genesis names a Bitcoin block: ExtraData from the genesis file, the block's header from the main network
+EXTRA = "000000000000000000004dd040595540d43ce8ff5946eeaa403fb13d0e582d8f#We are all Satoshi#Don't trust. Verify"
+HEAD = bytes.fromhex("006000200a58be4228b9cbdfa2e7298f542e3f804a2c9618faac0b000000000000000000ed01ff3844dfeddf01d41ac3949fb7ec80989b335ed3fdee3dbbba5e2f9c1e8ef9c99c61ea690c1750bde4af")
+ok("Zenon's genesis names Bitcoin block 710,968 of 23 November 2021, the 1,337th from 709,632 on", dsha(HEAD)[::-1].hex() == EXTRA.split("#")[0]
+   and datetime.datetime.fromtimestamp(int.from_bytes(HEAD[68:72], "little"), datetime.timezone.utc) == datetime.datetime(2021, 11, 23, 11, 1, 13, tzinfo=datetime.timezone.utc)
+   and len(range(709632, 710968 + 1)) == 1337)
+
 # 7. The block that burned the prize on Zenon: rebuild its hash, check its signature under the derived key
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
