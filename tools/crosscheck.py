@@ -166,9 +166,31 @@ ok("the test network's WINNER TAKES IT ALL", MESSAGE["txid"] == "55004f76f5dfb99
    and MESSAGE["outs"][0] == (0, b"\x6a\x13WINNER TAKES IT ALL"))
 ok("one payment into Q", PAYMENT["txid"] == "61a9906aec4b0e4dba47ad3ba0666d3132d69a0f847b5d804ff48f9737d2ee02"
    and PAYMENT["outs"][0] == (500000, b"\x00\x14" + h160))
-ok("the rows carry bitcoinjs-lib's defaults: version 2, lock time 0, sequence 0xffffffff, R values left as they fall", all(
+ok("the rows look like a script's work: version 2, lock time 0, sequence 0xffffffff, R values left as they fall", all(
    (t["ver"], t["lock"], t["ins"][0][1]) == (b"\2\0\0\0", bytes(4), b"\xff" * 4) for t in txs) and sum(t["wit"][0][0][3] == 33 for t in txs) == 8,
    "8 of 19 long")
+# 1c. The funding transaction, 13 November 2021, 23:51 UTC (docs/PUZZLE.md, "Which programs fit")
+FUNDING = parse(
+    "0200000000010202eed237978ff44f805d7b840f9ad632316d66a03bad47ba4d0e4bec6a90a9610000000000feffffff84ae01707517cdde3bf85290c8589f2d"
+    "8b5cf14e85728d011a39f3d63cd9c1ea2000000000feffffff13f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000"
+    "001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f82401000000000016"
+    "00141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f824010000000000160014"
+    "1cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfe"
+    "d0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7"
+    "e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b"
+    "609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b6092"
+    "16badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216ba"
+    "dd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd58"
+    "0ed363ce0e0bb466f8240100000000001600141cfed0b7e02b609216badd580ed363ce0e0bb46602473044022037074dff1d00eeb401f5f12f2242440bc7b79c"
+    "3f2d3ff904ebd812efa067670e022031af4a52f75174246fe5d571b048a294aae57ebc6b8d7cc03f363ce5ae0e662b01210398cf668fe678cc6d8e2b20b5f574"
+    "c9f398c7f031a1e91e9b85029e4cde597ad702473044022055dc29c6e056b224a3c35d081df280deb3c287ca19e83483d108f9d7fba4a0ad02207fb7599d6a09"
+    "2eb72eb73fb22fdf851fcf98b347adba373da45a4b9a1844d29601210398cf668fe678cc6d8e2b20b5f574c9f398c7f031a1e91e9b85029e4cde597ad7d9d30a"
+    "00")
+ok("the funding transaction pays 19 times 75,000 sats back to Q", FUNDING["txid"] == FUND and FUNDING["outs"] == [(75000, b"\x00\x14" + h160)] * 19
+   and all(w[1] == Q for w in FUNDING["wit"]))
+ok("a wallet program built it, not the rows' script: lock time 709,593, sequence 0xfffffffe, short R values",
+   (FUNDING["ver"], int.from_bytes(FUNDING["lock"], "little")) == (b"\2\0\0\0", 709593)
+   and all(seq == b"\xfe\xff\xff\xff" for _, seq in FUNDING["ins"]) and all(w[0][3] == 32 for w in FUNDING["wit"]))
 ok("both wallets set version 1, lock time 0 and sequence 0xfffffffd; the puzzle's own transactions don't", all(
    (t["ver"], t["lock"], [seq for _, seq in t["ins"]]) == (b"\1\0\0\0", bytes(4), [b"\xfd\xff\xff\xff"]) for t in (MESSAGE, PAYMENT))
    and not any(t["ver"] == b"\1\0\0\0" for t in txs))

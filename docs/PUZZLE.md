@@ -316,15 +316,25 @@ but its green, (102, 255, 102), is brighter and lands on step 8.5: the program i
 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's
 small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
 
-**A hint from the transactions.** The author's tools left a trace in the 19 rows and the terminal. They carry version 2,
-lock time 0 and sequence `0xffffffff`, and 16 of their 38 signatures have a long R value, so nobody looked for a shorter
-one. Of five common libraries only JavaScript's bitcoinjs-lib works like that when left to itself: btcd, python-bitcoinlib
-and bit start with version 1, and python-bitcoin-utils shortens R, as Bitcoin Core does. That fits a script in JavaScript.
-It is a hint and no proof, because each of them can be told otherwise. The JavaScript program with this ramp is
-image-to-ascii. By its own rule it gives 148 of 152 characters in rows 4 to 7 from the site's icon, and 337 of 344 in the
-lower half from the emblem drawn in the light green. Node's usual image library, sharp, shrinks a picture in two steps
-(whole pixels first, then Lanczos). Copied on the old homepage's last frame and the wallet's splash screen, that does no
-better: 147 at best in rows 4 to 7, with the same four missing.
+**A hint from the transactions.** The author used at least two tools. The funding transaction comes from a wallet program:
+its lock time is the height of the block before it (709,593), its sequence is `0xfffffffe`, and its R values are short.
+Electrum works like that when replace-by-fee is off, and it can pay one address 19 times, which Bitcoin Core refuses. The
+last sweep of the key, on 26 January 2022, looks the same.
+
+The 19 rows and the terminal come from something else. They carry version 2, lock time 0 and sequence `0xffffffff`, and 16
+of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in their
+last version from before the puzzle, and three of them do exactly that when left to themselves: bitcoinjs-lib and
+bitcore-lib for JavaScript, and python-bitcoin-utils for Python. btcd, python-bitcoinlib, bit, bitcoinlib and pycoin start
+with version 1, and embit shortens R, as Bitcoin Core does. The envelope fits the same two languages: 12 bytes are usual for
+its nonce, but Python's PyCryptodome picks 16 by itself, and so does
+[an example for Node.js](https://gist.github.com/AndiDittrich/4629e7db04819244e843). That looks like a script in
+JavaScript or Python. It is a hint and no proof, because each of these libraries can be told otherwise.
+
+Both languages have a way to the drawing. In Python, Pillow with the usual grey prints both halves
+(`tools/draw_with_pillow.py`). In JavaScript, image-to-ascii has this ramp. By its own rule it gives 148 of 152 characters
+in rows 4 to 7 from the site's icon, and 337 of 344 in the lower half from the emblem drawn in the light green. Node's usual
+image library, sharp, shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on the old homepage's last
+frame and the wallet's splash screen, that does no better: 147 at best in rows 4 to 7, with the same four missing.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -438,7 +448,9 @@ The puzzle's own address is `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`. It end
   days after the puzzle.
 - **Against it.** The pattern was seen first and the odds were worked out afterwards, so they count for less than they
   seem to. The twin is thin: both patterns together cost 34 million tries, and for that effort one gets five equal letters
-  at the start instead of two. None of Zenon's 801 archived posts shows the address.
+  at the start instead of two. The key was in a wallet program too (see "Which programs fit"), and such a program doesn't
+  choose its addresses; a key from a search would have been imported there. None of Zenon's 801 archived posts shows the
+  address.
 
 So it is Conditional. If `end` was picked, it says what the wallet's count of three parts says too: the hunt ends here. It
 opens nothing.
@@ -491,6 +503,13 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/microsoft/vscode/blob/1.62.3/src/vs/editor/common/config/fontInfo.ts
 - bitcoinjs-lib's defaults: https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/psbt.js and
   https://github.com/bitcoinjs/bitcoinjs-lib/blob/v5.2.0/src/ecpair.js
+- The same in Python, python-bitcoin-utils 0.5.4 of 6 September 2021 (it started to shorten R later):
+  https://pypi.org/project/bitcoin-utils/0.5.4/
+- Electrum's lock time, sequence and short R: https://github.com/spesmilo/electrum/blob/4.1.5/electrum/wallet.py,
+  https://github.com/spesmilo/electrum/blob/4.1.5/electrum/transaction.py and
+  https://github.com/spesmilo/electrum/blob/4.1.5/electrum/ecc.py. Bitcoin Core on repeated addresses:
+  https://github.com/bitcoin/bitcoin/blob/v22.0/src/wallet/rpcwallet.cpp
+- PyCryptodome's nonce: https://github.com/Legrandin/pycryptodome/blob/v3.11.0/lib/Crypto/Cipher/_mode_gcm.py
 - The addresses of Zenon's contracts: https://github.com/zenon-network/go-zenon/blob/master/common/types/address.go
 - Trezor's defaults: https://github.com/trezor/trezor-firmware/blob/main/common/protob/messages-bitcoin.proto (`SignTx`) and
   https://github.com/trezor/trezor-suite/blob/develop/suite-common/wallet-constants/src/sendForm.ts
