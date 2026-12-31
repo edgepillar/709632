@@ -230,6 +230,9 @@ async def main():
               and "once in 503" in end_row[0] and "it opens nothing" in end_row[0], str(end_row))
         twin = await pg.inner_text("#twin")
         check("the address twin shows both ends", "bc1qrnldpdlq9…363end" in twin and "1 in 1,024" in twin and "once in 503" in twin, twin)
+        pair_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "8221 and 175310" in t]
+        check("museum calls the two block numbers mechanical and shows the converter's own", len(pair_row) == 1 and "Mechanical" in pair_row[0]
+              and "0x8221175310" in pair_row[0] and "ends in 175314" in pair_row[0], str(pair_row))
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
         told = await pg.inner_text("#lRead")

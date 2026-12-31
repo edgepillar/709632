@@ -114,6 +114,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   no address follows it, and none is written in the drawing.
 - The museum rejects the q and 1 bit stream: the converter prints 34 of the 40 marks as they are, and 83 of the 98 control
   characters. (17, 20) isn't one of them: it prints `1` there, the chain has `q`.
+- The museum calls blocks 8221 and 175310 Mechanical: 0x8221175310 is real and the dates match, but the converter prints
+  175310 except for the close call at (17, 20). With its own mark the number ends in 175314 (`number()` in crosscheck.py).
 - The puzzle's address ends in `end` and shares `rn` with the prize address. The museum calls it Conditional and gives the odds,
   1 in 503 for a BIP39 word at the end, which the page works out from the list.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives

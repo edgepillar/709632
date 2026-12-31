@@ -7,6 +7,7 @@ Needs: cryptography (AES-GCM, Ed25519). Optional: ecdsa (signature check is skip
 Usage: python3 tools/crosscheck.py
 """
 import base64
+import datetime
 import hashlib
 import hmac
 import itertools
@@ -432,6 +433,28 @@ own = [ROWS[r][c] for r in printed for c in range(38) if (r, c) not in field and
 ok("83 of the 98 control characters and 34 of the 40 q/1 marks are printed by the converter as they are", (len(own), sum(ch in "1q" for ch in own)) == (83, 34))
 left = [ROWS[r][c] for r in range(19) for c in range(38) if (r, c) not in field and ROWS[r][c] in ".,:;1q" and printed.get(r, " " * 38)[c] != ROWS[r][c]]
 ok("the 15 that are left hold 24 bits at most", (len(left), sum(1 if ch in "1q" else 2 for ch in left)) == (15, 24))
+
+# 6c. The 40 marks as two block heights, 8221 and 175310. The headers are from the main network; their heights are from explorers
+def number(mark):
+    """The marks as one hexadecimal number, q = 0 and 1 = 1, with this mark at (17, 20)."""
+    return f"""{int("".join("0" if (mark if (r, c) == (17, 20) else ROWS[r][c]) == "q" else "1" for r in range(19) for c in range(38)
+                   if (r, c) not in field and ROWS[r][c] in "q1"), 2):010x}"""
+
+
+ways = [1]  # ways to deal ones to ten hex digits below 10: one 0, four digits with one 1, four with two, one with three
+for _ in range(10):
+    ways = [sum(ways[i - j] * n for j, n in enumerate((1, 4, 4, 1)) if 0 <= i - j < len(ways)) for i in range(len(ways) + 3)]
+ok("the marks read as 0x8221175310; one string in ten with 13 ones among 40 has no letter either",
+   number("q") == "8221175310" and round(math.comb(40, 13) / ways[13], 1) == 10.5)
+ok("with the converter's own mark at (17, 20) the second height is 175314", made[17][20] == "1" and number("1") == "8221175314")
+TIMES = {
+    "2009-03-21 12:47:33": "01000000937fe3ff929a4d2c7f20c68668bdc8bb9d1f2ed5826a8f37dca01c980000000069fd61546d0d649dae82a586dc275484808dc53290d6aa30a57a7eb232827736e5e1c449ffff001d002a1010",
+    "2012-04-12 02:21:20": "010000001b462405bb742e6fb0b808150c1d1a947c08722d7d0d88d016020000000000003c9e6182384af756a5a7c2c44028f78a07a480ea0eb09737ae91eee279696c1c203c864f7e500a1a5369115b",
+    "2012-04-12 02:36:37": "0100000020dbdf69eb76b7d84b718d18e331db0a3f57d996e57346ec1501000000000000e56d9c0d63e7900dbd672c30d687214bf6dd2be06523c2afb692582a7cffa98eb53f864f7e500a1a0bee0f0f"}
+heads = {when: bytes.fromhex(h) for when, h in TIMES.items()}
+ok("blocks 8221, 175310 and 175314 carry the times 12:47:33, 02:21:20 and 02:36:37, with valid proof of work", all(
+   datetime.datetime.fromtimestamp(int.from_bytes(h[68:72], "little"), datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S") == when
+   and int.from_bytes(dsha(h), "little") < int.from_bytes(h[72:75], "little") * 256 ** (h[75] - 3) for when, h in heads.items()))
 
 # 7. The block that burned the prize on Zenon: rebuild its hash, check its signature under the derived key
 from cryptography.exceptions import InvalidSignature
