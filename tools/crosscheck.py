@@ -283,7 +283,7 @@ ok("rows 3 to 7 hold 18 q/1 marks and 15 punctuation marks: 48 bits at most", (s
 
 
 def slanted(slope, start):
-    """What the converter prints for a slanted edge with ink on its left that moves `slope` columns within a row."""
+    """What plain averaging prints for a slanted edge with ink on its left that moves `slope` columns within a row."""
     def filled(z):  # integral of clip(x, 0, 1) up to z
         return 0 if z < 0 else z * z / 2 if z < 1 else z - 0.5
     share = [(filled(start + slope - j) - filled(start - j)) / slope for j in range(-1, 15)]
@@ -291,7 +291,7 @@ def slanted(slope, start):
 
 
 right = {slanted(s / 25, u / 50) for s in range(5, 301) for u in range(50)}
-ok("no straight edge ends a row with 'qqq,' or '1qq,', as rows 4 to 7 do", not {"qqq,", "1qq,"} & right
+ok("with plain averaging no straight edge ends a row with 'qqq,' or '1qq,', as rows 4 to 7 do", not {"qqq,", "1qq,"} & right
    and [ROWS[r].strip()[-4:] for r in range(4, 8)] == ["qqq,", "qqq,", "qqq,", "1qq,"] and {"qq,", "1;.", "1:."} <= right, f"{len(right)} edges")
 left = {slanted(1.6 * H / W, u / 50)[::-1] for u in range(50)}
 ok("the left edges of rows 3 to 7 are ones the converter makes", all(ROWS[r].strip().split("z")[0] in left for r in range(3, 8)))

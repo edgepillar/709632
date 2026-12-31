@@ -21,6 +21,7 @@ SITE_URL=https://709632.com/ python3 tests/test_site.py   # the same checks agai
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
+python3 tools/draw_with_pillow.py         # prints the lower half of the drawing with Pillow (pip install pillow)
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
 
@@ -45,6 +46,7 @@ public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths
 tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher)
 tools/crosscheck.py    Python oracle for every fact the page proves
 tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
+tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
 docs/PUZZLE.md         verified facts, sources, readings and their status
 ```
 
@@ -173,7 +175,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 ## Backlog
 
-1. The drawing's rows 3-7 are the only part the converter doesn't explain. Finding the image file and the
-   program that made the drawing would settle whether they were drawn by hand.
+1. The right ends of rows 4-7 are the only marks no converter setting explains. The source picture would settle
+   it: PUZZLE.md describes its size, colour and margins ("The source picture").
 2. Try the page on a real iPhone. WebKit with an iPhone's screen and touch passes every check, but no one
    has held it in their hand yet.

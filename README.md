@@ -32,6 +32,7 @@ python3 -m playwright install chromium firefox webkit
 python3 tests/test_site.py               # browser checks; BROWSER=firefox or webkit for the other engines
 python3 tools/crosscheck.py              # independent Python checks
 python3 tools/converter_fit.py           # refit the converter from scratch, about two minutes
+python3 tools/draw_with_pillow.py        # print the lower half of the drawing with Pillow
 ```
 
 ## Deploy

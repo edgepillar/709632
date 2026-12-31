@@ -109,7 +109,7 @@ fits worse: 288 of 304 at best.
 | - | - | - |
 | 11-18 | Everything: stems, diagonal, both gaps | 303 of 304 characters |
 | 9 | A full bar | 38 of 38, not tuned for |
-| 8 | The two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for |
+| 8 | The two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for (1 of 2 with the Pillow recipe below) |
 | 10 | A bar with 15 paler cells; the drawing has `z` there | filled in by hand |
 | 0-2 | The top bar, but one row lower, in rows 1 to 3 | replaced by strings A, B and C between `;` marks |
 | 3-7 | The Z's diagonal, but not this one: none of the three logo versions tried matches it at any placement | redrawn by hand |
@@ -124,22 +124,34 @@ pixels instead of exact areas gets all 304.
 - With the q's and 1's of rows 11 to 18 dealt out at random, 200 times, the best refit gets 300.
 - Moving the emblem by a tenth of a column drops the match to 285.
 
-**A second hint at `f`.** The flat green of that last frame, (2, 239, 24), is 56% as bright as white by the
-usual formula. That is step 7.9 of 14, so `f` is what such a converter prints for it.
+**A recipe that works.** Pillow, the Python imaging library, gets there with its default settings
+(`tools/draw_with_pillow.py`): the emblem in the green of the project's 2019 logo, (0, 247, 33), on black,
+resized in colour to 38 columns with the default bicubic filter, turned grey, and mapped to the ramp with
+ordinary rounding. That prints 303 of the 304 characters and misses the same one. Nothing about the
+brightness is tuned: this green is 58% as bright as white, which is step 8.2 of 14, the letter `f`. Pure
+green does as well. The project's later greens don't: #3CFF5E gets 188 at best, #6FF34D 186. This shows a way
+to make the drawing, not that it was made this way.
 
-**Rows 3 to 7 up close.** The left edges (`.:1`, `.:qq`, `,;1`, `,;1`, `,;q`) are all edges the converter
-makes at the same cell size. They just don't line up with one placement, so the rows were moved or picked by
-hand. The right ends of rows 4 to 7 are a different matter: `qqq,` three times, then `1qq,`. No straight edge
-prints either of them, whatever its slope, because it leaves room for two `q` and not for three. Where the
-converter would have ended a row with `z1;.` or `zqq,`, someone typed `qqq,`.
+**The source picture.** It is 1.55 times as wide as the emblem, about 779 pixels for an emblem of 501. The
+emblem sits in the middle, its top edge one and a half rows below the top. A cell is 2.10 times as tall as it is
+wide. The converter would have printed two more rows at the bottom, `,zzzzq            :1zzzzz,` and a row of
+dots. They were left out, which gives the drawing its 19 rows.
+
+**Rows 3 to 7 up close.** These rows weren't drawn from nothing. With the Pillow recipe the converter's own
+row 4 starts with `.:qq` and row 5 with `,;1`, exactly like the drawing, only two columns further right. So the
+converter's rows were pushed left, towards the top bar that had moved up. Their right ends were rewritten. The
+converter ends rows 4 to 7 with `zqq:.`, `z1;,`, `zq1:.` and `z1;,`; the drawing has `qqq,` three times, then
+`1qq,`. Plain averaging can't print those ends at any slope: a slanted edge leaves room for two `q`, not for
+three. Six other resize filters were tried as well, in every position, with eight cell shapes and about 40
+brightness levels. Rows 5 to 7 never came out. Row 4 did in a few settings, none of which fits the lower half.
 
 **Not known:** which program and which image file were used, and why the right ends were changed.
 
 **What it means for a second layer.** In rows 8 to 18 the q's, 1's and punctuation are shades of grey, so
 they can't carry a message. That covers 59 of the 98 control characters and 22 of the 40 q/1 marks.
 What remains are the 33 marks in rows 3 to 7: 18 q's and 1's and 15 punctuation marks, 48 bits at most. A
-12-word seed needs 128. Count only what the converter can't make, the right ends, and it is one pattern typed
-four times with a single `1` in it.
+12-word seed needs 128. Count only what no converter setting printed, the right ends, and it is one pattern
+typed four times with a single `1` in it.
 
 ## Second layer: readings and their status
 
