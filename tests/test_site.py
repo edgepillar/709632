@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""End-to-end check of public/index.html in headless Chromium. Exits non-zero on any failure.
+"""End-to-end check of public/ in a headless browser. Exits non-zero on any failure.
 
 Run after every change:  python3 scripts/build.py && python3 tests/test_site.py
+Other browsers:          BROWSER=firefox (or webkit) python3 tests/test_site.py
+A deployed copy:         SITE_URL=https://709632.com/ python3 tests/test_site.py
 """
 import asyncio
+import json
+import os
 import re
 import struct
 import sys
 
 from playwright.async_api import async_playwright
 
-from browser import IGNORED_CONSOLE, PAGE, URL, launch, ready
+from browser import PAGE, ROOT, URL, launch, ready
 
+NODES = ("https://my.hc1node.com:35997/", "https://node.zenonhub.io:35997/")
 TARGET = "z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"
 results = []
 
@@ -27,12 +32,22 @@ async def main():
     async with async_playwright() as p:
         b = await launch(p)
         pg = await b.new_page(viewport={"width": 1280, "height": 800})
-        errors = []
+        errors, asked = [], []
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
-        pg.on("console", lambda m: errors.append(f"console {m.type}: {m.text}")
-              if m.type == "error" and not any(s in m.text for s in IGNORED_CONSOLE) else None)
+        pg.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
+        pg.on("request", lambda r: asked.append(r.url))
         await pg.goto(URL)
+        # WebKit draws no frames while the screen is off, and Playwright waits for frames before a click.
+        frames = await pg.evaluate("Promise.race([new Promise(r => requestAnimationFrame(() => r(true))),"
+                                   " new Promise(r => setTimeout(() => r(false), 1500))])")
+
+        async def click(selector):
+            await pg.click(selector, force=not frames)
         await ready(pg)
+        outside = [u for u in asked if not u.startswith((URL, "data:", "blob:"))]
+        check("loading the page asks no other site for anything", not outside, str(outside[:3]))
+        fonts = await pg.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/\"/g, '')))")
+        check("both fonts load from this site", sorted(set(fonts)) == ["Archivo", "Inconsolata"], str(fonts))
 
         # Dig: in-page verification of the 19 row transactions
         log = await pg.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)")
@@ -40,6 +55,14 @@ async def main():
         check("verification log has 9 passing checks", len(checks) == 9 and all(l.startswith("✓") for l in checks), " | ".join(checks))
         for needle in ("19/19", "bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end", "869020c3e598955b", "96534d9faf3b6260"):
             check(f"verification log mentions {needle}", any(needle in l for l in log))
+
+        # Lock: the drawing works from the keyboard (one step right and Enter picks string B)
+        await pg.focus("#kTab")
+        await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("Enter")
+        check("arrow keys and Enter find a string", (await pg.text_content("#kCount")) == "2/4 found"
+              and "String B found" in await pg.text_content("#kSay"), await pg.text_content("#kSay"))
+        await pg.keyboard.press("ArrowUp"); await pg.keyboard.press("Home"); await pg.keyboard.press("Enter")
+        check("picking a blank says so", (await pg.text_content("#kSay")) == "Not part of a string.")
 
         # Lock: wrong key, near miss, right key
         res = await pg.text_content("#res")
@@ -55,33 +78,83 @@ async def main():
         check("solved words fill boxes 9-12", words == ["wall", "nation", "drive", "smoke"], str(words))
         cs = await pg.text_content("#cs")
         check("checksum is 0110 and valid", "0110, expected 0110" in cs and "Valid" in cs, cs)
-        await pg.click("#deriveBtn")
-        await pg.wait_for_function("document.querySelector('#match').textContent.includes('atch')", timeout=30000)
+        await click("#deriveBtn")
+        await pg.wait_for_function("document.querySelector('#match').textContent.includes('atch')", polling=100, timeout=30000)
         addr = await pg.text_content("#addr")
         check("derived address equals the published address", addr == TARGET, addr)
         pipe = await pg.eval_on_selector_all("#pipe code", "els => els.map(e => e.textContent)")
         check("Ed25519 key agrees with WebCrypto (or WebCrypto absent)",
               "matches WebCrypto" in pipe[2] or "no WebCrypto Ed25519" in pipe[2], pipe[2])
+        check("the derived key signed the burn", pipe[5].startswith("yes, on 23 December 2021 (block ac3fb287"), pipe[5])
+        burn = await pg.inner_text("#burnOut")
+        check("the burn block's hash and signature are verified on load", burn.rstrip().endswith("Verified")
+              and "23 December 2021, 14:55:10 UTC" in burn and "6c0acefcdd655294" in burn, burn)
 
         # Treasure: the words of the museum's EXIT = 639 entry pass the checksum but miss the address
         async def derive(four, verdict):
             for i, w in zip((9, 10, 11, 12), four.split()):
                 await pg.fill(f"#w{i}", w)
-            await pg.click("#deriveBtn")
+            await click("#deriveBtn")
             await pg.wait_for_function("v => document.querySelector('#match').textContent.startsWith(v)"
-                                       " && !document.querySelector('#deriveBtn').disabled", arg=verdict, timeout=30000)
+                                       " && !document.querySelector('#deriveBtn').disabled", arg=verdict, polling=100, timeout=30000)
             return await pg.text_content("#cs"), await pg.text_content("#addr")
         cs, addr = await derive("draft edit enter exit", "No match")
+        other = await pg.text_content("#pipe li:last-child code")
+        check("'draft edit enter exit' didn't sign the burn", other.startswith("no, another key did: 6c0acefcdd655294"), other)
         check("'draft edit enter exit' passes the checksum", "Valid" in cs, cs)
         check("'draft edit enter exit' misses the prize address", addr == "z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4", addr)
         cs, addr = await derive("wall nation drive smoke", "Match")
         check("the solved words match again", addr == TARGET, addr)
 
+        # Treasure: live lookup, with the nodes replaced by stand-ins so the test needs no network
+        data = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
+        block = {**data["burn"], "token": {"symbol": "QSR"}, "confirmationDetail": {"momentumTimestamp": data["burn"]["time"]}}
+
+        async def stand_in(blocks):
+            async def answer(route):
+                if route.request.method == "OPTIONS":
+                    return await route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"})
+                if blocks is None:
+                    return await route.abort()
+                await route.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json",
+                                    body=json.dumps({"jsonrpc": "2.0", "id": 1, "result": {"list": blocks, "count": len(blocks)}}))
+            for n in NODES:
+                await pg.unroute(n)
+                await pg.route(n, answer)
+            await click("#nodeBtn")
+            await pg.wait_for_function("!document.querySelector('#nodeBtn').disabled", polling=100, timeout=30000)
+            return await pg.inner_text("#nodeOut")
+        out = await stand_in([block])
+        check("a node's answer is checked and shown", "1 of 1 blocks from my.hc1node.com" in out and "4,745.134 QSR sent to be burned" in out, out)
+        out = await stand_in([{**block, "amount": "474513400001"}])
+        check("a node that changes the amount is caught", "0 of 1 blocks" in out, out)
+        errors_before = len(errors)
+        out = await stand_in(None)
+        check("no answer gives an honest error", out.startswith("No node answered"), out)
+        del errors[errors_before:]  # the browser logs the two refused connections
+
+        # Rabbit hole: the converter redraws the lower half
+        count = await pg.inner_text("#cvN")
+        check("the converter matches 303 of 304 characters", count.startswith("303 of 304"), count)
+        await click("#conv button[data-v=raw]")
+        raw = await pg.eval_on_selector_all("#lTab .r", "els => els.map(e => e.textContent)")
+        check("raw converter letters are f, t and i", raw[14] == "      ,ffffi:1ffffft;.    1ffff,      ", raw[14])
+        await click("#conv button[data-v=conv]")
+        out = await pg.eval_on_selector_all("#lTab .r", "els => els.map(e => e.textContent)")
+        same = [r for r in range(19) if out[r] == data["rows"][r]]
+        check("recreated rows 9, 11 to 16 and 18 are identical", same == [9, 11, 12, 13, 14, 15, 16, 18], str(same))
+        check("row 8 keeps the converter's two edge characters", out[8][6] + out[8][31] == ",.", out[8])
+        await pg.evaluate("(() => { const x = document.querySelector('#cvX'); x.value = 0.3; x.dispatchEvent(new Event('input')) })()")
+        moved = int((await pg.inner_text("#cvN")).split()[0])
+        check("moving the emblem 0.3 columns breaks the match", moved < 270, str(moved))
+        await click("#cv0")
+        check("'Put it back' restores the match", (await pg.inner_text("#cvN")).startswith("303 of 304"))
+
         # Rabbit hole: lens readouts
         expect = {"rooms": "149, 148, 33, 22", "t30": "11-cell roof", "qzzq": "149, 148, 55",
                   "par": "1001", "q1": "0x8221175310", "fields": "Verified"}
         for lens, needle in expect.items():
-            await pg.click(f".lens button[data-l={lens}]"); await pg.wait_for_timeout(80)
+            await click(f".lens button[data-l={lens}]"); await pg.wait_for_timeout(80)
             txt = await pg.text_content("#lRead")
             check(f"lens '{lens}' shows {needle}", needle in txt, txt[:120])
         art = await pg.text_content("#artx")
@@ -90,39 +163,56 @@ async def main():
         exit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "EXIT" in t]
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
+        bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
+        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "22 of the 40" in bit_row[0], str(bit_row))
+        await click("#museum button[data-q]")
+        check("the museum opens the converter", await pg.is_visible("#conv"))
 
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
         for pre, (lo, hi) in bands.items():
-            await pg.check(f"input[name=pre][value={pre}]")
-            await pg.click("#runBtn")
-            await pg.wait_for_function("!document.querySelector('#runBtn').disabled", timeout=60000)
+            await pg.check(f"input[name=pre][value={pre}]", force=not frames)
+            await click("#runBtn")
+            await pg.wait_for_function("!document.querySelector('#runBtn').disabled", polling=100, timeout=60000)
             pct = await pg.text_content("#pct")
             val = float(re.sub(r"[^0-9.]", "", pct) or -1)
             check(f"meter '{pre}' rate {pct} within {lo}-{hi}%", lo <= val <= hi)
 
         # Lock: find register and envelope
-        await pg.click("#showAll"); await pg.click("#mergeBtn")
+        await click("#showAll"); await click("#mergeBtn")
         check("all four strings found", (await pg.text_content("#kCount")).startswith("4/4 found"))
         check("envelope diagram appears after joining B and C", await pg.is_visible("#envOut"))
 
         # Workshop: engrave and decrypt
-        await pg.fill("#aTry", "Engraved"); await pg.click("#aDec"); await pg.wait_for_timeout(300)
+        await pg.fill("#aTry", "Engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
         out = await pg.text_content("#aOut")
         check("workshop decrypts with the right key", "Tag verified" in out and "meet me at the bazaar" in out, out)
-        await pg.fill("#aTry", "engraved"); await pg.click("#aDec"); await pg.wait_for_timeout(300)
+        await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
         check("workshop rejects the wrong key", "Tag mismatch" in await pg.text_content("#aOut"))
 
         # Dig: row order toggle
-        await pg.click("#oV"); await pg.wait_for_timeout(1000)
+        await click("#oV"); await pg.wait_for_timeout(1000)
         first = await pg.eval_on_selector_all("#tray li", "els => els.slice(0,3).map(e => e.textContent.trim().slice(0,2))")
         check("funding output order starts 00, 01, 02", first == ["00", "01", "02"], str(first))
 
         # Layout: no horizontal overflow
         for w in (1280, 720, 400):
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
+            if not frames:  # resize observers wait for frames as well, so start over at this width
+                await pg.reload(); await ready(pg)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
+
+        # The page for wrong addresses
+        lost = await b.new_page(viewport={"width": 400, "height": 800})
+        answer = await lost.goto(URL.rstrip("/") + "/no/such/page")
+        check("wrong addresses get the 404 page", answer.status == 404 and await lost.inner_text("h1") == "Nothing is engraved here", str(answer.status))
+        await lost.evaluate("document.fonts.ready")
+        check("the 404 page uses the site's fonts and fits a phone", await lost.evaluate(
+            "[...document.fonts].filter(f => f.status === 'loaded').length === 2 && document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
+        await lost.click("text=Go to the front page", force=not frames)
+        check("the 404 page leads back home", lost.url == URL, lost.url)
+        await lost.close()
 
         # Head and footer: icons, link preview, launch copy
         links = await pg.eval_on_selector_all("link[rel~=icon], link[rel=apple-touch-icon]",
@@ -149,7 +239,7 @@ async def main():
         await b.close()
 
     failed = [r for r in results if not r[1]]
-    print(f"\n{len(results) - len(failed)}/{len(results)} passed" + ("" if failed else "  ALL PASS"))
+    print(f"\n{os.environ.get('BROWSER', 'chromium')}: {len(results) - len(failed)}/{len(results)} passed" + ("" if failed else "  ALL PASS"))
     sys.exit(1 if failed else 0)
 
 

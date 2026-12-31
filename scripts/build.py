@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the deployable page: src/template.html + data/data.json -> public/index.html.
+"""Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html.
 
-The template holds four placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __WORDS__.
+The template holds five placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __BURN__, __WORDS__.
 Never edit public/index.html by hand; edit the template and rebuild.
 
 Usage:
-  python3 scripts/build.py                       # -> public/index.html
+  python3 scripts/build.py                       # -> public/index.html and public/404.html
   python3 scripts/build.py --out /tmp/page.html  # build somewhere else
 """
 import argparse
@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__WORDS__")
+PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__BURN__", "__WORDS__")
 
 
 def build(template: Path, data: Path, out: Path) -> None:
@@ -27,6 +27,7 @@ def build(template: Path, data: Path, out: Path) -> None:
     t = (t.replace("__ROWS__", json.dumps(d["rows"]))
           .replace("__TXIDS__", json.dumps(d["txids"]))
           .replace("__RAW__", json.dumps(d["raw"]))
+          .replace("__BURN__", json.dumps(d["burn"]))
           .replace("__WORDS__", d["words"]))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(t, encoding="utf-8")
@@ -40,3 +41,6 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=str(ROOT / "public" / "index.html"))
     a = ap.parse_args()
     build(Path(a.template).resolve(), Path(a.data).resolve(), Path(a.out).resolve())
+    if a.out == ap.get_default("out"):
+        (ROOT / "public" / "404.html").write_bytes((ROOT / "src" / "404.html").read_bytes())
+        print("wrote public/404.html")

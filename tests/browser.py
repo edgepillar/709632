@@ -1,19 +1,48 @@
-"""Shared helpers for the Playwright scripts: page URL and a Chromium that works on most machines."""
+"""Shared helpers for the Playwright scripts: a local server for public/ and a browser that works on most machines."""
+import functools
+import http.server
 import os
 import shutil
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "public" / "index.html"
-URL = PAGE.as_uri()
-
-# Requests that may fail in sandboxes without internet; they don't affect behaviour.
-IGNORED_CONSOLE = ("fonts.googleapis.com", "fonts.gstatic.com", "ERR_TUNNEL_CONNECTION_FAILED",
-                   "ERR_NAME_NOT_RESOLVED", "ERR_INTERNET_DISCONNECTED", "Failed to load resource")
 
 
-async def launch(p):
-    """Use CHROME_PATH if set, else Playwright's bundled Chromium, else a system Chrome/Chromium."""
+class _Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def send_error(self, code, message=None, explain=None):
+        """Serve 404.html for missing paths, as GitHub Pages does."""
+        page = ROOT / "public" / "404.html"
+        if code != 404 or not page.is_file():
+            return super().send_error(code, message, explain)
+        body = page.read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def serve():
+    """Serve public/ on a free port. Browsers treat http://localhost as secure, so WebCrypto works."""
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Quiet, directory=str(ROOT / "public")))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return f"http://localhost:{httpd.server_port}/"
+
+
+URL = os.environ.get("SITE_URL") or serve()
+
+
+async def launch(p, name=None):
+    """BROWSER picks chromium (default), firefox or webkit. For Chromium: CHROME_PATH if set, else
+    Playwright's bundled build, else a system Chrome/Chromium."""
+    name = name or os.environ.get("BROWSER", "chromium")
+    if name != "chromium":
+        return await getattr(p, name).launch()
     args = ["--no-sandbox"]
     path = os.environ.get("CHROME_PATH")
     if path:
@@ -21,8 +50,7 @@ async def launch(p):
     try:
         return await p.chromium.launch(args=args)
     except Exception as first:
-        for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
-            exe = shutil.which(name)
+        for exe in map(shutil.which, ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")):
             if exe:
                 return await p.chromium.launch(executable_path=exe, args=args)
         raise RuntimeError("No Chromium found. Run `python3 -m playwright install chromium` "
@@ -31,5 +59,5 @@ async def launch(p):
 
 async def ready(pg):
     """Wait until the page has finished its start-up work (verification log and first meter run)."""
-    await pg.wait_for_function("document.querySelectorAll('#vLog li').length >= 9", timeout=30000)
-    await pg.wait_for_function("document.querySelector('#mOut').textContent.length > 10", timeout=60000)
+    await pg.wait_for_function("document.querySelectorAll('#vLog li').length >= 9", polling=100, timeout=60000)
+    await pg.wait_for_function("document.querySelector('#mOut').textContent.length > 10", polling=100, timeout=120000)

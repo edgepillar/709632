@@ -26,15 +26,23 @@ jobs:
       - name: Committed page matches the template and data
         run: |
           python scripts/build.py
-          git diff --exit-code public/index.html
+          git diff --exit-code public
       - name: Install test tools
         run: |
           pip install -r requirements-dev.txt
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
       - name: Independent Python re-derivation
         run: python tools/crosscheck.py
-      - name: Browser checks
+      - name: Browser checks, Chromium
         run: python tests/test_site.py
+      - name: Browser checks, Firefox
+        run: python tests/test_site.py
+        env:
+          BROWSER: firefox
+      - name: Browser checks, WebKit (Safari's engine)
+        run: python tests/test_site.py
+        env:
+          BROWSER: webkit
 
   deploy:
     needs: check

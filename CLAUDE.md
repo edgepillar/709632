@@ -3,7 +3,8 @@
 A single, self-contained web page that lets anyone re-solve the Bitcoin block 709632 "Taproot" puzzle
 in their own browser: verify the 19 on-chain row transactions, find the four Base64 strings in the
 ASCII drawing, open the AES-256-GCM envelope with SHA-256("Taproot"), derive the Zenon address from
-the 12 words, and test second-layer "patterns" against random universes. English UI.
+the 12 words, recreate the drawing with an image-to-text ramp, and test second-layer "patterns" against
+random universes. English UI.
 It is an independent community project, not an official Zenon Network site.
 
 Puzzle facts, data provenance and evidence labels live in `docs/PUZZLE.md`. Read it before changing
@@ -12,30 +13,38 @@ any puzzle content, numbers or claims.
 ## Commands
 
 ```bash
-python3 scripts/build.py                  # src/template.html + data/data.json -> public/index.html
+python3 scripts/build.py                  # src/template.html + data/data.json -> public/index.html; copies src/404.html
 python3 -m http.server -d public 8000     # preview at http://localhost:8000
-pip install -r requirements-dev.txt && python3 -m playwright install chromium   # once
-python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"
+pip install -r requirements-dev.txt && python3 -m playwright install chromium firefox webkit   # once
+python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"; BROWSER=firefox or webkit
+SITE_URL=https://709632.com/ python3 tests/test_site.py   # the same checks against the live site
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
+python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
 ```
 
 - If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
-- The only external request is Google Fonts; tests ignore font-loading failures in offline sandboxes.
+- Loading the page asks no other site for anything; the tests enforce it. Only two buttons do, mempool.space
+  and the Zenon node, and the tests replace the nodes with stand-ins.
+- The tests serve `public/` on a free localhost port. WebKit draws no frames while the screen is off; the
+  tests notice and skip the frame-based waits.
 
 ## Repo map
 
 ```
 src/template.html      the page source. Edit this, never public/index.html
-data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, BIP39 words
-scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __WORDS__ and writes public/index.html
+src/404.html           the page for wrong addresses, copied to public/404.html by the build
+data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words
+scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ and writes public/index.html
 scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png (1200 x 630)
 public/index.html      built page, committed, served as-is by GitHub Pages
 public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
+public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths and weights, with their OFL texts
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
 tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher)
 tools/crosscheck.py    Python oracle for every fact the page proves
+tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
 docs/PUZZLE.md         verified facts, sources, readings and their status
 ```
 
@@ -44,13 +53,14 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - One HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end.
 - No JS libraries and no build tooling beyond `build.py`. Crypto is written out in the script:
   secp256k1 ECDSA verify (BigInt, Jacobian), RIPEMD-160, SHA3-256 (Keccak-f), Ed25519 point math,
-  bech32, BIP39 checksum. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
+  bech32, BIP39 checksum, Zenon block hashing and Ed25519 verification. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
   (16-byte IVs). The in-page Ed25519 result is compared with WebCrypto Ed25519 when the browser has it.
 - Section ids: `#intro`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`.
 - Find code by its comment: `/* dig: order */` (FLIP animation between block order and funding
   output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
-  `attempt()`, `HINTS`), `/* treasure */` (`check()`, derivation pipeline), `/* rabbit hole: lenses */`
-  (`READ`, `lens()`), `/* word machine */` (40-word reading, ART shift, address twin),
+  `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
+  `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`),
+  `/* rabbit hole: lenses */` (`READ`, `lens()`), `/* word machine */` (40-word reading, ART shift, address twin),
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
   (`band()` glyph ramp, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid as spans; `fitter()` scales its font to the box with a ResizeObserver.
@@ -64,6 +74,11 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).
 - `Taproot` opens the envelope to `wall nation drive smoke`; `taproot` shows the near-miss note.
 - Checksum `0110`; derived address `z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s`.
+- The burn block (`ac3fb287…`, 23 December 2021, 14:55:10 UTC) hashes and verifies under the derived key.
+  The node button checks every block it gets; a changed amount fails the check.
+- The converter recreates 303 of 304 characters in rows 11-18 (the miss is (17, 20)), row 9, and the edges
+  `,` and `.` of row 8. `EMBLEM`, `GAP` and `PLACE` in the template equal the constants in crosscheck.py.
+- The museum rejects the q and 1 bit stream: 22 of the 40 marks sit in rows 8-18.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The timeline dates the three clue posts 14, 15 and 17 November 2021.
@@ -72,6 +87,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - No horizontal overflow at 1280, 720 and 400 px. No script errors.
+- Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter).
 - Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630
   PNG; the footer says "independent community project" and links to the GitHub repo, and only the
   museum says "draft" (as one of the EXIT = 639 words).
@@ -83,8 +99,8 @@ Safety and honesty
   editable, and the "These words are public" warning stays visible next to them.
 - Keep "independent community project, not an official Zenon Network site" in the footer. No Zenon
   logos or brand assets, and no "zenon" in the domain name.
-- Never fake live data. A live call (mempool.space today, a Zenon node later) shows the real result
-  or an honest error that says what failed.
+- Never fake live data. A live call (mempool.space, a Zenon node) shows the real result or an honest error
+  that says what failed, and runs only when the visitor presses its button.
 - Status labels follow the evidence: Verified (cryptographically proven), Mechanical (a real,
   deterministic reading with no proof of intent), Conditional (needs an extra assumption),
   Consistent with chance (the meter finds it often in random universes), Rejected. Don't upgrade a
@@ -115,7 +131,8 @@ Design
 
 Working agreements
 - After every change: build, `tests/test_site.py`, then screenshots, and look at them.
-- Keep the page one self-contained file (icons and og.png aside); don't add frameworks or JS libraries.
+- Keep the page one self-contained file (icons, og.png and the two fonts aside); don't add frameworks or JS
+  libraries, and don't load anything from other sites.
 - If you change crypto or data, `tools/crosscheck.py` must still pass and agree with the page.
 - Ask before deploying, changing the repo's visibility, or pushing to a remote other than this repo's own.
 
@@ -133,7 +150,7 @@ Repo hygiene
 GitHub Pages, custom domain `709632.com`. `.github/workflows/pages.yml` runs on every push to `main`
 and by hand:
 - `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs
-  `tools/crosscheck.py` and `tests/test_site.py`.
+  `tools/crosscheck.py` and `tests/test_site.py` in Chromium, Firefox and WebKit.
 - `deploy` uploads `public/` and publishes it. It runs only while the repository variable
   `PAGES_LIVE` is `true`. The site went live on 7 December 2026, so every push to `main` that
   passes the checks is published at once. Set `PAGES_LIVE` to `false` to pause publishing.
@@ -155,9 +172,6 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 ## Backlog
 
-1. Live prize-address lookup on a Zenon node. Today the page only shows the JSON-RPC request
-   (`ledger.getAccountBlocksByHeight`). Needs a public node that allows CORS, or a small serverless
-   proxy; keep the honest error path.
-2. Keyboard path for finding strings on the stele (today: click or tap, or "Show all").
-3. Check Firefox and Safari; so far tested in Chrome only.
-4. Optional: self-host the two fonts so visitors make no request to Google, and add a 404 page.
+1. The drawing's rows 3-7 are the only part the converter doesn't explain. Finding the image file and the
+   program that made the drawing would settle whether they were drawn by hand.
+2. Try the page on a real iPhone. WebKit passes every check, but no one has looked at it on a phone.

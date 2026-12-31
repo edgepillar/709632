@@ -3,11 +3,12 @@
 
 Writes favicon.svg, favicon.ico (16, 32, 48 px), apple-touch-icon.png (180 px) and og.png
 (1200 x 630, the link preview). Rerun it when the title, the colours or the drawing change.
-Needs Playwright with Chromium (see requirements-dev.txt) and internet access for the fonts.
+Needs Playwright with Chromium (see requirements-dev.txt).
 
 Usage: python3 scripts/assets.py
 """
 import asyncio
+import base64
 import html
 import json
 import struct
@@ -24,8 +25,8 @@ from browser import launch  # noqa: E402
 OR, GREEN, FOUND = "#f7931a", "#3bda57", "#d2ffdb"
 BG, INK, MUTE, EDGE = "#08090a", "#dfe6e0", "#8c978e", "#17301f"
 FIELDS = [("A", 0, 7, 31), ("B", 1, 7, 31), ("C", 2, 7, 15), ("E", 8, 7, 31)]
-FONTS = ("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900"
-         "&family=Inconsolata:wdth,wght@75..125,400..900&display=swap")
+FONTS = "".join(f"@font-face{{font-family:{name};font-weight:400 900;font-stretch:100% 115%;src:url(data:font/woff2;base64,"
+                f"{base64.b64encode((OUT / 'fonts' / f'{name.lower()}.woff2').read_bytes()).decode()})}}" for name in ("Archivo", "Inconsolata"))
 
 
 def icon_svg(rounded=True):
@@ -57,8 +58,8 @@ def og_html(rows, raw):
     # The background is the page's byte wall: the 19 row transactions' raw hex, very dim.
     wall = "".join(raw)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="{FONTS}" rel="stylesheet">
 <style>
+{FONTS}
 *{{box-sizing:border-box;margin:0}}
 body{{position:relative;overflow:hidden;width:1200px;height:630px;background:{BG};color:{INK};font-family:Archivo,sans-serif;
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding:0 64px}}
@@ -115,7 +116,7 @@ async def main():
         await pg.set_content(og_html(data["rows"], data["raw"]), wait_until="networkidle")
         await pg.evaluate("document.fonts.ready")
         if not await pg.evaluate("document.fonts.check('24px Archivo') && document.fonts.check('800 56px Inconsolata')"):
-            sys.exit("Fonts didn't load; og.png would use fallbacks. Check the internet connection.")
+            sys.exit("Fonts didn't load; og.png would use fallbacks. Check public/fonts.")
         await pg.screenshot(path=str(OUT / "og.png"), clip={"x": 0, "y": 0, "width": 1200, "height": 630})
         await b.close()
     for name in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "og.png"):

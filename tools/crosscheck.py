@@ -231,5 +231,95 @@ comment = "".join(ROWS[r][4:] for r in layout).rstrip()
 ok("the Reddit comment has 640 characters and ends on canvas cell 107",
    len(comment) == 640 and comment[-1] == canvas[107] == ";" and layout[-1] * 38 + 4 + (len(comment) - 1) % 34 == 107)
 
+# 6. The drawing comes from an image-to-text converter (docs/PUZZLE.md)
+# The ZN emblem as straight lines on a 50 x 80 grid, the stock 15-character ramp, and where the emblem
+# sits under the cells: x, width, y and height of a cell. The same constants are in src/template.html.
+EMBLEM = [(0, 0), (50, 0), (50, 10), (18, 30), (50, 30), (50, 80), (40, 80), (10, 53.75), (10, 80), (0, 80), (0, 30), (32, 10), (0, 10)]
+GAP = [(10, 40), (40, 40), (40, 66.25)]
+STOCK, X, W, Y, H = " .,:;i1tfLCG08@", -13.67, 2.04, -5.64, 4.251
+
+
+def clip(poly, axis, at, side):
+    """Keep the part of a polygon where side * (coordinate - at) >= 0."""
+    out = []
+    for a, b in zip(poly[-1:] + poly[:-1], poly):
+        ina, inb = side * (a[axis] - at) >= 0, side * (b[axis] - at) >= 0
+        if ina != inb:
+            u = (at - a[axis]) / (b[axis] - a[axis])
+            out.append((a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])))
+        if inb:
+            out.append(b)
+    return out
+
+
+def ink(r, c, dx=0.0):
+    """Share of cell (r, c) that the emblem covers; dx moves the emblem right by that many columns."""
+    def area(p):
+        for axis, at, side in ((0, X + (c - dx) * W, 1), (0, X + (c - dx + 1) * W, -1), (1, Y + r * H, 1), (1, Y + (r + 1) * H, -1)):
+            p = clip(p, axis, at, side)
+        return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p[-1:] + p[:-1], p))) / 2
+    return (area(EMBLEM) - area(GAP)) / (W * H)
+
+
+def convert(r, dx=0.0):
+    """One row of converter output with the letters renamed: the solid f becomes z, other letters q."""
+    row = "".join(STOCK[int(8 * ink(r, c, dx) + 0.5)] for c in range(38))
+    return "".join("z" if ch == "f" else "q" if ch.isalpha() else ch for ch in row)
+
+
+made = {r: convert(r) for r in range(8, 19)}
+miss = [(r, c) for r in range(11, 19) for c in range(38) if made[r][c] != ROWS[r][c]]
+ok("the converter redraws rows 11 to 18: 303 of 304 characters", miss == [(17, 20)], f"misses {miss}, inked {ink(17, 20):.4f}")
+ok("row 9 and the two edge characters of row 8 follow without tuning",
+   made[9] == ROWS[9] and (made[8][6], made[8][31]) == (ROWS[8][6], ROWS[8][31]) == (",", "."))
+moved = sum(convert(r, 0.1)[c] == ROWS[r][c] for r in range(11, 19) for c in range(38))
+ok("moving the emblem by a tenth of a column breaks the match", moved < 290, f"{moved} of 304")
+field = {(0, c) for c in range(7, 31)} | {(1, c) for c in range(7, 31)} | {(2, c) for c in range(7, 15)} | {(8, c) for c in range(7, 31)}
+marks = [(r, ROWS[r][c]) for r in range(19) for c in range(38) if (r, c) not in field and ROWS[r][c] in ".,:;1q"]
+ok("59 of the 98 control characters and 22 of the 40 q/1 marks sit in rows 8 to 18", len(marks) == 98
+   and sum(r > 7 for r, _ in marks) == 59 and [sum(ch in "1q" and r > n for r, ch in marks) for n in (-1, 7)] == [40, 22])
+hand = [ch for r, ch in marks if 3 <= r <= 7]
+ok("rows 3 to 7 hold 18 q/1 marks and 15 punctuation marks: 48 bits at most", (sum(ch in "1q" for ch in hand), len(hand)) == (18, 33))
+ok("half a turn puts the N's triangle on its notch (the T30 mirror)",
+   sorted((50 - x, 120 - y) for x, y in GAP) == [(10, 53.75), (10, 80), (40, 80)])
+
+# 7. The block that burned the prize on Zenon: rebuild its hash, check its signature under the derived key
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+BURN = D["burn"]
+
+
+def unbech(s):
+    acc = bits = 0
+    out = []
+    for ch in s[s.rindex("1") + 1:-6]:
+        acc, bits = (acc << 5) | CH.index(ch), bits + 5
+        if bits >= 8:
+            bits -= 8
+            out.append((acc >> bits) & 255)
+    return bytes(out)
+
+
+def zenon_hash(b):
+    u64, h3 = (lambda n: n.to_bytes(8, "big")), (lambda x: hashlib.sha3_256(x).digest())
+    return h3(b"".join([
+        u64(b["version"]), u64(b["chainIdentifier"]), u64(b["blockType"]), bytes.fromhex(b["previousHash"]), u64(b["height"]),
+        bytes.fromhex(b["momentumAcknowledged"]["hash"]), u64(b["momentumAcknowledged"]["height"]), unbech(b["address"]),
+        unbech(b["toAddress"]), int(b["amount"]).to_bytes(32, "big"), unbech(b["tokenStandard"]), bytes.fromhex(b["fromBlockHash"]),
+        h3(b"".join(bytes.fromhex(d["hash"]) for d in b["descendantBlocks"])), h3(base64.b64decode(b["data"])),
+        u64(b["fusedPlasma"]), u64(b["difficulty"]), bytes.fromhex(b["nonce"])]))
+
+
+digest = zenon_hash(BURN)
+ok("the burn block's hash", digest.hex() == BURN["hash"], BURN["hash"][:16])
+ok("it sends the whole prize from the prize address and calls Burn()", BURN["address"] == TARGET and BURN["amount"] == "474513400000"
+   and base64.b64decode(BURN["data"]) == hashlib.sha3_256(b"Burn()").digest()[:4])
+try:
+    Ed25519PublicKey.from_public_bytes(pub).verify(base64.b64decode(BURN["signature"]), digest); signed = True
+except InvalidSignature:
+    signed = False
+ok("the key from the twelve words signed it", signed and base64.b64decode(BURN["publicKey"]) == pub, pub.hex()[:16])
+
 print("\nALL PASS" if not fails else f"\n{fails} FAILED")
 sys.exit(1 if fails else 0)

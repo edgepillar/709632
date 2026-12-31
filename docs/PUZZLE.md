@@ -75,8 +75,65 @@ wrong.
 - The puzzle stayed unsolved. A community poll (21 December 2021) chose "Burn" with 201 of 375 votes;
   the burn followed on 23 December 2021 at 14:55:10 UTC (`ac3fb287…`), with its counterpart at
   14:56:10 (`c65cfdc5…`) (Master Solve, forum record).
+- **The burn is signed by the key the twelve words derive.** The burn block (`ac3fb287…`, block 2 of the
+  account) carries an Ed25519 public key and a signature. The public key is `6c0acefc…889a9f67`, the one
+  in "The solve". The block's hash, rebuilt from its fields, and the signature over it both check out
+  (`tools/crosscheck.py`, section 7; the page does the same). So the words match a key that was in use in
+  December 2021, long before anyone published them.
 - The solve was published on 1 August 2026 (puzzle README). TminusZ's Master Solve (6 November 2026,
-  174 pages, 8,024 sources) documents the second layer, which is still open.
+  174 pages, 8,024 sources) documents the search for a second layer and leaves it open.
+
+## Where the drawing comes from
+
+The lower half of the drawing is the output of an ordinary image-to-text converter, with its letters
+renamed. Someone then typed the four strings over it and redrew the part above by hand.
+
+**The converter.** Lay the ZN emblem on the character grid, measure how much of each cell it covers,
+and take that shade from the ramp `` .,:;i1tfLCG08@`` (15 characters, starting with a space). This ramp is a
+stock one: a GitHub code search on 31 December 2026 found it in more than 3,000 files, among them the
+converters image2ascii and ascii-camera. The emblem's solid colour lands on the ninth step, `f`, so a
+cell gets step `round(8 x coverage)`.
+
+**The renaming.** `f` became `z`, the other letters (`i`, `t`) became `q`, and digits and punctuation
+stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``.
+
+**The emblem.** On a grid of 50 x 80 units every bar is 10 units thick. The outline is
+(0,0) (50,0) (50,10) (18,30) (50,30) (50,80) (40,80) (10,53.75) (10,80) (0,80) (0,30) (32,10) (0,10), with
+a triangular hole (10,40) (40,40) (40,66.25). It was measured from the last frame of the animated logo on
+the project's old homepage, archived in October 2021. The logo of the new site has thinner stems and
+fits worse: 288 of 304 at best.
+
+**The result.** With a cell of 2.04 x 4.251 units and the grid starting at (-13.67, -5.64):
+
+| Rows | What the converter gives | Match |
+| - | - | - |
+| 11-18 | Everything: stems, diagonal, both gaps | 303 of 304 characters |
+| 9 | A full bar | 38 of 38, not tuned for |
+| 8 | The two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for |
+| 10 | A bar with 15 paler cells; the drawing has `z` there | filled in by hand |
+| 0-2 | The top bar, but one row lower, in rows 1 to 3 | replaced by strings A, B and C between `;` marks |
+| 3-7 | The Z's diagonal, but not this one: none of the three logo versions tried matches it at any placement | redrawn by hand |
+
+The one miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
+pixels instead of exact areas gets all 304.
+
+**Does the fit mean anything?** Four numbers are tuned: x, y, cell width and cell height.
+`tools/converter_fit.py` finds them from scratch and tests them:
+
+- Tuned on every other row, they predict 149 and 150 of the 152 characters in the rows left out.
+- With the q's and 1's of rows 11 to 18 dealt out at random, 200 times, the best refit gets 300.
+- Moving the emblem by a tenth of a column drops the match to 285.
+
+**A second hint at `f`.** The flat green of that last frame, (2, 239, 24), is 56% as bright as white by the
+usual formula. That is step 7.9 of 14, so `f` is what such a converter prints for it.
+
+**Not known:** which program and which image file were used. The diagonal in rows 3 to 7 can't come from a
+straight edge at all: in `zqqq,` three `q` stand in a row where a slanted edge leaves room for two.
+
+**What it means for a second layer.** In rows 8 to 18 the q's, 1's and punctuation are shades of grey, so
+they can't carry a message. That covers 59 of the 98 control characters and 22 of the 40 q/1 marks.
+What remains are the 33 marks in the hand-drawn rows 3 to 7: 18 q's and 1's and 15 punctuation marks,
+48 bits at most. A 12-word seed needs 128.
 
 ## Second layer: readings and their status
 
@@ -88,11 +145,12 @@ plaintext (only the nonce, and so the bytes, change).
 | Reading | What it is | Status on the page |
 | - | - | - |
 | GCM roles of A, B+C, E | Proven by the tag | Verified |
-| Empty rooms | Blank cells joined 4-way: regions 149, 148, 33, 22 | Mechanical |
-| T30 mirror | (r, c) -> (30 - r, 37 - c) puts the 22-cell lower room inside the 33-cell upper room exactly, leaving an 11-cell roof (row 11, cols 15-25) | Mechanical, intent unknown |
-| qzzq move | Shifting rows 12-15, col 15 (q z z q) by (+3, -3) merges the rooms: 149, 148, 55 | Conditional |
-| CONTROL98 parity | 98 control characters (punctuation, q, 1) -> 196 bits; SHA-256 of the first 192 bits starts 1001, and the last 4 bits are 1001 | Mechanical, 1-in-16 odds |
-| q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones | Mechanical |
+| Converter | Rows 11 to 18 are converter output (see "Where the drawing comes from") | Mechanical |
+| Empty rooms | Blank cells joined 4-way: regions 149, 148, 33, 22. The 33 are the triangle in the N, the 22 the notch under its diagonal | Mechanical |
+| T30 mirror | (r, c) -> (30 - r, 37 - c) puts the 22-cell lower room inside the 33-cell upper room exactly, leaving an 11-cell roof (row 11, cols 15-25). An N looks the same after half a turn, and the roof would face row 19, which the drawing doesn't have | Mechanical, explained by the emblem |
+| qzzq move | Shifting rows 12-15, col 15 (q z z q) by (+3, -3) merges the rooms: 149, 148, 55. The four characters are where the N's diagonal crosses column 15 | Conditional |
+| CONTROL98 parity | 98 control characters (punctuation, q, 1) -> 196 bits; SHA-256 of the first 192 bits starts 1001, and the last 4 bits are 1001. The converter chose 59 of the 98 | Mechanical, 1-in-16 odds |
+| q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones. The converter chose 22 of the 40 | Mechanical as a reading; rejected as a message |
 | q count = E's last byte | 27 = 0x1b | Consistent with chance (~1 in 4 universes show some count match) |
 | G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (~1 in 3) |
 | 40-word reading (GLOBAL40) | 55 bytes = 440 bits = 40 BIP39 words, starting "already excess color connect" | Mechanical |
@@ -108,6 +166,24 @@ plaintext (only the nonce, and so the bytes, change).
 The meter's default custom word, `gold`, nods to the Master Solve's FOLLOW GOLD reading. Much of the
 older archive applies numerology to what are, cryptographically, random GCM bytes; treat any new
 "pattern" as unproven until it beats the meter by a wide margin and has a rule that explains it.
+
+### What was searched
+
+One-off searches whose answer is yes or no: an address with a history, a key that matches, a tag that
+verifies. Each had a positive control (the prize address, Q's address or the known solve) that did show
+up. Everything else came back empty. The scripts aren't in this repo.
+
+| Where | What was tried | Result |
+| - | - | - |
+| Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
+| Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
+| Key Q | 800 derivations from the 12 words; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match |
+| Signatures of Q | 42 signatures compared for a repeated nonce | 42 different r values |
+| Strings A and E, GCM internals (hash key, counter blocks, key stream), hashes of all of them | Used as wallet entropy and as raw private keys: 218 Bitcoin and 112 Zenon addresses | Never used |
+| The 12 words elsewhere | Bitcoin (BIP44, 49, 84, 86), Ethereum and BSC addresses; Taproot outputs of Q tweaked with puzzle data | Never used |
+| Second-layer word lists | 133 candidates that pass the BIP39 checksum: windows of the 40-word reading, shifts, reorderings | Only the known solve has a Zenon account |
+| The 33 hand-drawn marks | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
+| The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### EXIT = 639
 
@@ -137,6 +213,7 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
     19 match.
   - `raw`: raw transaction hex per funding output, from the archive file "Raw Transaction Hexes.md".
   - `words`: the BIP39 English list.
+  - `burn`: block 2 of the prize account, as two public Zenon nodes returned it on 31 December 2026.
 
 ## Sources
 
@@ -145,3 +222,8 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 - go-zenon genesis: https://github.com/zenon-network/go-zenon/blob/master/chain/genesis/embedded_genesis_string.go
 - HyperCore One forum, 12 seed word treasure hunt: https://forum.hypercore.one/t/12-seed-word-treasure-hunt/421
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
+- The project's old homepage with the animated logo, archived on 12 October 2021:
+  https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/
+- The ramp in public converters: https://github.com/qeesung/image2ascii and
+  https://github.com/idevelop/ascii-camera
+- Zenon block hashing: https://github.com/zenon-network/go-zenon/blob/master/chain/nom/account_block.go
