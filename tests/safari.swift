@@ -13,10 +13,11 @@ let arg = CommandLine.arguments
 guard arg.count > 1, let url = URL(string: arg[1]) else { print("usage: safari URL [WIDTH HEIGHT]"); exit(2) }
 let width = arg.count > 3 ? Double(arg[2])! : 393, height = arg.count > 3 ? Double(arg[3])! : 659
 
-// Everything the page complains about: script errors and requests its security policy stops.
+// Everything the page complains about: script errors and requests its security policy stops. "ResizeObserver loop" is no
+// error: the browser says it will report the other new sizes in the next frame. It turns up now and then on a busy Mac.
 let listen = """
 const say = t => webkit.messageHandlers.say.postMessage(t);
-addEventListener("error", e => say("error: " + e.message));
+addEventListener("error", e => e.message.startsWith("ResizeObserver loop") || say("error: " + e.message));
 addEventListener("unhandledrejection", e => say("rejection: " + e.reason));
 addEventListener("securitypolicyviolation", e => say("policy: " + e.effectiveDirective + " " + e.blockedURI));
 """
@@ -27,6 +28,7 @@ let checks: [(name: String, script: String, expected: String)] = [
   ("chain data verifies", "await until(() => $('#vLog').children.length > 9); const t = [...document.querySelectorAll('#vLog li')].map(e => e.textContent); return t.filter(x => x.startsWith('✓')).length + ' green, ' + t.filter(x => x.startsWith('✗')).length + ' red'", "9 green, 0 red"),
   ("fonts load", "await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family).sort().join(' and ')", "Archivo and Inconsolata"),
   ("nothing sticks out", "return document.documentElement.scrollWidth <= document.documentElement.clientWidth ? 'fits' : 'too wide'", "fits"),
+  ("the drawings fit their boxes", "const s = [...document.querySelectorAll('.stele')].filter(e => e.offsetParent); return s.filter(e => e.scrollWidth <= e.clientWidth && e.querySelector('.r').getBoundingClientRect().width > 200).length + ' of ' + s.length", "4 of 4"),
   ("buttons are 44 px high", "const s = [...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5); return s.length + ' too small'", "0 too small"),
   ("part one opens", "$('#quest1 input').value = '2100'; $('#quest1 button.solid').click(); return ($('#questOut1').innerText.match(/oblige|dilemma|hurry|disorder/g) || []).join(' ')", "oblige dilemma hurry disorder"),
   ("Taproot opens the envelope", "const k = $('#key'); k.value = 'Taproot'; k.dispatchEvent(new Event('input', {bubbles: true})); await until(() => $('#res .pt')); return $('#res .pt')?.textContent || 'closed'", "wall nation drive smoke"),
