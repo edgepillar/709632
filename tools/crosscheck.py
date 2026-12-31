@@ -151,22 +151,22 @@ ok("it ends in \"end\" and starts like the prize address; one random address in 
    BTCADDR[-3:] == "end" and "end" in spell and BTCADDR[3:6] == TARGET[2:5] == "qrn" and (len(spell), round(odds)) == (765, 503),
    f"{len(spell)} of 2,048 words fit an address")
 
-# 1b. A message on testnet3 from 23 May 2021 and a payment into the puzzle's key from 13 November 2021 (docs/PUZZLE.md,
-# "A rehearsal on the test network?")
+# 1b. A message on testnet3 from 23 May 2021 (docs/PUZZLE.md, "A rehearsal on the test network?") and the second donation of
+# 13 November 2021 ("The evening before")
 MESSAGE = parse(
     "010000000001010f5eff22ea2dfc7b850c7e111745bd0fb51a1e59f7bcf717200475348edaa9040000000000fdffffff030000000000000000156a1357494e4e"
     "45522054414b455320495420414c4c40420f000000000016001447bbdb29dcfc5533bcb6d8e4fc95fec5ee13f77cca4c240000000000160014fbff96c6e9068e"
     "2ce515f2f70cd850c7b57ebf01024730440220219f65c063778fa94a9077c5de6c2638110a1d126d86080895eaec73a2cd273e02201bb7bdbd970abe8f50a0e6"
     "a56583ebcf768a4ca87e92f9c1db3eb91202d257420121031e893d2e6e47f3953070e7f8c3a2bb37e8a7e3d5f483b296bf302dc0e622646f00000000")
-PAYMENT = parse(
+DONATION = parse(
     "01000000000101383f3b3217caa854db814254d5876719c9f83a149829af2a7009a0db15ba31e70000000000fdffffff0220a10700000000001600141cfed0b7"
     "e02b609216badd580ed363ce0e0bb4669474090000000000160014eaaec7739875cab8eefd4839b7e58374f743df4f02483045022100d729dd590f8c9c7a5ba2"
     "e2276b8a8b3e642285b03ee4c04a459b634bcc9b2c080220328c2fac5b38115dac37fbb5aaceaa9635ed21ddca8951395413811a66320b3e012102f2d39d748f"
     "fb00c5d01d600a6d8d2a43590d0ff19fe55ac11cf36fe92d69649d00000000")
 ok("the test network's WINNER TAKES IT ALL", MESSAGE["txid"] == "55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0"
    and MESSAGE["outs"][0] == (0, b"\x6a\x13WINNER TAKES IT ALL"))
-ok("one payment into Q", PAYMENT["txid"] == "61a9906aec4b0e4dba47ad3ba0666d3132d69a0f847b5d804ff48f9737d2ee02"
-   and PAYMENT["outs"][0] == (500000, b"\x00\x14" + h160))
+ok("the second donation pays 500,000 sats to Q", DONATION["txid"] == "61a9906aec4b0e4dba47ad3ba0666d3132d69a0f847b5d804ff48f9737d2ee02"
+   and DONATION["outs"][0] == (500000, b"\x00\x14" + h160))
 ok("the rows look like a script's work: version 2, lock time 0, sequence 0xffffffff, R values left as they fall", all(
    (t["ver"], t["lock"], t["ins"][0][1]) == (b"\2\0\0\0", bytes(4), b"\xff" * 4) for t in txs) and sum(t["wit"][0][0][3] == 33 for t in txs) == 8,
    "8 of 19 long")
@@ -192,9 +192,8 @@ ok("the funding transaction pays 19 times 75,000 sats back to Q", FUNDING["txid"
 ok("it is built the way wallet programs do it, unlike the rows: lock time 709,593, sequence 0xfffffffe, short R values",
    (FUNDING["ver"], int.from_bytes(FUNDING["lock"], "little")) == (b"\2\0\0\0", 709593)
    and all(seq == b"\xfe\xff\xff\xff" for _, seq in FUNDING["ins"]) and all(w[0][3] == 32 for w in FUNDING["wit"]))
-ok("both wallets set version 1, lock time 0 and sequence 0xfffffffd; the puzzle's own transactions don't", all(
-   (t["ver"], t["lock"], [seq for _, seq in t["ins"]]) == (b"\1\0\0\0", bytes(4), [b"\xfd\xff\xff\xff"]) for t in (MESSAGE, PAYMENT))
-   and not any(t["ver"] == b"\1\0\0\0" for t in txs))
+ok("it spends the two donations, the first of which was posted in the project's chat group", {op[:32][::-1].hex() for op, _ in FUNDING["ins"]}
+   == {"eac1d93cd6f3391a018d72854ef15c8b2d9f58c89052f83bdecd17757001ae84", DONATION["txid"]})
 try:
     from ecdsa import SECP256k1, BadSignatureError, VerifyingKey
     from ecdsa.util import sigdecode_der

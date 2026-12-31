@@ -31,10 +31,9 @@ Earlier research solved the puzzle. This project adds:
 - **Four characters that don't belong.** The two edges of one stroke contradict each other there. Of a million random
   conversions of the flat logos, six came out like that. So they were most likely changed by hand, and one of them makes
   row 7 read `z1qq`, the way every Zenon address starts.
-- **A likely rehearsal.** A month before the hunt began, someone wrote its line `WINNER TAKES IT ALL` into Bitcoin's test
-  network. Much speaks for the puzzle's author, but it isn't proven.
-- **How it was set up.** The evening before, minutes after Zenon's account had counted down to Taproot, two payments began to
-  arrive and were split into 19 coins. That transaction looks like a wallet program's work, the rows like a script's.
+- **Who paid for it.** The evening before, a Zenon developer asked the project's public chat group for about a million sats
+  to cover transaction fees. Two members sent them to the address that signed the drawing a few hours later. The split into
+  19 coins looks like a wallet program's work, the rows like a script's.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
 - **The two greens in the posted picture.** They are a code editor's colours, not a message.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back

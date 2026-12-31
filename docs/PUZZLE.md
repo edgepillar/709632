@@ -11,9 +11,9 @@ statement rests on a single secondary source, it says so.
   05:15:27 UTC (the puzzle README's 00:15:27 is US Eastern time). It came about 18 minutes after the
   previous block.
 - **Funding transaction** `dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d`
-  (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two payments that had reached
-  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats). It is built the way wallet programs do it, unlike the rows
-  (see "A hint from the transactions").
+  (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two donations that had reached
+  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see "The evening before". It is built the way wallet programs
+  do it, unlike the rows (see "A hint from the transactions").
 - **19 row transactions.** Row N spends funding output N and has two outputs:
   - an OP_RETURN with exactly 38 bytes, which is row N of the drawing;
   - 69,240 sats back to `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`, the P2WPKH of
@@ -38,6 +38,30 @@ statement rests on a single secondary source, it says so.
 - **Canvas.** 19 rows x 38 bytes = 722 bytes, SHA-256 `869020c3e598955bfc71244923c1fb557a5e0d4cadd89443012c8232bfa618d7`
   (matches the Master Solve). With a newline after each row: 741 bytes,
   SHA-256 `96534d9faf3b6260987939fdb6994cd5b97eed18a175b0620c4ea5256c0c5607`.
+
+## The evening before
+
+The puzzle was paid for by donations, and the request for them is still public. On 13 November 2021 a developer of Zenon,
+who wrote under a pseudonym, asked the project's Telegram group for money to cover transaction fees:
+
+| UTC | What happened | Where |
+| - | - | - |
+| 21:57 | The request: "~1 million sats would be necessary to cover the tx fees" | [post](https://t.me/zenonnetwork/175744) |
+| 22:00 to 22:06 | Every donation is welcome, Taproot is 48 blocks away, and what isn't used will be burned | [post](https://t.me/zenonnetwork/175745), [post](https://t.me/zenonnetwork/175753), [post](https://t.me/zenonnetwork/175763) |
+| 22:11 | A member has sent 0.01 BTC. In the same minute Zenon's account counts down: ["Taproot activation in 47 blocks"](https://twitter.com/Zenon_Network/status/1459645118449950736) | [post](https://t.me/zenonnetwork/175767) |
+| 22:16 | The first donation is mined in block 709586: 950,000 sats, 0.01 BTC less an exchange's fee. A member guesses that it will pay for some alien text in the Taproot block | [post](https://t.me/zenonnetwork/175792) |
+| 22:17 | A link to that very transaction, `eac1d93c…` | [post](https://t.me/zenonnetwork/175798) |
+| 22:39 | A link to the donation address: `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`, the puzzle's | [post](https://t.me/zenonnetwork/175912) |
+| 22:54 | The second donation is mined: 500,000 sats, `61a9906a…` | chain |
+| 23:23 | The developer thanks for the donations | [post](https://t.me/zenonnetwork/176104) |
+| 23:51 | The funding transaction splits them into 19 coins | chain |
+| 05:15 | Block 709632. A minute later the group has a link to the terminal transaction | chain, [post](https://t.me/zenonnetwork/176350) |
+| 05:39 | The developer thanks the community for making this possible | [post](https://t.me/zenonnetwork/176388) |
+
+So the puzzle's key was in the hands of Zenon's own people, which until now rested on the drawing and on the clues that came
+later. It also explains the fee of the terminal transaction: 1,008,000 sats is the million of the request. The 307,560 sats
+that were left stayed on the key until 26 January 2022. [A collection](https://github.com/0x3639/mr.kaine-tg-messages) of 1,383
+posts by the same developer, 2019 to 2024, has nothing else about the puzzle.
 
 ## The hunt had three parts
 
@@ -65,24 +89,22 @@ On 23 May 2021 at 22:16 UTC, a month before part one, someone wrote `WINNER TAKE
 transaction [`55004f76…`](https://mempool.space/testnet/tx/55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0)
 in testnet3 block 1,976,410. The hunt uses this line twice, in part two ("Remember, the winner takes it all!") and in the
 first clue for the block. Zenon's first public use that turned up is part two, on 4 July 2021, so nobody can have copied
-it from there. It is likely that the puzzle's author was trying out how to write into Bitcoin, but it isn't proven.
+it from there. It may have been the puzzle's author, trying out how to write into Bitcoin. That is Conditional.
 
 What speaks for it:
 
 - **The line is rare on chain.** No other text has it in 365,001 blocks of testnet3 (8 October 2020 to 28 April 2022, about
   2,000 different texts typed by people). For the main network that isn't known: the public index of its texts leaves out
   everything under 20 characters, and only the weeks of the clues and the burn were read in full.
-- **The wallet.** It builds transactions the way Trezor's wallet app did at the time: version 1, lock time 0, sequence
-  `0xfffffffd`. That app has a field for such texts. A wallet that paid 500,000 sats into the puzzle's key on 13 November
-  2021 (`61a9906a…`) works the same way. In the 52 blocks before the puzzle, 1.3% of the transactions that spend this kind
-  of output looked like that. On testnet3, wallets like these wrote 11 texts between May and 20 November 2021, and this is
-  one of them.
 - **The timing.** Its coins had come from what looks like a test faucet, two days earlier. On 8 July, four days after part
   two, it sent what was left to an address that only collects, which looks like a faucet's return address.
 
-What speaks against it: the line is a common saying and the title of a famous song, the wallet wrote nothing else, and no
-key or payment ties it to the puzzle. It wouldn't change the solution either way. It would only show that part three was in
-the making before part one came out. `tools/crosscheck.py` checks both transactions.
+What speaks against it: the line is a common saying and the title of a famous song, the wallet wrote nothing else, and
+nothing ties its owner to the puzzle.
+
+An earlier version of these notes called the rehearsal likely, because the wallet builds its transactions like one that paid
+500,000 sats into the puzzle's key. That argument is gone: the payment was a donation (see "The evening before"), so its
+wallet says nothing about the author.
 
 ## The solve
 
@@ -117,9 +139,6 @@ The times come from the post IDs and match the time fields in the archived pages
 came about 7 h 24 min after the block. The forum record dates the last one "Nov 12, 2021", which is
 wrong.
 
-The evening before, the account had counted down: ["Taproot activation in 47 blocks"](https://twitter.com/Zenon_Network/status/1459645118449950736),
-13 November 2021, 22:11:29 UTC. About five minutes later the first payment to the puzzle's key was mined, in block 709586.
-
 Later posts from the same account:
 
 | Posted (UTC) | What it says | Why it matters |
@@ -136,7 +155,7 @@ December 2021, found no mention of another message in the block.
 
 - Zenon's genesis (24 November 2021) assigned the address 474,513,400,000 raw QSR units, that is
   4,745.134 QSR (go-zenon genesis file). The amount is no clue. Zenon's posts of 14 and 17 November give the prize as 4,745,134 PP, the
-  points of its test network, and a thousand points became one QSR. Of the 14,088 addresses that got QSR in the genesis,
+  points of its test network, and [a thousand points became one QSR](https://t.me/zenonnetwork/182108). Of the 14,088 addresses that got QSR in the genesis,
   3,158 have three decimals like this one, and 19 got more.
 - **The genesis looks back at the puzzle's block.** Its ExtraData field is the hash of Bitcoin block 710,968 (23 November 2021,
   11:01:13 UTC), then "We are all Satoshi" and "Don't trust. Verify". With block 709,632 as number one, 710,968 is the 1,337th
@@ -450,11 +469,11 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The 33 marks in rows 3 to 7 | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
 | The q and 1 marks as a choice among the forty words | 312 ways to lay the 40 marks over the 40 words (every order of the strings, six reading orders, each also backwards), taking the words under the ones, under the q's or under the four changed marks. 1,967 lists pass the BIP39 checksum, as many as chance predicts | None was ever used, on Zenon (two accounts each) or on Bitcoin (four types of address) |
 | A second wallet, by brute force | 72,267 seeds: every stretch of 128 to 256 bits in the strings, in any order and direction, the 98 control characters under every two-bit code, and hashes of 147 versions of the drawing. Compared with the 14,130 addresses in Zenon's genesis, and the first `bc1q` address of each looked up on Bitcoin | Only the controls: the prize wallet on Zenon, a well-known test phrase on Bitcoin |
-| The coins around the puzzle | The change of the wallet that paid for it and what was left on the puzzle's key, followed until they reached a service | No other message |
+| The coins around the puzzle | The change of the second donor's wallet and what was left on the puzzle's key, followed until they reached a service | No other message |
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades that follow a code editor's rule; one changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
-| Telegram | About 6,800 posts of 2021 in the project's two public groups, around the quests, the block, the clues, the deadline and the burn. After the solve, the 32,659 posts that two public groups show from 29 July to 31 December 2026, by keyword, for a word from whoever made the puzzle | The origin of the first eight words; no hint at another message. In 2026 nobody turned up who speaks as its author or says how the drawing was made |
+| Telegram | About 6,800 posts of 2021 in the project's two public groups, around the quests, the block, the clues, the deadline and the burn. After the solve, the 32,659 posts that two public groups show from 29 July to 31 December 2026, by keyword, for a word from whoever made the puzzle | The origin of the first eight words and the request for donations; no hint at another message. In 2026 nobody turned up who speaks as its author or says how the drawing was made |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### An address picked by hand?
@@ -470,7 +489,7 @@ The puzzle's own address is `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`. It end
   days after the puzzle. But those were typed in, with no key behind them, so nobody had to search for them.
 - **Against it.** The pattern was seen first and the odds were worked out afterwards, so they count for less than they
   seem to. The twin is thin: both patterns together cost 34 million tries, and for that effort one gets five equal letters
-  at the start instead of two. The key seems to have been in a wallet program too (see "A hint from the transactions"), and such a program doesn't
+  at the start instead of two. The address was handed out on the evening before, and the key seems to have been in a wallet program (see "A hint from the transactions"), and such a program doesn't
   choose its addresses; a key from a search would have been imported there. None of Zenon's 801 archived posts shows the
   address.
 
@@ -535,11 +554,6 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
   https://github.com/EyalAr/lwip/blob/master/src/lib/cimg/CImg.h (`get_resize`)
 - PyCryptodome's nonce: https://github.com/Legrandin/pycryptodome/blob/v3.11.0/lib/Crypto/Cipher/_mode_gcm.py
 - The addresses of Zenon's contracts: https://github.com/zenon-network/go-zenon/blob/master/common/types/address.go
-- Trezor's defaults at the time: https://github.com/trezor/trezor-firmware/blob/core/v2.4.0/common/protob/messages-bitcoin.proto
-  (`SignTx`), and the wallet app as of 20 May 2021,
-  https://github.com/trezor/trezor-suite/blob/a7b30017426099918850f5a883a501fcc78ae230/packages/suite/src/constants/wallet/sendForm.ts and
-  https://github.com/trezor/trezor-suite/blob/a7b30017426099918850f5a883a501fcc78ae230/packages/suite/src/hooks/wallet/useSendForm.ts.
-  The app of 12 November 2021 (`86ae63ece5`) does the same
 - b10c on F2Pool and the first Taproot blocks: https://b10c.me/observations/04-p2tr-spends-not-mined
 - The project's old homepage with the animated logo, archived on 12 October 2021:
   https://arquivo.pt/wayback/20211012130830/https://zenon.network/legacy/

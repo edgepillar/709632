@@ -100,8 +100,10 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The hunt had three parts, by the count of Zenon's own wallet: `oblige dilemma hurry disorder` (23 June 2021),
   `happy spoil shiver key` (4 July 2021) and the block. The hunt section re-enacts the first two (answers 2,100 QSR,
   and 238 ZNN for 12 days) and says so, the timeline has them, and the museum's first entry rejects a fourth.
-- `WINNER TAKES IT ALL`, the hunt's own line, stands on testnet3 since 23 May 2021. The timeline opens with it and the museum
-  calls the rehearsal Conditional: likely, not proven. Both raw transactions behind the comparison are in crosscheck.py.
+- The puzzle was paid for by two donations, asked for by a Zenon developer in the project's Telegram group on the evening of
+  13 November 2021 (PUZZLE.md, "The evening before"). Call that developer a Zenon developer, without the pseudonym.
+- `WINNER TAKES IT ALL`, the hunt's own line, stands on testnet3 since 23 May 2021. The museum calls the rehearsal Conditional.
+  Its wallet looks like the second donor's, which says nothing about the author.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
   word rule. The museum rejects them as a message.
