@@ -161,11 +161,22 @@ pixels instead of exact areas gets all 304.
 **Rows 4 to 7: a second run.** With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
 exactly where the drawing has it, row by row. The four misses are always the same cells, in each of 342 placements
 that do equally well: (4, 24), (5, 21), (6, 18) and (7, 15). They form a straight line just inside the diagonal's
-right edge. The converter prints `z` there, the drawing has `q`, `q`, `q` and `1`. The old outline misses 6 or 7,
-plain averaging 8. One-off controls: pushing each row left or right by up to a column at random leaves at least 9
-misses in 30 tries, and row ends dealt out at random from those a converter makes leave at least 5. Flatter cells
-make the Z taller, so that its top bar fills three rows. Three rows is what strings A, B and C need, which may be
-why there was a second run.
+right edge. The converter prints `z` there, the drawing has `q`, `q`, `q` and `1`. One-off controls: pushing each
+row left or right by up to a column at random leaves at least 9 misses in 30 tries, and row ends dealt out at random
+from those a converter makes leave at least 5. Flatter cells make the Z taller, so that its top bar fills three
+rows. Three rows is what strings A, B and C need, which may be why there was a second run.
+
+**One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
+animation, in its own green and with the Lanczos filter, misses 5: the same four and (4, 18). Redrawn from the
+outline above it misses 6. That is too little to tell the two logos apart, so both halves may come from that one frame.
+
+**The four odd characters.** Six logo files miss exactly those four cells once their brightness is set free.
+Shading doesn't explain them either, although it looked promising. On the project's banners from 26 October 2021 the
+emblem fades towards the lower right, with lines of equal brightness parallel to the diagonal, and the grey weights
+0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the border between `t` and `f`. Fed with that shading, or
+with an even fade in any direction, a converter gains some of the four cells and loses others: four misses at best.
+A darker band along the diagonal's right edge would explain the three q's, but no logo found has one, and the `1` at
+(7, 15) is missed every time. A change by hand is the simplest explanation left.
 
 **A recipe that works.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
 emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per
@@ -175,9 +186,12 @@ drawing, not that it was made this way.
 
 **What kind of program.** The lower half narrows it down:
 
-- It looks at the whole cell. With ordinary rounding, plain averaging gets 304 of 304, bicubic 303 and Lanczos 302.
+- It looks at the whole cell. With ordinary rounding, plain averaging, bicubic and Lanczos each get 303 or all 304.
   Programs that read only every other row, as jsAscii, three.js and ascii-camera do, get 293 at best. Rounding
   down or up instead costs three characters or more.
+- One program is enough for both halves. With the 2019 green and the usual grey, Lanczos and bicubic get 343 of the
+  344 characters in rows 11 to 18, row 9 and the edges of row 8. In rows 4 to 7 Lanczos gets 148, bicubic 147 and
+  plain averaging 144 of 152. That is too close to pick a filter.
 - The solid colour lies between steps 7.94 and 8.22. Two known recipes put it there. One is the usual grey
   (0.299, 0.587, 0.114) with the 2019 green: 8.17. The other is the rule of image2ascii, red plus green plus blue
   divided by 54, with #6FF34D, the green of the site's icons in 2021: 7.98.
@@ -197,7 +211,7 @@ letter or digit that belongs to a word gets the first green, everything else the
 source text. The rule explains all 370 characters. `tools/official_picture.py` checks your own copy of the picture,
 and that nothing else is stored in it.
 
-**Not known:** which program and which image files were used, and why four characters in rows 4 to 7 were changed.
+**Not known:** which program and which image files were used, and why the four characters in rows 4 to 7 differ.
 
 **What it means for a second layer.** The converter's q's, 1's and punctuation are shades of grey, so they can't
 carry a message. That covers 84 of the 98 control characters and 35 of the 40 q/1 marks. What remains are 14 marks:
@@ -231,6 +245,7 @@ plaintext (only the nonce, and so the bytes, change).
 | "Row order must be decoded from the art" | The order is on chain (funding output index) | Rejected |
 | "Wallet and SHA-256 paths are falsified" (archive) | That is the actual solution path | Rejected |
 | Fourth part of the hunt | The drawing hides a further stage | Rejected: Zenon's wallet counted three parts, and the block is the third |
+| Block 709828 | An [essay from 2024](https://medium.com/@coinselor/the-real-zenon-enigma-88bcf10500d0) takes it for a second mark by Zenon, made in the minute of the second clue | Rejected: the clue came an hour after the block (13:35:49 against 12:35:39 UTC), and the block holds nothing of Zenon's |
 | Two greens | The posted picture has letters in two shades; a code editor's word rule explains all 370 | Mechanical as a reading; rejected as a message |
 | EXIT = 639 | Cells 527, 563, 603 and 639 read as the missing words DRAFT, EDIT, ENTER and EXIT | Rejected (see below) |
 
@@ -247,6 +262,8 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Where | What was tried | Result |
 | - | - | - |
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
+| Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
+| Logo files and banners, for rows 4 to 7 | 15 larger logo files and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size, three filters, two grey formulas | With its own colour the old homepage's last frame comes closest, with 5 misses. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best |
 | Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
 | Key Q | 800 derivations from the 12 words; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match |
 | Signatures of Q | 42 signatures compared for a repeated nonce | 42 different r values |

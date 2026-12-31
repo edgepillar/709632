@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qlrALlNjOPP6iBykTlbNOHmcxZVo45B8Z7GbefEa7wA='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F0RqUzYvFHi6y04Ts7z6X4OreDorbSrVk9gHxn5cQIg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>709632</title>
@@ -151,8 +151,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .kz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"a t" "b t";gap:0 clamp(24px,4vw,56px);align-items:start}
 .kz .a{grid-area:a}.kz .b{grid-area:b}.kz .t{grid-area:t}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--soft);border-radius:3px;overflow:hidden;margin:4px 0 24px}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--gl);color:#000}
-.tray{background:#000;color:var(--gl);border-radius:4px;padding:18px clamp(10px,1.6vw,18px);box-shadow:var(--edge);text-shadow:0 0 7px rgba(59,218,87,.3)}
-.tray ol{list-style:none;margin:0;padding:0;font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.3;font-size:15px}
+.tray{overflow-x:clip;background:#000;color:var(--gl);border-radius:4px;padding:18px clamp(10px,1.6vw,18px);box-shadow:var(--edge);text-shadow:0 0 7px rgba(59,218,87,.3)}
+.tray ol{list-style:none;margin:0;padding:0;font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.3;font-size:min(15px,4.4vw)}
 .tray li{display:flex;gap:1.5ch;white-space:pre;will-change:transform}.tray .m{color:#79a783}.tray li.term{color:#fff;margin-top:.5em}
 .fee{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:15px}
 .bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
@@ -162,6 +162,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 @media(min-width:901px){.kz .t{position:sticky;top:84px}}
 @media(max-width:900px){.kz{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "t" "b"}.kz .t{margin-bottom:28px}}
 @media(max-width:600px){.tray .tx{display:none}}
+@media(max-width:360px){.fee{grid-template-columns:minmax(0,1fr) auto}.fee .bar{grid-row:2;grid-column:1/-1}}
 </style>
 <section class="band" id="dig"><div class="wrap kz">
  <div class="a">
@@ -294,7 +295,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
    <li><b>Burn signature</b><span class="note">Did this key sign the prize's burn in 2021?</span><code>waiting</code></li>
   </ol>
   <div class="addr" id="addr" aria-live="polite">No address derived yet</div>
-  <p id="match" class="note">Target: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</p>
+  <p id="match" class="note" style="overflow-wrap:anywhere">Target: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</p>
 
  </div>
 </div></section>
@@ -325,6 +326,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 .rate{height:18px;background:var(--line);border-radius:2px;overflow:hidden;margin:14px 0}.rate i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
 .museum{list-style:none;margin:16px 0 0;padding:0}.museum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12em;gap:6px 26px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
 .museum li.hd{font-weight:700;padding:6px 0;border-top:0}.museum .fact{color:var(--mute)}.museum .v{display:grid;gap:8px;justify-items:start}.museum button{font-size:14px;padding:6px 12px}
+@media(max-width:360px){.conv label{grid-template-columns:minmax(0,1fr) auto}.conv label input{grid-row:2;grid-column:1/-1}}
 @media(max-width:900px){.tv .stele{margin-inline:auto}.tv,.meter{grid-template-columns:minmax(0,1fr)}.machine{grid-template-columns:minmax(0,1fr)}.museum li{grid-template-columns:minmax(0,1fr)}.museum li.hd{display:none}}
 </style>
 <section class="band alt" id="rabbit-hole"><div class="wrap">
@@ -659,7 +661,7 @@ const COL=["var(--or)","#7cc4ff","var(--gl)","#ff9cc4"];
 const GREENS=[".wwwwwwwwwwwwwwwwwwwwww...", ".wwwwwwwwwwwwwwwwwwwwwwww.", "..wwwwww.wwwwwwwwwwwwwwww.", "            ...wwwwwwwww. ", "          ..wwwwwwwww.    ", "       ...wwwwwwww.       ", "    ...wwwwwwww.          ", " ..wwwwwwwww.             ", ".wwwwwwwwwwwwwwwwwwwwww...", ".wwwwwwwwwwwwwwwwwwwwwwww.", ".wwwwwwwwwwwwwwwwwwwwwwww.", ".wwwwww..           .wwww.", ".wwwwwwwww.         .wwww.", ".wwwwwwwwwww.       .wwww.", ".wwwww..wwwwww..    .wwww.", ".wwwww  .wwwwwwww.  .wwww.", ".wwwww    ..wwwwwww..wwww.", ".wwwww       .wwwwwwwwwww.", ".wwwww         ..wwwwwwww."],GR=GREENS.flatMap((s,r)=>[...s].flatMap((g,i)=>g===" "?[]:[[r,i+6,g==="w"]]));
 const inWord=new Set(ROWS.flatMap((row,r)=>[...row.matchAll(/[A-Za-z]\w*/g)].flatMap(m=>[...m[0]].map((_,i)=>r+","+(m.index+i)))));
 const READ={
-conv:()=>`<div class="key4"><span><i class="sw" style="background:var(--gl)"></i>from the converter</span><span><i class="sw" style="background:var(--or)"></i>the four strings</span><span><i class="sw" style="background:#ff9cc4"></i>not from the converter</span></div><p>Lay the ZN emblem on the grid, measure how much of each cell it inks, and take that shade from a stock ramp: <code>space ${[...STOCK].slice(1).join(" ")}</code>. The emblem's solid colour lands on the ninth step, f. Now rename the letters: f and anything darker becomes z, i and t become q. Digits and punctuation stay.</p><p>For the lower half only four numbers are tuned: where the emblem sits, and how wide and tall a cell is.</p><p>Rows 4 to 7 fit a second run, with flatter cells and the project's logo of 2021. It misses ${HIGH.length*38-hits(HIGH,cv.out)} characters of ${HIGH.length*38}, one in each row and always the last z before the right edge. The chain has q, q, q and 1 there.</p><p>The four strings were typed over the result and the bars were filled in. So nearly every q, 1 and punctuation mark is a shade, not a sign someone chose. What stays open are ${OPEN.length} marks: those four, the four in row 3 and the semicolons around the strings. That is ${OPEN.reduce((n,[r,c])=>n+("q1".includes(ROWS[r][c])?1:2),0)} bits at most, and a wallet seed needs 128.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+conv:()=>`<div class="key4"><span><i class="sw" style="background:var(--gl)"></i>from the converter</span><span><i class="sw" style="background:var(--or)"></i>the four strings</span><span><i class="sw" style="background:#ff9cc4"></i>not from the converter</span></div><p>Lay the ZN emblem on the grid, measure how much of each cell it inks, and take that shade from a stock ramp: <code>space ${[...STOCK].slice(1).join(" ")}</code>. The emblem's solid colour lands on the ninth step, f. Now rename the letters: f and anything darker becomes z, i and t become q. Digits and punctuation stay.</p><p>For the lower half only four numbers are tuned: where the emblem sits, and how wide and tall a cell is.</p><p>Rows 4 to 7 fit a second run, with flatter cells and the project's logo of 2021. It misses ${HIGH.length*38-hits(HIGH,cv.out)} characters of ${HIGH.length*38}, one in each row and always the last z before the right edge. The chain has q, q, q and 1 there. The older emblem misses 5, so one picture may be behind both halves.</p><p>The four strings were typed over the result and the bars were filled in. So nearly every q, 1 and punctuation mark is a shade, not a sign someone chose. What stays open are ${OPEN.length} marks: those four, the four in row 3 and the semicolons around the strings. That is ${OPEN.reduce((n,[r,c])=>n+("q1".includes(ROWS[r][c])?1:2),0)} bits at most, and a wallet seed needs 128.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 rooms:()=>`<p>Join the blank cells in four directions and you get four regions: <b>${sizes(R0.out)}</b> cells. The two big ones are the margins. Inside there are two rooms: a closed <b>${UP.length}</b>-cell room at the top and a <b>${LO.length}</b>-cell room at the bottom that opens to the edge of the page.</p><p>They are the gaps in the letter N: the closed triangle beside its diagonal, and the notch under it.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 t30:()=>`<p>T30(r, c) = (30 − r, 37 − c): a half-turn around (15, 18.5). ${inside?"All":"Some"} of the ${LO.length} lower cells land inside the upper room. What remains is an <b>${ROOF.length}</b>-cell roof: row 11, columns 15–25 (white).</p><p>The fit is exact because an N looks the same after half a turn: the triangle and the notch are one shape. The roof would face row 19, but the drawing stops at row 18.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 qzzq:()=>`<p>Shift the four characters in rows 12–15, column 15 (q z z q) by (+3, −3) and the two rooms merge. Regions before: ${sizes(R0.out)}; after: <b>${sizes(R1.out)}</b>. A ${TUN.length}-cell tunnel appears.</p><p>The move really works, but nothing in the drawing asks for it. Those four characters are where the N's diagonal crosses column 15.</p><p><span class="badge b-cond">Conditional</span></p>`,
@@ -713,6 +715,7 @@ $("#runBtn").onclick=run;
 /* museum */
 const MUS=[
 ["The drawing hides a fourth part of the treasure hunt.","Zenon's own wallet counted the parts in June and July 2021: “one of the three parts that will lead you to the treasure”. <a href='#hunt'>Two were quests in the wallet</a>, the third is this block, and all three are solved.","b-no","Rejected"],
+["Zenon made history a second time, in block 709,828.","An essay from 2024 matched that block to the minute of Zenon's second clue. The clue came an hour later: 13:35:49 UTC, against 12:35:39 for the block. None of its 3,310 transactions names Zenon or uses the puzzle's key.","b-no","Rejected"],
 ["C is a separate control field that sets the timer and the row order.","C is the last 8 characters of the ciphertext, wrapped because they didn't fit in 24 columns. Joined with B it makes 23 bytes, and the GCM tag verifies it.","b-no","Rejected"],
 ["The rows have no order on chain; the right order has to be decoded from the drawing.","Row N spends output N of the funding transaction. The order is already written on chain.","b-no","Rejected"],
 ["The single small byte in E (0x09) selects a “G3 kernel” inside B.","About a third of random GCM tags also have exactly one such byte.","b-mech","Consistent with chance","sel"],

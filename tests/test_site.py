@@ -199,6 +199,8 @@ async def main():
         exit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "EXIT" in t]
         fourth = await pg.inner_text("#museum li:nth-child(2)")
         check("museum opens with the hunt's own count of its parts", "one of the three parts" in fourth and fourth.rstrip().endswith("Rejected"), fourth)
+        made = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "709,828" in t]
+        check("museum rejects a second mark in block 709,828", len(made) == 1 and made[0].rstrip().endswith("Rejected") and "13:35:49" in made[0], str(made))
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
@@ -254,7 +256,7 @@ async def main():
         check("funding output order starts 00, 01, 02", first == ["00", "01", "02"], str(first))
 
         # Layout: no horizontal overflow
-        for w in (1280, 720, 400):
+        for w in (1280, 720, 400, 280):
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
             if not frames:  # resize observers wait for frames as well, so start over at this width
                 await pg.reload(); await ready(pg)

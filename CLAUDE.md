@@ -18,6 +18,7 @@ python3 -m http.server -d public 8000     # preview at http://localhost:8000
 pip install -r requirements-dev.txt && python3 -m playwright install chromium firefox webkit   # once
 python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"; BROWSER=firefox or webkit
 SITE_URL=https://709632.com/ python3 tests/test_site.py   # the same checks against the live site
+swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/ 393 659   # Mac only: Safari's own engine
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from scratch, hold-out and shuffle controls (~2 min)
@@ -48,7 +49,8 @@ public/index.html      built page, committed, served as-is by GitHub Pages
 public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
 public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths and weights, with their OFL texts
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
-tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher)
+tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher), safari.swift (the main
+                       checks in the WebKit that ships with macOS; not in CI)
 tools/crosscheck.py    Python oracle for every fact the page proves
 tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
@@ -100,6 +102,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The museum rejects the q and 1 bit stream: 35 of the 40 marks are the converter's own.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
+- The museum rejects a second mark in block 709,828: the clue came an hour after it, at 13:35:49 UTC.
 - The timeline dates the three clue posts 14, 15 and 17 November 2021.
 - The workshop draws A to Z and 0 to 9 from outlines, not from a canvas: Tor Browser and LibreWolf return noise
   when a page reads a canvas back. Other characters use a canvas and say so when the browser blocks it.
@@ -107,7 +110,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
-- No horizontal overflow at 1280, 720 and 400 px. No script errors.
+- No horizontal overflow at 1280, 720, 400 and 280 px (the outer screen of a folding phone). No script errors.
 - Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter) and by
   touch. Everything you can press is at least 44 px high, and every section sits inside `<main>`.
 - Three icon links resolve to files in `public/`; `og:image` is `https://709632.com/og.png`, a 1200 x 630
@@ -195,7 +198,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 ## Backlog
 
 1. Four characters in rows 4-7 (`q`, `q`, `q`, `1`, on a straight line) are the only ones there no converter setting
-   explains, and the program and pictures behind the drawing are unknown. PUZZLE.md, "Where the drawing comes from",
-   lists what has been ruled out.
-2. Try the page on a real iPhone. WebKit with an iPhone's screen and touch passes every check, but no one
-   has held it in their hand yet.
+   explains, and the program behind the drawing is unknown. PUZZLE.md, "Where the drawing comes from", lists what has
+   been ruled out: every logo file at hand, shading, brightness and rounding. A larger copy of the shaded logo on the
+   banners of autumn 2021 would be new evidence; another search without one won't be.
+2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
+   the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.
