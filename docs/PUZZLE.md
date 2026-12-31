@@ -134,7 +134,9 @@ initials of the network's two coins, ZNN and QSR. That may be why these two were
 **The emblem.** On a grid of 50 x 80 units every bar is 10 units thick. The outline is
 (0,0) (50,0) (50,10) (18,30) (50,30) (50,80) (40,80) (10,53.75) (10,80) (0,80) (0,30) (32,10) (0,10), with
 a triangular hole (10,40) (40,40) (40,66.25). It was measured from the last frame of the animated logo on
-the project's old homepage, archived in October 2021. The logo of the new site has thinner stems.
+the project's old homepage, archived in October 2021. The logo of the new site has thinner stems. The Master Solve
+describes the same emblem as a file of its own: 501 x 800 pixels in the flat green (0, 247, 33), on the project's
+server since at least 11 April 2019.
 
 **The result.** Run one has cells of 2.04 x 4.251 units and starts at (-13.67, -5.64). Run two has the new site's
 logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos filter instead of plain averaging.
@@ -202,6 +204,11 @@ drawing, not that it was made this way.
 - No logo file prints the drawing as it is. 32 files were converted at every size that makes the emblem 20 to 31
   characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive of
   Zenon's posts does it at 38 columns either.
+
+**What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
+eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
+document leaves the drawing's production open. The stock ramp gets 35, because its `i` and `t` stand on both sides
+of `1` and both became `q`.
 
 **The source picture.** The emblem is 24.5 characters wide in the lower half. Its margins are not known: the drawing
 is 26 characters wide with six blanks on each side, and those may be padding.
