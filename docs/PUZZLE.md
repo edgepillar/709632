@@ -128,7 +128,8 @@ stock one. It goes back to jsAscii of 2008, and a GitHub code search on 31 Decem
 the ninth step, `f`, so a cell gets step `round(8 x coverage)`.
 
 **The renaming.** `f` and anything darker became `z`, `i` and `t` became `q`, and digits and punctuation
-stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``.
+stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``. Z and Q are also the
+initials of the network's two coins, ZNN and QSR. That may be why these two were picked; no one has confirmed it.
 
 **The emblem.** On a grid of 50 x 80 units every bar is 10 units thick. The outline is
 (0,0) (50,0) (50,10) (18,30) (50,30) (50,80) (40,80) (10,53.75) (10,80) (0,80) (0,30) (32,10) (0,10), with
@@ -176,7 +177,8 @@ emblem fades towards the lower right, with lines of equal brightness parallel to
 0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the border between `t` and `f`. Fed with that shading, or
 with an even fade in any direction, a converter gains some of the four cells and loses others: four misses at best.
 A darker band along the diagonal's right edge would explain the three q's, but no logo found has one, and the `1` at
-(7, 15) is missed every time. A change by hand is the simplest explanation left.
+(7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266 pixels and archived in
+February 2022, misses 9 characters here and 30 in rows 11 to 18. A change by hand is the simplest explanation left.
 
 **A recipe that works.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
 emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per
@@ -263,7 +265,10 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | - | - | - |
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
-| Logo files and banners, for rows 4 to 7 | 15 larger logo files and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size, three filters, two grey formulas | With its own colour the old homepage's last frame comes closest, with 5 misses. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best |
+| Logo files, animations and banners, for rows 4 to 7 | 15 larger logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With its own colour the old homepage's last frame comes closest, with 5 misses; its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo |
+| One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
+| Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |
+| Bitcoin's test networks | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
 | Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
 | Key Q | 800 derivations from the 12 words; the AES key; the Zenon key; 65 phrases under 5 hash functions | No match |
 | Signatures of Q | 42 signatures compared for a repeated nonce | 42 different r values |
@@ -329,4 +334,7 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 - The ramp in public converters: https://github.com/hassadee/jsascii (a copy of jsAscii),
   https://github.com/mrdoob/three.js/blob/r134/examples/jsm/effects/AsciiEffect.js,
   https://github.com/qeesung/image2ascii and https://github.com/idevelop/ascii-camera
+- The homepage's intro animation, archived on 2 February 2022:
+  https://arquivo.pt/wayback/20220202020343/https://zenon.network/intro.json
+- The index of texts on Bitcoin: https://github.com/cirosantilli/bitcoin-inscription-indexer
 - Zenon block hashing: https://github.com/zenon-network/go-zenon/blob/master/chain/nom/account_block.go

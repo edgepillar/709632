@@ -41,11 +41,17 @@ async def main():
         await pg.add_init_script("window.refused = []; addEventListener('securitypolicyviolation', e => refused.push(e.effectiveDirective))")
         await pg.goto(URL)
         # WebKit draws no frames while the screen is off, and Playwright waits for frames before a click.
-        frames = await pg.evaluate("Promise.race([new Promise(r => requestAnimationFrame(() => r(true))),"
-                                   " new Promise(r => setTimeout(() => r(false), 1500))])")
+        # The screen can go off in the middle of a run, so ask before each click until it does.
+        drawing = True
+
+        async def frames():
+            nonlocal drawing
+            drawing = drawing and await pg.evaluate("Promise.race([new Promise(r => requestAnimationFrame(() => r(true))),"
+                                                    " new Promise(r => setTimeout(() => r(false), 1500))])")
+            return drawing
 
         async def click(selector):
-            await pg.click(selector, force=not frames)
+            await pg.click(selector, force=not await frames())
         await ready(pg)
         outside = [u for u in asked if not u.startswith((URL, "data:", "blob:"))]
         check("loading the page asks no other site for anything", not outside, str(outside[:3]))
@@ -217,7 +223,7 @@ async def main():
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
         for pre, (lo, hi) in bands.items():
-            await pg.check(f"input[name=pre][value={pre}]", force=not frames)
+            await pg.check(f"input[name=pre][value={pre}]", force=not await frames())
             await click("#runBtn")
             await until(pg, "!document.querySelector('#runBtn').disabled", timeout=60000)
             pct = await pg.text_content("#pct")
@@ -258,7 +264,7 @@ async def main():
         # Layout: no horizontal overflow
         for w in (1280, 720, 400, 280):
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
-            if not frames:  # resize observers wait for frames as well, so start over at this width
+            if not await frames():  # resize observers wait for frames as well, so start over at this width
                 await pg.reload(); await ready(pg)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
@@ -291,7 +297,7 @@ async def main():
         await lost.evaluate("document.fonts.ready")
         check("the 404 page uses the site's fonts and fits a phone", await lost.evaluate(
             "[...document.fonts].filter(f => f.status === 'loaded').length === 2 && document.documentElement.scrollWidth <= document.documentElement.clientWidth"))
-        await lost.click("text=Go to the front page", force=not frames)
+        await lost.click("text=Go to the front page", force=not await frames())
         check("the 404 page leads back home", lost.url == URL, lost.url)
         await lost.close()
 

@@ -199,7 +199,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 1. Four characters in rows 4-7 (`q`, `q`, `q`, `1`, on a straight line) are the only ones there no converter setting
    explains, and the program behind the drawing is unknown. PUZZLE.md, "Where the drawing comes from", lists what has
-   been ruled out: every logo file at hand, shading, brightness and rounding. A larger copy of the shaded logo on the
-   banners of autumn 2021 would be new evidence; another search without one won't be.
+   been ruled out: every logo file and animation frame at hand, shading, brightness and rounding. New evidence would
+   be the original file, the program, or word from its author; another fit against the known logos won't be.
 2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.
