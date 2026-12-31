@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f1U4L+MO8nv8fCJ3qI6lnfKXD9VDM4rg3vz434VJRNA='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hvy8jTDi8GCgXCsjH2b5YEBtyPjRIge4+KXafeIXuIU='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>709632</title>
@@ -37,17 +37,17 @@
 @font-face{font-family:Inconsolata;src:url(fonts/inconsolata.woff2) format("woff2");font-weight:400 900;font-stretch:100% 115%;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:dark;--bg:#08090a;--ink:#dfe6e0;--mute:#8c978e;--line:#1f2622;--panel:#0c0f0d;--or:#f7931a;--orink:#1c1000;--gl:#3bda57;--ok:#4bd471;--bad:#ff7373;--warn:#ffb45e;
-  --glow:rgba(59,218,87,.32);--edge:0 0 0 1px #17301f,0 0 44px rgba(59,218,87,.06);--soft:color-mix(in srgb,var(--ink) 38%,transparent)}
+  --glow:rgba(59,218,87,.32);--edge:0 0 0 1px #17301f,0 0 44px rgba(59,218,87,.06);--soft:rgba(223,230,224,.38)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
 ::selection{background:var(--gl);color:#000}
 h1,h2,h3{font-family:Inconsolata,Consolas,Menlo,monospace;font-stretch:112%;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.2vw,40px);font-stretch:100%;margin-bottom:18px}
 h2::before{content:"// ";content:"// " / "";color:var(--gl);font-weight:500}
 h3{font-size:20px;font-stretch:100%;font-weight:750;margin-bottom:8px}
 p{margin:0 0 1em;max-width:66ch}
-a{color:inherit;text-decoration-color:color-mix(in srgb,var(--gl) 60%,transparent);text-underline-offset:3px}a:hover{color:var(--gl)}
+a{color:inherit;text-decoration-color:rgba(59,218,87,.6);text-underline-offset:3px}a:hover{color:var(--gl)}
 code,pre,.mono{font-family:Inconsolata,Consolas,Menlo,monospace}code{overflow-wrap:anywhere}
 .wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(40px,5.5vw,84px) max(5vw,16px)}.alt{background:var(--panel);border-block:1px solid var(--line)}
 button{font:inherit;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;font-weight:700;min-height:44px;padding:9px 18px;border-radius:3px;border:1px solid var(--soft);background:transparent;color:inherit;cursor:pointer}
@@ -78,7 +78,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 <body>
 
 <style>
-.top{position:relative;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.top{position:relative;z-index:5;background:rgba(8,9,10,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 30px;min-height:60px}
 .brand{display:inline-flex;align-items:center;min-height:44px;gap:.5em;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:800;font-stretch:115%;font-size:21px;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl);box-shadow:0 0 10px var(--glow)}
@@ -176,7 +176,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .kz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"a t" "b t";gap:0 clamp(24px,4vw,56px);align-items:start}
 .kz .a{grid-area:a}.kz .b{grid-area:b}.kz .t{grid-area:t}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--soft);border-radius:3px;overflow:hidden;margin:4px 0 24px}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--gl);color:#000}
-.tray{overflow-x:clip;background:#000;color:var(--gl);border-radius:4px;padding:18px clamp(10px,1.6vw,18px);box-shadow:var(--edge);text-shadow:0 0 7px rgba(59,218,87,.3)}
+.tray{overflow-x:hidden;overflow-x:clip;background:#000;color:var(--gl);border-radius:4px;padding:18px clamp(10px,1.6vw,18px);box-shadow:var(--edge);text-shadow:0 0 7px rgba(59,218,87,.3)}
 .tray ol{list-style:none;margin:0;padding:0;font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.3;font-size:min(15px,4.4vw)}
 .tray li{display:flex;gap:1.5ch;white-space:pre;will-change:transform}.tray .m{color:#79a783}.tray li.term{color:#fff;margin-top:.5em}
 .fee{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:15px}
@@ -584,7 +584,7 @@ const flat=te.encode(ROWS.join("")),lf=te.encode(ROWS.map(r=>r+"\n").join("")),a
 line(a===ART722,`SHA-256 of the 722-byte canvas is ${short(a)}, the same value as in the Master Solve.`);line(b===ART741,`SHA-256 of the 741-byte version with line breaks is ${short(b)}.`);
 log.insertAdjacentHTML("beforeend",`<li class="note">Took ${Math.round(performance.now()-t0)} ms. The code lives in this page; no server was asked.</li>`)}
 $("#vBtn").onclick=()=>verify().catch(e=>{$("#vLog").textContent="Verification stopped: "+e.message});
-$("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`);if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent=`Couldn't reach mempool.space (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks above don't depend on it.`}};
+$("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`,{signal:within(12000)});if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent=`Couldn't reach mempool.space (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks above don't depend on it.`}};
 
 /* lock */
 const kt=tablet($("#kTab"),ROWS,22),found=new Set(["A"]);
@@ -633,11 +633,13 @@ const zCheck=async b=>{const h=zHash(b);return H(h)===b.hash&&(!b.signature||edV
 const burned=async()=>({ok:await zCheck(BURN),key:H(b64d(BURN.publicKey))});
 const when=s=>{const d=new Date(s*1000);return`${d.getUTCDate()} ${"January February March April May June July August September October November December".split(" ")[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${d.toISOString().slice(11,19)} UTC`};
 async function burnBox(){const b=await burned(),{pub}=await wallet([...PREFIX,"wall","nation","drive","smoke"]),same=H(pub)===b.key;$("#burnOut").innerHTML=b.ok&&same?`The key the twelve words derive. This page rebuilt the hash of the burn block (<span class="mono">${BURN.hash.slice(0,8)}…</span>, ${when(BURN.time)}) and checked its signature. The signing key starts with <span class="mono">${b.key.slice(0,16)}</span>, and so does the one from the words. Whoever burned the prize held this key in 2021, years before the solution came out. <span class="badge b-ok">Verified</span>`:`The check failed: ${b.ok?"another key signed the burn.":"the burn block's hash or signature is wrong."}`}
+/* AbortSignal.timeout only came with iOS 16, and many older phones stay on 15 */
+const within=ms=>{const c=new AbortController();setTimeout(()=>c.abort(new Error(`no answer in ${ms/1000} seconds`)),ms);return c.signal};
 const NODES=["https://my.hc1node.com:35997","https://node.zenonhub.io:35997"];
-async function askNode(body){let err;for(const n of NODES)try{const r=await fetch(n,{method:"POST",headers:{"content-type":"application/json"},body,signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return{node:new URL(n).hostname,list:j.result.list||[]}}catch(e){err=e}throw err}
+async function askNode(body){let err;for(const n of NODES)try{const r=await fetch(n,{method:"POST",headers:{"content-type":"application/json"},body,signal:within(12000)});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return{node:new URL(n).hostname,list:j.result.list||[]}}catch(e){err=e}throw err}
 $("#nodeBtn").onclick=async()=>{const btn=$("#nodeBtn"),o=$("#nodeOut");btn.disabled=true;o.innerHTML="<p>Waiting for an answer…</p>";try{const{node,list}=await askNode($("#rpc").textContent);let good=0;for(const b of list)if(await zCheck(b))good++;
 const qsr=b=>`${(Number(b.amount)/1e8).toLocaleString("en-US",{minimumFractionDigits:3})} ${b.token&&b.token.symbol==="QSR"?"QSR":"tokens"}`,rows=[],recv=[];for(const b of list){const at=b.confirmationDetail?when(b.confirmationDetail.momentumTimestamp).split(",")[0]:"not confirmed yet";if(b.height===1)rows.push([1,at,"Genesis. The prize is assigned here."]);else if(b.blockType===2)rows.push([b.height,at,b.hash===BURN.hash?`${qsr(b)} sent to be burned.`:`${qsr(b)} sent to ${esc(b.toAddress.slice(0,12))}…`]);else recv.push([b.height,at])}
-if(recv.length)rows.push([recv.length>1?`${recv[0][0]}–${recv.at(-1)[0]}`:recv[0][0],recv.at(-1)[1],`${recv.length} incoming ${recv.length===1?"transfer":"transfers"} of tokens anyone can send. The words are public, so anyone can accept them too.`]);
+const last=recv[recv.length-1];if(last)rows.push([recv.length>1?`${recv[0][0]}–${last[0]}`:last[0],last[1],`${recv.length} incoming ${recv.length===1?"transfer":"transfers"} of tokens anyone can send. The words are public, so anyone can accept them too.`]);
 o.innerHTML=`<p><b>${good} of ${list.length}</b> blocks from ${esc(node)} have the right hash and signature.</p><table><tr><th>Block</th><th>Date</th><th>What happened</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`}
 catch(e){o.innerHTML=`<p>No node answered (${esc(e.message||e)}). A firewall, a browser extension or a sandboxed preview may block port 35997. The signature check above works without a node.</p>`}btn.disabled=false};
 const step=async(i,txt)=>{const li=$$("#pipe li")[i];li.querySelector("code").textContent=txt;li.classList.add("done");await sleep(160)};

@@ -253,16 +253,22 @@ drawing, not that it was made this way.
   31 characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive
   of Zenon's posts does it at 38 columns either.
 
-**Which programs fit.** Those copies aside, the ramp is rare. It was looked for with a GitHub code search, in 1,495
-GitHub projects about pictures and ASCII that are older than the puzzle, in some 620 packages on npm, PyPI, crates.io,
-RubyGems and Packagist that had a version by then, and in the page code of 27 online converters. None of the online
-converters has it. For the programs that do, what they make of a picture decides:
+**Which programs fit.** Those copies aside, the ramp is rare. It was looked for in these places:
+
+- a GitHub code search, public gists, and 1,495 GitHub projects about pictures and ASCII that are older than the puzzle
+- some 620 packages on npm, PyPI, crates.io, RubyGems and Packagist that had a version by then
+- 414 older extensions for Visual Studio Code, because the picture Zenon posted is a screenshot of that editor. One
+  carries ready-made text pictures in this ramp, none turns a picture into text with it
+- the page code of 27 online converters. None of them has it
+
+For the programs that do have it, what they make of a picture decides:
 
 | Programs | How they pick a letter | Fit |
 | - | - | - |
 | jsAscii (2008) and its copies, ascii-camera, ascii-pixels, ascii-img-canvas-nodejs | They read every other row | No: 293 of 304 in rows 11 to 18 at best |
 | ascii-art, i2a, StringCamera, dialup-inc/ascii, ascii_movie | They round down, and i2a raises the contrast first | No: 333 of 344 in the lower half at best |
 | asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
+| A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but wasn't run | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii) |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
@@ -353,7 +359,8 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | - | - | - |
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
-| Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo. The pictures of its Twitter and Telegram accounts at the time are three-dimensional |
+| Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations, the start-up animation of the Syrius wallet and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo. The pictures of its Twitter and Telegram accounts at the time are three-dimensional. The wallet's animation has the sharpest copy of the shaded emblem, 216 x 336 pixels, and gets 143 of 152 here and 318 of 344 in the lower half |
+| The raw output, before the letters were renamed | GitHub's code search for seven of its rows | Only in this repo |
 | The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z | Only the puzzle's own rows |

@@ -120,6 +120,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
+- An older phone (iOS 15): with everything newer taken away the page still verifies, derives and asks a node. So no
+  `Array.at`, `AbortSignal.timeout` or `color-mix()`, and `overflow-x: clip` only after `hidden`.
 - No horizontal overflow at 1280, 720, 400 and 280 px (the outer screen of a folding phone). No script errors.
 - Without JavaScript the drawing is there, no button or box is visible, and the page fits 320 px.
 - Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter) and by
@@ -213,6 +215,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    the lower half). And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing
    comes from", lists what has been ruled out. New evidence would be the original file, word from its author, or an old
    picture of the thick-stemmed emblem in the light green #6FF34D. Another fit against the known logos won't be, nor
-   another search for programs: the wide one of 31 December 2026 found nothing new.
+   another search for programs: the wide one of 31 December 2026 (GitHub, gists, five package registries, Visual Studio
+   Code extensions, online converters) found nothing new.
 2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.

@@ -145,7 +145,7 @@ async def main():
         data = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
         block = {**data["burn"], "token": {"symbol": "QSR"}, "confirmationDetail": {"momentumTimestamp": data["burn"]["time"]}}
 
-        async def stand_in(blocks):
+        async def stand_in(blocks, page=pg):
             async def answer(route):
                 if route.request.method == "OPTIONS":
                     return await route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"})
@@ -154,11 +154,11 @@ async def main():
                 await route.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="application/json",
                                     body=json.dumps({"jsonrpc": "2.0", "id": 1, "result": {"list": blocks, "count": len(blocks)}}))
             for n in NODES:
-                await pg.unroute(n)
-                await pg.route(n, answer)
-            await click("#nodeBtn")
-            await until(pg, "!document.querySelector('#nodeBtn').disabled", timeout=30000)
-            return await pg.inner_text("#nodeOut")
+                await page.unroute(n)
+                await page.route(n, answer)
+            await page.evaluate("document.querySelector('#nodeBtn').click()")
+            await until(page, "!document.querySelector('#nodeBtn').disabled", timeout=30000)
+            return await page.inner_text("#nodeOut")
         out = await stand_in([block])
         check("a node's answer is checked and shown", "1 of 1 blocks from my.hc1node.com" in out and "4,745.134 QSR sent to be burned" in out, out)
         out = await stand_in([{**block, "amount": "474513400001"}])
@@ -327,6 +327,33 @@ async def main():
         await tor.wait_for_timeout(300)
         check("other characters explain why they can't be drawn", "A to Z and 0 to 9 always work" in await tor.inner_text("#aNote"))
         await tor.close()
+
+        # An older phone, such as an iPhone 7 on iOS 15: what browsers learned later is taken away before the page starts
+        aged = await b.new_page()
+        await aged.add_init_script("""(() => {
+            const later = [[Array.prototype, 'at findLast findLastIndex toSorted toReversed toSpliced with'], [String.prototype, 'at'],
+                [Object.getPrototypeOf(Uint8Array.prototype), 'at findLast toSorted toReversed with'], [Uint8Array, 'fromBase64 fromHex'],
+                [Uint8Array.prototype, 'toBase64 toHex'], [AbortSignal, 'timeout any'], [Object, 'hasOwn groupBy'], [Promise, 'withResolvers'], [window, 'structuredClone']];
+            for (const [owner, names] of later) for (const name of names.split(' ')) delete owner[name];
+            const real = SubtleCrypto.prototype.importKey;
+            SubtleCrypto.prototype.importKey = function (form, key, how, ...rest) {
+                return (how.name || how) === 'Ed25519' ? Promise.reject(new DOMException('', 'NotSupportedError')) : real.call(this, form, key, how, ...rest) } })()""")
+        await aged.goto(URL)
+        await ready(aged)
+        passed = [t for t in await aged.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)") if t.startswith("✓")]
+        check("an older browser verifies the chain data too", len(passed) == 9, str(len(passed)))
+        out = await stand_in([block, *({**block, "height": n, "blockType": 3} for n in (3, 4))], aged)
+        check("its node button works", "1 of 3 blocks" in out and "2 incoming transfers" in out, out)
+        for i, w in zip((9, 10, 11, 12), "wall nation drive smoke".split()):
+            await aged.fill(f"#w{i}", w)
+        await aged.evaluate("document.querySelector('#deriveBtn').click()")
+        await until(aged, "document.querySelector('#addr').textContent.startsWith('z1')", timeout=30000)
+        check("it derives the address without WebCrypto's Ed25519", TARGET in await aged.text_content("#addr")
+              and "no WebCrypto Ed25519" in await aged.text_content("#pipe"), await aged.text_content("#addr"))
+        await aged.close()
+        newer = re.findall(r"color-mix\(|light-dark\(|@container|@layer|100dvh|text-wrap:pretty", html)
+        clips = re.findall(r"(?<!overflow-x:hidden;)overflow-x:clip", html)
+        check("the styles have a fallback for older browsers", not newer and not clips, f"{newer} {clips}")
 
         # A phone with touch: same page, taps instead of clicks
         phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True)
