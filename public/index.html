@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bI0pCkQ8LYqwIw982QqVLOxjuy81qatnwa18U43ErrY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fg4X3O3kwyP6tBScFKxRMZDTM5uZbUxSOLbgh0ntxiU='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -455,7 +455,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
   <li><time>23–25 March 2024</time><span>On the HyperCore One forum, someone suggests AES-256 with the password “taproot”.</span><span class="src">Forum record</span></li>
   <li><time>1 August 2026</time><span>The puzzle is solved: AES-256-GCM with the key SHA-256(“Taproot”).</span><span class="src">README</span></li>
   <li><time>6 November 2026</time><span>TminusZ's Master Solve: 174 pages, 8,024 sources. It leaves the second layer open.</span><span class="src">Master Solve</span></li>
-  <li><time>31 December 2026</time><span>This site redraws the drawing with a stock image-to-text ramp: 303 of 304 characters match in the lower half and 148 of 152 in rows 4 to 7. A public tool prints those four rows from the icon of Zenon's own site. That leaves a second message almost nowhere to hide.</span><span class="src">Rabbit hole</span></li>
+  <li><time>31 December 2026</time><span>This site redraws the drawing with a stock image-to-text ramp: 303 of 304 characters match in the lower half and 148 of 152 in rows 4 to 7. A public tool prints those four rows from the icon of Zenon's own site. That leaves a second message almost nowhere to hide. A day later it turns out that the envelope can't hold one either.</span><span class="src">Rabbit hole</span></li>
  </ol>
 </div></section>
 
@@ -481,13 +481,13 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
 .museum li .fact{display:block!important}h2,h3{break-after:avoid}.stele,.tray,.bell,.museum li,.tl li,.fate li,.words,.env,table{break-inside:avoid}
 </style>
 <footer class="foot band"><div class="wrap">
- <div><p class="motto">Don't trust. Verify.</p><p>These words sit in the ExtraData field of Zenon's genesis. This page works the same way: every calculation happens here, in your browser. It fetches nothing from other sites unless you press a button that asks mempool.space or a Zenon node. Your browser enforces that: the page's security policy names those servers and no others. It is an independent community project, not an official Zenon Network site.</p><p>The code is open source under the MIT license. <a href="https://github.com/edgepillar/709632">Read it on GitHub</a>, or save this page and open your copy: it works without the internet, all but those buttons.</p></div>
+ <div><p class="motto">Don't trust. Verify.</p><p>These words sit in the ExtraData field of Zenon's genesis. This page works the same way: every calculation happens here, in your browser. It fetches nothing from other sites unless you press a button that asks a Bitcoin explorer or a Zenon node. Your browser enforces that: the page's security policy names those servers and no others. It is an independent community project, not an official Zenon Network site.</p><p>The code is open source under the MIT license. <a href="https://github.com/edgepillar/709632">Read it on GitHub</a>, or save this page and open your copy: it works without the internet, all but those buttons.</p></div>
  <div><h3>Sources</h3><ul>
   <li><a href="https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle">zenon-developer-commons, puzzle folder</a></li>
   <li><a href="https://forum.hypercore.one/t/12-seed-word-treasure-hunt/421">HyperCore One forum, 12 seed word treasure hunt</a></li>
   <li><a href="https://github.com/zenon-network/go-zenon/blob/master/chain/genesis/embedded_genesis_string.go">go-zenon genesis file</a></li>
   <li><a href="https://b10c.me/observations/04-p2tr-spends-not-mined">b10c: F2Pool and the first Taproot blocks</a></li>
- </ul><p class="note" style="margin-top:14px">Bitcoin data last checked against mempool.space, and Zenon data against two public nodes, on 31 December 2026.</p></div>
+ </ul><p class="note" style="margin-top:14px">Bitcoin data last checked against mempool.space and blockstream.info, and Zenon data against two public nodes, on 1 January 2027.</p></div>
 </div></footer>
 
 <script>
@@ -635,7 +635,12 @@ const flat=te.encode(ROWS.join("")),lf=te.encode(ROWS.map(r=>r+"\n").join("")),a
 line(a===ART722,`SHA-256 of the 722-byte canvas is ${short(a)}, the value earlier research published.`);line(b===ART741,`SHA-256 of the 741-byte version with line breaks is ${short(b)}.`);
 log.insertAdjacentHTML("beforeend",`<li class="note">Took ${Math.round(performance.now()-t0)} ms. The code lives in this page; no server was asked.</li>`)}
 $("#vBtn").onclick=()=>near($("#vLog"),verify().catch(e=>{$("#vLog").textContent="Verification stopped: "+e.message}));
-async function live(){const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`,{signal:within(12000)});if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent=`Couldn't reach mempool.space (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks below don't depend on it.`}}
+/* dig: the comparison asks mempool.space and, when that doesn't answer, blockstream.info for the rest */
+const EXPLORERS=["mempool.space","blockstream.info"];
+async function live(){const o=$("#liveOut");let at=0,s=0;o.textContent=`Connecting to ${EXPLORERS[0]}…`;
+const hex=async v=>{for(;;)try{const r=await fetch(`https://${EXPLORERS[at]}/api/tx/${TXIDS[v]}/hex`,{signal:within(12000)});if(!r.ok)throw new Error("HTTP "+r.status);return(await r.text()).trim()}catch(e){if(at+1===EXPLORERS.length)throw e;at++;o.textContent=`${EXPLORERS[at-1]} doesn't answer. Connecting to ${EXPLORERS[at]}…`}};
+try{for(let v=0;v<19;v++)if(await hex(v)===RAW[v])s++;o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.${at?` ${EXPLORERS[0]} didn't answer, so ${EXPLORERS[at]} stood in.`:""}`}
+catch(e){o.textContent=`Couldn't reach ${EXPLORERS.join(" or ")} (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks below don't depend on it.`}}
 $("#liveBtn").onclick=()=>near($("#liveOut"),live());
 
 /* lock */

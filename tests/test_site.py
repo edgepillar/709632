@@ -66,9 +66,9 @@ async def main():
         html = await (await pg.context.request.get(URL)).text()
         policy = dict(d.strip().split(" ", 1) for d in re.search(r'Security-Policy" content="([^"]+)"', html)[1].split(";"))
         digest = hashlib.sha256(html[html.index("<script>") + 8:html.index("</script>")].encode()).digest()
-        check("the security policy allows this one script and three servers", policy["default-src"] == "'none'"
+        check("the security policy allows this one script and four servers", policy["default-src"] == "'none'"
               and policy["script-src"] == f"'sha256-{base64.b64encode(digest).decode()}'" and html.count("<script") == 1
-              and policy["connect-src"].split() == ["https://mempool.space", *(n.rstrip("/") for n in NODES)], str(policy))
+              and policy["connect-src"].split() == ["https://mempool.space", "https://blockstream.info", *(n.rstrip("/") for n in NODES)], str(policy))
 
         # Dig: in-page verification of the 19 row transactions
         log = await pg.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)")
@@ -89,6 +89,16 @@ async def main():
         gap = await pg.evaluate("document.querySelector('#liveOut').getBoundingClientRect().top - document.querySelector('#liveBtn').getBoundingClientRect().bottom")
         check("the comparison with mempool.space answers right below its button", (await pg.text_content("#liveOut")).startswith("19/19 transactions match")
               and 0 <= gap < 60, f"{gap} {await pg.text_content('#liveOut')}")
+
+        await pg.route("https://blockstream.info/api/tx/*/hex", explorer)
+        await pg.unroute("https://mempool.space/api/tx/*/hex")
+        await pg.route("https://mempool.space/api/tx/*/hex", lambda route: route.abort())
+        errors_before = len(errors)
+        await click("#liveBtn")
+        await until(pg, "document.querySelector('#liveOut').textContent.includes('stood in')", timeout=30000)
+        told = await pg.text_content("#liveOut")
+        check("when mempool.space doesn't answer, blockstream.info stands in and the page says so", told.startswith("19/19 transactions match") and "so blockstream.info stood in" in told, told)
+        del errors[errors_before:]  # the browser logs the refused connection
 
         # Hunt: the first two parts, re-enacted
         await pg.fill("#quest1 input", "21,000,000"); await click("#quest1 button.solid")
@@ -575,7 +585,7 @@ async def main():
         await tap("#museum button[data-p]")
         check("on a phone the meter's figure comes into view", await ask(hand, inside, "#pct"))
         # Most answers stand below their button. Each button is pressed at the lower edge of the screen, where its answer is out of sight
-        for site in ("https://mempool.space/", *NODES):
+        for site in ("https://mempool.space/", "https://blockstream.info/", *NODES):
             await hand.route(site + "**", lambda route: route.abort())
         # Not with fill(): it moves the focus, and Firefox scrolls to the focused box some time later, in the middle of the next press
         await hand.evaluate("document.querySelector('#aTry').value = 'Engraved'")

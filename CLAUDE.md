@@ -34,7 +34,8 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
 
 - If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
 - Loading the page asks no other site for anything; the tests enforce it. Only three buttons do, the comparison with
-  mempool.space, the Zenon node and the passphrase box in the museum, and the tests replace them with stand-ins.
+  mempool.space (blockstream.info stands in when that doesn't answer), the Zenon node and the passphrase box in the museum, and
+  the tests replace all of them with stand-ins.
 - The page's security policy forbids compiling text into code, so Playwright's `wait_for_function` can't run on it.
   Use `until()` from `tests/browser.py`.
 - The tests serve `public/` on a free localhost port. WebKit draws no frames while the screen is off; the
@@ -72,7 +73,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 
 - One HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end.
 - A Content-Security-Policy meta tag allows only the page's own script, by its hash, and connections to
-  mempool.space and the two Zenon nodes. A new server or a second script has to be added there first.
+  mempool.space, blockstream.info and the two Zenon nodes. A new server or a second script has to be added there first.
 - No JS libraries and no build tooling beyond `build.py`. Crypto is written out in the script:
   secp256k1 ECDSA verify (BigInt, Jacobian), RIPEMD-160, SHA3-256 (Keccak-f), Ed25519 point math,
   bech32, BIP39 checksum, Zenon block hashing and Ed25519 verification. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
