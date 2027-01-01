@@ -450,7 +450,14 @@ async def main():
             copy.write_bytes(html.encode())
             cut = await b.new_context(offline=True)
             kept = await cut.new_page()
-            await kept.goto(copy.as_uri())
+            try:
+                await kept.goto(copy.as_uri())
+            except Exception:  # an older Playwright opens no file while it plays offline, so cut off everything but files
+                await cut.close()
+                cut = await b.new_context()
+                kept = await cut.new_page()
+                await kept.route(re.compile("^https?:"), lambda route: route.abort())
+                await kept.goto(copy.as_uri())
             await ready(kept)
             passed = [t for t in await kept.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)") if t.startswith("✓")]
             check("a saved copy works without the internet", len(passed) == 9, str(len(passed)))

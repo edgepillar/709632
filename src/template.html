@@ -457,7 +457,8 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
 </div></footer>
 
 <script>
-{
+/* all of it stands in a function, never in a bare block: before version 17.4 Safari loses a block's variables in the functions declared next to them, and nothing on the page would start */
+(()=>{"use strict";
 const D=document,$=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
 const ROWS=__ROWS__,TXIDS=__TXIDS__,RAW=__RAW__,BURN=__BURN__,WORDS="__WORDS__".split(" ");
 const FUND="dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d",TARGET="z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s",BTCADDR="bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end";
@@ -832,7 +833,7 @@ const back=()=>{if(still)goal.scrollIntoView()};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
 await go(verify);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
-}
+})();
 </script>
 </body>
 </html>

@@ -44,8 +44,26 @@ jobs:
         env:
           BROWSER: webkit
 
+  # Safari of 2022 and of 2023. Until 1 January 2027 nothing on the page started in them, and no current browser showed it
+  older-safari:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        playwright: [1.22.0-focal, 1.38.0-jammy]  # WebKit 15.4 and 17.0
+    container: mcr.microsoft.com/playwright/python:v${{ matrix.playwright }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Browser checks, older WebKit
+        run: |
+          V="${{ matrix.playwright }}"
+          python3 -m pip install "playwright==${V%-*}"
+          python3 tests/test_site.py
+        env:
+          BROWSER: webkit
+
   deploy:
-    needs: check
+    needs: [check, older-safari]
     if: github.ref == 'refs/heads/main' && vars.PAGES_LIVE == 'true'
     runs-on: ubuntu-latest
     permissions:
