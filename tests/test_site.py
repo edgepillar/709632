@@ -41,7 +41,9 @@ async def main():
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         pg.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
         pg.on("request", lambda r: asked.append(r.url))
-        await pg.add_init_script("window.refused = []; addEventListener('securitypolicyviolation', e => refused.push(e.effectiveDirective))")
+        await pg.add_init_script("window.refused = []; addEventListener('securitypolicyviolation', e => refused.push(e.effectiveDirective));"
+                                 " window.told = () => [...new Set([...document.querySelectorAll('[aria-live]')].map(e => e.getAttribute('aria-live')))].join();"
+                                 " document.addEventListener('DOMContentLoaded', () => window.early = told())")
         await pg.goto(URL)
         # WebKit draws no frames while the screen is off, and Playwright waits for frames before a click.
         # The screen can go off in the middle of a run, so ask before each click until it does.
@@ -479,6 +481,17 @@ async def main():
         marks = await pg.evaluate("['header', 'nav', 'main', 'footer'].map(t => document.querySelectorAll(t).length)")
         check("one header, nav, main and footer, and every section is in main", marks == [1, 1, 1, 1]
               and await pg.evaluate("[...document.querySelectorAll('section.band')].every(s => s.closest('main'))"), str(marks))
+
+        voice = await pg.evaluate("[early, told()]")
+        check("a screen reader hears nothing of what the page fills in while it starts", voice == ["off,polite", "polite"] or voice == ["off", "polite"], str(voice))
+
+        # Search engines: both pages in the map of the site, each under its own address, and a description that isn't cut off
+        said = {name: (PAGE.parent / name).read_text(encoding="utf-8") for name in ("robots.txt", "sitemap.xml", "notes.html")}
+        listed = re.findall(r"<loc>([^<]+)</loc>", said["sitemap.xml"])
+        homes = [re.search(r'rel="canonical" href="([^"]+)"', t)[1] for t in (html, said["notes.html"])]
+        blurbs = [len(re.search(r'name="description" content="([^"]+)"', t)[1]) for t in (html, said["notes.html"])]
+        check("search engines find both pages and a description of each", listed == homes == ["https://709632.com/", "https://709632.com/notes"]
+              and "Sitemap: https://709632.com/sitemap.xml" in said["robots.txt"] and all(70 < n <= 160 for n in blurbs), f"{listed} {homes} {blurbs}")
 
         # Head and footer: icons, link preview, launch copy
         links = await pg.eval_on_selector_all("link[rel~=icon], link[rel=apple-touch-icon]",

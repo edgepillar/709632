@@ -3,7 +3,7 @@
 [![The 19 rows that transactions drew into block 709,632, with the four hidden strings marked](public/og.png)](https://709632.com)
 
 A treasure map engraved into Bitcoin's Taproot block. Taproot began with block 709,632, on 14 November 2021.
-In that very block, 19 transactions drew the emblem of Zenon Network, a cryptocurrency project, row by row. Four
+In that very block, 19 transactions drew the emblem of Zenon Network, a cryptocurrency project, as ASCII art, row by row. Four
 strings in the drawing hide, encrypted, the last four of the twelve words that opened a prize wallet. The first
 eight came from two quests in Zenon's test wallet. Nobody found the last four in time: the prize was destroyed in
 December 2021, and the puzzle was solved only in August 2026. This page lets you solve it yourself, in your own

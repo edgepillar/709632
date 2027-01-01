@@ -51,6 +51,7 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
 ```
 src/template.html      the page source. Edit this, never public/index.html
 src/404.html           the page for wrong addresses, copied to public/404.html by the build
+src/robots.txt, src/sitemap.xml   for search engines, copied as well. A new page needs a line in the map
 src/notes.html         the frame of the notes page; its text is docs/PUZZLE.md
 scripts/notes.py       turns the Markdown of docs/PUZZLE.md into that page. It knows only what the notes use, and stops at the rest
 data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words,
@@ -61,6 +62,7 @@ scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon
 public/index.html      built page, committed, served as-is by GitHub Pages
 public/notes.html      the notes in the site's look, served at https://709632.com/notes. No script. The main page links there
 public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
+public/indexnow-709632.txt   proves to Bing, Yandex and others that a hint about a changed page comes from this site ("Deployment")
 public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths and weights, with their OFL texts
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
 .github/ISSUE_TEMPLATE/  forms for a theory, a correction and a problem; the page links to theory.yml below the museum
@@ -125,6 +127,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
     rows, the drawing has row numbers (`.num`), counted from 0.
   - A button in the museum that leads to another part adds a step to the history (`jump()`), so that a phone's Back returns to the
     theory. The `#` behind a theory copies its public address.
+- A screen reader hears answers, not the start: everything with `aria-live` is switched off until the page has filled itself in.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter, and the
   engraving follows its boxes, so the text that is copied is never an older one.
   The derived address is in view after the press at any window size, also at 1366 x 625, a common laptop with the browser's bars.
@@ -303,6 +306,14 @@ and by hand:
   passes the checks is published at once. Set `PAGES_LIVE` to `false` to pause publishing.
 
 If only the deploy job fails, repeat it with `gh run rerun <id> --failed`. Every attempt uploads under its own name.
+
+On 2 January 2027 no search engine that was asked knew the site, so the one person who can answer issue 5 would hardly have found
+it. The `<title>` of the main page stays "709632", the owner's choice; the descriptions and the title of the notes use the words
+people search for (ASCII art, block 709,632, Taproot). After a large change tell the engines that take part in IndexNow (not Google):
+
+```bash
+curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d '{"host":"709632.com","key":"indexnow-709632","urlList":["https://709632.com/","https://709632.com/notes"]}'
+```
 
 No build step runs on the host, so rebuild and commit `public/` with every change, to the notes as well. The
 mempool.space comparison button works once the page is on a real domain; it is blocked in sandboxed

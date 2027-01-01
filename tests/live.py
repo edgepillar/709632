@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does everything outside this repository still do what the page needs? Run it now and then, it takes about a minute.
 
-- The live page is the one in public/index.html.
+- The live pages and the small files for search engines are the ones in public/.
 - Both Bitcoin explorers give the 19 transactions exactly as they stand in data/data.json, and let the page read them.
 - Both Zenon nodes give the prize account with the burn block as it stands there, and let the page ask.
 - Every link on the page and in the notes still opens, and none leads to another site than it says. Some sites turn scripts
@@ -28,6 +28,7 @@ SITE = "https://709632.com"
 DATA = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
 NOTES = (ROOT / "public" / "notes.html").read_text(encoding="utf-8")
+SMALL = ("robots.txt", "sitemap.xml", "indexnow-709632.txt")
 POLICY = re.search(r"connect-src ([^;]+);", PAGE)[1].split()
 SAME = {"youtu.be": "youtube.com", "twitter.com": "x.com"}  # names that belong together
 failed = 0
@@ -114,6 +115,8 @@ def main():
         live = hashlib.sha256(fetch(SITE + path)[2]).hexdigest()
         mine = hashlib.sha256(text.encode()).hexdigest()
         check(f"the live {name} is the one in public/", live == mine, f"{live[:12]} and {mine[:12]}")
+    odd = [n for n in SMALL if fetch(f"{SITE}/{n}")[2] != (ROOT / "public" / n).read_bytes()]
+    check("search engines get the files that are in public/", not odd, ", ".join(odd) or ", ".join(SMALL))
     for host in POLICY:
         (node if ":" in host.split("//")[1] else explorer)(host)
     links = sorted({html.unescape(u) for u in re.findall(r"""href=["'](https?://[^"$]+?)["'][ >]""", PAGE + NOTES)} - {""})

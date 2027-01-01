@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
 <title>709632</title>
-<meta name="description" content="In 2021, 19 transactions drew a treasure map into the Bitcoin block that switched on Taproot. The prize is gone, but you can still solve the puzzle, in your own browser and with real cryptography.">
+<meta name="description" content="In 2021, 19 transactions drew ASCII art into block 709,632, Bitcoin's first under Taproot. It hides the end of Zenon Network's treasure hunt. Solve it yourself.">
 <link rel="canonical" href="https://709632.com/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -118,7 +118,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 </style>
 <section class="hero band" id="intro"><div class="wall" id="wall" aria-hidden="true" translate="no"></div><div class="wrap">
  <h1>A treasure map engraved into Bitcoin's Taproot block</h1>
- <p class="dek">Bitcoin's Taproot upgrade began with block 709,632, on 14 November 2021. In that very block, 19 transactions drew this emblem, row by row. Four strings in it hide the last words of a treasure hunt. <b>The puzzle is solved and the prize is gone, but you can still solve it yourself.</b></p>
+ <p class="dek">Bitcoin's Taproot upgrade began with block 709,632, on 14 November 2021. In that very block, 19 transactions drew this emblem as ASCII art, row by row. Four strings in it hide the last words of a treasure hunt. <b>The puzzle is solved and the prize is gone, but you can still solve it yourself.</b></p>
  <div class="cta"><a class="solid" href="#hunt">Start the hunt</a><a href="#lock">Go to the lock</a></div>
  <div class="d">
   <p>The emblem belongs to Zenon Network, a cryptocurrency project. Its prize wallet opened with twelve words, and the last four are encrypted in the drawing. Nobody found them in time: the prize was destroyed in December 2021, and the solution came only in August 2026. Everything on this page happens in your own browser.</p>
@@ -493,6 +493,8 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
 /* all of it stands in a function, never in a bare block: before version 17.4 Safari loses a block's variables in the functions declared next to them, and nothing on the page would start */
 (()=>{"use strict";
 const D=document,$=(s,r=D)=>r.querySelector(s),$$=(s,r=D)=>[...r.querySelectorAll(s)];
+/* a screen reader reads out what changes in these places. What the page fills in while it starts is no answer to anyone, so they are quiet until then */
+const spoken=$$("[aria-live]"),speak=how=>spoken.forEach(e=>e.setAttribute("aria-live",how));speak("off");
 const ROWS=__ROWS__,TXIDS=__TXIDS__,RAW=__RAW__,BURN=__BURN__,WORDS="__WORDS__".split(" ");
 const FUND="dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d",TARGET="z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s",BTCADDR="bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end";
 const ART722="869020c3e598955bfc71244923c1fb557a5e0d4cadd89443012c8232bfa618d7",ART741="96534d9faf3b6260987939fdb6994cd5b97eed18a175b0620c4ea5256c0c5607";
@@ -918,7 +920,7 @@ const back=()=>{if(still)goal.scrollIntoView()};
 (async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}back()};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
-await go(recheck);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
+await go(recheck);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()});speak("polite")})();
 })();
 </script>
 <!-- The browser reads this part after the script, so it shows only when the script couldn't start. Then the tools go, as they do without JavaScript, and the page says so -->

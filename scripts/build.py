@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html, and turns
+"""Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html and the two
+files for search engines, src/robots.txt and src/sitemap.xml, and turns
 docs/PUZZLE.md into public/notes.html with scripts/notes.py, in the frame src/notes.html.
 
 The template holds six placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __BURN__, __WORDS__, __GREENS__.
@@ -60,8 +61,9 @@ if __name__ == "__main__":
     a = ap.parse_args()
     build(Path(a.template).resolve(), Path(a.data).resolve(), Path(a.out).resolve())
     if a.out == ap.get_default("out"):
-        (ROOT / "public" / "404.html").write_bytes((ROOT / "src" / "404.html").read_bytes())
-        print("wrote public/404.html")
+        for name in ("404.html", "robots.txt", "sitemap.xml"):
+            (ROOT / "public" / name).write_bytes((ROOT / "src" / name).read_bytes())
+        print("wrote public/404.html, robots.txt and sitemap.xml")
         look = re.search(r"(@font-face.*?\n:root\{.*?\})\n", Path(a.template).read_text(encoding="utf-8"), re.S)[1]  # fonts and colours
         text = notes.page(ROOT / "docs" / "PUZZLE.md", ROOT / "src" / "notes.html", look, ROOT)
         (ROOT / "public" / "notes.html").write_text(text, encoding="utf-8")
