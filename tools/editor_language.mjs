@@ -21,7 +21,7 @@ const { OnigScanner, OnigString, loadWASM } = need("vscode-oniguruma");
 const EXTENSIONS = join(process.argv[2] || "vscode", "extensions");
 const { rows, greens } = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8"));
 const WORD = "#9CDCFE", REST = "#D4D4D4";
-const BEFORE = ["", "(", "[", "{", "import {"];              // what stands on the line before the first row
+const BEFORE = ["", "(", "[", "{", "import {", "import"];              // what stands on the line before the first row
 
 /* JSON with comments and trailing commas, as the editor's files have them */
 function read(file) {

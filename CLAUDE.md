@@ -138,7 +138,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   Its wallet looks like the second donor's, which says nothing about the author.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
-  word rule. They are the colours of JavaScript or TypeScript code with a bracket open before the rows. Say no more than that:
+  word rule. They are the colours of JavaScript or TypeScript code with something left open before the rows, such as a bracket. Say no more than that:
   the code may sit inside another kind of file, and when the picture was taken isn't known. The museum rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.

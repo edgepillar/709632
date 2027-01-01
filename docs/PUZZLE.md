@@ -650,12 +650,13 @@ The two greens even tell what kind of code it was:
   20 October 2021).
 - **The language.** Few languages have all their words coloured as variables. `tools/editor_language.mjs` colours the 19 rows
   with the editor's own rules of that month for each of its 60 languages. Only JavaScript and TypeScript give all 370
-  characters the colour they have in the picture, and only once a bracket is open before the first row. C# misses 73, R 77, Rust
+  characters the colour they have in the picture, and only once something is left open before the first row, such as a bracket. C# misses 73, R 77, Rust
   84, plain text 296, Python 305 and Go 308. In an editor that hadn't been updated since July 2021, C# fits as well; version
   1.59 of August changed its rules. Among the 128 languages of shiki, a collection of October 2021, two more do it: Apex, which
   belongs to Salesforce and needs no bracket, and Pug, which has JavaScript inside.
-- **The open bracket.** By itself, JavaScript takes the three words before a colon (rows 13, 14 and 16) for labels, and the theme
-  gives those a third colour: 23 characters would differ. Not so after an open `(` or `[`, or after `import {` ([issue 4](https://github.com/edgepillar/709632/issues/4)); then all 370 fit. A plain `{` isn't enough. None of 3,326
+- **Something left open.** By itself, JavaScript takes the three words before a colon (rows 13, 14 and 16) for labels, and the theme
+  gives those a third colour: 23 characters would differ. Not so after an open `(` or `[`, or after `import {` ([issue 4](https://github.com/edgepillar/709632/issues/4)); then all 370 fit. A plain `{` isn't enough, but the bare word `import` on the line
+  before is, since the editor then waits for the rest of that statement. None of 3,326
   files in 525 theme extensions paints labels like variables. With JavaScript and TypeScript the result is the same in 13
   versions of the editor, from November 2019 to April 2022.
 - **Somebody chose the language.** The editor can guess the language of a new file, and does so since August 2021. Its own model
@@ -664,8 +665,8 @@ The two greens even tell what kind of code it was:
   no trace of it. So the checking was off or not done yet, or the code sat where the editor doesn't check it, such as a block of
   JavaScript in a Markdown file. HTML, Markdown, PHP and other files with JavaScript inside give the same colours.
 
-So the coloured text comes from JavaScript or TypeScript code, and somebody had put the rows there without quotes, after an open
-bracket. When isn't known; the picture was posted on 15 November. Nobody has said whether the puzzle was made there.
+So the coloured text comes from JavaScript or TypeScript code, and somebody had put the rows there without quotes, after
+something that was still open. A bracket is the simplest guess. When isn't known; the picture was posted on 15 November. Nobody has said whether the puzzle was made there.
 
 ### What isn't known
 
