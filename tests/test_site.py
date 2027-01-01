@@ -452,6 +452,8 @@ async def main():
         await until(hand, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
         inside = "s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }"
         check("on a phone the derived address comes into view", await hand.evaluate(inside, "#addr") and await hand.evaluate(inside, "#match"))
+        await tap("#museum li:nth-child(2) .more")
+        check("on a phone a museum entry opens with a tap", await hand.is_visible("#museum li:nth-child(2) .fact") and not await hand.is_visible("#museum li:nth-child(3) .fact"))
         await tap("#museum button[data-p]")
         check("on a phone the meter's figure comes into view", await hand.evaluate(inside, "#pct"))
         small = await hand.evaluate("[...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent"

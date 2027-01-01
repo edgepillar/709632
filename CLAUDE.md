@@ -92,7 +92,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The first screen says what this is, that the puzzle is solved and that the prize is gone. On a phone that line stands above the drawing.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter.
   On a phone the page scrolls to an answer that lies below its button.
-- The rabbit hole explains its five labels at the top, and no other label is used there.
+- The rabbit hole explains its five labels at the top, and no other label is used there. On a phone a museum entry
+  shows its claim and label, and opens with a tap.
 - Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
   BIP143 signatures 19/19 under Q, one-bit control fails, `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`,
   canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).
