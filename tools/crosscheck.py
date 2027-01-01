@@ -240,15 +240,20 @@ def checksum(words):
     return ent, bits[128:], f"{hashlib.sha256(ent).digest()[0] >> 4:04b}"
 
 
-def wallet(words):
-    """Ed25519 public key and Zenon address at m/44'/73404'/0'."""
+def secret(words):
+    """Ed25519 private key at m/44'/73404'/0'."""
     seed = hashlib.pbkdf2_hmac("sha512", " ".join(words).encode(), b"mnemonic", 2048)
     I = hmac.new(b"ed25519 seed", seed, hashlib.sha512).digest()
     k, c = I[:32], I[32:]
     for i in (44, 73404, 0):
         I = hmac.new(c, b"\x00" + k + (i | 0x80000000).to_bytes(4, "big"), hashlib.sha512).digest()
         k, c = I[:32], I[32:]
-    pub = Ed25519PrivateKey.from_private_bytes(k).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    return Ed25519PrivateKey.from_private_bytes(k)
+
+
+def wallet(words):
+    """Its public key and Zenon address."""
+    pub = secret(words).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
     return pub, bech32("z", to5(b"\x00" + hashlib.sha3_256(pub).digest()[:19]))
 
 
@@ -502,6 +507,7 @@ try:
 except InvalidSignature:
     signed = False
 ok("the key from the twelve words signed it", signed and base64.b64decode(BURN["publicKey"]) == pub, pub.hex()[:16])
+ok("signing it again gives the same signature, so nothing is hidden in it", secret(PREFIX + pt.split()).sign(digest) == base64.b64decode(BURN["signature"]))
 
 # 8. The two greens of the picture posted on 15 November 2021 (measured by tools/official_picture.py)
 tint = {(r, c): g for r, row in enumerate(D["greens"]) for c, g in enumerate(row, 6) if g != " "}
