@@ -278,7 +278,8 @@ past 148 of 152:
 - Shading. On the project's banners from 26 October 2021 the emblem fades towards the lower right, with lines of equal
   brightness parallel to the diagonal, and the grey weights 0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the
   border between `t` and `f`. Fed with that shading, or with an even fade in any direction, a converter gains some of
-  the four cells and loses others. A darker band along the right edge would explain the three q's and get 150, but no
+  the four cells and loses others: 150 at best, with three of the four. That says nothing, because the same search gets 150
+  and 151 when four cells of the left edge are changed instead. A darker band along the right edge would explain the three q's and get 150, but no
   logo found has one, and the `1` at (7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266
   pixels and archived in February 2022, misses 9 characters here and 30 in rows 11 to 18.
 - A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
@@ -345,7 +346,7 @@ For the programs that do have it, what they make of a picture decides:
 | asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
 | [ascii](https://pypi.org/project/ascii/) (2016, for Python) | Like image-to-ascii below, with Pillow's filter, but its ramp has no blank | No: black comes out as `.`. With a blank added, 339 of 344 in the lower half and 148 of 152 in rows 4 to 7 at best |
 | A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
-| image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it six characters in the lower half) |
+| image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it a few characters in the lower half) |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
 If one program made both halves, the usual grey is the better candidate, because it has a real file for each:
@@ -356,12 +357,18 @@ If one program made both halves, the usual grey is the better candidate, because
   (0, 243, 54), cropped to 210 x 169 at (55, 80) and shrunk to 38 x 16 with Pillow's Lanczos filter, gives 148 of 152:
   the same four misses.
 
-image2ascii would need the emblem with the thicker stems in the light green for the lower half. Drawn that way, it gives
-343 of 344 characters by the program's rule and 301 of 304 in rows 11 to 18 with its own library, but no such file is
-known. The nearest is the logo of the project's block explorer, archived on 19 October 2021. It has the thicker stems,
-but its green, (102, 255, 102), is brighter and lands on step 8.5: the program itself gets 334 of 344 from it at best, in
-1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's
-small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
+The two programs with the plain sum, image2ascii and image-to-ascii, need the emblem with the thicker stems in the light green
+for the lower half. One picture like that is known: the profile picture of a trading group on Telegram, which the preview
+in [a post of 3 July 2021](https://t.me/zenon_community/59022) shows. It has the exact outline in (113, 241, 82), but it is
+zoomed in, and the top of the emblem is cut off. Where the group had it from isn't known. Drawn whole in that green, the emblem
+gives 343 of 344 characters by image2ascii's rule and 341 by image-to-ascii's, with a Lanczos filter, and 147 of 152 in rows
+4 to 7 by either. In the icons' own green it is 343 and 339, and image2ascii's own library gets 301 of 304 in rows 11 to 18.
+So a ready-made program, for Go or for Node.js, could have printed both halves from one picture.
+
+No complete file like that is known. The nearest is the logo of the project's block explorer, archived on 19 October 2021. It
+has the thicker stems, but its green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself gets 334 of 344
+from it at best, in 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in
+the explorer's small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
 
 **A hint from the tools.** Nobody has said how the puzzle was made, but each part of it carries traces of its tools:
 
@@ -403,11 +410,11 @@ small icon, and in the desktop wallet's vector drawing and its application icon 
   ciphertext, while in Go and in browsers it is glued to its end.
 - **The drawing** fits both as well. Pillow with the usual grey prints both halves (`tools/draw_with_pillow.py`). Its default
   filter gives 303 of 304 characters in rows 11 to 18 and 147 of 152 in rows 4 to 7, where its Lanczos filter gives 148. A
-  script for Node.js that shrinks whole cells the same way prints the same; the ready-made programs don't quite:
+  script for Node.js that shrinks whole cells the same way prints the same. The ready-made ones come close:
   - image-to-ascii has this ramp, but shrinks pictures differently. Worked out from its code of August 2020, it gets 144 of
     152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140 with GraphicsMagick, which takes a
-    soft filter for palette files like this one. Only a true-colour copy of the icon gives the 148. In the lower half it gets
-    337 of 344 from the emblem drawn in the light green.
+    soft filter for palette files like this one and Lanczos for others. A true-colour copy of the icon gives the 148. In the lower half it gets
+    337 to 341 of 344 from the emblem drawn in the light green, depending on the filter and on the green.
   - sharp, the usual image library of Node.js, shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on
     the old homepage's last frame and the wallet's splash screen, that does no better: 147 at best in rows 4 to 7.
   - A web page can let the browser do the shrinking. Chromium and Firefox did it with four real files and four drawn emblems,
@@ -440,7 +447,8 @@ and that nothing else is stored in it.
 The two greens even tell what kind of file it was:
 
 - **The colours before the tint.** The tint cut red off at 59, green at 218 and blue at 87, and left darker values alone.
-  The digit `1` comes in both greens, so the edges of the same shape can be compared: the words had a green of 220 where the
+  That is `#3BDA57`, a green from the project's own sites: the logo of its bridge and an arrow on its homepage had it in
+  October 2021. The digit `1` comes in both greens, so the edges of the same shape can be compared: the words had a green of 220 where the
   rest had 212, with less red and more blue. That fits `#9CDCFE` and `#D4D4D4`, which the dark theme of Visual Studio Code
   gives to variables and to plain text. Skia, the engine that draws the editor's text, thins a letter's edge by its colour;
   worked back through its formula, the words had red near 154, green near 220 and blue near 255, and `#9CDCFE` is
@@ -517,13 +525,15 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Block 709632 | All 2,043 transactions parsed, 171 OP_RETURN outputs read | Only the 19 rows and the terminal belong to the puzzle |
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
 | Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations, the start-up animation of the Syrius wallet and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo. The pictures of its Twitter and Telegram accounts at the time are three-dimensional. The wallet's animation has the sharpest copy of the shaded emblem, 216 x 336 pixels, and gets 143 of 152 here and 318 of 344 in the lower half |
-| More logo files | The coin's logo on five price sites (one of them also as archived in July 2021), and every ZN emblem in the 236 pictures that a web archive keeps from Zenon's sites: 16 emblems. Any crop, three filters, the usual grey and the plain sum | The best get 148 of 152 in rows 4 to 7, without the four odd cells, and 338 of 344 in the lower half. Only the block explorer's logo has the thick stems |
+| More logo files | The coin's logo on five price sites (one of them also as archived in July 2021), and every ZN emblem in the 236 pictures that a web archive keeps from Zenon's sites: 16 emblems. Also the profile pictures of its accounts on GitHub, Telegram and YouTube, and the site's own logo of 12 October 2021, which fades from #6FF34D at the top to a half-transparent #4BD926. Any crop, three filters, the usual grey and the plain sum | The best get 148 of 152 in rows 4 to 7, without the four odd cells, and 338 of 344 in the lower half. Only the block explorer's logo has the thick stems |
+| Pictures posted in the chats | 2,532 pictures from the project's two public groups, from parts of May to December 2021. A search by shape finds the emblem 134 times. The 86 that are wide enough were fitted to both halves: any crop, three filters, any brightness | 148 of 152 in rows 4 to 7 at best, without the four odd cells, and 340 of 344 in the lower half |
 | Another text logo by the same team | 288 repositories about Zenon, 304 text files archived from its sites and the saved posts and chats, for text pictures of any size. A second one made with the same program could give it away | Only copies of this drawing |
 | The raw output, before the letters were renamed | GitHub's code search for seven of its rows | Only in this repo |
 | The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z; blocks 660,000 to 712,999 also for the converter's raw letters | Only the puzzle's own rows |
 | Another drawing by the same hand | The same index, for pictures made of rows: several lines in one block, mostly repeated characters. A second drawing with its letters left alone would give the program away. The filter finds the puzzle | Four others in 270,000 blocks: an advertisement, a framed poem and two memorials, all built in other ways and without the ramp |
+| A message in ASCII on BNB Smart Chain | On 20 November 2021 a member wrote that the developer had sent an attacker "an ascii message". A drawing would have been a second sample. All 13 transactions of the address that made the first wrapped ZNN contract were read, and every readable text in the 1,401 blocks before that post | Two plain texts to the attacker, no drawing |
 | Another puzzle on the chain | Two texts of 25 October 2021 are steps of some web puzzle: `nexturl: /electrumseeds, secret3: maddog` in block 706,528 and `reverse(concat(/pets, secret3))` in block 706,532. Their coins were followed two to four steps back and forth | They were written straight from a wallet and share no address with this puzzle |
 | An address written into the drawing | 56 reading orders (rows, columns, slants, fixed steps), forwards and backwards, all characters, the strings alone or the marks alone, against the checksums of Zenon and Bitcoin addresses | None of 246,750 stretches passes; chance would give 0.0005 |
 | Short texts on Bitcoin | That index leaves out texts under 20 characters, and `WINNER TAKES IT ALL` has 19. So every readable OP_RETURN was read in blocks 709,500 to 710,300, the week of the three clues, and 714,866 to 715,621, the days of the deadline and the burn | Only the puzzle's own |
@@ -544,7 +554,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades: the colours a code editor gives to JavaScript. One changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
-| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, about 6,000 more of 2021 around the quests, the deadline and the burn, and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words and the request for donations; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
+| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, some 58,000 more of 2021 (22 to 29 May, 22 June to 9 July, 20 November to the end of the year), and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words and the request for donations; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### An address picked by hand?
