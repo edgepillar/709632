@@ -297,11 +297,12 @@ past 148 of 152:
   background all free, the best is 148 again. The picture of the project's GitHub account, which was opened on 17
   November 2021, has such a green: (0, 231, 0) on step 7.44. It gets 146.
 
-So a change by hand is the simplest explanation left, and four things fit it. It takes one search-and-replace: from row 4
-down, the converter prints `zqq` in these four places and nowhere else (`tools/crosscheck.py`), so turning it into `qqq`
-reaches all four cells. Row 3 may end the same way, depending on the crop, but its end was changed anyway. Row 7 then needs one more change, from `q` to `1`. With the three q's the right edge becomes
-an even staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one
-column between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row 7 is row 6 with its `1` and a `q`
+So a change by hand is the simplest explanation left, and four things fit it. It takes one search-and-replace: from
+row 4 down, the converter prints `zqq` in these four places and nowhere else (`tools/crosscheck.py`), so turning it
+into `qqq` reaches all four cells. Row 7 then needs one more change, from `q` to `1`. Row 3 may end in `zqq` as well,
+depending on the crop, but its end was changed in another way. With the three q's the right edge becomes an even
+staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one column
+between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row 7 is row 6 with its `1` and a `q`
 exchanged, which the Master Solve had noticed. And the `1` turns row 7 into `z1qq`.
 
 The four also bring the q and 1 marks from 36, 24 q's and 12 ones, to 40, and the four strings hold exactly forty 11-bit
@@ -358,7 +359,7 @@ For the programs that do have it, what they make of a picture decides:
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it a few characters in the lower half) |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
-If one program made both halves, the usual grey is the better candidate, because it has a real file for each:
+The usual grey has a real file for each half, taken as it is:
 
 - Lower half: the last frame of the old homepage's animation, cropped to 590 x 675 pixels at (666, 128) and shrunk to
   38 x 21 characters with Pillow's box filter, gives 341 of 344. Crops of the same frame give 146 of 152 in rows 4 to 7.
@@ -366,27 +367,31 @@ If one program made both halves, the usual grey is the better candidate, because
   (0, 243, 54), cropped to 210 x 169 at (55, 80) and shrunk to 38 x 16 with Pillow's Lanczos filter, gives 148 of 152:
   the same four misses.
 
-The two programs with the plain sum, image2ascii and image-to-ascii, need the emblem with the thicker stems in a lighter green
-for the lower half. A screenshot from a Mac has it. A Mac's display counts colours in a wider space, Display P3, and a program
-that doesn't know this reads the old homepage's green, (2, 239, 24), as (109, 235, 75). With its colours rewritten like that,
-the last frame of the old homepage's animation gives these scores, out of 344 in the lower half and 152 in rows 4 to 7:
+The two programs with the plain sum, image2ascii and image-to-ascii, need the emblem with the thicker stems in a
+lighter green for the lower half. A screenshot from a Mac has it. A Mac's display counts colours in a wider space,
+Display P3, and a program that doesn't know this reads the 2019 logo's green, (0, 247, 33), as (113, 243, 80). Drawn
+in that green and shrunk with a Lanczos filter, the emblem gives 343 of 344 characters in the lower half by
+image2ascii's rule and 342 by image-to-ascii's, and 147 of 152 in rows 4 to 7 by either. A real file for it is the
+last frame of the old homepage's animation. With its own green, (2, 239, 24), rewritten to (109, 235, 75), it gives,
+out of 344 and 152:
 
 | Rule | Shrunk by averaging | Shrunk with Lanczos |
 | - | - | - |
 | image2ascii | 343 and 144 | 339 and 147 |
 | image-to-ascii | 341 and 145 | 336 and 147 |
 
-So a ready-made program, for Go or for Node.js, could have printed both halves from one screenshot. The profile picture of
-[a trading group](https://t.me/znnotc) on Telegram shows what such a picture looks like: the old emblem, zoomed in, in
-(113, 241, 82), which stands for (14, 245, 39) on a Mac. Nobody knows how old it is, because Telegram shows a group's present
-picture in old posts, too. One thing speaks against a Mac: the posted picture was taken on Windows.
+So a ready-made program, for Go or for Node.js, could have printed both halves from one screenshot. Copies like that
+were around: the light green of the site's icon, (111, 243, 77), is within three steps of what a Mac makes of the 2019
+logo. The profile picture of [a trading group](https://t.me/znnotc) on Telegram even has the old emblem in (113, 241,
+82), zoomed in. Nobody knows how old that one is, because Telegram shows a group's present picture in old posts, too.
+One thing speaks against a Mac: the posted picture was taken on Windows.
 
-Without that shift, the emblem drawn with thicker stems in the icons' own light green gives 343 by image2ascii's rule and 339 by
-image-to-ascii's, and image2ascii's own library gets 301 of 304 in rows 11 to 18. The nearest file
-in light green is the logo of the project's block explorer, archived on 19 October 2021. It has the thicker stems, but its
-green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself gets 334 of 344 from it at best, in 1,440 crops
-around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's small icon, and in
-the desktop wallet's vector drawing and its application icon of March 2019.
+Without that shift, the emblem drawn with thicker stems in the icons' own light green gives 343 by image2ascii's rule
+and 339 by image-to-ascii's, and image2ascii's own library gets 301 of 304 in rows 11 to 18. The nearest file in light
+green is the logo of the project's block explorer, archived on 19 October 2021. It has the thicker stems, but its
+green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself gets 334 of 344 from it at best, in
+1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the
+explorer's small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
 
 **A hint from the tools.** Nobody has said how the puzzle was made, but each part of it carries traces of its tools:
 
@@ -432,7 +437,7 @@ the desktop wallet's vector drawing and its application icon of March 2019.
   - image-to-ascii has this ramp, but shrinks pictures differently. Worked out from its code of August 2020, it gets 144 of
     152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140 with GraphicsMagick, which takes a
     soft filter for files with a palette or with transparency, and Lanczos for others. A true-colour copy of the icon gives the 148. In the lower half it gets
-    337 to 343 of 344 from the emblem drawn in a light green, depending on the filter and on the green.
+    337 to 342 of 344 from the emblem drawn in a light green, depending on the filter and on the green.
   - sharp, the usual image library of Node.js, shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on
     the old homepage's last frame and the wallet's splash screen, that does no better: 147 at best in rows 4 to 7.
   - A web page can let the browser do the shrinking. Today's Chromium and Firefox did it with four real files and four drawn emblems,
