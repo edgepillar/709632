@@ -303,8 +303,10 @@ diagonal in the lower half (`tools/crosscheck.py`).
 
 A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test with random conversions of
 both logos, with five filters and any brightness, contrast and borders between the letters. In a million pictures 6.5%
-have one row like that, 1% have two, and 6 pictures have three. None has three below one another, as the drawing does
-([issue 2](https://github.com/edgepillar/709632/issues/2)).
+have one row like that, 1% have two, and 6 pictures have three. None has three below one another, as the drawing does.
+It isn't impossible: an outside reader picked a cell width that moves the diagonal by three columns a row, and found a crop and a
+contrast that do it ([issue 2](https://github.com/edgepillar/709632/issues/2)). That is a narrow corner. Of 20,000 settings close
+to it, 15 do.
 
 Six things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
 152, unless something is fitted to the drawing:
