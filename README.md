@@ -1,10 +1,11 @@
 # 709632
 
-A treasure map engraved into Bitcoin's Taproot block. On 14 November 2021, 19 Bitcoin transactions
-wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings between the letters
-hide, encrypted, the last four of the twelve words that open a treasure. The block was the last of three
-parts of a treasure hunt; the first two were quests in Zenon's test wallet. This page lets you recompute
-every step in your own browser.
+A treasure map engraved into Bitcoin's Taproot block. Taproot began with block 709,632, on 14 November 2021.
+In that very block, 19 transactions drew the emblem of Zenon Network, a cryptocurrency project, row by row. Four
+strings in the drawing hide, encrypted, the last four of the twelve words that opened a prize wallet. The first
+eight came from two quests in Zenon's test wallet. Nobody found the last four in time: the prize was destroyed in
+December 2021, and the puzzle was solved only in August 2026. This page lets you solve it yourself, in your own
+browser.
 
 Live at https://709632.com. It is an independent community project, not an official Zenon Network site.
 
@@ -15,7 +16,8 @@ Live at https://709632.com. It is an independent community project, not an offic
 - **Lock**: find the four Base64 strings, weigh their bytes and try keys against the AES-GCM tag.
 - **Treasure**: complete the 12 words, derive the Zenon address step by step, and check that the same
   key signed the prize's burn in 2021. One button asks a public Zenon node for the account's blocks.
-- **Rabbit hole**: second-layer readings, an apophenia meter and a museum of wrong theories. The first
+- **Rabbit hole**: second-layer readings, an apophenia meter and a museum of theories, each with a label that says
+  what it is worth. The first
   lens recreates most of the drawing with a stock image-to-text ramp, the last one shows the two greens in
   the picture Zenon posted.
 - **Workshop**: engrave your own encrypted message in the same format.

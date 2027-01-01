@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GuZrYHQ0dh2IgXNBnxTNw1CqrFKu8Oz53lFzcxgDYW4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YEJ+UhqxcOrceOXPFka0FQl0FgnrR7a4bZNCipVoULs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>709632</title>
-<meta name="description" content="Re-solve the block 709,632 Taproot puzzle in your own browser: check the 19 on-chain rows, open the AES-GCM lock, derive the Zenon address and test second-layer patterns against chance.">
+<meta name="description" content="In 2021, 19 transactions drew a treasure map into the Bitcoin block that switched on Taproot. The prize is gone, but you can still solve the puzzle, in your own browser and with real cryptography.">
 <link rel="canonical" href="https://709632.com/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="709632">
 <meta property="og:title" content="A treasure map engraved into Bitcoin's Taproot block">
-<meta property="og:description" content="Re-solve the block 709,632 puzzle in your own browser, with real cryptography and the chain's own data.">
+<meta property="og:description" content="In 2021, 19 transactions drew this emblem into the Bitcoin block that switched on Taproot. The prize is gone, but you can still solve the puzzle in your own browser.">
 <meta property="og:url" content="https://709632.com/">
 <meta property="og:image" content="https://709632.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
           for tags, keys and the motto; red for a failed tag
    TYPE Inconsolata, wide and heavy, for titles, labels and buttons; Archivo for running text; Inconsolata for
         glyphs, bytes and hashes
-   LAYOUT laptop: stele left, title and catalogue label right; phone: title, stele, text, label */
+   LAYOUT laptop: stele left, title and catalogue label right; phone: title, a line on what this is, stele, text, label */
 @font-face{font-family:Inconsolata;src:url(fonts/inconsolata.woff2) format("woff2");font-weight:400 900;font-stretch:100% 115%;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:dark;--bg:#08090a;--ink:#dfe6e0;--mute:#8c978e;--line:#1f2622;--panel:#0c0f0d;--or:#f7931a;--orink:#1c1000;--gl:#3bda57;--ok:#4bd471;--bad:#ff7373;--warn:#ffb45e;
@@ -95,11 +95,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .hero{position:relative;overflow:hidden;background:#000;color:var(--ink);border-bottom:1px solid var(--line);padding-top:clamp(36px,4.4vw,64px)}
 .wall{position:absolute;inset:0;padding:10px 12px;font:11px/1.5 Inconsolata,Consolas,Menlo,monospace;color:rgba(59,218,87,.085);word-break:break-all;overflow:hidden;user-select:none;pointer-events:none;
   -webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 96%);mask-image:linear-gradient(to bottom,#000 20%,transparent 96%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "st d" "st f";gap:0 clamp(28px,4vw,64px);align-items:start}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "st k" "st d" "st f";grid-template-rows:auto auto auto 1fr;gap:0 clamp(28px,4vw,64px);align-items:start}
 .hero h1{grid-area:h;font-size:clamp(34px,4.6vw,62px);font-stretch:115%;margin-bottom:clamp(22px,2.8vw,36px);max-width:21em}
 .hero h1::after{content:"";display:inline-block;width:.46em;height:.84em;margin-left:.16em;vertical-align:-.06em;background:var(--gl);box-shadow:0 0 16px var(--glow);animation:blink 1.1s steps(1) infinite}
 .hero .d{grid-area:d}.hero .st{grid-area:st;margin:0}.hero .facts{grid-area:f}
-.hero .dek{font-size:18px;line-height:1.6;max-width:34em}
+.hero .dek{grid-area:k;font-size:18px;line-height:1.6;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 30px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:3px;border:1px solid var(--soft);font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;font-weight:700;text-decoration:none;background:#000}
 .cta a:hover{border-color:var(--gl);color:var(--gl)}.cta a.solid{background:var(--gl);border-color:var(--gl);color:#000}.cta a.solid:hover{color:#000;box-shadow:0 0 22px var(--glow)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--line);background:rgba(0,0,0,.72)}
@@ -108,13 +108,14 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 #heroTab span.fd{color:#d2ffdb}
 .tag{position:absolute;font-weight:700;color:#000;background:var(--or);width:2ch;text-align:center;border-radius:2px;height:1.25em;line-height:1.25;text-shadow:none}
 .legend{font-size:14px;color:var(--mute);margin:12px 0 0;line-height:1.5;max-width:46ch}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "st" "d" "f"}.hero .st{margin:0 0 26px}.hero .stele{margin-inline:auto}.legend{margin-inline:auto;text-align:center}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "k" "st" "d" "f";grid-template-rows:auto}.hero .st{margin:0 0 26px}.hero .stele{margin-inline:auto}.legend{margin-inline:auto;text-align:center}}
 </style>
 <section class="hero band" id="intro"><div class="wall" id="wall" aria-hidden="true"></div><div class="wrap">
  <h1>A treasure map engraved into Bitcoin's Taproot block</h1>
+ <p class="dek">Bitcoin's Taproot upgrade began with block 709,632, on 14 November 2021. In that very block, 19 transactions drew this emblem, row by row. Four strings in it hide the last words of a treasure hunt.</p>
  <div class="d">
-  <p class="dek">On 14 November 2021, 19 Bitcoin transactions wrote Zenon Network's ZN letters, row by row, into block 709632. Four strings between the letters hide, encrypted, the last four of the twelve words that open a treasure. Here you can recompute every step in your own browser.</p>
-  <div class="cta"><a class="solid" href="#lock">Try the lock</a><a href="#hunt">Start at the beginning</a></div>
+  <p>The emblem belongs to Zenon Network, a cryptocurrency project. Its prize wallet opened with twelve words, and the last four are encrypted in the drawing. Nobody found them in time: the prize was destroyed in December 2021, and the puzzle was solved only in August 2026. Here you can solve it yourself, in your own browser.</p>
+  <div class="cta"><a class="solid" href="#hunt">Start at the beginning</a><a href="#lock">Go straight to the lock</a></div>
   <noscript><div class="nojs"><p><b>JavaScript is off.</b> Every check on this page runs in your browser, so the tools are hidden. The drawing and the story are still here.</p><details><summary>Show the answer</summary><p>The key word is Taproot. It opens “wall nation drive smoke”. After “oblige dilemma hurry disorder happy spoil shiver key”, those four words complete a wallet seed. Its address is <span class="mono" style="overflow-wrap:anywhere">z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</span>, the one Zenon named in December 2021.</p><p><a href="https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md">The full notes</a></p></details></div></noscript>
  </div>
  <figure class="st"><div class="stele"><div class="tab" id="heroTab" role="img" aria-label="The 19-row ZN drawing in block 709632">      ;BynQtpeUyWTXKGTrGhdV2Q==;      
@@ -135,15 +136,13 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
       ,zzzzq  ,qzzzzzz1,  1zzzz,      
       ,zzzzq    .;qzzzzzq:1zzzz,      
       ,zzzzq       ,qzzzzzzzzzz,      
-      ,zzzzq         .;qzzzzzzz,      <b class="tag" style="top:0em;left:33ch">A</b><b class="tag" style="top:1.25em;left:33ch">B</b><b class="tag" style="top:2.5em;left:33ch">C</b><b class="tag" style="top:10em;left:33ch">E</b></div></div><figcaption class="legend">The orange tags mark the drawing's four Base64 strings. You'll find out what they are in the Lock section.</figcaption></figure>
+      ,zzzzq         .;qzzzzzzz,      <b class="tag" style="top:0em;left:33ch">A</b><b class="tag" style="top:1.25em;left:33ch">B</b><b class="tag" style="top:2.5em;left:33ch">C</b><b class="tag" style="top:10em;left:33ch">E</b></div></div><figcaption class="legend">The orange tags mark the four strings. There is no D: the letters come from earlier research.</figcaption></figure>
  <dl class="facts">
-  <dt>Block</dt><dd>709,632, F2Pool</dd>
+  <dt>Block</dt><dd>709,632, mined by F2Pool</dd>
   <dt>Time</dt><dd>14 November 2021, 05:15:27 UTC</dd>
-  <dt>Built from</dt><dd>1 funding, 19 row and 1 terminal transaction</dd>
-  <dt>Canvas</dt><dd>19 rows × 38 bytes = 722 cells</dd>
   <dt>Hunt</dt><dd>Part three of three. Zenon's test wallet held the first two.</dd>
-  <dt>Prize</dt><dd>4,745.134 QSR, burned on 23 December 2021</dd>
-  <dt>Status</dt><dd>Main layer solved and verified. No second layer has been found.</dd>
+  <dt>Prize</dt><dd>4,745.134 QSR, one of Zenon's two coins. Burned, which means destroyed, on 23 December 2021.</dd>
+  <dt>Status</dt><dd>Solved on 1 August 2026. No second message has been found.</dd>
  </dl>
 </div></section>
 
@@ -155,11 +154,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 </style>
 <section class="band alt" id="hunt"><div class="wrap">
  <h2>The hunt begins in a wallet</h2>
- <p>The block is the last part of a treasure hunt. The first two were quests in Zenon's test wallet in the summer of 2021, and each gave four words of a wallet seed. Try them here.</p>
+ <p>The block is the last part of a hunt for twelve words, the kind that open a wallet. The first two parts were quests in Zenon's test wallet in the summer of 2021, and each gave four of the words. Try them here. QSR and ZNN are Zenon's two coins.</p>
  <div class="qs">
   <div>
    <h3>Part one, 23 June 2021</h3>
-   <p><a href="https://twitter.com/Zenon_Network/status/1407672390994309123">Zenon's post</a> says: “Engines require high plasma. Fusion capacity: MAX_MONEY / 10000”. In Zenon's wallet, fusing QSR makes plasma. MAX_MONEY is a constant in Bitcoin's source code.</p>
+   <p><a href="https://twitter.com/Zenon_Network/status/1407672390994309123">Zenon's post</a> says: “Engines require high plasma. Fusion capacity: MAX_MONEY / 10000”. In Zenon's wallet, fusing QSR makes plasma. MAX_MONEY is a constant in Bitcoin's source code: the most bitcoins there can ever be.</p>
    <form id="quest1"><label>QSR to fuse<input inputmode="numeric" autocomplete="off"></label><button class="solid">Check</button><button type="button">Show the answer</button></form>
    <div class="bell" id="questOut1" aria-live="polite"><p class="note">The wallet's reply appears here.</p></div>
   </div>
@@ -184,7 +183,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .fee{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:15px}
 .bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
 .fee b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.console{margin-top:26px;border:1px solid var(--line);border-radius:3px;padding:16px;background:#000}.console .ch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.console{margin-top:26px;border:1px solid var(--line);border-radius:3px;padding:16px;background:#000}.console .ch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#liveOut{margin:0}#liveOut:not(:empty){margin:0 0 12px}
 .log{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}.log li{padding:5px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}.log .y{color:var(--ok);font-weight:700}.log .n{color:var(--bad);font-weight:700}
 @media(min-width:901px){.kz .t{position:sticky;top:84px}}
 @media(max-width:900px){.kz{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "t" "b"}.kz .t{margin-bottom:28px}}
@@ -194,21 +193,21 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 <section class="band" id="dig"><div class="wrap kz">
  <div class="a">
   <h2>The dig: in what order do the rows sit on chain?</h2>
-  <p>The drawing isn't one transaction; it's a construction. A funding transaction opens 19 outputs of 75,000 sats each, all to the same address. Each row transaction spends one of them and writes an OP_RETURN of exactly 38 bytes. At the end, a terminal transaction gathers the 19 outputs and writes ZENON NETWORK.</p>
-  <p>In the block the 19 rows stand in the order of their transaction ids, compared from the end, so the drawing looks scrambled. The right order is stored in the transactions themselves: row N spends output N of the funding transaction.</p>
-  <div class="seg" role="group" aria-label="Order"><button id="oTx" aria-pressed="true">Block order</button><button id="oV" aria-pressed="false">Funding output order</button></div>
+  <p>The drawing took 21 transactions. The first splits the money into 19 coins of 75,000 sats each, all at the same address. (A sat is a hundred-millionth of a bitcoin.) The next 19 spend one coin each, and each writes a row of 38 characters into its OP_RETURN, a field for a short note that stays on the chain. The last one gathers what the rows left over and writes ZENON NETWORK.</p>
+  <p>In the block the rows stand in an order that has nothing to do with the picture, so the drawing looks scrambled. The right order is stored in the transactions themselves: row N spends coin N of the first transaction.</p>
+  <div class="seg" role="group" aria-label="Order"><button id="oTx" aria-pressed="true">Block order</button><button id="oV" aria-pressed="false">Right order</button></div>
  </div>
  <div class="t tray"><ol id="tray" aria-label="19 row transactions and their OP_RETURN payloads"></ol></div>
  <div class="b">
   <h3>The fees bought a place at the front</h3>
-  <div class="fee"><span>19 row txs</span><div class="bar"><i style="width:9.79%"></i></div><b>109,440 sats</b></div>
-  <div class="fee"><span>Terminal tx</span><div class="bar"><i style="width:90.21%"></i></div><b>1,008,000 sats</b></div>
-  <p class="note">The rows pay about 36 sat/vB. That is more than 94% of the other transactions in this block paid, so they would have got in without help. The terminal pays about 744, and a miner counts a child together with its parents (CPFP). That lifts the package to about 255 sat/vB and puts the whole drawing at the front of the block, at positions 4 to 23, counted from 0. The fee and size figures match mempool.space's record of the block.</p>
-  <p class="note">It had to be this very block. Block 709631 came at 04:57 UTC, and whatever was sent before it could have ended up there. Members of the project's chat group were watching the address: <a href="https://t.me/zenonnetwork/176333">at 05:07 they saw it send</a>. Block 709632 came at 05:15. The sats were donations. The evening before, a Zenon developer had <a href="https://t.me/zenonnetwork/175744">asked the group</a> for about a million to cover the fees.</p>
+  <div class="fee"><span>The 19 rows</span><div class="bar"><i style="width:9.79%"></i></div><b>109,440 sats</b></div>
+  <div class="fee"><span>The last one</span><div class="bar"><i style="width:90.21%"></i></div><b>1,008,000 sats</b></div>
+  <p class="note">Miners take the best-paying transactions first. For their size the rows paid more than 94% of the other transactions in this block did, so they would have got in without help. The last one made sure: it paid nine times as much as the 19 rows together, and no miner could take it without them. That put the whole drawing at the front of the block, at positions 4 to 23, counted from 0. The figures match mempool.space's record of the block.</p>
+  <p class="note">It had to be this very block, the first under Taproot's rules. Block 709631 came at 04:57 UTC, and whatever was sent before it could have ended up there. Members of the project's chat group were watching the address: <a href="https://t.me/zenonnetwork/176333">at 05:07 they saw it send</a>. Block 709632 came at 05:15. The sats were donations. The evening before, a Zenon developer had <a href="https://t.me/zenonnetwork/175744">asked the group</a> for about a million to cover the fees.</p>
   <div class="console">
    <div class="ch"><button class="solid" id="vBtn">Verify again</button><button id="liveBtn">Compare with mempool.space</button></div>
+   <p id="liveOut" aria-live="polite"></p>
    <ol class="log mono" id="vLog" aria-live="polite"></ol>
-   <p class="note" id="liveOut" style="margin:10px 0 0"></p>
   </div>
  </div>
 </div></section>
@@ -235,17 +234,17 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 </style>
 <section class="band alt" id="lock"><div class="wrap">
  <h2>The lock: four finds, one envelope, one key</h2>
- <p>The whole puzzle takes three steps, and every one of them runs on real cryptography in this page. Try it yourself, and take a hint if you get stuck.</p>
+ <p>The four strings are one sealed envelope with the last four words inside. Opening it takes three steps. The third is real cryptography: this page tries your word as the key, and only the right one opens the envelope. Take a hint if you get stuck.</p>
  <ol class="steps">
   <li><div class="k1">
-   <div class="kt"><h3>Find the four strings</h3><p>The drawing holds four Base64 strings made of letters, digits and = signs. Tap each one, or focus the drawing and use the arrow keys and Enter. A is already marked as an example.</p></div>
+   <div class="kt"><h3>Find the four strings</h3><p>The drawing holds four strings in Base64, which writes data as letters, digits and = signs. Tap each one, or focus the drawing and use the arrow keys and Enter. A is already marked as an example.</p></div>
    <div class="kr"><p><b id="kCount" aria-live="polite">1/4 found</b></p><ol class="finds" id="finds" aria-label="Find register"></ol><button id="showAll">Show all</button></div>
    <div class="stele"><div class="tab" id="kTab" tabindex="0" role="application" aria-label="The drawing, 19 rows of 38 characters. Move with the arrow keys and pick with Enter."></div><p class="vh" id="kSay" aria-live="polite"></p></div>
   </div></li>
   <li><div>
    <h3>Weigh the bytes</h3><p>Decode the Base64 and each string turns into a pile of bytes. Do the numbers look familiar?</p>
    <div class="chips" id="chips"></div>
-   <button id="mergeBtn" disabled>Join B and C</button>
+   <button id="mergeBtn" disabled>Join B and C</button> <span class="note" id="mergeWhy" style="margin-left:8px">Find all four strings first.</span>
    <div id="envOut" hidden>
     <div class="env" role="img" aria-label="16-byte nonce, 23-byte ciphertext, 16-byte tag"><div class="n1" style="width:29.09%">nonce<br>16 bytes</div><div class="n2" style="width:41.82%">ciphertext<br>23 bytes</div><div class="n3" style="width:29.09%">tag<br>16 bytes</div></div>
     <p>16, 23 and 16 bytes: an AES-GCM envelope. B and C are really one text; the 32-character string didn't fit in a 24-column row, so it wrapped onto the next one. A 23-byte ciphertext means a 23-character plaintext. AES takes a key of 16, 24 or 32 bytes, and the SHA-256 of a word is exactly as long as the longest.</p>
@@ -256,7 +255,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
    <h3>Try the key</h3>
    <div class="lock">
     <div>
-     <p>The GCM tag works like a lie detector: a wrong word, the wrong capitalization or a wrong split breaks it. Every word you type goes through SHA-256 and is tried as the key.</p>
+     <p>About seven hours after the block, Zenon posted this clue: “The key to #Bitcoin smart contracts is _______”. Type the missing word. This page turns it into a key with SHA-256 and tries it. String E is the envelope's seal: with a wrong word, or a small letter where a capital belongs, it stays shut.</p>
      <label for="key" class="note">Key word</label>
      <input id="key" value="bitcoin" autocomplete="off" autocapitalize="off" spellcheck="false">
      <p class="note" id="tries" style="margin-top:8px"></p>
@@ -280,6 +279,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .pipe li{position:relative;padding:0 0 11px 22px;line-height:1.4}.pipe li::before{content:"";position:absolute;left:-8px;top:5px;width:15px;height:15px;border-radius:2px;background:var(--bg);border:1px solid var(--soft)}
 .pipe li.done::before{background:var(--gl);border-color:var(--gl);box-shadow:0 0 12px var(--glow)}.pipe b,.pipe code{display:block}.pipe code{font-size:14px;color:var(--mute)}#nodeOut:not(:empty){margin-top:14px}#nodeOut td:not(:last-child){white-space:nowrap}
 .addr{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:clamp(17px,2.1vw,23px);font-weight:700;overflow-wrap:anywhere;padding:14px 16px;border-radius:4px;box-shadow:var(--edge);text-shadow:0 0 8px rgba(59,218,87,.4);background:#000;color:var(--gl);margin:10px 0}
+#match{scroll-margin:24px}
 .warn{border:1px solid var(--bad);border-radius:3px;background:#000;padding:12px 14px;margin:22px 0 0}
 .fate{list-style:none;padding:0;margin:12px 0 0}.fate li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.fate time{font-weight:700;white-space:nowrap}
 .src{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -300,10 +300,12 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  <div class="hzf">
   <h3 style="margin-top:30px">What happened to the treasure</h3>
   <ol class="fate">
+   <li><time>14 November 2021</time><span>Four hours after the first clue, a member of a community group describes the solution, AES with the clue's answer as the key, and goes to bed. <a class="src" href="https://t.me/zenon_community/144742">The guess</a></span></li>
    <li><time>24 November 2021</time><span>Zenon's genesis assigns this address 474,513,400,000 raw units of QSR, that is 4,745.134 QSR. <span class="src">go-zenon genesis file</span></span></li>
    <li><time>11 December 2021</time><span>Zenon sets a deadline, 21 December: “Be the first to find the missing words.” <a class="src" href="https://twitter.com/Zenon_Network/status/1469733266093588483">Zenon's post</a></span></li>
    <li><time>21 December 2021</time><span>A poll opens on the unclaimed prize: 201 of 375 votes say “Burn”. <span class="src">Master Solve</span></span></li>
    <li><time>23 December 2021</time><span>The burn at 14:55:10 UTC (ac3fb287…), its counterpart at 14:56:10 (c65cfdc5…). At 18:40 Zenon announces it and names the “Quest address”, the one this page derives. The puzzle stays unsolved. <a class="src" href="https://twitter.com/Zenon_Network/status/1474087562142785537">Zenon's post</a></span></li>
+   <li><time>1 August 2026</time><span>The puzzle is solved, the way someone had guessed on the first day. The prize is long gone. <span class="src">README</span></span></li>
   </ol>
   <h3 class="js" style="margin-top:28px">Who signed the burn?</h3>
   <p id="burnOut">Checking the signature…</p>
@@ -314,14 +316,14 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
   <pre class="rpc" id="rpc">{"jsonrpc":"2.0","id":1,"method":"ledger.getAccountBlocksByHeight","params":["z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s",1,50]}</pre>
  </div>
  <div class="hzr">
-  <h3>Derivation pipeline</h3>
+  <h3>From words to address</h3>
   <ol class="pipe" id="pipe">
-   <li><b>PBKDF2-HMAC-SHA512, 2048 rounds</b><span class="note">12 words become a 64-byte seed</span><code>waiting</code></li>
-   <li><b>SLIP-0010, m/44'/73404'/0'</b><span class="note">Zenon's hardened Ed25519 path</span><code>waiting</code></li>
-   <li><b>Ed25519 public key</b><span class="note">The in-page math is checked against WebCrypto</span><code>waiting</code></li>
-   <li><b>SHA3-256</b><span class="note">0x00 plus the first 19 bytes of the hash</span><code>waiting</code></li>
-   <li><b>Bech32, prefix “z”</b><span class="note">Zenon address</span><code>waiting</code></li>
-   <li><b>Burn signature</b><span class="note">Did this key sign the prize's burn in 2021?</span><code>waiting</code></li>
+   <li><b>The twelve words become a seed</b><span class="note">PBKDF2-HMAC-SHA512, 2,048 rounds</span><code>waiting</code></li>
+   <li><b>The seed gives a private key</b><span class="note">SLIP-0010, path m/44'/73404'/0'</span><code>waiting</code></li>
+   <li><b>The private key gives a public key</b><span class="note">Ed25519, worked out here and checked against the browser's WebCrypto</span><code>waiting</code></li>
+   <li><b>The public key is hashed and cut short</b><span class="note">SHA3-256: a zero byte, then the first 19 bytes of the hash</span><code>waiting</code></li>
+   <li><b>The result is written as an address</b><span class="note">Bech32, prefix “z”</span><code>waiting</code></li>
+   <li><b>Did this key sign the prize's burn in 2021?</b><span class="note">Compared with the key in the burn block</span><code>waiting</code></li>
   </ol>
   <div class="addr" id="addr" aria-live="polite">No address derived yet</div>
   <p id="match" class="note" style="overflow-wrap:anywhere">Target: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</p>
@@ -330,20 +332,21 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 </div></section>
 
 <style>
+.labels{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px}.labels .badge{margin-right:4px}
 .lens{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.lens button{font-size:15px;min-height:44px;padding:8px 14px}.lens button[aria-pressed=true]{background:var(--gl);color:#000;border-color:var(--gl)}
 .tv{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}.tv .stele{margin-inline:0}.tv .lr{max-width:40em}
 .read{font-size:15px}.read p{margin:0 0 .8em}.read table{border-collapse:collapse;width:100%;margin:8px 0 12px}.read td,.read th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}.read th{font-weight:700}
 .key4{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 12px}.key4 span{display:inline-flex;align-items:center;gap:6px}.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
-#lTab span.c0{color:var(--or)}#lTab span.c1{color:#7cc4ff}#lTab span.c2{color:var(--gl)}#lTab span.c3{color:#ff9cc4}#lTab span.dim{color:#24352a}
+#lTab span.c0{color:var(--or)}#lTab span.c1{color:#7cc4ff}#lTab span.c2{color:var(--gl)}#lTab span.c3{color:#ff9cc4}#lTab span.dim{color:#24352a}#lTab[data-lens=conv] span.dim{color:#3d5846}
 #lTab span.fA,#lTab span.fB,#lTab span.fC,#lTab span.fE{background:var(--gl);color:#000}#lTab span.fC{background:#a6f0b6}
 #lTab span.u{background:#1f6b33}#lTab span.lo{background:var(--or)}#lTab span.roof{background:#fff}#lTab span.tun{background:#1f6b33}#lTab span.mv{background:var(--or);color:#000}
 #lTab span.ps{color:var(--or)}#lTab span.hd{color:#ff9cc4}#lTab span.xx{background:#8b1f1f;color:#fff}
 #lTab span.hd,#lTab[data-lens=greens] span.c0{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .conv{border:1px solid var(--line);border-radius:3px;background:#000;padding:14px 16px 16px;margin:0 0 18px}.conv .seg{margin:0 0 6px}.conv .seg button{font-size:15px;padding:8px 12px}
 .conv .n{margin:8px 0 6px;font-size:15px}.conv .n b{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:26px;color:var(--gl);margin-right:.1em}
-.conv label{display:grid;grid-template-columns:6.4em minmax(0,1fr) 7em;gap:10px;align-items:center;min-height:44px;font-size:15px}.conv output{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15px;color:var(--mute);text-align:right}
+.conv .sl{display:grid;grid-template-columns:6.4em minmax(0,1fr) 7em;gap:10px;align-items:center;min-height:44px;font-size:15px}.conv output{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15px;color:var(--mute);text-align:right}
 .conv input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--gl)}.conv>button{font-size:15px;margin-top:6px}
-.machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:48px}
+.machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:20px}
 .machine>section{border-top:1px solid var(--soft);padding-top:16px}
 .g40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 10px;font-size:15px;font-family:Inconsolata,Consolas,Menlo,monospace;margin:8px 0 12px}.g40 b{color:var(--ink)}.g40 span{color:var(--mute)}
 .eq{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15px;line-height:1.5;margin:6px 0 12px;overflow-wrap:anywhere}.eq b{font-size:17px}
@@ -356,34 +359,37 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 .rate{height:18px;background:var(--line);border-radius:2px;overflow:hidden;margin:14px 0}.rate i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
 .museum{list-style:none;margin:16px 0 0;padding:0}.museum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12em;gap:6px 26px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
 .museum li.hd{font-weight:700;padding:6px 0;border-top:0}.museum .fact{color:var(--mute)}.museum .v{display:grid;gap:8px;justify-items:start}.museum button{font-size:14px;padding:6px 12px}
-@media(max-width:360px){.conv label{grid-template-columns:minmax(0,1fr) auto}.conv label input{grid-row:2;grid-column:1/-1}}
+@media(max-width:360px){.conv .sl{grid-template-columns:minmax(0,1fr) auto}.conv .sl input{grid-row:2;grid-column:1/-1}}
 @media(max-width:900px){.tv .stele{margin-inline:auto}.tv,.meter{grid-template-columns:minmax(0,1fr)}.machine{grid-template-columns:minmax(0,1fr)}.museum li{grid-template-columns:minmax(0,1fr)}.museum li.hd{display:none}}
 </style>
 <section class="band alt" id="rabbit-hole"><div class="wrap">
  <h2>Rabbit hole: pattern or coincidence?</h2>
- <p>The main layer is proven. It was the last of the hunt's three parts, and Zenon's posts asked for nothing beyond “the missing words”. In the months that followed, researchers found dozens of readings in the grid: punctuation scales, mirror symmetries, hidden words. None of them produced a second verified message. The first lens shows why: most of the drawing came straight out of a stock image-to-text converter. Try the others, then test any pattern you find against random universes.</p>
+ <p>The puzzle is solved and the solution is proven. But over the years people have found dozens of other readings in the drawing: punctuation scales, mirror symmetries, hidden words. Is there a second message? None of these readings has produced one that can be verified, and Zenon's posts asked for nothing beyond “the missing words”. The first lens shows why: most of the drawing came straight out of a stock image-to-text converter. Look through the others, then test a pattern against random universes.</p>
+ <ul class="labels js" aria-label="What the labels mean"><li><span class="badge b-ok">Verified</span> Cryptography proves it.</li><li><span class="badge b-mech">Mechanical</span> The calculation is right, but nothing shows that anyone meant it.</li><li><span class="badge b-cond">Conditional</span> It needs an extra assumption.</li><li><span class="badge b-mech">Consistent with chance</span> Random data shows it often.</li><li><span class="badge b-no">Rejected</span> It's wrong.</li></ul>
  <div class="tv"><div class="stele"><div class="tab" id="lTab" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3>Lenses</h3><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><div class="conv" id="conv" hidden>
   <div class="seg" role="group" aria-label="Version of the drawing"><button data-v="chain">On chain</button><button data-v="conv">Recreated</button><button data-v="raw">Raw letters</button></div>
+  <div class="key4" id="cvKey"></div>
   <p class="n" id="cvN" aria-live="polite"></p>
-  <label for="cvX">Move across<input type="range" id="cvX" min="-1" max="1" step="0.05" value="0"><output id="cvXo" for="cvX"></output></label>
-  <label for="cvY">Move down<input type="range" id="cvY" min="-1" max="1" step="0.05" value="0"><output id="cvYo" for="cvY"></output></label>
+  <div class="sl"><label for="cvX">Move across</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0"><output id="cvXo" for="cvX"></output></div>
+  <div class="sl"><label for="cvY">Move down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0"><output id="cvYo" for="cvY"></output></div>
   <button id="cv0">Put it back</button>
  </div><div class="read" id="lRead" aria-live="polite"></div></div></div>
+ <p class="js" style="margin:48px 0 0">Wallets turn numbers into words with a fixed list of 2,048, so any 11 bits can be read as a word. Three readings that use this:</p>
  <div class="machine">
-  <section><h3>The 40-word reading</h3><p class="note">55 bytes, 440 bits: forty 11-bit BIP39 indices. Words in bold are on the meter's “puzzle words” list.</p><div class="g40" id="g40"></div><span class="badge b-mech">Mechanical</span></section>
+  <section><h3>The 40-word reading</h3><p class="note">The four strings hold 55 bytes, or 440 bits: exactly forty words. The ones in bold are on the meter's list of “puzzle words”.</p><div class="g40" id="g40"></div><span class="badge b-mech">Mechanical</span></section>
   <section><h3>Leftovers and the ART shift</h3><div id="artx"></div><span class="badge b-mech">Mechanical</span></section>
   <section><h3>The address twin</h3><div id="twin"></div><span class="badge b-cond">Conditional</span></section>
  </div>
  <div class="meter">
   <div>
    <h3>Apophenia meter</h3>
-   <p>It makes thousands of valid encryptions with the same key and the same plaintext, each with a random nonce. In what share of these parallel universes does the pattern you pick show up as well?</p>
+   <p>Apophenia is seeing patterns where there is only chance. The meter seals the same four words with the same key thousands of times, each time with a fresh random number. In how many of these parallel universes does your pattern show up, too?</p>
    <div class="presets" id="presets" role="radiogroup" aria-label="Patterns"></div>
    <div class="run"><label for="n" class="note">Universes</label><select id="n"><option>500</option><option selected>2000</option><option>10000</option></select><button class="solid" id="runBtn">Run the meter</button></div>
   </div>
   <div aria-live="polite"><div class="big" id="pct">0%</div><div class="rate"><i id="rateBar"></i></div><p id="mOut" class="read"></p></div>
  </div>
- <h3 class="js" style="margin-top:52px">Museum of beautiful wrong theories</h3>
+ <h3 class="js" style="margin-top:52px">Museum of beautiful theories</h3>
  <ol class="museum" id="museum"></ol>
 </div></section>
 
@@ -395,7 +401,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 <section class="band" id="workshop"><div class="wrap at">
  <div class="atl">
   <h2>Workshop: engrave your own</h2>
-  <p>The original drawing is a picture turned into nine shades: <code>space . , : ; q 1 q z</code>. Pick up to three letters or digits, bury a message and share it in the same format. One reading of the drawing even asks for it: TRY MAKE CUSTOM SCALE.</p>
+  <p>The original drawing is a picture turned into nine shades: <code>space . , : ; q 1 q z</code>. The q stands for two of them. Pick up to three letters or digits and hide a message in the same format. It all stays on this page: nothing is sent to Bitcoin.</p>
   <form class="form" id="atForm">
    <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off"></label>
    <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off"></label>
@@ -549,7 +555,7 @@ const ht=tablet($("#heroTab"),ROWS,21);
 for(const[n,r,c0,c1]of FIELDS){for(let c=c0;c<c1;c++)ht.cell(r,c).classList.add("fd");$("#heroTab").insertAdjacentHTML("beforeend",`<b class="tag" style="top:${r*1.25}em;left:33ch">${n}</b>`)}
 
 /* hunt: the first two parts */
-const amount=s=>Number(s.trim().replace(/[\s,]/g,"").replace(/^\d{1,3}(\.\d{3})+$/,m=>m.replaceAll(".","")));
+const amount=s=>Number(s.replace(/[^\d.]/g,"").replace(/^\d{1,3}(\.\d{3})+$/,m=>m.replaceAll(".","")));
 [{want:[21e6/1e4],from:0,why:"MAX_MONEY is 21,000,000 coins. Divided by 10,000, that is 2,100."},
 {want:[238,12],from:4,why:"Voyager's Golden Record is 12 inches wide and carries uranium-238 on its cover. Its slow decay works as a clock. So: 238 ZNN for 12 days."}].forEach((q,i)=>{const f=$(`#quest${i+1}`),out=$(`#questOut${i+1}`),box=[...f.querySelectorAll("input")];
 const reply=ok=>out.innerHTML=ok?`<p>“Expand this notification to see one of the three parts that will lead you to the treasure.”</p><ol class="words" start="${q.from+1}">${PREFIX.slice(q.from,q.from+4).map((w,k)=>`<li><span class="n">${q.from+k+1}</span>${w}</li>`).join("")}</ol><p class="note">${q.why}</p>`:`<p class="no">“You are getting closer!”</p><p class="note">That was the wallet's reply to wrong answers.</p>`;
@@ -595,7 +601,7 @@ $("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting 
 
 /* lock */
 const kt=tablet($("#kTab"),ROWS,22),found=new Set(["A"]);
-function markFound(){for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)kt.cell(r,c).classList.toggle("hit",found.has(n));$("#finds").innerHTML=FIELDS.map(([n,r,c0,c1])=>`<li class="${found.has(n)?"on":""}"><b>${n}</b><span class="s">${found.has(n)?esc(ROWS[r].slice(c0,c1)):"· · · · · ·"}</span><span class="w">row ${r}, columns ${c0}–${c1-1}</span></li>`).join("");$("#kCount").textContent=found.size===4?"4/4 found. Now weigh the bytes.":`${found.size}/4 found`;$("#mergeBtn").disabled=found.size<4}
+function markFound(){for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)kt.cell(r,c).classList.toggle("hit",found.has(n));$("#finds").innerHTML=FIELDS.map(([n,r,c0,c1])=>`<li class="${found.has(n)?"on":""}"><b>${n}</b><span class="s">${found.has(n)?esc(ROWS[r].slice(c0,c1)):"· · · · · ·"}</span><span class="w">row ${r}, columns ${c0}–${c1-1}</span></li>`).join("");$("#kCount").textContent=found.size===4?"4/4 found. Now weigh the bytes.":`${found.size}/4 found`;$("#mergeBtn").disabled=found.size<4;$("#mergeWhy").hidden=found.size===4}
 const kSay=s=>{$("#kSay").textContent=s};
 function pick(s){const f=inField(+s.dataset.r,+s.dataset.c);if(f){found.add(f[0]);markFound();kSay(`String ${f[0]} found. ${found.size} of 4.`)}else{s.classList.add("miss");setTimeout(()=>s.classList.remove("miss"),350);kSay("Not part of a string.")}}
 $("#kTab").addEventListener("click",e=>{const s=e.target.closest("span[data-r]");if(s)pick(s)});
@@ -609,7 +615,7 @@ $("#chips").innerHTML=chipData.map(([n,s])=>`<div class="chip" id="chip${n}"><b>
 $("#mergeBtn").onclick=()=>{$("#chipB").innerHTML=`<b>B+C</b> 32 characters, <b>23</b> bytes`;$("#chipC").remove();$("#envOut").hidden=false;$("#mergeBtn").disabled=true;$("#mergeBtn").textContent="Joined"};
 markFound();
 let seq=0,hi=0,solvedOnce=false;const tries=new Set();
-const HINTS=["<b>“Quantum computers can't break it.”</b> Think of a 256-bit design.","<b>“Never doubt you can make history. You already have.”</b> The post carried the #Taproot hashtag.","<b>“The key to #Bitcoin smart contracts is _______”</b> The blank has seven letters. The last piece is in block 709,632."];
+const HINTS=["<b>“Quantum computers can't break it.”</b> Zenon's third clue points to the cipher, AES with a key of 256 bits. SHA-256 makes one of that length from any word.","<b>_______</b> The word has seven letters. Bitcoin gained it with block 709,632.","<b>“Never doubt you can make history. You already have.”</b> Zenon's second clue. The post carried the hashtag #Taproot."];
 async function attempt(){const w=$("#key").value,my=++seq,k=await sha256(te.encode(w));let pt=null;try{const key=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);pt=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:NONCE,tagLength:128},key,cat(CT,TAG)))}catch(e){}
 if(my!==seq)return;if(w)tries.add(w);$("#tries").textContent=tries.size===1?"1 word tried.":`${tries.size} different words tried.`;
 $("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":"bad"}">${pt?"✓ Tag verified. The envelope is open.":"✗ Tag mismatch. Wrong key."}</div>${pt?`<div class="pt">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
@@ -624,7 +630,9 @@ async function check(){const w=wins.map(x=>x.value.trim().toLowerCase()),cs=$("#
 const miss=w.filter(x=>!x).length;if(miss){cs.textContent=`${miss} ${miss===1?"word":"words"} missing. Open the lock or type them yourself.`;return false}
 if(w.some(x=>!WORDS.includes(x))){cs.innerHTML=`<span style="color:var(--bad)">One of the words isn't on the BIP39 list.</span>`;return false}
 const c=await checksum([...PREFIX,...w]),ok=c.have===c.want;cs.innerHTML=`Checksum bits <b class="mono">${c.have}</b>, expected <b class="mono">${c.want}</b> <span class="badge ${ok?"b-ok":"b-no"}">${ok?"Valid":"Invalid"}</span>`;return ok}
-wins.forEach(x=>x.addEventListener("input",check));
+/* a changed word makes the last derivation worthless, so it goes */
+const unDerive=()=>{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="waiting"});$("#addr").textContent="No address derived yet";$("#match").textContent=`Target: ${TARGET}`};
+wins.forEach(x=>x.addEventListener("input",()=>{unDerive();check()}));
 function solved(ws){if(solvedOnce)return;solvedOnce=true;ws.forEach((w,i)=>{if(!wins[i].value)wins[i].value=w});check()}
 /* treasure: words -> seed -> key -> address */
 async function wallet(ws,step=async()=>{}){const base=await crypto.subtle.importKey("raw",te.encode(ws.join(" ")),"PBKDF2",false,["deriveBits"]);
@@ -650,10 +658,12 @@ const last=recv[recv.length-1];if(last)rows.push([recv.length>1?`${recv[0][0]}�
 o.innerHTML=`<p><b>${good} of ${list.length}</b> blocks from ${esc(node)} have the right hash and signature.</p><table><tr><th>Block</th><th>Date</th><th>What happened</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`}
 catch(e){o.innerHTML=`<p>No node answered (${esc(e.message||e)}). A firewall, a browser extension or a sandboxed preview may block port 35997. The signature check above works without a node.</p>`}btn.disabled=false};
 const step=async(i,txt)=>{const li=$$("#pipe li")[i];li.querySelector("code").textContent=txt;li.classList.add("done");await sleep(160)};
-$("#deriveBtn").onclick=async()=>{const btn=$("#deriveBtn");if(!(await check())){$("#addr").textContent="First you need 12 words with a valid checksum";return}btn.disabled=true;
+/* on a phone the result lies below the button, so the page follows it */
+const narrow=()=>matchMedia("(max-width:900px)").matches;
+$("#deriveBtn").onclick=async()=>{const btn=$("#deriveBtn");if(!(await check())){unDerive();$("#addr").textContent="First you need 12 words with a valid checksum";return}btn.disabled=true;wins.forEach(x=>x.readOnly=true);if(narrow())show($(".hzr"));
 try{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="…"});$("#addr").textContent="deriving…";
 const{pub,addr}=await wallet([...PREFIX,...wins.map(x=>x.value.trim().toLowerCase())],step),b=await burned();await step(5,!b.ok?"the burn block didn't verify":H(pub)===b.key?`yes, on 23 December 2021 (block ${BURN.hash.slice(0,8)}…)`:`no, another key did: ${b.key.slice(0,16)}…`);
-$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the “Quest address” in Zenon's post of 23 December 2021.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false};
+$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the “Quest address” in Zenon's post of 23 December 2021.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false;wins.forEach(x=>x.readOnly=false);if(narrow())show($("#match"),"nearest")};
 $("#rpcCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#rpc").textContent);$("#rpcCopy").textContent="Copied"}catch(e){$("#rpcCopy").textContent="Couldn't copy. Select the text and copy it."}};
 
 /* rabbit hole: lenses */
@@ -687,7 +697,7 @@ const HIGH=[4,5,6,7],UPRAW=Object.fromEntries([3,...HIGH].map(r=>[r,run2(r)]));
 const rename=row=>row.replace(/[a-z]/gi,ch=>"it".includes(ch)?"q":"z"),LOW=[11,12,13,14,15,16,17,18],hits=(rs,out)=>rs.reduce((n,r)=>n+[...ROWS[r]].filter((ch,c)=>ch===out[r][c]).length,0);
 const cv={v:"chain",dx:0,dy:0,raw:null,out:null};
 function recast(){cv.raw=ROWS.map((row,r)=>UPRAW[r]||[...row].map((_,c)=>STOCK[Math.round(8*share(r,c,cv.dx,cv.dy))]).join(""));cv.out=cv.raw.map(rename);const all=LOW.length*38,ok=hits(LOW,cv.out),home=!cv.dx&&!cv.dy;
-$("#cvN").innerHTML=`<b>${ok}</b> of ${all} characters match in rows 11 to 18${home?`. The odd one out, row 17, column 20, is a close call: ${pct(share(17,20))} inked, and the next shade starts at 68.75%. In rows 4 to 7, a second run matches <b>${hits(HIGH,cv.out)}</b> of ${HIGH.length*38}.`:" once the emblem moves."}`;
+$("#cvN").innerHTML=`<b>${ok}</b> of ${all} characters in rows 11 to 18 come out as they are on the chain when this page converts the emblem itself${home?`. The odd one out, row 17, column 20, is a close call: ${pct(share(17,20))} inked, just over the 68.75% where q ends and 1 begins. In rows 4 to 7, a second run gets <b>${hits(HIGH,cv.out)}</b> of ${HIGH.length*38}.`:", moved like this."}`;
 $("#cvXo").textContent=`${cv.dx.toFixed(2)} columns`;$("#cvYo").textContent=`${cv.dy.toFixed(2)} rows`}
 /* the marks the converter prints exactly as they are on the chain, and the ones it doesn't. Row 3 counts as open: only its middle was kept */
 const PRINTS=(r,c)=>r>7?rename(STOCK[Math.round(8*share(r,c))]):HIGH.includes(r)?rename(UPRAW[r][c]):"",OWN=CTL.filter(([r,c])=>PRINTS(r,c)===ROWS[r][c]),OPEN=CTL.filter(([r,c])=>PRINTS(r,c)!==ROWS[r][c]),OWNQ1=OWN.filter(([r,c])=>"q1".includes(ROWS[r][c])).length;
@@ -700,16 +710,18 @@ const COL=["var(--or)","#7cc4ff","var(--gl)","#ff9cc4"];
 const GREENS=[".wwwwwwwwwwwwwwwwwwwwww...", ".wwwwwwwwwwwwwwwwwwwwwwww.", "..wwwwww.wwwwwwwwwwwwwwww.", "            ...wwwwwwwww. ", "          ..wwwwwwwww.    ", "       ...wwwwwwww.       ", "    ...wwwwwwww.          ", " ..wwwwwwwww.             ", ".wwwwwwwwwwwwwwwwwwwwww...", ".wwwwwwwwwwwwwwwwwwwwwwww.", ".wwwwwwwwwwwwwwwwwwwwwwww.", ".wwwwww..           .wwww.", ".wwwwwwwww.         .wwww.", ".wwwwwwwwwww.       .wwww.", ".wwwww..wwwwww..    .wwww.", ".wwwww  .wwwwwwww.  .wwww.", ".wwwww    ..wwwwwww..wwww.", ".wwwww       .wwwwwwwwwww.", ".wwwww         ..wwwwwwww."],GR=GREENS.flatMap((s,r)=>[...s].flatMap((g,i)=>g===" "?[]:[[r,i+6,g==="w"]]));
 const inWord=new Set(ROWS.flatMap((row,r)=>[...row.matchAll(/[A-Za-z]\w*/g)].flatMap(m=>[...m[0]].map((_,i)=>r+","+(m.index+i)))));
 const READ={
-conv:()=>`<div class="key4"><span><i class="sw" style="background:var(--gl)"></i>from the converter</span><span><i class="sw" style="background:var(--or)"></i>the four strings</span><span><i class="sw" style="background:#ff9cc4"></i>not from the converter, underlined</span></div><p>Lay the ZN emblem on the grid, measure how much of each cell it inks, and take that shade from a stock ramp: <code>space ${[...STOCK].slice(1).join(" ")}</code>. The emblem's solid colour lands on the ninth step, f. Now rename the letters: f and anything darker becomes z, i and t become q. Digits and punctuation stay. Besides punctuation, that leaves only z, 1 and q, the three characters every Zenon address starts with. That may be why these two letters were picked.</p><p>For the lower half only four numbers are tuned: where the emblem sits, and how wide and tall a cell is.</p><p>Rows 4 to 7 fit a second run, with flatter cells and the thinner logo of Zenon's site icon. You can repeat it with a public tool: image2ascii prints the raw letters of these four rows from that very icon. <a href='https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md#where-the-drawing-comes-from'>The three commands</a>. The same run also prints the seven z in the middle of row 3. The older emblem fits almost as well, so one picture may be behind both halves. image2ascii does print both from it, in the green that a screenshot on many Macs gives the old logo.</p><p>The second run misses ${HIGH.length*38-hits(HIGH,cv.out)} characters of ${HIGH.length*38}: the last z before the right edge in each row. The chain has q, q, q and 1 there, most likely changed by hand. A converter fades both edges of a stroke alike. Read row 5 inwards: the left edge goes <code>${EDGE[0]}</code>, the right one <code>${EDGE[1]}</code>, darker at first and then lighter. One fade can't do both, and rows 6 and 7 have the same problem. One search and replace would reach all four: from row 4 down, the converter prints <code>zqq</code> in these places and nowhere else. The 1 also makes row 7 read z1qq, the way an address starts.</p><p>The four strings were typed over the result and the bars were filled in. So nearly every q, 1 and punctuation mark is a shade, not a sign someone chose. What stays open are ${OPEN.length} marks: those four, the close call in row 17, the four in row 3 and the semicolons around the strings. That is ${OPEN.reduce((n,[r,c])=>n+("q1".includes(ROWS[r][c])?1:2),0)} bits at most, and a wallet seed needs 128.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+conv:()=>`<p>The drawing is a picture turned into text. The four strings were typed over the result and the bars were filled in. So nearly every q, 1 and punctuation mark is a shade, not a sign someone chose.</p><p>You can see it happen here. Lay the ZN emblem on the grid, measure how much of each cell it inks, and take that shade from a stock ramp: <code>space ${[...STOCK].slice(1).join(" ")}</code>. The emblem's solid colour lands on the ninth step, f. Now rename the letters: f and anything darker becomes z, i and t become q. Besides punctuation, that leaves only z, 1 and q, the three characters every Zenon address starts with. That may be why these two letters were picked.</p><p>Rows 4 to 7 fit a second run, with flatter cells. A public tool repeats it: image2ascii prints the raw letters of these four rows from the icon of Zenon's own site. <a href='https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md#where-the-drawing-comes-from'>The three commands</a>.</p><p>That run misses ${HIGH.length*38-hits(HIGH,cv.out)} characters of ${HIGH.length*38}: the last z before the right edge in each row. The chain has q, q, q and 1 there, most likely changed by hand. A converter fades both edges of a stroke alike. Read row 5 inwards: the left edge goes <code>${EDGE[0]}</code>, the right one <code>${EDGE[1]}</code>, darker at first and then lighter. One search and replace would reach all four: from row 4 down, the converter prints <code>zqq</code> in these places and nowhere else. The 1 also makes row 7 read z1qq, the way an address starts.</p><p>What stays open are ${OPEN.length} marks: those four, the close call in row 17, the four in row 3 and the semicolons around the strings. That is ${OPEN.reduce((n,[r,c])=>n+("q1".includes(ROWS[r][c])?1:2),0)} bits at most, and a wallet seed needs 128.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 rooms:()=>`<p>Join the blank cells in four directions and you get four regions: <b>${sizes(R0.out)}</b> cells. The two big ones are the margins. Inside there are two rooms: a closed <b>${UP.length}</b>-cell room at the top and a <b>${LO.length}</b>-cell room at the bottom that opens to the edge of the page.</p><p>They are the gaps in the letter N: the closed triangle beside its diagonal, and the notch under it.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 t30:()=>`<p>T30(r, c) = (30 − r, 37 − c): a half-turn around (15, 18.5). ${inside?"All":"Some"} of the ${LO.length} lower cells land inside the upper room. What remains is an <b>${ROOF.length}</b>-cell roof: row 11, columns 15–25 (white).</p><p>The fit is exact because an N looks the same after half a turn: the triangle and the notch are one shape. The roof would face row 19, but the drawing stops at row 18.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 qzzq:()=>`<p>Shift the four characters in rows 12–15, column 15 (q z z q) by (+3, −3) and the two rooms merge. Regions before: ${sizes(R0.out)}; after: <b>${sizes(R1.out)}</b>. A ${TUN.length}-cell tunnel appears.</p><p>The move really works, but nothing in the drawing asks for it. Those four characters are where the N's diagonal crosses column 15.</p><p><span class="badge b-cond">Conditional</span></p>`,
 par:()=>`<div class="key4">${["00 :","01 ,","10 . and q","11 ; and 1"].map((t,i)=>`<span><i class="sw" style="background:${COL[i]}"></i>${t}</span>`).join("")}</div><p>The parity of each character's low nibble and of its whole byte gives two bits. ${CTL.length} control characters (punctuation, q, 1) make ${ctlBits.length} bits. The first four bits of the SHA-256 of the first 192 bits are <b class="mono">${sha4}</b>; the last four bits are <b class="mono">${ctlBits.slice(192)}</b>.</p><p>A real match, but only four bits long: the odds of a fluke are 1 in 16. On top of that, this reading can't tell z from a comma, q from a period, or 1 from a semicolon. And ${OWN.length} of the ${CTL.length} characters are the converter's own.</p><p><span class="badge b-mech">Mechanical</span></p>`,
-q1:()=>`<p>Read q as 0 and 1 as 1 and you get ${Q1.length} bits: <b class="mono" style="overflow-wrap:anywhere">${Q1}</b> (0x${BigInt("0b"+Q1).toString(16)}). Count: ${cnt.q} q's and ${cnt["1"]} ones.</p><p>E's last byte is 0x1b, which is 27: the same as the number of q's. The museum below has more on that, and you can try it in the meter.</p><p>${OWNQ1} of the ${Q1.length} are the converter's own, so those bits come from the emblem's slanted edges.</p><p><span class="badge b-mech">Mechanical</span></p>`,
+q1:()=>`<p>Read q as 0 and 1 as 1 and you get ${Q1.length} bits: <b class="mono" style="overflow-wrap:anywhere">${Q1}</b> (0x${BigInt("0b"+Q1).toString(16)}). Count: ${cnt.q} q's and ${cnt["1"]} ones.</p><p>E's last byte is 0x1b, which is 27: the same as the number of q's. The museum below has more on that, and you can try it in the meter.</p><p>${OWNQ1} of the ${Q1.length} are the converter's own: shading along the edges of the two letters.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 fields:()=>`<table><tr><th>String</th><th>Where</th><th>Bytes</th><th>Role</th></tr>${[["A",FA,"row 0","nonce"],["B",FB,"row 1","ciphertext"],["C",FC,"row 2","end of ciphertext"],["E",FE,"row 8","tag"]].map(([n,s,w,r])=>`<tr><td><b>${n}</b></td><td>${w}</td><td>${b64d(s).length}</td><td>${r}</td></tr>`).join("")}</table><p class="mono" style="overflow-wrap:anywhere;font-size:14px">${H(NONCE)}<br>${H(CT)}<br>${H(TAG)}</p><p><span class="badge b-ok">Verified</span> The GCM tag proves these roles.</p>`,
 greens:()=>`<div class="key4"><span><i class="sw" style="background:var(--gl)"></i>green 218</span><span><i class="sw" style="background:var(--or)"></i>green 212, shown here in orange and underlined</span></div><p>The picture Zenon posted on 15 November 2021 writes its letters in two greens, 218 and 212 out of 255. The eye can't tell them apart.</p><p>It looks like a code. It is a code editor: a letter or digit that belongs to a word gets one colour, everything else gets the other. That rule explains <b>${GR.filter(([r,c,w])=>w===inWord.has(r+","+c)).length}</b> of ${GR.length} characters, even the 4 at the start of string C.</p><p>So the picture is a tinted screenshot. The rest of it was checked pixel by pixel too, and nothing else is in there.</p><p>Of the 60 languages that editor came with, only JavaScript and TypeScript colour these rows like this, once a bracket is open before them. So the picture was taken from code in one of the two.</p><p><span class="badge b-mech">Mechanical</span></p>`};
 let lt=null,cur="";
-function lens(name){const fresh=name!==cur;cur=name;const rows=name==="qzzq"?MV:name!=="conv"||cv.v==="chain"?ROWS:cv.v==="raw"?cv.raw:cv.out;$("#conv").hidden=name!=="conv";$$("#conv .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cv.v)));if(!lt||lt.rows!==rows)lt=tablet($("#lTab"),rows,21);$("#lTab").dataset.lens=name;$$("#lTab span").forEach(s=>s.className="");const paint=(cells,cls)=>cells.forEach(([r,c])=>{const s=lt.cell(r,c);if(s)s.classList.add(cls)});
+/* converter: what the colours mean, on the chain's version and on the recreated ones */
+const CVKEY=v=>(v==="chain"?[["var(--gl)","from the converter"],["var(--or)","the four strings"],["#ff9cc4","not from the converter, underlined"],["#8b1f1f","the one miss in rows 11 to 18"]]:[["var(--gl)","as on the chain"],["#8b1f1f","differs from the chain"],["#3d5846","typed over later"]]).map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("");
+function lens(name){const fresh=name!==cur;cur=name;const rows=name==="qzzq"?MV:name!=="conv"||cv.v==="chain"?ROWS:cv.v==="raw"?cv.raw:cv.out;$("#conv").hidden=name!=="conv";$("#cvKey").innerHTML=CVKEY(cv.v);$$("#conv .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cv.v)));if(!lt||lt.rows!==rows)lt=tablet($("#lTab"),rows,21);$("#lTab").dataset.lens=name;$$("#lTab span").forEach(s=>s.className="");const paint=(cells,cls)=>cells.forEach(([r,c])=>{const s=lt.cell(r,c);if(s)s.classList.add(cls)});
 if(name==="conv")for(let r=0;r<19;r++)for(let c=0;c<38;c++){const s=lt.cell(r,c),same=cv.out[r][c]===ROWS[r][c],gap=rows[r][c]===" ";if((r>10||HIGH.includes(r)&&cv.v!=="chain")&&!same)s.classList.add("xx");else if(cv.v!=="chain"){if(!same)s.classList.add("dim")}else if(inField(r,c))s.classList.add("ps");else if(!gap&&(r<3||r<11&&!same))s.classList.add("hd")}
 if(name==="rooms"){paint(UP,"u");paint(LO,"lo")}
 if(name==="t30"){paint(LO,"lo");paint(LO.map(([r,c])=>[30-r,37-c]),"u");paint(ROOF,"roof")}
@@ -728,10 +740,10 @@ const MEANW=["address","version","key","secret","proof","verify","author","artis
 $("#g40").innerHTML=g40(ORIG).map(w=>MEANS.has(w)?`<b>${w}</b>`:`<span>${w}</span>`).join("");
 const res=[NONCE,CT.slice(0,18),CT.slice(18),TAG].map(u=>{const b=bits(u);return b.slice(Math.floor(b.length/11)*11)}),resW=w11(res.join("")),wi=w=>WORDS.indexOf(w),tail=["wall","nation","drive","smoke"];
 const resOf=u=>w11([u.A,u.B,u.C,u.E].map(x=>{const b=bits(x);return b.slice(Math.floor(b.length/11)*11)}).join("")).join(" ");
-async function artBox(){const c=await checksum([...PREFIX,...tail]);$("#artx").innerHTML=`<p class="eq">A ${res[0]}, B ${res[1]}, C ${res[2]}, E ${res[3]}<br>22 bits = <b>${resW.join(" ")}</b></p><p class="note">Any 22 bits make two words.</p><p style="margin:8px 0 18px"><span class="badge b-mech">Consistent with chance</span></p><p class="eq">Last byte of the entropy: ${c.ent[15]} = <b>${WORDS[c.ent[15]]}</b><br>${tail.map(w=>`${w} ${wi(w)}`).join(", ")}<br>− 102 = <b>${tail.map(w=>WORDS[(wi(w)-102+2048)%2048]).join(" ")}</b></p>`}
+async function artBox(){const c=await checksum([...PREFIX,...tail]);$("#artx").innerHTML=`<p class="note">Read each string by itself and a few bits are left over at its end. Together they make two words.</p><p class="eq">A ${res[0]}, B ${res[1]}, C ${res[2]}, E ${res[3]}<br>22 bits = <b>${resW.join(" ")}</b></p><p class="note">Any 22 bits make two words.</p><p style="margin:8px 0 18px"><span class="badge b-mech">Consistent with chance</span></p><p class="note">The wallet's secret number ends in the byte 102, and word 102, counted from 0, is “art”. Go back 102 places in the list from each of the last four words and you get four others.</p><p class="eq">Last byte of the entropy: ${c.ent[15]} = <b>${WORDS[c.ent[15]]}</b><br>${tail.map(w=>`${w} ${wi(w)}`).join(", ")}<br>− 102 = <b>${tail.map(w=>WORDS[(wi(w)-102+2048)%2048]).join(" ")}</b></p>`}
 const tw=a=>{const d=a.split("1").slice(1).join("1").slice(0,3),b=[...d].map(x=>CH.indexOf(x).toString(2).padStart(5,"0")).join("");return{d,b,w:WORDS[parseInt(b.slice(0,11),2)]}};
 const WEND=Math.round(1/WORDS.filter(w=>[...w].every(c=>CH.includes(c))).reduce((s,w)=>s+32**-w.length,0));
-{const x=tw(BTCADDR),y=tw(TARGET);$("#twin").innerHTML=`<p class="eq">bc1<b>${x.d}</b>ldpdlq9…363<b>${BTCADDR.slice(-3)}</b><br>z1<b>${y.d}</b>3jeapt8…<br>${y.d} = ${y.b.slice(0,5)} ${y.b.slice(5,10)} ${y.b.slice(10)}<br>first 11 bits = ${parseInt(y.b.slice(0,11),2)} = <b>${y.w}</b></p><p class="note">In both addresses the first “q” comes from the format; what they share is “rn”, a chance of 1 in ${fmt(32**2)}. The Bitcoin address also ends in “end”; a random one ends in a word from the wallets' list once in ${WEND}. The museum below judges both, and ART IS ABSTRACT BY NATURE, which takes its ABSTRACT from here.</p>`}
+{const x=tw(BTCADDR),y=tw(TARGET);$("#twin").innerHTML=`<p class="note">The puzzle's Bitcoin address and the prize's Zenon address start alike.</p><p class="eq">bc1<b>${x.d}</b>ldpdlq9…363<b>${BTCADDR.slice(-3)}</b><br>z1<b>${y.d}</b>3jeapt8…<br>${y.d} = ${y.b.slice(0,5)} ${y.b.slice(5,10)} ${y.b.slice(10)}<br>first 11 bits = ${parseInt(y.b.slice(0,11),2)} = <b>${y.w}</b></p><p class="note">In both addresses the first “q” comes from the format; what they share is “rn”, a chance of 1 in ${fmt(32**2)}. The Bitcoin address also ends in “end”; a random one ends in a word from the wallets' list once in ${WEND}. The museum below judges both, and ART IS ABSTRACT BY NATURE, which takes its ABSTRACT from here.</p>`}
 
 /* apophenia meter */
 const COUNTS=new Set([5,8,13,19,27,32,38,40,58,98]);
@@ -742,14 +754,16 @@ const PRE=[
 {id:"res",t:"Two words from the leftovers",d:"The 22 bits left over from the strings give two BIP39 words. In the original: RAZOR NATURE.",f:()=>true},
 {id:"word",t:"Your own word",d:"Does the word you type appear in the 40-word reading?",f:u=>g40(u).includes(($("#cw").value||"").trim().toLowerCase())}];
 $("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" spellcheck="false">`:""}</label>`).join("");
-let running=false;
-async function run(){if(running)return;running=true;const btn=$("#runBtn");btn.disabled=true;try{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value),n=+$("#n").value;
-if(p.id==="word"&&!WORDS.includes(($("#cw").value||"").trim().toLowerCase())){$("#mOut").innerHTML=`<span style="color:var(--bad)">That word isn't on the BIP39 list. Type a word from the list, for example gold.</span>`;return}
+/* a new choice makes the last figure worthless, and stops a run that is still counting */
+let turn=0;const blank=()=>{$("#pct").textContent="–";$("#rateBar").style.width="0"};
+const choose=()=>{turn++;$("#runBtn").disabled=false;blank();$("#mOut").textContent="Press “Run the meter” to test this pattern."};$("#presets").addEventListener("input",choose);$("#n").addEventListener("input",choose);
+async function run(){const my=++turn,btn=$("#runBtn");btn.disabled=true;$("#mOut").textContent="Counting…";try{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value),n=+$("#n").value;
+if(p.id==="word"&&!WORDS.includes(($("#cw").value||"").trim().toLowerCase())){blank();$("#mOut").innerHTML=`<span style="color:var(--bad)">That word isn't on the BIP39 list. Type a word from the list, for example gold.</span>`;return}
 const key=await crypto.subtle.importKey("raw",await sha256(te.encode("Taproot")),"AES-GCM",false,["encrypt"]),pt=te.encode("wall nation drive smoke");let hit=0,done=0;const ex=[];
 for(let i=0;i<n;i+=250){const m=Math.min(250,n-i),batch=await Promise.all(Array.from({length:m},()=>{const iv=crypto.getRandomValues(new Uint8Array(16));return crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,pt).then(c=>{c=new Uint8Array(c);return{A:iv,B:c.slice(0,18),C:c.slice(18,23),E:c.slice(23)}})}));
-for(const u of batch){if(p.f(u))hit++;if(p.id==="res"&&ex.length<3)ex.push(resOf(u))}done+=m;$("#pct").textContent=pct(hit/done);$("#rateBar").style.width=(100*hit/done)+"%";await sleep(0)}
-const o=p.f(ORIG),r=hit/n,v=!o?"Since the original doesn't show it, this pattern says nothing about the drawing.":r>=.05?"So this pattern is no evidence of a hidden message: random GCM packets show it often.":"A rare pattern. But count how many patterns were tried: try enough of them and one is bound to look rare.";
-$("#mOut").innerHTML=`In the original: <b>${o?"present":"absent"}</b>. In random universes with the same key and plaintext: <b>${fmt(hit)}</b> of ${fmt(n)}. ${v}${ex.length?`<br><span class="note">Examples from random universes: ${ex.map(esc).join(", ")}</span>`:""}`}finally{running=false;btn.disabled=false}}
+if(my!==turn)return;for(const u of batch){if(p.f(u))hit++;if(p.id==="res"&&ex.length<3)ex.push(resOf(u))}done+=m;$("#pct").textContent=pct(hit/done);$("#rateBar").style.width=(100*hit/done)+"%";await sleep(0)}
+const o=p.f(ORIG),r=hit/n,v=!o?"Since the original doesn't show it, this pattern says nothing about the drawing.":r>=.05?"So this pattern is no evidence of a hidden message: random envelopes show it often.":"A rare pattern. But count how many patterns were tried: try enough of them and one is bound to look rare.";
+$("#mOut").innerHTML=`In the original: <b>${o?"present":"absent"}</b>. In random universes: <b>${fmt(hit)}</b> of ${fmt(n)}. ${v}${ex.length?`<br><span class="note">Examples from random universes: ${ex.map(esc).join(", ")}</span>`:""}`}finally{if(my===turn)btn.disabled=false}}
 $("#runBtn").onclick=run;
 
 /* museum */
@@ -759,8 +773,8 @@ const MUS=[
 ["Zenon rehearsed on Bitcoin's test network before the hunt began.","On 23 May 2021 someone wrote WINNER TAKES IT ALL there, the hunt's own line, six weeks before Zenon used it in public. No other text in 365,001 blocks has it. But it is a song title and a common saying, and nothing ties the writer to the puzzle. <a href='https://mempool.space/testnet/tx/55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0'>See the transaction</a>","b-cond","Conditional"],
 ["C is a separate control field that sets the timer and the row order.","C is the last 8 characters of the ciphertext, wrapped because they didn't fit in 24 columns. Joined with B it makes 23 bytes, and the GCM tag verifies it.","b-no","Rejected"],
 ["The rows have no order on chain; the right order has to be decoded from the drawing.","Row N spends output N of the funding transaction. The order is already written on chain.","b-no","Rejected"],
-["The single small byte in E (0x09) selects a “G3 kernel” inside B.","About a third of random GCM tags also have exactly one such byte.","b-mech","Consistent with chance","sel"],
-["The number of q's (27) equals E's last byte (0x1b); that can't be chance.","A single match has a 1 in 256 chance. But compare ten counts with eight bytes and about a quarter of random universes produce a match.","b-mech","Consistent with chance","cnt"],
+["The single small byte in E (0x09) selects a “G3 kernel” inside B.","Nearly four in ten random GCM tags have exactly one such byte, too.","b-mech","Consistent with chance","sel"],
+["The number of q's (27) equals E's last byte (0x1b); that can't be chance.","A single match has a 1 in 256 chance. But compare ten counts with eight bytes and more than a quarter of random universes produce a match.","b-mech","Consistent with chance","cnt"],
 ["Wallet derivation and SHA-256 paths were tried and ruled out; no need to look again.","The solution went exactly this way: SHA-256(“Taproot”), AES-256-GCM, BIP39 and a Zenon address.","b-no","Rejected"],
 ["There is a second hidden sentence: ART IS ABSTRACT BY NATURE.","The pieces are real: ART = 102, “qrn” = abstract, string A starts with “By”, the leftovers give NATURE. No rule joins them.","b-cond","Conditional"],
 ["The way out of the drawing is cell 639, EXIT on the BIP39 list, and the missing words are DRAFT, EDIT, ENTER and EXIT.","The GCM tag proves the missing words are wall, nation, drive and smoke. Type DRAFT, EDIT, ENTER and EXIT into <a href='#treasure'>boxes 9 to 12</a> and the checksum passes, as it does for 1 in 16 sets of words, but the derived address isn't the prize address. Cell 639 holds one of the ten commas down the right edge.","b-no","Rejected"],
@@ -770,8 +784,8 @@ const MUS=[
 ["The q's and 1's name two Bitcoin blocks, 8221 and 175310, and with them the number 321.","It reads well. As one number the marks are 0x"+NUM40(ROWS[17][20])+", without a letter. Block 8221 dates from 21 March 2009, block 175310 from 02:21 UTC, and 3 years and 21 days lie between them. Random pairs of blocks do that 3 times in a million. But 175310 is hardly anyone's choice. It is shading, mostly of the letter N, and the converter prints all of it except one close call. With the converter's own mark there the number ends in "+NUM40(PRINTS(17,20)).slice(4)+", and that block was mined at 02:36.","b-mech","Mechanical",null,"q1"],
 ["The picture Zenon posted on 15 November 2021 hides a message of its own.","It does hold something you can't see: letters in two greens, six steps apart. They are the colours a code editor gives to JavaScript, one for words and one for the rest. Inside an open bracket they explain all "+GR.length+" characters. No other pixel is out of place.","b-no","Rejected",null,"greens"]];
 $("#museum").innerHTML=`<li class="hd"><span>Claim</span><span>What was found</span><span>Status</span></li>`+MUS.map(([c,f,b,l,p,q])=>`<li><div>${c}</div><div class="fact">${f}</div><div class="v"><span class="badge ${b}">${l}</span>${p?`<button data-p="${p}">Test it in the meter</button>`:""}${q?`<button data-q="${q}">${q==="conv"?"Open the converter":"Open the lens"}</button>`:""}</div></li>`).join("");
-const show=el=>el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-$("#museum").addEventListener("click",e=>{const b=e.target.closest("button[data-p],button[data-q]");if(!b)return;if(b.dataset.q){lens(b.dataset.q);show($(".tv"));return}$(`input[name=pre][value=${b.dataset.p}]`).checked=true;show($(".meter"));run()});
+const show=(el,block="start")=>el.scrollIntoView({block,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+$("#museum").addEventListener("click",e=>{const b=e.target.closest("button[data-p],button[data-q]");if(!b)return;if(b.dataset.q){lens(b.dataset.q);show($(".tv"));return}$(`input[name=pre][value=${b.dataset.p}]`).checked=true;show(narrow()?$("#pct"):$(".meter"));run()});
 
 /* workshop */
 const RAMP=rename(STOCK.slice(0,9));let last=null;

@@ -32,7 +32,7 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
 
 - If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
 - Loading the page asks no other site for anything; the tests enforce it. Only two buttons do, mempool.space
-  and the Zenon node, and the tests replace the nodes with stand-ins.
+  and the Zenon node, and the tests replace both with stand-ins.
 - The page's security policy forbids compiling text into code, so Playwright's `wait_for_function` can't run on it.
   Use `until()` from `tests/browser.py`.
 - The tests serve `public/` on a free localhost port. WebKit draws no frames while the screen is off; the
@@ -89,6 +89,10 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 
 ## Invariants (the tests enforce these)
 
+- The first screen says what this is, that the puzzle is solved and that the prize is gone. On a phone that line stands above the drawing.
+- An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter.
+  On a phone the page scrolls to an answer that lies below its button.
+- The rabbit hole explains its five labels at the top, and no other label is used there.
 - Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
   BIP143 signatures 19/19 under Q, one-bit control fails, `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`,
   canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).
@@ -134,7 +138,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   when a page reads a canvas back. Other characters use a canvas and say so when the browser blocks it.
 - Lenses: rooms 149, 148, 33, 22; T30 roof 11 cells; qzzq 149, 148, 55; CONTROL98 1001 / 1001;
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
-- Meter over 2,000 universes (random, so bands): selector ~37-40%, count match ~26-29%,
+- Meter over 2,000 universes (random, so bands): selector ~36-40% (37.7% exactly), count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
 - A saved copy works without the internet, all but the two buttons that ask a server.
 - Colour is never the only sign in the lenses: what the converter didn't print is underlined too. In Windows' high contrast
@@ -183,7 +187,8 @@ Design
 - Icons and `og.png` share the look (black stele, green edge, orange tag); `scripts/assets.py` draws them.
 - Layout: two-column grids with `grid-template-areas`; side columns are sticky at >= 901 px
   (tray, derivation pipeline, lens column, meter result); one column at <= 900 px, with the mobile
-  order set by the areas (instruction, then stele, then register; words, then pipeline, then history).
+  order set by the areas (title, lead, stele, text, facts; instruction, then stele, then register; words, then pipeline,
+  then history).
 - Keep visible focus, `aria-live` on results, `prefers-reduced-motion`, 44 px touch targets.
 
 Working agreements

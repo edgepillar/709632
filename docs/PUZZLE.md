@@ -535,7 +535,7 @@ plaintext (only the nonce, and so the bytes, change).
 | 40 marks, 40 missing bits | The first eight words hold 88 of the 128 bits of a 12-word seed, which leaves 40, one for each mark. Published in an [article of 25 December 2025](https://medium.com/@coinselor/zenons-treasure-hunt-part-2-4cc79155efe8), seven months before the solve | Rejected: no wallet made this way was ever used, and the marks don't hold the real answer, neither plain nor under any cover tried |
 | Blocks 8221 and 175310, "321" | 0x8221175310 has no letter in it, so it splits into two block heights. 8221 was mined on 21 March 2009, 175310 at 02:21:20 UTC (3:21 one zone further east), and 3 years and 21 days lie between them | Mechanical. The digits alone are common, 1 in 10 for so few ones among the marks. The dates are rare: of 3 million random pairs, 10 match like that, whatever the date. But 175310 comes from rows 7 to 18, where the converter prints every mark except the close call at (17, 20). With its own mark there the number is 175314, mined at 02:36:37 |
 | q count = E's last byte | 27 = 0x1b | Consistent with chance (~1 in 4 universes show some count match) |
-| G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (~1 in 3) |
+| G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (37.7% of random tags) |
 | 40-word reading (GLOBAL40) | 55 bytes = 440 bits = 40 BIP39 words, starting "already excess color connect" | Mechanical |
 | Leftovers | The 22 bits left after 11-bit chunking give "razor nature" | Consistent with chance (100% of universes have two such words) |
 | ART shift | Last entropy byte 102 = "art"; the last four word indices minus 102 give "try make custom scale" | Mechanical |

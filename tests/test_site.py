@@ -75,16 +75,29 @@ async def main():
         for needle in ("19/19", "bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end", "869020c3e598955b", "96534d9faf3b6260"):
             check(f"verification log mentions {needle}", any(needle in l for l in log))
 
+        # Dig: the comparison with mempool.space, replaced by a stand-in so the test needs no network
+        chain = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
+        raw = dict(zip(chain["txids"], chain["raw"]))
+
+        async def explorer(route):
+            await route.fulfill(status=200, headers={"access-control-allow-origin": "*"}, content_type="text/plain", body=raw[route.request.url.split("/")[-2]])
+        await pg.route("https://mempool.space/api/tx/*/hex", explorer)
+        await click("#liveBtn")
+        await until(pg, "document.querySelector('#liveOut').textContent.includes('match')", timeout=30000)
+        gap = await pg.evaluate("document.querySelector('#liveOut').getBoundingClientRect().top - document.querySelector('#liveBtn').getBoundingClientRect().bottom")
+        check("the comparison with mempool.space answers right below its button", (await pg.text_content("#liveOut")).startswith("19/19 transactions match")
+              and 0 <= gap < 60, f"{gap} {await pg.text_content('#liveOut')}")
+
         # Hunt: the first two parts, re-enacted
         await pg.fill("#quest1 input", "21,000,000"); await click("#quest1 button.solid")
         check("a wrong answer gets the wallet's reply", "You are getting closer!" in await pg.inner_text("#questOut1"))
-        for typed in ("2.100", "2,100"):
+        for typed in ("2.100", "2,100", "2100 QSR"):
             await pg.fill("#quest1 input", typed); await pg.press("#quest1 input", "Enter")
             out = await pg.inner_text("#questOut1")
             check(f"part one accepts {typed}", "one of the three parts" in out and re.sub(r"[\s\d]+", " ", out).count("oblige dilemma hurry disorder") == 1, out)
-        await pg.fill("#quest2 input >> nth=0", "238"); await click("#quest2 button.solid")
+        await pg.fill("#quest2 input >> nth=0", "U-238"); await click("#quest2 button.solid")
         check("part two asks for both numbers", "both numbers" in await pg.inner_text("#questOut2"))
-        await pg.fill("#quest2 input >> nth=1", "12"); await click("#quest2 button.solid")
+        await pg.fill("#quest2 input >> nth=1", "12 inches"); await click("#quest2 button.solid")
         out = await pg.inner_text("#questOut2")
         check("part two gives words five to eight", re.sub(r"[\s\d]+", " ", out).count("happy spoil shiver key") == 1, out)
         await pg.reload(); await ready(pg)
@@ -126,6 +139,16 @@ async def main():
         burn = await pg.inner_text("#burnOut")
         check("the burn block's hash and signature are verified on load", burn.rstrip().endswith("Verified")
               and "23 December 2021, 14:55:10 UTC" in burn and "6c0acefcdd655294" in burn, burn)
+
+        # Treasure: an old result never stands next to new words
+        async def result():
+            return await pg.evaluate("[document.querySelectorAll('#pipe .done').length, document.querySelector('#addr').textContent, document.querySelector('#match').textContent]")
+        await pg.fill("#w12", "bitcoin")
+        left = await result()
+        check("changing a word takes the old result away", left == [0, "No address derived yet", "Target: " + TARGET], str(left))
+        await click("#deriveBtn"); await pg.wait_for_timeout(300)
+        left = await result()
+        check("a word that isn't on the list derives nothing", left == [0, "First you need 12 words with a valid checksum", "Target: " + TARGET], str(left))
 
         # Treasure: the words of the museum's EXIT = 639 entry pass the checksum but miss the address
         async def derive(four, verdict):
@@ -199,6 +222,11 @@ async def main():
         await click("#cv0")
         check("'Put it back' restores the match", (await pg.inner_text("#cvN")).startswith("303 of 304"))
 
+        # Rabbit hole: every label in use is explained at the top of the section
+        named = await pg.eval_on_selector_all(".labels .badge", "els => els.map(e => e.textContent)")
+        used = set(await pg.eval_on_selector_all("#rabbit-hole .badge", "els => els.map(e => e.textContent)"))
+        check("the five labels are explained, and no other is used", len(named) == 5 and used == set(named), f"{named} {used}")
+
         # Rabbit hole: lens readouts
         expect = {"rooms": "149, 148, 33, 22", "t30": "11-cell roof", "qzzq": "149, 148, 55",
                   "par": "1001", "q1": "0x8221175310", "fields": "Verified", "greens": "explains 370 of 370 characters"}
@@ -253,6 +281,9 @@ async def main():
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
         for pre, (lo, hi) in bands.items():
             await pg.check(f"input[name=pre][value={pre}]", force=not await frames(pg))
+            if pre == "cnt":
+                stale = await pg.evaluate("[document.querySelector('#pct').textContent, document.querySelector('#mOut').textContent]")
+                check("choosing another pattern takes the old figure away", stale[0] == "–" and stale[1].startswith("Press"), str(stale))
             await click("#runBtn")
             await until(pg, "!document.querySelector('#runBtn').disabled", timeout=60000)
             pct = await pg.text_content("#pct")
@@ -398,10 +429,12 @@ async def main():
             await cut.close()
 
         # A phone with touch: same page, taps instead of clicks
-        phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True)
+        phone = await b.new_context(viewport={"width": 390, "height": 660}, has_touch=True, reduced_motion="reduce")
         hand = await phone.new_page()
         await hand.goto(URL)
         await ready(hand)
+        low = await hand.evaluate("document.querySelector('.dek').getBoundingClientRect().bottom")
+        check("a phone's first screen says what the page is about", 0 < low < 660, str(low))
 
         async def tap(selector):
             x, y = await hand.evaluate("s => { const e = document.querySelector(s); e.scrollIntoView({block: 'center'});"
@@ -413,6 +446,14 @@ async def main():
         check("a tap on the drawing finds string E", (await hand.text_content("#kCount")) == "2/4 found")
         await tap("#conv button[data-v=raw]")
         check("a tap switches the converter's view", "ffffffffff1:" in await hand.text_content("#lTab"))
+        for i, w in zip((9, 10, 11, 12), "wall nation drive smoke".split()):
+            await hand.fill(f"#w{i}", w)
+        await tap("#deriveBtn")
+        await until(hand, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
+        inside = "s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }"
+        check("on a phone the derived address comes into view", await hand.evaluate(inside, "#addr") and await hand.evaluate(inside, "#match"))
+        await tap("#museum button[data-p]")
+        check("on a phone the meter's figure comes into view", await hand.evaluate(inside, "#pct"))
         small = await hand.evaluate("[...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent"
                                     " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
         check("touch targets are at least 44 px high", not small, str(small[:4]))
