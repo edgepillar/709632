@@ -25,7 +25,9 @@ statement rests on a single secondary source, it says so.
   Fee 1,008,000 sats, about 744 sat/vB. A miner counts a child together with its parents (CPFP), so the
   package averages about 255 sat/vB and stands at the front of the block. The rows didn't need that to
   get in: they paid more per vbyte than 1,910 of the other 2,022 transactions, and some of those paid 1 sat/vB.
-  But it made sure, and nobody could know how full the block would be (see "The evening before").
+  But it made sure, and nobody could know how full the block would be (see "The evening before"). Bitcoin Core's way of filling a
+  block, replayed on the block's own transactions, puts all 2,042 of them where they are. Without the terminal it puts the
+  rows at 111 to 129, in the same order ([issue 3](https://github.com/edgepillar/709632/issues/3), worked out again here).
 - **Order.** Inside the block the rows sit in txid order (internal byte order, which is how Bitcoin
   Core sorts a package's members of equal ancestor count), so the drawing looks scrambled there. The
   true order is the funding output index each row spends. The page's "Block order" view sorts by
@@ -328,6 +330,9 @@ Six things could bring the four out of a converter after all. No picture or prog
   same of the rest. With bicubic and Lanczos filters 148 is the most, and none of the four is among them. Averaging and the two
   softer filters can bring out the three q's, and averaging gets to 151. When all four are right, two others or more are
   wrong, and four or more once the values are rounded to the 256 shades a picture has. This was a search and no proof.
+  With a filter that is softer downwards than across, the outside reader reports all 152 from the logo file of April 2019, which
+  isn't at hand here. Two of its fitted limits lie 0.00002 apart, and rounding to 256 shades leaves 131. The same kind of search
+  over eight pictures gets to 151 here.
 - A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
   most and then lose three others. They do as well or better when the four marks are moved to other cells.
 - Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.
