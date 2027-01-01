@@ -298,7 +298,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    of 152 (tools/draw_with_image2ascii.py). The posted picture shows JavaScript or TypeScript code, and the envelope
    and the rows fit a script for Node.js, or one in Python ("A hint from the tools"). And nobody has said why the four
    characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing comes from", lists what has been ruled out. New
-   evidence would be the original file or word from its author. Another fit against the known logos won't be, nor
+   evidence would be the original file or word from its author; issue 5 asks for it, and the page links there twice. Another fit against the known logos won't be, nor
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
    and Filestack's image service, which has the options of image-to-ascii.

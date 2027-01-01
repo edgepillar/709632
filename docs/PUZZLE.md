@@ -670,7 +670,8 @@ bracket. When isn't known; the picture was posted on 15 November. Nobody has sai
 ### What isn't known
 
 Nobody has said which of the programs that fit was used, whether both halves come from one picture, and why the four
-characters in rows 4 to 7 were changed.
+characters in rows 4 to 7 were changed. The chain can't tell. [Issue 5](https://github.com/edgepillar/709632/issues/5) asks those who were
+there.
 
 ### What it means for a second layer
 
