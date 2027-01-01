@@ -108,7 +108,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--line);background:rgba(0,0,0,.72)}
 .facts dt,.facts dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.facts dt{padding-right:22px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;color:var(--mute)}
 .hero .stele{margin-inline:0}
-#heroTab span.fd{color:#d2ffdb}
+#heroTab span.fd{color:#d2ffdb}#heroTab .r{-webkit-user-select:text;user-select:text}
 .tag{position:absolute;font-weight:700;color:#000;background:var(--or);width:2ch;text-align:center;border-radius:2px;height:1.25em;line-height:1.25;text-shadow:none}
 .legend{font-size:14px;color:var(--mute);margin:12px 0 0;line-height:1.5;max-width:46ch}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "k" "st" "d" "f";grid-template-rows:auto}.hero .st{margin:0 0 26px}.hero .stele{margin-inline:auto}.legend{margin-inline:auto;text-align:center}}
@@ -357,8 +357,8 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  <ul class="labels js" aria-label="What the labels mean"><li><span class="badge b-ok">Verified</span> Cryptography proves it.</li><li><span class="badge b-mech">Mechanical</span> The calculation is right, but nothing shows that anyone meant it.</li><li><span class="badge b-cond">Conditional</span> It needs an extra assumption.</li><li><span class="badge b-mech">Consistent with chance</span> Random data shows it often.</li><li><span class="badge b-no">Rejected</span> It's wrong.</li></ul>
  <div class="tv"><div class="stele"><div class="tab" id="lTab" translate="no" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3>Lenses</h3><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><div class="conv" id="conv" hidden>
   <div class="seg" role="group" aria-label="Version of the drawing"><button data-v="chain">On chain</button><button data-v="conv">Recreated</button><button data-v="raw">Raw letters</button></div>
-  <div class="sl"><label for="cvX">Move across</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0"><output id="cvXo" for="cvX"></output></div>
-  <div class="sl"><label for="cvY">Move down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0"><output id="cvYo" for="cvY"></output></div>
+  <div class="sl"><label for="cvX">Move across</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvXo" for="cvX"></output></div>
+  <div class="sl"><label for="cvY">Move down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvYo" for="cvY"></output></div>
   <button id="cv0">Put it back</button>
   <div class="key4" id="cvKey"></div>
   <p class="n" id="cvN" aria-live="polite"></p>
@@ -584,7 +584,8 @@ const items=ROWS.map((row,v)=>{const li=D.createElement("li");li.dataset.v=v;li.
 const term=D.createElement("li");term.className="term";term.innerHTML=`<span class="m">tx<span class="tx"> 911dcb74</span></span><span>${"ZENON NETWORK".padEnd(38," ")}</span>`;
 const keyTx=v=>TXIDS[v].match(/../g).reverse().join("");
 const byTx=[...items].sort((a,b)=>keyTx(+a.dataset.v)<keyTx(+b.dataset.v)?-1:1);
-byTx.forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=true;
+/* a copy saved as "web page, complete" holds what the script had filled in, and then runs it again: so start from empty */
+tray.textContent="";$$(".hint").forEach(e=>e.remove());byTx.forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=true;
 /* a row of the list is its number, its id where there is room for it, a gap of 1.5 characters and 38 characters */
 fitter(tray,16,()=>tray.firstElementChild.lastElementChild,tray.parentElement,tray.parentElement).more=()=>(getComputedStyle($(".tx",tray)).display==="none"?41.5:50.5)/38;
 function order(mode){const first=new Map(items.map(li=>[li,li.getBoundingClientRect().top]));(mode==="v"?items:byTx).forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=mode!=="v";

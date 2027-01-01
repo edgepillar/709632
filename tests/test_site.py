@@ -603,6 +603,27 @@ async def main():
         check("the 404 page leads back home", lost.url == URL, lost.url)
         await lost.close()
 
+        # What people do with a page: copy the drawing, reload, save it as it stands and open the copy
+        again = await b.new_page()
+        await again.goto(URL)
+        await ready(again)
+        taken = await again.evaluate("""(() => { const r = document.createRange(), s = getSelection(); r.selectNodeContents(document.querySelector('#heroTab'));
+            s.removeAllRanges(); s.addRange(r); return s.toString() })()""")
+        check("the drawing on the first screen can be copied", [l for l in taken.split("\n") if l.strip()][:19] == chain["rows"], repr(taken[:80]))
+        await again.evaluate("(() => { const x = document.querySelector('#cvX'); x.value = 0.5; x.dispatchEvent(new Event('input')); location.reload() })()")
+        await again.wait_for_timeout(1000)
+        await ready(again)
+        slid = await again.evaluate("[document.querySelector('#cvX').value, document.querySelector('#cvXo').textContent]")
+        check("after a reload the sliders stand where their labels say", float(slid[0]) == float(slid[1].split()[0]), str(slid))
+        with tempfile.TemporaryDirectory() as folder:
+            whole = Path(folder) / "saved.html"
+            whole.write_bytes(("<!DOCTYPE html>\n" + await again.evaluate("document.documentElement.outerHTML")).encode())
+            await again.goto(whole.as_uri())
+            await ready(again)
+            twice = await again.evaluate("['#tray li', '#words li', '#museum li:not(.hd)', '#heroTab .tag', '#vLog .y'].map(s => document.querySelectorAll(s).length)")
+            check("a copy saved as it stands shows nothing twice", twice == [20, 12, 15, 4, 9], str(twice))
+        await again.close()
+
         # A browser in which the script can't start, here because of a mistake in it: the page says so, and nothing pretends to work
         small = await b.new_context(viewport={"width": 320, "height": 800})
         old = await small.new_page()

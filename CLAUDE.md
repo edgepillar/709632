@@ -156,7 +156,11 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~36-40% (37.7% exactly), count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
-- A saved copy works without the internet, all but the two buttons that ask a server.
+- A saved copy works without the internet, all but the two buttons that ask a server. Saved as "web page, complete" it holds
+  what the script had filled in and then runs it again, so the script empties a list before it fills it.
+- After a reload the controls stand at their start, where the drawing and the figures are: browsers put old values back into
+  any control without `autocomplete="off"`.
+- The drawing on the first screen can be selected and copied.
 - Colour is never the only sign in the lenses: what the converter didn't print is underlined too. In Windows' high contrast
   mode the drawing and the bars keep their colours, and a pressed button takes the system's highlight.
 - What only an iPhone does is switched off: larger text when it is turned (`text-size-adjust`), phone links for numbers
