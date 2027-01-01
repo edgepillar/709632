@@ -5,6 +5,56 @@ verification log). The rest comes from the sources listed at the end, or from on
 fits whose scripts aren't in this repo; they are described so that others can repeat them. When a
 statement rests on a single secondary source, it says so.
 
+## In short
+
+- On 14 November 2021, 19 transactions wrote the emblem of Zenon Network into block 709,632, the first under Taproot's rules.
+- The drawing is the third and last part of a treasure hunt. The first two parts gave eight words of a wallet. This one holds the
+  other four, sealed with AES-256-GCM.
+- The key is the SHA-256 of the word `Taproot`. The puzzle was solved on 1 August 2026. By then the prize was gone: it had been
+  burned on 23 December 2021, with the key that the twelve words derive.
+- The drawing is a picture of the emblem, turned into text by an ordinary converter, with the letters renamed.
+- No second message is known. Most of the marks that people read as code are shades that such a converter prints.
+- Two things are open: which program and picture made the drawing, and why four characters in rows 4 to 7 aren't what a converter
+  prints there.
+
+## Contents
+
+- [On chain](#on-chain)
+- [The evening before](#the-evening-before)
+- [The hunt had three parts](#the-hunt-had-three-parts)
+  - [A rehearsal on the test network?](#a-rehearsal-on-the-test-network)
+- [The solve](#the-solve)
+- [The clue posts](#the-clue-posts)
+- [The prize](#the-prize)
+- [Where the drawing comes from](#where-the-drawing-comes-from)
+  - [The converter](#the-converter)
+  - [The renaming](#the-renaming)
+  - [z, 1 and q](#z-1-and-q)
+  - [The emblem](#the-emblem)
+  - [The result](#the-result)
+  - [A real picture without a miss](#a-real-picture-without-a-miss)
+  - [Rows 4 to 7: a second run](#rows-4-to-7-a-second-run)
+  - [A real tool and a real file](#a-real-tool-and-a-real-file)
+  - [Row 3](#row-3)
+  - [The four odd characters](#the-four-odd-characters)
+  - [One picture is enough](#one-picture-is-enough)
+  - [Does the fit mean anything?](#does-the-fit-mean-anything)
+  - [A recipe with drawn logos](#a-recipe-with-drawn-logos)
+  - [What kind of program](#what-kind-of-program)
+  - [Which programs fit](#which-programs-fit)
+  - [A hint from the tools](#a-hint-from-the-tools)
+  - [What this adds to earlier work](#what-this-adds-to-earlier-work)
+  - [The size](#the-size)
+  - [The posted picture](#the-posted-picture)
+  - [What isn't known](#what-isnt-known)
+  - [What it means for a second layer](#what-it-means-for-a-second-layer)
+- [Second layer: readings and their status](#second-layer-readings-and-their-status)
+  - [What was searched](#what-was-searched)
+  - [An address picked by hand?](#an-address-picked-by-hand)
+  - [EXIT = 639](#exit--639)
+- [Data provenance](#data-provenance)
+- [Sources](#sources)
+
 ## On chain
 
 - **Block 709632**, the Taproot activation block, mined by F2Pool on 14 November 2021 at
@@ -12,8 +62,8 @@ statement rests on a single secondary source, it says so.
   previous block.
 - **Funding transaction** `dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d`
   (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two donations that had reached
-  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see "The evening before". It is built the way wallet programs
-  do it, unlike the rows (see "A hint from the tools").
+  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see [The evening before](#the-evening-before). It is built the way wallet programs
+  do it, unlike the rows (see [A hint from the tools](#a-hint-from-the-tools)).
 - **19 row transactions.** Row N spends funding output N and has two outputs:
   - an OP_RETURN with exactly 38 bytes, which is row N of the drawing;
   - 69,240 sats back to `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`, the P2WPKH of
@@ -25,7 +75,7 @@ statement rests on a single secondary source, it says so.
   Fee 1,008,000 sats, about 744 sat/vB. A miner counts a child together with its parents (CPFP), so the
   package averages about 255 sat/vB and stands at the front of the block. The rows didn't need that to
   get in: they paid more per vbyte than 1,910 of the other 2,022 transactions, and some of those paid 1 sat/vB.
-  But it made sure, and nobody could know how full the block would be (see "The evening before"). Bitcoin Core's way of filling a
+  But it made sure, and nobody could know how full the block would be (see [The evening before](#the-evening-before)). Bitcoin Core's way of filling a
   block, replayed on the block's own transactions, puts all 2,042 of them where they are. Without the terminal it puts the
   rows at 111 to 129, in the same order ([issue 3](https://github.com/edgepillar/709632/issues/3), worked out again here).
 - **Order.** Inside the block the rows sit in txid order (internal byte order, which is how Bitcoin
@@ -130,7 +180,7 @@ What speaks against it: the line is a common saying and the title of a famous so
 nothing ties its owner to the puzzle.
 
 An earlier version of these notes called the rehearsal likely, because the wallet builds its transactions like one that paid
-500,000 sats into the puzzle's key. That argument is gone: the payment was a donation (see "The evening before"), so its
+500,000 sats into the puzzle's key. That argument is gone: the payment was a donation (see [The evening before](#the-evening-before)), so its
 wallet says nothing about the author.
 
 ## The solve
@@ -214,30 +264,40 @@ The drawing is the output of an ordinary image-to-text converter with its letter
 for the lower half, one for rows 3 to 7. Someone then typed the four strings over it, filled in the bars and
 touched up an edge.
 
-**The converter.** Lay the ZN emblem on the character grid, measure how much of each cell it covers,
+### The converter
+
+Lay the ZN emblem on the character grid, measure how much of each cell it covers,
 and take that shade from the ramp `` .,:;i1tfLCG08@`` (15 characters, starting with a space). This ramp is a
 stock one. It goes back to jsAscii of 2008, and a GitHub code search on 31 December 2026 found it in more than
 3,000 files, most of them copies of three.js's AsciiEffect. The emblem's solid colour lands on the ninth step, `f`,
 so a cell gets step `round(8 x coverage)`.
 
-**The renaming.** `f` and anything darker became `z`, `i` and `t` became `q`, and digits and punctuation
+### The renaming
+
+`f` and anything darker became `z`, `i` and `t` became `q`, and digits and punctuation
 stayed. That is why `q` appears on both sides of `1`: the nine steps read `` .,:;q1qz``.
 
-**z, 1 and q.** Besides punctuation that leaves three characters, and every Zenon address starts with exactly these
+### z, 1 and q
+
+Besides punctuation that leaves three characters, and every Zenon address starts with exactly these
 three: `z` is the prefix, `1` separates it from the data, and `q` follows because an address's first byte is always
 0 or 1. That may be why `z` and `q` were picked. Row 7 even spells it: `z1qq`, from column 14. It is the only `z1q` in
 any row, and it is there only because of the `1` at (7, 15), one of the four characters that the converter doesn't print (see
-"The four odd characters"). No address follows it, and none is written anywhere in the drawing. Z and Q are also the
+[The four odd characters](#the-four-odd-characters)). No address follows it, and none is written anywhere in the drawing. Z and Q are also the
 initials of the network's two coins, ZNN and QSR. No one has confirmed either reading.
 
-**The emblem.** On a grid of 50 x 80 units every bar is 10 units thick. The outline is
+### The emblem
+
+On a grid of 50 x 80 units every bar is 10 units thick. The outline is
 (0,0) (50,0) (50,10) (18,30) (50,30) (50,80) (40,80) (10,53.75) (10,80) (0,80) (0,30) (32,10) (0,10), with
 a triangular hole (10,40) (40,40) (40,66.25). It was measured from the last frame of the animated logo on
 the project's old homepage, archived in October 2021. The logo in the site's icon, in use since 2019, has thinner stems. The Master Solve
 describes the same emblem as a file of its own: 501 x 800 pixels in the flat green (0, 247, 33), on the project's
 server since at least 11 April 2019.
 
-**The result.** Run one has cells of 2.04 x 4.251 units and starts at (-13.67, -5.64). Run two has that thinner
+### The result
+
+Run one has cells of 2.04 x 4.251 units and starts at (-13.67, -5.64). Run two has that thinner
 logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos filter instead of plain averaging.
 
 | Rows | What the converter gives | Match |
@@ -255,14 +315,18 @@ pixels instead of exact areas gets all 304. Which cell is missed depends on the 
 and (-13.65500, -6.13736), with cells of 2.03830 x 4.28320 and 2.04104 x 4.28555, get 303 as well, print `q` there, and
 miss (16, 25) or (16, 17) instead.
 
-**A real picture without a miss.** The last frame of the old homepage's animation, as archived on 12 October 2021, prints every
+### A real picture without a miss
+
+The last frame of the old homepage's animation, as archived on 12 October 2021, prints every
 character the converter can have made in the lower half: rows 11 to 18, row 9 and both edges of row 8, 344 of 344. It takes
 exact areas, the usual grey and the nearest step, and nothing is redrawn or recoloured (`tools/homepage_frame.py`). The
 grid has to sit just right, in cells of 15.507 x 32.4513 pixels from (666.324, 123.1233). (17, 20) lands on step 5.4991
 there, and `1` starts at 5.5. With its outer edges moved by up to a fiftieth of a pixel one grid in thirteen does the same, and
 with cells 0.0002 pixels lower it is a `1` again. So that cell is a close call and no sign. An outside reader found this placement and the two above ([issue 2](https://github.com/edgepillar/709632/issues/2)); they were worked out again here.
 
-**Rows 4 to 7: a second run.** With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
+### Rows 4 to 7: a second run
+
+With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
 exactly where the drawing has it, row by row. The four misses are always the same cells, in each of 342 placements
 that do equally well: (4, 24), (5, 21), (6, 18) and (7, 15). They form a straight line just inside the diagonal's
 right edge. The converter prints `z` there, the drawing has `q`, `q`, `q` and `1`. One-off controls: pushing each
@@ -270,7 +334,9 @@ row left or right by up to a column at random leaves at least 9 misses in 30 tri
 from those a converter makes leave at least 5. Flatter cells make the Z taller: its top bar is
 2.6 rows high instead of 2.4, its diagonal 5.3 instead of 4.7. Why there was a second run isn't known.
 
-**A real tool and a real file.** Rows 4 to 7 come out of a public program and a picture from the project's own site,
+### A real tool and a real file
+
+Rows 4 to 7 come out of a public program and a picture from the project's own site,
 with nothing drawn and nothing tuned but the crop and the number of rows. The picture is `zenon.network/favicon/apple-touch-icon.png`,
 archived on 12 October 2021, a month before the puzzle, and unchanged since June 2019: the logo in flat light green, #6FF34D, on black, 180 x 180
 pixels (SHA-256 `c07fc90cc9a3a86d63b14a498d8dc970cbef919fa5d1513343dd3b1d49eacc78`). The program is image2ascii, with its default letters:
@@ -285,7 +351,9 @@ Counting from 0, rows 4 to 7 of the output are `.:itfffffti,`, `,;1ffffffti,`, `
 same columns as on the chain. Renamed, they match it in 148 of 152 characters: all but the four odd ones. This doesn't
 prove that the author used this program, but it is the first real one that prints them from a real file.
 
-**Row 3.** The same command prints `,:,::::::::,,,:1fffffffti,` in row 3, columns 5 to 30. The drawing has
+### Row 3
+
+The command above prints `,:,::::::::,,,:1fffffffti,` in row 3, columns 5 to 30. The drawing has
 `.:1zzzzzzzzz.` in columns 18 to 30. So the leftover of the top bar on the left was blanked, `:1zzzzzzz` stayed, and
 the end, which would have become `qq,`, is `zz.`. The seven z in columns 21 to 27 follow in each of 168 placements that
 fit rows 4 to 7. The `:1` before them follows in only 6, so it isn't counted as explained. Apart from the 13 blanked
@@ -293,7 +361,10 @@ cells and the `.` at (3, 18), where the command prints a comma, all differences 
 edge: two cells filled and a comma turned into a full stop in row 3, one cell thinned in each row below. That looks like
 someone touching up an edge.
 
-**The four odd characters.** They hardly came out of a converter, and that can be seen without fitting anything. A
+### The four odd characters
+
+The `q` at (4, 24), (5, 21) and (6, 18) and the `1` at (7, 15) hardly came out of a converter, and that can be seen without
+fitting anything. A
 straight stroke in one flat colour has two edges, and a converter fades both alike: read inwards the steps rise, and
 the right edge is the left one mirrored and shifted. In rows 5, 6 and 7 the two don't go together. One cell in from the `,`
 the left edge has `;` where the right edge has `q`, so the right edge has to lie further out. Three cells in, the left
@@ -353,27 +424,35 @@ exchanged, which the Master Solve had noticed. And the `1` turns row 7 into `z1q
 
 The four also bring the q and 1 marks from 36, 24 q's and 12 ones, to 40, and the four strings hold exactly forty 11-bit
 words. That looked like a choice, one mark for each word. Forty is also the number of bits that the first eight words leave open in a
-12-word seed: 128 less 88. Neither leads anywhere: see "What was searched".
+12-word seed: 128 less 88. Neither leads anywhere: see [What was searched](#what-was-searched).
 
-**One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
+### One picture is enough
+
+The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
 animation, in its own green and with the Lanczos filter, misses 5 at best: the same four and (4, 18). Cropped at whole
 pixels, or redrawn from the outline above, it misses 6. That is too little to tell the two logos apart, so both halves
 may come from that one frame.
 
-**Does the fit mean anything?** Four numbers are tuned: x, y, cell width and cell height.
+### Does the fit mean anything?
+
+Four numbers are tuned: x, y, cell width and cell height.
 `tools/converter_fit.py` finds them for run one from a blind start, thousands of random placements, and tests them:
 
 - Tuned on every other row, they predict 149 and 150 of the 152 characters in the rows left out.
 - With the q's and 1's of rows 11 to 18 dealt out at random, 200 times, the best refit gets 300.
 - Moving the emblem by a tenth of a column drops the match to 285.
 
-**A recipe with drawn logos.** Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
+### A recipe with drawn logos
+
+Pillow, the Python imaging library, prints both runs (`tools/draw_with_pillow.py`): the
 emblem in the green of the project's 2019 logo, (0, 247, 33), on black, shrunk in colour to one pixel per
 character, turned grey, and mapped to the ramp with ordinary rounding. Its default bicubic filter gives 303 of 304
 characters, row 9 and both edges of row 8; its Lanczos filter gives the 148 of 152. This shows a way to make the
 drawing, not that it was made this way.
 
-**What kind of program.** The lower half narrows it down:
+### What kind of program
+
+The lower half narrows it down:
 
 - It looks at the whole cell. With ordinary rounding, plain averaging, bicubic and Lanczos each get 303 or all 304.
   Programs that read only every other row, as jsAscii, three.js and ascii-camera do, get 293 at best. Rounding
@@ -387,7 +466,9 @@ drawing, not that it was made this way.
   31 characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive
   of Zenon's posts does it at 38 columns either.
 
-**Which programs fit.** Those copies aside, the ramp is rare. It was looked for in these places:
+### Which programs fit
+
+Apart from the many copies of AsciiEffect, the ramp is rare. It was looked for in these places:
 
 - a GitHub code search, public gists, and 1,495 GitHub projects about pictures and ASCII that are older than the puzzle
 - some 710 packages on npm, PyPI, crates.io, RubyGems and Packagist that had a version by then
@@ -417,7 +498,7 @@ The usual grey has a real file for each half, taken as it is:
 
 - Lower half: the last frame of the old homepage's animation, cropped to 590 x 675 pixels at (666, 128) and shrunk to
   38 x 21 characters with Pillow's box filter, gives 341 of 344. With a grid that needn't start on a whole pixel it gives all
-  344 (see "The result"). Crops of the same frame give 146 of 152 in rows 4 to 7.
+  344 (see [The result](#the-result)). Crops of the same frame give 146 of 152 in rows 4 to 7.
 - Rows 4 to 7: the splash screen of the project's 2020 desktop wallet, 300 x 400 pixels with the logo in
   (0, 243, 54), cropped to 210 x 169 at (55, 80) and shrunk to 38 x 16 with Pillow's Lanczos filter, gives 148 of 152:
   the same four misses.
@@ -460,7 +541,9 @@ green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself ge
 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the
 explorer's small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
 
-**A hint from the tools.** Nobody has said how the puzzle was made, but each part of it carries traces of its tools:
+### A hint from the tools
+
+Nobody has said how the puzzle was made, but each part of it carries traces of its tools:
 
 - **The funding transaction** looks like a wallet program's: its lock time is the height of the block before it (709,593),
   its sequence is `0xfffffffe`, and its R values are short. Electrum works like that when replace-by-fee is off, and it can
@@ -524,14 +607,18 @@ speaks that its libraries need the fewest settings and that Pillow has a real fi
 took the picture need not have written the script, each of these libraries can be told otherwise, and image2ascii, which is
 written in Go, prints rows 4 to 7 as well.
 
-**What this adds to earlier work.** The idea is old. An [article of 15 December 2021](https://medium.com/@coinselor/zenons-treasure-hunt-the-missing-4-words-c99cbef8c65)
+### What this adds to earlier work
+
+The idea is old. An [article of 15 December 2021](https://medium.com/@coinselor/zenons-treasure-hunt-the-missing-4-words-c99cbef8c65)
 says that the q's and the punctuation "were just generated automatically by the program", and names ascii-image-converter as an
 example. It gives no ramp. The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
 document leaves the drawing's production open. The stock ramp gets 34, because its `i` and `t` stand on both sides
 of `1` and both became `q`.
 
-**The size.** In the lower half the emblem's bars are exactly 24 full characters wide, plus a faint one at each end.
+### The size
+
+In the lower half the emblem's bars are exactly 24 full characters wide, plus a faint one at each end.
 Sixteen bytes in Base64 take 24 characters, so strings A and E fill a bar from edge to edge, and so does B, the first
 24 characters of the longer ciphertext.
 The size was probably picked for that. How wide the source picture was isn't known: the drawing is 26 characters wide
@@ -542,7 +629,9 @@ No picture at hand prints either half without a crop. 577 emblems in pictures fr
 sites were converted whole, with any number of columns and rows, and the best get 287 of the 304 characters in rows 11 to
 18 and 147 of 152 in rows 4 to 7.
 
-**The posted picture.** The picture in the post of 15 November is a tinted screenshot of a code editor. Its letters
+### The posted picture
+
+The picture in the post of 15 November is a tinted screenshot of a code editor. Its letters
 are Consolas at 29.4 pixels on lines of 39.9 pixels: 2.1 times 14 and 19, which are Visual Studio Code's defaults on
 Windows. They come in two greens, (59, 218, 87) and (59, 212, 87), too close for the eye. That is no code either: a
 letter or digit that belongs to a word gets the first green, everything else the second, the way an editor colours
@@ -578,10 +667,14 @@ The two greens even tell what kind of code it was:
 So the coloured text comes from JavaScript or TypeScript code, and somebody had put the rows there without quotes, after an open
 bracket. When isn't known; the picture was posted on 15 November. Nobody has said whether the puzzle was made there.
 
-**Not known:** which of the programs that fit was used, whether both halves come from one picture, and why the four
+### What isn't known
+
+Nobody has said which of the programs that fit was used, whether both halves come from one picture, and why the four
 characters in rows 4 to 7 were changed.
 
-**What it means for a second layer.** The converter's q's, 1's and punctuation are shades of grey, so they can't
+### What it means for a second layer
+
+The converter's q's, 1's and punctuation are shades of grey, so they can't
 carry a message. It prints 83 of the 98 control characters and 34 of the 40 q/1 marks exactly as they are. What remains
 are 15 marks: the close call at (17, 20), `q`, `q`, `q` and `1` in rows 4 to 7, four in row 3, and the six semicolons
 around strings A, B and C. That is 24 bits at most. A 12-word seed needs 128.
@@ -596,7 +689,7 @@ plaintext (only the nonce, and so the bytes, change).
 | Reading | What it is | Status on the page |
 | - | - | - |
 | GCM roles of A, B+C, E | Proven by the tag | Verified |
-| Converter | Rows 11 to 18 are converter output, and rows 4 to 7 all but four characters (see "Where the drawing comes from") | Mechanical |
+| Converter | Rows 11 to 18 are converter output, and rows 4 to 7 all but four characters (see [Where the drawing comes from](#where-the-drawing-comes-from)) | Mechanical |
 | Empty rooms | Blank cells joined 4-way: regions 149, 148, 33, 22. The 33 are the triangle in the N, the 22 the notch under its diagonal | Mechanical |
 | T30 mirror | (r, c) -> (30 - r, 37 - c) puts the 22-cell lower room inside the 33-cell upper room exactly, leaving an 11-cell roof (row 11, cols 15-25). An N looks the same after half a turn, and the roof would face row 19, which the drawing doesn't have | Mechanical, explained by the emblem |
 | qzzq move | Shifting rows 12-15, col 15 (q z z q) by (+3, -3) merges the rooms: 149, 148, 55. The four characters are where the N's diagonal crosses column 15 | Conditional |
@@ -612,11 +705,11 @@ plaintext (only the nonce, and so the bytes, change).
 | Leftovers | The 22 bits left after 11-bit chunking give "razor nature" | Consistent with chance (100% of universes have two such words) |
 | ART shift | Last entropy byte 102 = "art"; the last four word indices minus 102 give "try make custom scale" | Mechanical |
 | Address twin | Both addresses start "qrn" after the separator; the q comes from the format, the first 11 bits of "qrn" are 7 = "abstract" | Conditional |
-| `end` | The puzzle's own address ends in `end` (see "An address picked by hand?") | Conditional |
+| `end` | The puzzle's own address ends in `end` (see [An address picked by hand?](#an-address-picked-by-hand)) | Conditional |
 | ART IS ABSTRACT BY NATURE | ART, abstract, "By" at the start of A, NATURE from the leftovers | Conditional: the pieces are real, no rule joins them. The sentence itself stands in [an interview of 2017](https://besharamagazine.org/arts-literature/etel-adnan-an-artisan-of-beauty-and-truth/) with a painter who died on the day of the block. That was found after the reading, and the rows were signed by 05:15 UTC that morning |
 | "C is a control field / timer" | C is just the wrapped ciphertext tail | Rejected |
 | A second text in the envelope, under another key | AES-GCM doesn't forbid it: [texts sealed for two keys at once exist](https://eprint.iacr.org/2019/016). The Master Solve names an "authenticated second plaintext" among the things that would prove a second layer | Rejected. It takes 16 bytes that may turn into noise, and here the four words fill all 23. For a second text of printable characters someone would have had to try about 2^124 nonces and keys, and 2^91 for a key that fits but gives noise (`tools/crosscheck.py`, section 9). At their pace of 1 January 2027 all Bitcoin miners together make some 2^95 hashes a year |
-| The twelve words with a passphrase | BIP39 lets a secret word or sentence turn the same twelve words into another wallet | Conditional: 6.8 million were tried and none leads anywhere (see "What was searched"), but a passphrase can be anything. Nothing in the clues asks for one |
+| The twelve words with a passphrase | BIP39 lets a secret word or sentence turn the same twelve words into another wallet | Conditional: 6.8 million were tried and none leads anywhere (see [What was searched](#what-was-searched)), but a passphrase can be anything. Nothing in the clues asks for one |
 | "Row order must be decoded from the art" | The order is on chain (funding output index) | Rejected |
 | "Wallet and SHA-256 paths are falsified" (archive) | That is the actual solution path | Rejected |
 | Fourth part of the hunt | The drawing hides a further stage | Rejected: Zenon's wallet counted three parts, and the block is the third |
@@ -653,7 +746,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | An address written into the drawing | 56 reading orders (rows, columns, slants, fixed steps), forwards and backwards, all characters, the strings alone or the marks alone, against the checksums of Zenon and Bitcoin addresses | None of 246,750 stretches passes; chance would give 0.0005 |
 | Short texts on Bitcoin | That index leaves out texts under 20 characters, and `WINNER TAKES IT ALL` has 19. So every readable OP_RETURN was read in blocks 709,500 to 710,300, the week of the three clues, and 714,866 to 715,621, the days of the deadline and the burn, and in 710,968, the block Zenon's genesis names | Only the puzzle's own |
 | A rehearsal of the rows on the main network | Every block of the 26 days before, 705,600 to 709,629, for the rows' exact build: version 2, lock time 0, every sequence `0xffffffff`, a readable text and the change back to the key that signed. In the puzzle's own block the filter finds all 20 transactions | 38 texts from four keys of other people, nothing of Zenon's |
-| Bitcoin's test networks, every block | signet from its first block to 20 November 2021 (64,952 blocks) and testnet3 from 8 October 2020 to 28 April 2022 (365,001), fetched from ordinary nodes: the rows, the converter's raw letters, every readable text and anything that looks like a text drawing. From May to November 2021 also the puzzle's skeleton, whatever its texts: equal outputs to one address, spent with a text each and gathered by a last transaction with a text. The same readers find the 19 rows and the skeleton on the main network | No row, no draft of the drawing and no such skeleton. Several drawings by other people, and one line of the hunt (see "A rehearsal on the test network?") |
+| Bitcoin's test networks, every block | signet from its first block to 20 November 2021 (64,952 blocks) and testnet3 from 8 October 2020 to 28 April 2022 (365,001), fetched from ordinary nodes: the rows, the converter's raw letters, every readable text and anything that looks like a text drawing. From May to November 2021 also the puzzle's skeleton, whatever its texts: equal outputs to one address, spent with a text each and gathered by a last transaction with a text. The same readers find the 19 rows and the skeleton on the main network | No row, no draft of the drawing and no such skeleton. Several drawings by other people, and one line of the hunt (see [A rehearsal on the test network?](#a-rehearsal-on-the-test-network)) |
 | Zenon's own chain | Every block from its start on 24 November 2021 to 3 January 2022, 330,000 momentums with 197,751 account blocks, from two public nodes: all readable text | No payment between two people carries a message. 35 tokens and some 60 pillars got names, none about the hunt |
 | Bitcoin's test networks, addresses | 43 addresses of Q, of the 12 words and of the envelope key on testnet3, testnet4 and signet | Never used, so no rehearsal with these keys |
 | Address of Q | All 25 transactions | Funding, puzzle, one stray payment, final sweep; no other data |
@@ -691,7 +784,7 @@ The puzzle's own address is `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`. It end
   days after the puzzle. But those were typed in, with no key behind them, so nobody had to search for them.
 - **Against it.** The pattern was seen first and the odds were worked out afterwards, so they count for less than they
   seem to. The twin is thin: both patterns together cost 34 million tries, and for that effort one gets five equal letters
-  at the start instead of two. The address was handed out on the evening before, and the key seems to have been in a wallet program (see "A hint from the tools"), and such a program doesn't
+  at the start instead of two. The address was handed out on the evening before, and the key seems to have been in a wallet program (see [A hint from the tools](#a-hint-from-the-tools)), and such a program doesn't
   choose its addresses; a key from a search would have been imported there. None of Zenon's 801 archived posts shows the
   address.
 

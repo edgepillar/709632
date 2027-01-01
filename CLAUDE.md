@@ -66,7 +66,8 @@ tools/every_crop.go    image2ascii's arithmetic over 353 million crops of the si
 tools/homepage_frame.py  prints the lower half without a miss from a real picture, the old homepage's last frame
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 tools/editor_language.mjs  shows that its two greens are the colours of JavaScript or TypeScript code
-docs/PUZZLE.md         verified facts, sources, readings and their status
+docs/PUZZLE.md         verified facts, sources, readings and their status. Starts with a summary and a table of contents; a new
+                       heading needs a line there
 ```
 
 ## How the page works
@@ -151,7 +152,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   four words fill all 23 (`tools/crosscheck.py`, section 9). It calls a second wallet behind a passphrase Conditional: 6.8 million
   were tried, but a passphrase can be anything. Visitors can try one there. The node gets the address only, never what was typed.
 - Every theory in the museum has an address, `#theory-` and the first item of its line in `MUS`. People link to them, so don't
-  change those names. The link opens the entry on a phone and marks it (`arrive()`).
+  change those names. The link opens the entry on a phone and marks it (`arrive()`). The line above the
+  museum counts the labels by itself.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The museum rejects a second mark in block 709,828: the clue came an hour after it, at 13:35:49 UTC.

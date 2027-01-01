@@ -281,6 +281,9 @@ async def main():
         pair_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "8221 and 175310" in t]
         check("museum calls the two block numbers mechanical and shows the converter's own", len(pair_row) == 1 and "Mechanical" in pair_row[0]
               and "0x8221175310" in pair_row[0] and "ends in 175314" in pair_row[0], str(pair_row))
+        line = await pg.inner_text("#musN")
+        check("the museum counts its theories by label", line.startswith("17 theories so far: 9 rejected, 4 conditional,") and "2 consistent with chance" in line
+              and "2 mechanical" in line and "None is verified" in line, line)
         # Every theory has an address of its own, and the link to it marks it
         pins = await pg.evaluate("[...document.querySelectorAll('#museum li:not(.hd)')].map(li => [li.id, li.querySelector('.pin').getAttribute('href')])")
         check("every theory has its own address", len({i for i, _ in pins}) == len(pins) == 17 and all(h == "#" + i and i.startswith("theory-") for i, h in pins), str(pins))
@@ -619,8 +622,11 @@ async def main():
                 there = await led.new_page()
                 await there.goto(f"{URL}#{part}")
                 await ready(there)
-                await there.wait_for_timeout(200)
-                top = await ask(there, "s => document.getElementById(s).getBoundingClientRect().top", part)
+                for _ in range(20):  # the last step of the start goes there once more, a moment after the meter's answer
+                    await there.wait_for_timeout(200)
+                    top = await ask(there, "s => document.getElementById(s).getBoundingClientRect().top", part)
+                    if 0 <= top <= 100:
+                        break
                 if not 0 <= top <= 100:
                     off[part] = round(top)
                 if part.startswith("theory") and not (await there.is_visible(f"#{part}.here .fact") and await there.evaluate("document.querySelectorAll('.here').length") == 1):

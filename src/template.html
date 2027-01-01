@@ -381,6 +381,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
   <div aria-live="polite"><div class="big" id="pct">0%</div><div class="rate"><i id="rateBar"></i></div><p id="mOut" class="read"></p></div>
  </div>
  <h3 class="js" style="margin-top:52px">Museum of beautiful theories</h3>
+ <p class="js" id="musN"></p>
  <ol class="museum" id="museum"></ol>
 </div></section>
 
@@ -453,7 +454,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
 @page{margin:14mm 12mm}
 :root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#bbb;--panel:#fff;--gl:#0a6a21;--or:#a04f00;--orink:#fff;--ok:#0a6a21;--bad:#a01818;--warn:#7a4a00;--glow:transparent;--soft:#999}
 *,*::before,*::after{text-shadow:none!important}
-.top,.wall,.cta,.stuck,.pin,#ppForm+.note,button,select,form,textarea,input[type=range],input[type=radio],.sl,.seg,.lens,.run,.hero h1::after,.stele::after,#workshop{display:none!important}
+.top,.wall,.cta,.stuck,.pin,.scr,#ppForm+.note,button,select,form,textarea,input[type=range],input[type=radio],.sl,.seg,.lens,.run,.hero h1::after,.stele::after,#workshop{display:none!important}
 .band,.hero,.foot{background:#fff;border:0;padding:16px 0}.wrap{max-width:none}
 .stele,.tray,.res,.addr,.bell,.warn,.near,.chip,.words li,.conv,.presets label,input,pre.rpc{background:#fff!important;box-shadow:none}.stele,.tray,.res,.addr{border:1px solid #999}
 .hzr,.tv .lr,.meter>div:last-child,.kz .t,.k1 .stele{position:static!important}
@@ -825,6 +826,9 @@ const near=(el,job)=>{const t=performance.now(),go=()=>show(el,"nearest");away()
 /* Enter in a box presses its button, as it does in a form */
 const enter=(box,f)=>box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f()}});
 enter($("#key"),()=>near($("#res")));wins.forEach(x=>enter(x,()=>$("#deriveBtn").click()));enter($("#cw"),()=>{own();$("#runBtn").click()});enter($("#aTry"),()=>$("#aDec").click());
+const tally={};for(const m of MUS)tally[m[4]]=(tally[m[4]]||0)+1;
+const verdicts=Object.keys(tally).sort((a,b)=>tally[b]-tally[a]).map(k=>`${tally[k]} ${k.toLowerCase()}`);
+$("#musN").innerHTML=`${MUS.length} theories so far: ${verdicts.slice(0,-1).join(", ")} and ${verdicts[verdicts.length-1]}. None is verified. <span class="scr">The # behind a theory is a link to it that you can share.</span>`;
 /* museum: on a phone each entry shows its claim and label, and opens with a tap */
 const unfold=(li,on)=>{const b=li.querySelector(".more");li.classList.toggle("open",on);b.setAttribute("aria-expanded",String(on));b.textContent=on?"Close":"What was found"};
 /* each has its own address. Whoever follows it finds the entry open and marked */
