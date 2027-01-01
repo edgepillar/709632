@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TM8C3iNrA3cRbLkH8MC8syOBLcmybBprQkFHCXPAYn8='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l29vynhs6z+Z3zJSeEOU2XRJg0aFQ+Nu0+Y+UDXwfd8='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -90,9 +90,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .nav{display:flex;flex-wrap:wrap;gap:0 20px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px}.nav a{text-decoration:none;padding:9px 0;color:var(--mute)}@media(hover:hover){.nav a:hover{color:var(--gl)}}
 .nav a[aria-current]{color:var(--gl);text-decoration:underline 2px;text-underline-offset:7px}
 @media(min-width:700px) and (min-height:560px){.top{position:sticky;top:0}}
-/* on a phone the name scrolls away (50 px) and the row with the sections stays, unless the phone lies on its side */
-@media(max-width:699.98px) and (min-height:480px){.top{position:sticky;top:-50px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(max-width:699.98px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
+/* on a phone the name scrolls away and the row with the sections stays, unless the phone lies on its side. The row sticks by itself, not the head as a whole: that crashed Safari 15.4 when the phone was turned. Browsers that old (no overflow:clip) keep the row at the start */
+@supports(overflow:clip){@media(max-width:699.98px) and (min-height:480px){.top,.top .wrap{display:contents}.brand{margin:6px max(5vw,16px) 0}.nav{position:sticky;top:0;z-index:5;width:auto;margin:0;padding-inline:max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}}}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#intro" translate="no">709632</a><nav class="nav" aria-label="Sections"><a href="#hunt">Hunt</a><a href="#dig">Dig</a><a href="#lock">Lock</a><a href="#treasure">Treasure</a><a href="#rabbit-hole">Rabbit hole</a><a href="#workshop">Workshop</a><a href="#timeline">Timeline</a></nav></div></header>
 <main>
@@ -893,7 +893,7 @@ async function unseal(){const sent=$("#aIn").value.trim(),art=sent?readArt(sent)
 $("#aDec").onclick=()=>unseal().then(()=>near($("#aOut")));
 
 /* the menu marks the section that is two fifths down the screen, and shows its name where the row is wider than the screen */
-const menu=$(".nav"),spot=new IntersectionObserver(es=>{for(const e of es){const a=$$(".nav a").find(a=>a.hash==="#"+e.target.id);if(e.isIntersecting){a.setAttribute("aria-current","location");menu.scrollLeft=a.offsetLeft-menu.offsetLeft-64}else a.removeAttribute("aria-current")}},{rootMargin:"-40% 0px -60% 0px"});
+const menu=$(".nav"),spot=new IntersectionObserver(es=>{for(const e of es){const a=$$(".nav a").find(a=>a.hash==="#"+e.target.id);if(e.isIntersecting){a.setAttribute("aria-current","location");menu.scrollLeft+=a.getBoundingClientRect().left-menu.getBoundingClientRect().left-64}else a.removeAttribute("aria-current")}},{rootMargin:"-40% 0px -60% 0px"});
 $$(".nav a").forEach(a=>spot.observe($(a.hash)));
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */

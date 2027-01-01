@@ -628,13 +628,16 @@ async def main():
             await hand.wait_for_timeout(300)
             menu.append(await hand.evaluate("""() => { const n = document.querySelector('.nav').getBoundingClientRect(), a = document.querySelector('.nav a[aria-current]'), r = a && a.getBoundingClientRect();
                 return [Math.round(n.top), Math.round(n.bottom), a && a.textContent, document.querySelectorAll('.nav a[aria-current]').length, !!r && r.left >= 0 && r.right <= innerWidth] }"""))
+        stays = await hand.evaluate("CSS.supports('overflow', 'clip')")
         check("on a phone the sections stay at the top and the present one is marked", [m[2:] for m in menu] == [["Lock", 1, True], ["Timeline", 1, True]]
-              and all(m[0] == 0 and m[1] < 50 for m in menu), str(menu))
+              and all(m[0] == 0 and m[1] < 50 or not stays and m[1] < 0 for m in menu), str(menu))
         await hand.set_viewport_size({"width": 660, "height": 360})
         await hand.wait_for_timeout(200)
-        check("on a phone on its side the menu doesn't take room", await hand.evaluate("document.querySelector('.top').getBoundingClientRect().bottom") < 0)
-        await hand.set_viewport_size({"width": 390, "height": 660})
-        await hand.wait_for_timeout(200)
+        check("on a phone on its side the menu doesn't take room", await hand.evaluate("document.querySelector('.nav').getBoundingClientRect().bottom") < 0)
+        for w, h in ((390, 660), (660, 360), (390, 660), (660, 360), (390, 660)):  # a sticky head crashed the WebKit of 2022 here
+            await hand.set_viewport_size({"width": w, "height": h})
+            await hand.wait_for_timeout(250)
+        check("the page survives being turned again and again", await hand.evaluate("document.querySelectorAll('#vLog li').length") >= 9)
         await tap(".lens button[data-l=conv]")
         order = await hand.evaluate("['.lens', '.tv .stele', '#cvX'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] })")
         check("on a phone the lens buttons, the drawing and the converter's sliders follow each other", order[0][1] <= order[1][0]
