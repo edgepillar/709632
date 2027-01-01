@@ -488,6 +488,22 @@ async def main():
         check("touch targets are at least 44 px high", not small, str(small[:4]))
         await phone.close()
 
+        # A link to a section lands there, although the page fills in above it while it starts
+        for w, h in ((1280, 800), (390, 844)):
+            led = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
+            off = {}
+            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline"):
+                there = await led.new_page()
+                await there.goto(f"{URL}#{part}")
+                await ready(there)
+                await there.wait_for_timeout(200)
+                top = await there.evaluate("s => document.getElementById(s).getBoundingClientRect().top", part)
+                if not 0 <= top <= 100:
+                    off[part] = round(top)
+                await there.close()
+            check(f"links to a section land there at {w} x {h}", not off, str(off))
+            await led.close()
+
         # A common laptop, 1366 x 768 with the browser's bars, and a large phone on its side: the address isn't cut off below the edge
         for w, h in ((1366, 625), (932, 360)):
             low = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")

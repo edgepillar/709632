@@ -99,6 +99,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   any window size, also at 1366 x 625, a common laptop with the browser's bars.
 - The rabbit hole explains its five labels at the top, and no other label is used there. On a phone a museum entry
   shows its claim and label, and opens with a tap.
+- A link to a section (`#lock`) lands there, although the page fills in above it while it starts. Safari doesn't keep its
+  place by itself, and measuring must not change sizes for a moment, or every browser ends up elsewhere.
 - Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
   BIP143 signatures 19/19 under Q, one-bit control fails, `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`,
   canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).

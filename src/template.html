@@ -535,12 +535,13 @@ async function checksum(ws){const idx=ws.map(w=>WORDS.indexOf(w));if(idx.some(i=
 const fits=[];let started=false;
 /* a new font size changes the observed box, so fit in the next frame; Safari reports a loop otherwise */
 const ro=new ResizeObserver(es=>requestAnimationFrame(()=>fit(...fits.filter(f=>es.some(e=>e.target===f.box)))));
-/* a look at the layout after a change makes the browser work out the whole page again. So look at all drawings, change them all, look again, and set the sizes */
+/* a look at the layout after a change makes the browser work out the whole page again. So look at all drawings first and change them afterwards. A row is measured by its text, at the size it has: to blow it up for measuring would move the page under a visitor who came with a link to a section */
 const room=f=>{const side=e=>{const c=getComputedStyle(e);return parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)};return f.box.clientWidth-side(f.pad)-(f.pad===f.box?0:side(f.box))};
-function fit(...fs){const todo=fs.map(f=>[f,room(f)]).filter(([f,w])=>w>0&&w!==f.w);for(const[f]of todo)f.el.style.fontSize="100px";const wide=todo.map(([f])=>f.probe().scrollWidth);todo.forEach(([f,w],i)=>{f.w=w;f.el.style.fontSize=Math.max(6,Math.min(f.max,w*100/wide[i]*.995)).toFixed(2)+"px"})}
+const wide=e=>{const t=D.createRange();t.selectNodeContents(e);return t.getBoundingClientRect().width};
+function fit(...fs){const todo=fs.map(f=>[f,room(f)]).filter(([f,w])=>w>0&&w!==f.w).map(([f,w])=>[f,w,parseFloat(getComputedStyle(f.el).fontSize)/wide(f.probe())/(f.more?f.more():1)]);for(const[f,w,k]of todo)if(isFinite(k)){f.w=w;f.el.style.fontSize=Math.max(6,Math.min(f.max,w*k*.995)).toFixed(2)+"px"}}
 /* the drawings that are there from the start are fitted together at the end of the script, later ones at once */
 function fitter(el,max,probe,box,pad){const f={el,max,probe,box,pad,w:0};fits.push(f);ro.observe(box);if(started)fit(f);return f}
-D.fonts&&D.fonts.ready.then(()=>{fits.forEach(f=>f.w=0);fit(...fits)});
+D.fonts&&D.fonts.ready.then(()=>{fits.forEach(f=>f.w=0);fit(...fits);back()});
 /* a span for every character only where characters are touched or coloured one by one; the others are plain rows, which are much faster to lay out */
 function tablet(el,rows,max,plain){el.classList.toggle("text",!!plain);el.innerHTML=rows.map((row,r)=>`<div class="r">${plain?plain(row,r):[...row].map((ch,c)=>`<span data-r="${r}" data-c="${c}">${esc(ch)}</span>`).join("")}</div>`).join("");
 const st=el.parentElement;if(!el._f)el._f=fitter(el,max,()=>el.firstElementChild,st.parentElement,st);else{el._f.w=0;fit(el._f)}return{el,rows,cell:(r,c)=>el.children[r]&&el.children[r].children[c]}}
@@ -567,7 +568,8 @@ const term=D.createElement("li");term.className="term";term.innerHTML=`<span cla
 const keyTx=v=>TXIDS[v].match(/../g).reverse().join("");
 const byTx=[...items].sort((a,b)=>keyTx(+a.dataset.v)<keyTx(+b.dataset.v)?-1:1);
 byTx.forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=true;
-fitter(tray,16,()=>tray.firstElementChild,tray.parentElement,tray.parentElement);
+/* a row of the list is its number, its id where there is room for it, a gap of 1.5 characters and 38 characters */
+fitter(tray,16,()=>tray.firstElementChild.lastElementChild,tray.parentElement,tray.parentElement).more=()=>(getComputedStyle($(".tx",tray)).display==="none"?41.5:50.5)/38;
 function order(mode){const first=new Map(items.map(li=>[li,li.getBoundingClientRect().top]));(mode==="v"?items:byTx).forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=mode!=="v";
 for(const li of items){const dy=first.get(li)-li.getBoundingClientRect().top;li.style.transition="none";li.style.transform=dy?`translateY(${dy}px)`:""}
 requestAnimationFrame(()=>requestAnimationFrame(()=>items.forEach(li=>{li.style.transition="transform .8s cubic-bezier(.2,.75,.2,1)";li.style.transform=""})));
@@ -810,7 +812,10 @@ $("#aDec").onclick=async()=>{const sent=$("#aIn").value.trim(),art=sent?readArt(
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
 started=true;fit(...fits);
-(async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}};
+/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again after every step, until the visitor moves */
+const goal=D.getElementById(location.hash.slice(1));let still=!!goal;for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
+const back=()=>{if(still)goal.scrollIntoView()};
+(async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}back()};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
 await go(verify);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
