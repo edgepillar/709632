@@ -353,7 +353,13 @@ drawing, not that it was made this way.
 - some 710 packages on npm, PyPI, crates.io, RubyGems and Packagist that had a version by then
 - 414 older extensions for Visual Studio Code, because the picture Zenon posted is a screenshot of that editor. One
   carries ready-made text pictures in this ramp, none turns a picture into text with it
-- the page code of 27 online converters. None of them has it
+- the page code of 27 online converters. None of them has it. Some do the work on their own server, where the page code
+  shows nothing, so those were tried or read by their samples: text-image.com prints `@&#BGP5YJ?7!~^:.`, manytools.org
+  `@&%#(/*,.`, degraeve.com puts the colon before the comma and has a `j`, and ascii-art-generator.org offers what jp2a and
+  libcaca do
+- image services. [Filestack's](https://blog.filestack.com/an-api-to-convert-any-image-into-ascii/) has it: the samples in
+  its article of January 2017 show `;i1tfLCG0` in this order, on black. It needs an account. Its options are those of
+  image-to-ascii below, so it probably runs that program
 
 For the programs that do have it, what they make of a picture decides:
 

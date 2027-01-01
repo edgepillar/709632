@@ -251,6 +251,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing comes from", lists what has been ruled out. New
    evidence would be the original file or word from its author. Another fit against the known logos won't be, nor
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
-   registries, Visual Studio Code extensions, online converters) found one more, and it prints black as dots.
+   registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
+   and Filestack's image service, which has the options of image-to-ascii.
 2. Try the page on a real iPhone, upright and on its side. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.
