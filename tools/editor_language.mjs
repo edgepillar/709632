@@ -4,7 +4,7 @@
 The picture has two greens, one for words and one for the rest (tools/official_picture.py). Before the green tint they
 were #9CDCFE and #D4D4D4: what the dark theme of Visual Studio Code gives to variables and to plain text. This script
 colours the 19 rows with the editor's own rules for every language it comes with, as they were that month, and counts the
-letters that differ from the picture. Run it in an empty directory:
+letters that differ from the picture. In versions up to 1.58 (July 2021) C# fits as well. Run it in an empty directory:
 
   git clone --depth 1 --branch 1.62.3 --filter=blob:none --sparse https://github.com/microsoft/vscode
   git -C vscode sparse-checkout set extensions
@@ -70,14 +70,17 @@ function differ(grammar, before) {
   return wrong;
 }
 
-const table = [];
+const scores = new Map();                                     // two languages have two sets of rules each: the better one counts
 for (const [language, scope] of languages) {
   const grammar = await registry.loadGrammar(scope);
-  if (grammar) table.push([language, ...BEFORE.map(before => differ(grammar, before))]);
+  if (!grammar) continue;
+  const wrong = BEFORE.map(before => differ(grammar, before));
+  scores.set(language, (scores.get(language) || wrong).map((n, i) => Math.min(n, wrong[i])));
 }
+const table = [...scores].map(([language, wrong]) => [language, ...wrong]);
 table.sort((a, b) => Math.min(...a.slice(1)) - Math.min(...b.slice(1)) || a[1] - b[1]);
 console.log(`${table.length} languages; letters out of 370 that differ from the picture\n`);
 console.log(["language".padEnd(18), ...BEFORE.map(b => (b ? `after ${b}` : "alone").padStart(8))].join(""));
 for (const [language, ...wrong] of table) console.log([language.padEnd(18), ...wrong.map(n => String(n).padStart(8))].join(""));
-const all = [...new Set(table.filter(row => row.includes(0)).map(row => row[0]))];
+const all = table.filter(row => row.includes(0)).map(row => row[0]);
 console.log(`\nAll 370 as in the picture: ${all.join(", ") || "none"}`);

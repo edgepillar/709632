@@ -247,7 +247,7 @@ async def main():
         check("the lens paints 296 characters in one green and 74 in the other", shades == [296, 74], str(shades))
         told = await pg.text_content("#lRead")
         check("the lens names the language the colours belong to", "only JavaScript and TypeScript colour these rows like this" in told
-              and "JavaScript file" in tint_row[0], told[-300:])
+              and "60 languages" in told and "gives to JavaScript" in tint_row[0], told[-300:])
 
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
@@ -315,7 +315,7 @@ async def main():
               "14 November 2021, 05:15 UTC"], str(early))
         env = await pg.text_content("#envOut")
         check("the envelope names the tools that make one like it", "PyCryptodome takes 16" in env and "Node.js" in env
-              and "three pieces" in env, env[-300:])
+              and "text and the tag apart" in env, env[-300:])
         dig = await pg.inner_text("#dig")
         check("the dig says who paid and when the drawing went out", "at 05:07 they saw it send" in dig and "asked the group" in dig and "more than 94%" in dig, dig[-900:])
         guess = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "goes to bed" in t]

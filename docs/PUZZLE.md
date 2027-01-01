@@ -81,12 +81,15 @@ of a wallet seed. Two video guides from those days show the wallet's screen, que
 | Part | When | Riddle | Answer | Words |
 | - | - | - | - | - |
 | 1 of 3 | [23 June 2021, 12:10 UTC](https://twitter.com/Zenon_Network/status/1407672390994309123) | "Engines require high plasma. Fusion capacity: MAX_MONEY / 10000" | Bitcoin's MAX_MONEY is 21,000,000 coins; fuse 2,100 QSR | `oblige dilemma hurry disorder` ([video, 1:50](https://www.youtube.com/watch?v=xFs4vUY2Nys&t=110s)) |
-| 2 of 3 | 4 July 2021, by 18:51 UTC | A gold-plated copper record, its diameter in inches, and the element on its cover that tells its age. It opens with "Remember, the winner takes it all!" | Voyager's Golden Record: 12 inches, uranium-238. Stake 238 ZNN for 12 days | `happy spoil shiver key` ([video, 1:55](https://www.youtube.com/watch?v=_5Z-j9iawAE&t=115s)) |
+| 2 of 3 | [4 July 2021, by 18:41 UTC](https://t.me/zenonquest/71) | A gold-plated copper record, its diameter in inches, and the element on its cover that tells its age. It opens with "Remember, the winner takes it all!" | Voyager's Golden Record: 12 inches, uranium-238. Stake 238 ZNN for 12 days | `happy spoil shiver key` ([video, 1:55](https://www.youtube.com/watch?v=_5Z-j9iawAE&t=115s)) |
 | 3 of 3 | 14 November 2021 | "Look for the final piece of the puzzle in block 709.632", again with "The winner takes it all!" | The rest of this file | `wall nation drive smoke` |
 
-- **It was announced early.** Zenon's article about the test wallet, [28 May 2021, 19:32 UTC](https://medium.com/@zenon.network/zenon-public-incentivized-testnet-overview-591db5fc9bc9),
-  ends with "Hidden riddles and Easter eggs are awaiting to be discovered." Whether that wallet hid anything besides the
-  hunt can't be checked any more: the test network's site is gone, and no copy of the wallet turned up.
+- **It may have been announced early.** Zenon's article about the test wallet, [28 May 2021, 19:32 UTC](https://medium.com/@zenon.network/zenon-public-incentivized-testnet-overview-591db5fc9bc9),
+  ends with "Hidden riddles and Easter eggs are awaiting to be discovered."
+- **The wallet's quests hold no other riddle.** A community channel logged them in 95 posts, from 26 June to 27 August 2021.
+  Two are marked "Treasure Hunt": [part one](https://t.me/zenonquest/43), which asks for the next ones as well, and
+  [part two](https://t.me/zenonquest/71), labelled "Part 2/3". Whether the wallet hid anything outside its quests can't be checked:
+  the test network's site is gone, and no copy of the wallet turned up.
 - **Zenon counted the parts itself.** Both notifications read "Expand this notification to see one of the three
   parts that will lead you to the treasure." Three parts of four words make the twelve-word seed, and all three
   are solved. The hunt has no fourth part, and it needs no second message in the drawing.
@@ -108,7 +111,7 @@ What speaks for it:
 - **The line is rare on chain.** No other text has it in 365,001 blocks of testnet3 (8 October 2020 to 28 April 2022, about
   2,000 different texts typed by people). For the main network that isn't known: the public index of its texts leaves out
   everything under 20 characters, and only the weeks of the clues and the burn were read in full.
-- **The timing.** Five days later Zenon's article promised hidden riddles, so the hunt was in the making. The text's coins
+- **The timing.** Five days later Zenon's article promised hidden riddles, which may mean the hunt. The text's coins
   had come from what looks like a test faucet, two days before it. On 8 July, four days after part
   two, it sent what was left to an address that only collects, which looks like a faucet's return address.
 
@@ -361,18 +364,27 @@ If one program made both halves, the usual grey is the better candidate, because
   (0, 243, 54), cropped to 210 x 169 at (55, 80) and shrunk to 38 x 16 with Pillow's Lanczos filter, gives 148 of 152:
   the same four misses.
 
-The two programs with the plain sum, image2ascii and image-to-ascii, need the emblem with the thicker stems in the light green
-for the lower half. One picture like that is known: the profile picture of a trading group on Telegram, which the preview
-in [a post of 3 July 2021](https://t.me/zenon_community/59022) shows. It has the exact outline in (113, 241, 82), but it is
-zoomed in, and the top of the emblem is cut off. Where the group had it from isn't known. Drawn whole in that green, the emblem
-gives 343 of 344 characters by image2ascii's rule and 341 by image-to-ascii's, with a Lanczos filter, and 147 of 152 in rows
-4 to 7 by either. In the icons' own green it is 343 and 339, and image2ascii's own library gets 301 of 304 in rows 11 to 18.
-So a ready-made program, for Go or for Node.js, could have printed both halves from one picture.
+The two programs with the plain sum, image2ascii and image-to-ascii, need the emblem with the thicker stems in a lighter green
+for the lower half. A screenshot from a Mac has it. A Mac's display counts colours in a wider space, Display P3, and a program
+that doesn't know this reads the old homepage's green, (2, 239, 24), as (109, 235, 75). With its colours rewritten like that,
+the last frame of the old homepage's animation gives these scores, out of 344 in the lower half and 152 in rows 4 to 7:
 
-No complete file like that is known. The nearest is the logo of the project's block explorer, archived on 19 October 2021. It
-has the thicker stems, but its green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself gets 334 of 344
-from it at best, in 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in
-the explorer's small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
+| Rule | Shrunk by averaging | Shrunk with Lanczos |
+| - | - | - |
+| image2ascii | 343 and 144 | 339 and 147 |
+| image-to-ascii | 341 and 145 | 336 and 147 |
+
+So a ready-made program, for Go or for Node.js, could have printed both halves from one screenshot. The profile picture of
+[a trading group](https://t.me/znnotc) on Telegram shows what such a picture looks like: the old emblem, zoomed in, in
+(113, 241, 82), which stands for (14, 245, 39) on a Mac. Nobody knows how old it is, because Telegram shows a group's present
+picture in old posts, too. One thing speaks against a Mac: the posted picture was taken on Windows.
+
+Without that shift, the emblem drawn with thicker stems in the icons' own light green gives 343 by image2ascii's rule and 339 by
+image-to-ascii's, and image2ascii's own library gets 301 of 304 in rows 11 to 18. The nearest file
+in light green is the logo of the project's block explorer, archived on 19 October 2021. It has the thicker stems, but its
+green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself gets 334 of 344 from it at best, in 1,440 crops
+around the best fit. Everywhere else the light green logo has thin stems: on the website, in the explorer's small icon, and in
+the desktop wallet's vector drawing and its application icon of March 2019.
 
 **A hint from the tools.** Nobody has said how the puzzle was made, but each part of it carries traces of its tools:
 
@@ -380,8 +392,8 @@ the explorer's small icon, and in the desktop wallet's vector drawing and its ap
   its sequence is `0xfffffffe`, and its R values are short. Electrum works like that when replace-by-fee is off, and it can
   pay one address 19 times, which Bitcoin Core refuses. The last sweep of the key, on 26 January 2022, looks the same.
 - **The 19 rows and the terminal** look like a script's. They carry version 2, lock time 0 and sequence `0xffffffff`, and 16
-  of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in their
-  last version from before the puzzle, and three of them do exactly that when left to themselves: python-bitcoin-utils for
+  of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in a
+  version from before the puzzle, and three of them do exactly that when left to themselves: python-bitcoin-utils for
   Python, and bitcoinjs-lib and bitcore-lib for JavaScript. python-bitcoinlib, bit, bitcoinlib and pycoin start with version
   1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version.
 - **The envelope** fits Python and Node.js. Both snippets print three strings of 24, 32 and 24 characters, like the ones in the
@@ -409,26 +421,27 @@ the explorer's small icon, and in the desktop wallet's vector drawing and its ap
   ```
 
   A nonce usually has 12 bytes. PyCryptodome picks 16 by itself; in Node.js the programmer chooses, and 16 is a common choice:
-  [an example](https://gist.github.com/AndiDittrich/4629e7db04819244e843) from 2015 takes it, and in GitHub's code search it
-  turns up a third as often as 12 in JavaScript and a quarter as often in TypeScript. Both hand out the tag apart from the
+  [an example](https://gist.github.com/AndiDittrich/4629e7db04819244e843) takes it since 2018, and in GitHub's code search of
+  today it turns up a third as often as 12 in JavaScript and a quarter as often in TypeScript. Both hand out the tag apart from the
   ciphertext, while in Go and in browsers it is glued to its end.
 - **The drawing** fits both as well. Pillow with the usual grey prints both halves (`tools/draw_with_pillow.py`). Its default
   filter gives 303 of 304 characters in rows 11 to 18 and 147 of 152 in rows 4 to 7, where its Lanczos filter gives 148. A
   script for Node.js that shrinks whole cells the same way prints the same. The ready-made ones come close:
   - image-to-ascii has this ramp, but shrinks pictures differently. Worked out from its code of August 2020, it gets 144 of
     152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140 with GraphicsMagick, which takes a
-    soft filter for palette files like this one and Lanczos for others. A true-colour copy of the icon gives the 148. In the lower half it gets
-    337 to 341 of 344 from the emblem drawn in the light green, depending on the filter and on the green.
+    soft filter for files with a palette or with transparency, and Lanczos for others. A true-colour copy of the icon gives the 148. In the lower half it gets
+    337 to 343 of 344 from the emblem drawn in a light green, depending on the filter and on the green.
   - sharp, the usual image library of Node.js, shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on
     the old homepage's last frame and the wallet's splash screen, that does no better: 147 at best in rows 4 to 7.
-  - A web page can let the browser do the shrinking. Chromium and Firefox did it with four real files and four drawn emblems,
+  - A web page can let the browser do the shrinking. Today's Chromium and Firefox did it with four real files and four drawn emblems,
     reading every row or every other row: 340 of 344 and 146 of 152 at best, and again none of the four odd characters.
-- **The picture Zenon posted** the day after was taken in a JavaScript or TypeScript file. "The posted picture" below shows how that
-  can be told.
+- **The picture Zenon posted** the day after shows the rows in the colours an editor gives to JavaScript or TypeScript. "The
+  posted picture" below shows how that can be told.
 
-So one script could have made everything but the split. The picture speaks for JavaScript. Python's libraries need the fewest
-settings, but that is all that speaks for them. Neither is proof: whoever took the picture need not have written the script,
-each of these libraries can be told otherwise, and image2ascii, which is written in Go, prints rows 4 to 7 as well.
+So one script could have made everything but the split and the touching up by hand. The picture speaks for JavaScript. For Python
+speaks that its libraries need the fewest settings and that Pillow has a real file for each half. Neither is proof: whoever
+took the picture need not have written the script, each of these libraries can be told otherwise, and image2ascii, which is
+written in Go, prints rows 4 to 7 as well.
 
 **What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
@@ -448,29 +461,34 @@ letter or digit that belongs to a word gets the first green, everything else the
 source text. The rule explains all 370 characters. `tools/official_picture.py` checks your own copy of the picture,
 and that nothing else is stored in it.
 
-The two greens even tell what kind of file it was:
+The two greens even tell what kind of code it was:
 
 - **The colours before the tint.** The tint cut red off at 59, green at 218 and blue at 87, and left darker values alone.
-  That is `#3BDA57`, a green from the project's own sites: the logo of its bridge and an arrow on its homepage had it in
-  October 2021. The digit `1` comes in both greens, so the edges of the same shape can be compared: the words had a green of 220 where the
-  rest had 212, with less red and more blue. That fits `#9CDCFE` and `#D4D4D4`, which the dark theme of Visual Studio Code
-  gives to variables and to plain text. Skia, the engine that draws the editor's text, thins a letter's edge by its colour;
-  worked back through its formula, the words had red near 154, green near 220 and blue near 255, and `#9CDCFE` is
-  (156, 220, 254). The background was black, with no indentation lines. Pitch Black, a popular theme built on the dark one,
-  looks like that (version 1.3.0 of 20 October 2021).
+  That is `#3BDA57`, a green of the project's own site: its stylesheet of 12 October 2021 has it 72 times. The digit `1` comes in
+  both greens, so the edges of the same shape can be compared: the words had a green of 220 where the rest had 212, with less
+  red and more blue. That fits `#9CDCFE` and `#D4D4D4`, which the dark theme of Visual Studio Code gives to variables and to
+  plain text. Skia, the engine that draws the editor's text, thins a letter's edge by its colour; worked back through its
+  formula, the words had red near 154, green near 220 and blue near 255, and `#9CDCFE` is (156, 220, 254). The background was
+  black, with no indentation lines. Pitch Black, a popular theme built on the dark one, looks like that (version 1.3.0 of
+  20 October 2021).
 - **The language.** Few languages have all their words coloured as variables. `tools/editor_language.mjs` colours the 19 rows
-  with the editor's own rules of that month for each of its 62 languages. Only JavaScript and TypeScript give all 370
-  characters the colour they have in the picture. C# misses 73, R 77, Rust 84, plain text 296, Python 305 and Go 308. Among
-  the 128 languages of shiki, a collection of October 2021, only two more do it: Apex, which belongs to Salesforce, and
-  Pug, which has JavaScript inside.
-- **The place in the file.** By itself, JavaScript takes the three words before a colon (rows 13, 14 and 16) for labels, and the
-  theme gives those a third colour: 23 characters would differ. Not so once a `(` or `[` is open before the first row; then all
-  370 fit. None of 3,326 files in 525 theme extensions paints labels like variables. The result is the same with 13 versions of the editor, from
-  November 2019 to April 2022.
+  with the editor's own rules of that month for each of its 60 languages. Only JavaScript and TypeScript give all 370
+  characters the colour they have in the picture, and only once a bracket is open before the first row. C# misses 73, R 77, Rust
+  84, plain text 296, Python 305 and Go 308. In an editor that hadn't been updated since July 2021, C# fits as well; version
+  1.59 of August changed its rules. Among the 128 languages of shiki, a collection of October 2021, two more do it: Apex, which
+  belongs to Salesforce and needs no bracket, and Pug, which has JavaScript inside.
+- **The open bracket.** By itself, JavaScript takes the three words before a colon (rows 13, 14 and 16) for labels, and the theme
+  gives those a third colour: 23 characters would differ. Not so after an open `(` or `[`; then all 370 fit. None of 3,326
+  files in 525 theme extensions paints labels like variables. With JavaScript and TypeScript the result is the same in 13
+  versions of the editor, from November 2019 to April 2022.
+- **Somebody chose the language.** The editor can guess the language of a new file, and does so since August 2021. Its own model
+  takes the rows for MATLAB (83%) and gives JavaScript 0.3%.
+- **What is missing.** Rows without quotes are full of errors in JavaScript, and the editor underlines those in red. The picture has
+  no trace of it. So the checking was off or not done yet, or the code sat where the editor doesn't check it, such as a block of
+  JavaScript in a Markdown file. HTML, Markdown, PHP and other files with JavaScript inside give the same colours.
 
-So on 15 November the drawing stood in a JavaScript or TypeScript file, without quotes, after an open bracket or parenthesis.
-No such file would run, so the rows were pasted there, for the picture or on their way into a list. Nobody has said whether
-the puzzle was made in that file.
+So the coloured text comes from JavaScript or TypeScript code, and somebody had put the rows there without quotes, after an open
+bracket. When isn't known; the picture was posted on 15 November. Nobody has said whether the puzzle was made there.
 
 **Not known:** which of the programs that fit was used, whether both halves come from one picture, and why the four
 characters in rows 4 to 7 were changed.
@@ -530,7 +548,8 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Blocks 709828 and 709834 to 709836, before the second clue | All 9,757 transactions: OP_RETURN texts, Taproot spends, the puzzle's key and address | No text of Zenon's. Two Taproot spends without a message, in 709828 and 709836; within four steps they share nothing with the puzzle's wallet but a service address with 53,000 transactions |
 | Logo files, animations and banners, for rows 4 to 7 | 20 logo files, the frames of two homepage animations, the start-up animation of the Syrius wallet and the logos in 35 pictures Zenon posted from May to December 2021, any crop and cell size | With their own colours the site's icon and the wallet's splash screen come closest, with the four odd cells missing; the old homepage's last frame misses 5, and its glitch frames don't do better. The logos in the posts are 46 to 76 pixels high and too blurred: 11 at best. The 120 later pictures in the archive show no larger copy of that shaded logo. The pictures of its Twitter and Telegram accounts at the time are three-dimensional. The wallet's animation has the sharpest copy of the shaded emblem, 216 x 336 pixels, and gets 143 of 152 here and 318 of 344 in the lower half |
 | More logo files | The coin's logo on five price sites (one of them also as archived in July 2021), and every ZN emblem in the 236 pictures that a web archive keeps from Zenon's sites: 16 emblems. Also the profile pictures of its accounts on GitHub, Telegram and YouTube, and the site's own logo of 12 October 2021, which fades from #6FF34D at the top to a half-transparent #4BD926. Any crop, three filters, the usual grey and the plain sum | The best get 148 of 152 in rows 4 to 7, without the four odd cells, and 338 of 344 in the lower half. Only the block explorer's logo has the thick stems |
-| Pictures posted in the chats | 2,532 pictures from the project's two public groups, from parts of May to December 2021. A search by shape finds the emblem 134 times. The 86 that are wide enough were fitted to both halves: any crop, three filters, any brightness | 148 of 152 in rows 4 to 7 at best, without the four odd cells, and 340 of 344 in the lower half |
+| Pictures posted in the chats | 2,995 pictures from the project's two public groups, from late May to December 2021 with gaps. A search by shape finds the emblem 171 times. The 119 that are wide enough were fitted to both halves: any crop, three filters, any brightness | 148 of 152 in rows 4 to 7 at best, without the four odd cells, and 343 of 344 in the lower half |
+| Videos | The 27 videos and clips that Zenon posted from 11 May to 24 November 2021, frame by frame (10,352 frames), and the sound of the five that have any. Seven show a card with a pattern of 4 x 4 squares in three shades, fixed for the whole video: one for each rank and one for "PLLR #1". They were read as bits, base-3 digits and words, in every orientation | No frame that flashes up and nothing written in the sound. The patterns read no better than random ones |
 | Another text logo by the same team | 288 repositories about Zenon, 304 text files archived from its sites and the saved posts and chats, for text pictures of any size. A second one made with the same program could give it away | Only copies of this drawing |
 | The raw output, before the letters were renamed | GitHub's code search for seven of its rows | Only in this repo |
 | The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
@@ -558,7 +577,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades: the colours a code editor gives to JavaScript. One changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
-| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, some 58,000 more of 2021 (22 to 29 May, 22 June to 9 July, 20 November to the end of the year), and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words and the request for donations; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
+| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, some 93,000 more of 2021 (the main group from 22 June to the end of the year, the community group from 22 to 29 May, 22 June to 9 July, 18 to 22 November and 22 December to the end of the year), and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words, the request for donations and a right guess on the first day; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### An address picked by hand?

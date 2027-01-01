@@ -32,12 +32,12 @@ Earlier research solved the puzzle. This project adds:
   conversions of the flat logos, six came out like that. So they were most likely changed by hand, and one of them makes
   row 7 read `z1qq`, the way every Zenon address starts.
 - **Who paid for it.** The evening before, a Zenon developer asked the project's public chat group for about a million sats
-  to cover transaction fees. Two members sent them to the address that signed the drawing a few hours later. They
+  to cover transaction fees. Two members sent them to the address that signed the drawing a few hours later. Members
   watched the drawing leave eight minutes before the block.
 - **Who burned the prize.** The burn of 23 December 2021 is signed by the key that the twelve words derive.
 - **The two greens in the posted picture.** They aren't a message. They are the colours a code editor gives to JavaScript and
-  TypeScript, and to hardly any other language, so that is what the drawing stood in the day after. The envelope and the
-  rows' transactions fit a script for Node.js, or one in Python.
+  TypeScript, and to hardly any other language. The envelope and the rows' transactions fit a script for Node.js, or one in
+  Python.
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
   empty. The searches are listed, so nobody has to repeat them.
 

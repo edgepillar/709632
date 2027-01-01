@@ -58,7 +58,7 @@ tools/converter_fit.py finds the converter's placement from scratch and tests th
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
-tools/editor_language.mjs  shows that its two greens are the colours of a JavaScript or TypeScript file
+tools/editor_language.mjs  shows that its two greens are the colours of JavaScript or TypeScript code
 docs/PUZZLE.md         verified facts, sources, readings and their status
 ```
 
@@ -108,8 +108,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   Its wallet looks like the second donor's, which says nothing about the author.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
-  word rule. They are the colours of a JavaScript or TypeScript file, with a bracket open before the rows. The museum
-  rejects them as a message.
+  word rule. They are the colours of JavaScript or TypeScript code with a bracket open before the rows. Say no more than that:
+  the code may sit inside another kind of file, and when the picture was taken isn't known. The museum rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
 - The four misses are hardly a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
@@ -188,6 +188,7 @@ Working agreements
 - Keep the page one self-contained file (icons, og.png and the two fonts aside); don't add frameworks or JS
   libraries, and don't load anything from other sites.
 - If you change crypto or data, `tools/crosscheck.py` must still pass and agree with the page.
+- A preview in an old Telegram post shows the group's present name and picture, so it dates nothing. One claim rested on that.
 - A claim about a program in 2021 needs its source as it was in 2021. One claim here was false because a library had
   changed since. And say what was tried, not what is possible.
 - Ask before deploying, changing the repo's visibility, or pushing to a remote other than this repo's own.
@@ -229,14 +230,14 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 ## Backlog
 
 1. Two things about the drawing's origin are open. The program is narrowed down to a private script with the usual
-   grey (real files fit both halves) or one with the plain sum: image2ascii for Go (its own command prints rows 4-7
-   from the site's icon) or image-to-ascii for Node.js. For those two, the picture that fits the lower half is known
-   only zoomed in. The posted picture was taken in a JavaScript or TypeScript file, and the envelope and the rows fit
-   a script for Node.js, or one in Python, ("A hint from the tools"). And nobody has said
-   why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing comes from", lists what has been
-   ruled out. New evidence would be the original file, word from its author, or the whole picture of the thick-stemmed
-   emblem in light green that a trading group's profile picture was cut from (July 2021). Another fit against the
-   known logos won't be, nor another search for programs: the wide one of 31 December 2026 (GitHub, gists, five
-   package registries, Visual Studio Code extensions, online converters) found nothing new.
+   grey or a ready-made one with the plain sum: image2ascii for Go (its own command prints rows 4-7 from the site's
+   icon) or image-to-ascii for Node.js. One real file fits both halves either way, the old homepage's last frame: with
+   the usual grey as it is, with the plain sum as a Mac's screenshot would hold it. The posted picture shows
+   JavaScript or TypeScript code, and the envelope and the rows fit a script for Node.js, or one in Python ("A hint
+   from the tools"). And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the
+   drawing comes from", lists what has been ruled out. New evidence would be the original file or word from its
+   author. Another fit against the known logos won't be, nor another search for programs: the wide ones of 31 December
+   2026 and 1 January 2027 (GitHub, gists, five package registries, Visual Studio Code extensions, online converters)
+   found one more, and it prints black as dots.
 2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.
