@@ -83,7 +83,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
 ## How the page works
 
 - The main page is one HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end. The notes
-  are a second page without a script, which the build writes from `docs/PUZZLE.md`.
+  are a second page without a script, which the build writes from `docs/PUZZLE.md`. There each heading and its text form a
+  `<section>` with the heading's name, and the heading stays at the top while its text is read.
 - A Content-Security-Policy meta tag allows only the page's own script, by its hash, and connections to
   mempool.space, blockstream.info and the two Zenon nodes. A new server or a second script has to be added there first.
 - No JS libraries and no build tooling beyond `build.py`. Crypto is written out in the script:

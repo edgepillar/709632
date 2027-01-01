@@ -26,7 +26,7 @@
 <style>
 __LOOK__
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding:76px 0 20px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-padding:124px 0 20px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
 ::selection{background:var(--gl);color:#000}
 a{color:inherit;text-decoration-color:rgba(59,218,87,.6);text-underline-offset:3px}@media(hover:hover){a:hover{color:var(--gl)}}
@@ -42,7 +42,10 @@ nav ul{list-style:none;margin:0;padding:0}nav a{display:block;padding:6px 0;text
 summary{font:750 20px Inconsolata,Consolas,Menlo,monospace;margin-bottom:8px;cursor:pointer}
 article{max-width:50em}article>:first-child{margin-top:0}
 h1,h2,h3,h4{font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;font-stretch:112%;margin:0 0 20px}h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:2.2em 0 .6em;padding-top:1.1em;border-top:1px solid var(--line)}h3{font-size:21px;font-weight:750;margin:2em 0 .5em}h4{font-size:18px;font-weight:700;margin:1.8em 0 .5em}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;font-stretch:112%;margin:0 0 20px}h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:0 0 .5em}h3{font-size:21px;font-weight:750;margin:0 0 .4em}h4{font-size:18px;font-weight:700;margin:0 0 .4em}
+section{padding-top:30px}section:has(>h2){margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+/* the heading of the piece that is being read stays below the bar, and the next one pushes it away. A link to a piece still lands right under the bar. Safari before 16 keeps the headings in the text */
+section{scroll-margin-top:-84px}@supports(overflow:clip){section>h2,section>h3,section>h4{position:sticky;top:53px;z-index:1;background:var(--bg);box-shadow:0 5px 5px var(--bg);padding:8px 0 7px;margin-top:-8px}}
 h2::before{content:"// ";content:"// " / "";color:var(--gl);font-weight:500}
 .pin{padding:8px 10px;margin:0 -4px;color:var(--mute);font-weight:500;text-decoration:none;font-size:.8em}h1 .pin{display:none}
 p,ul,table,pre{margin:0 0 1.1em}ul{padding-left:1.25em}li{margin:.35em 0}li::marker{color:var(--gl)}li>ul{margin:.35em 0}
@@ -56,7 +59,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}th,td{t
 /* a table of long texts doesn't fit a phone, so each row becomes a card: its first cell as a title, the others below with the name of their column */
 @media(max-width:760px){thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table,tbody,tr,td{display:block}tr{border-top:1px solid var(--line);padding:12px 0}td{border:0;padding:0 0 8px}td:first-child{font-size:16px}
 td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute);font-size:14px}}
-@media print{@page{margin:14mm 12mm}:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#bbb;--gl:#0a6a21}.top,nav,.pin{display:none}main{display:block;padding:0}article{max-width:none}code{color:#111}pre,.foot{background:#fff}h1,h2,h3,h4{break-after:avoid}.parts{display:none}tr{break-inside:avoid}}
+@media print{@page{margin:14mm 12mm}:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#bbb;--gl:#0a6a21}.top,nav,.pin{display:none}section>h2,section>h3,section>h4{position:static}main{display:block;padding:0}article{max-width:none}code{color:#111}pre,.foot{background:#fff}h1,h2,h3,h4{break-after:avoid}.parts{display:none}tr{break-inside:avoid}}
 </style>
 </head>
 <body>

@@ -711,13 +711,17 @@ async def main():
         await text.wait_for_timeout(300)
         source = (ROOT / "docs" / "PUZZLE.md").read_text(encoding="utf-8")
         found = await text.evaluate("""() => { const q = s => [...document.querySelectorAll(s)], ids = new Set(q('[id]').map(e => e.id));
-            return {top: document.getElementById('the-four-odd-characters').getBoundingClientRect().top, heads: q('article h2, article h3, article h4').length, menu: q('nav li').length, rows: q('tbody tr').length,
+            return {top: document.querySelector('#the-four-odd-characters > h3').getBoundingClientRect().top, under: document.querySelector('#the-four-odd-characters > h3 + *').getBoundingClientRect().top - document.querySelector('#the-four-odd-characters > h3').getBoundingClientRect().bottom, heads: q('article h2, article h3, article h4').length, menu: q('nav li').length, rows: q('tbody tr').length,
                 lost: q('a[href^="#"]').map(a => a.hash.slice(1)).filter(h => !ids.has(h)), scripts: q('script').length, fonts: [...document.fonts].filter(f => f.status === 'loaded').length,
                 words: document.querySelector('article').innerText.includes('asks those who were there')} }""")
         heads = len(re.findall(r"(?m)^##+ ", source)) - 1  # all but the table of contents, which is the menu
         rows = len(re.findall(r"(?m)^\|", source)) - 2 * len(re.findall(r"(?m)^\| -", source))
         check("the notes page has every part and every row of docs/PUZZLE.md", found["heads"] == found["menu"] == heads and found["rows"] == rows and found["words"], str(found))
-        check("a link to a part of the notes lands there, and none inside leads nowhere", 52 <= found["top"] <= 110 and not found["lost"], str(found))
+        check("a link to a part of the notes lands there, and none inside leads nowhere", 52 <= found["top"] <= 110 and found["under"] >= 0 and not found["lost"], str(found))
+        stays = await text.evaluate("""(async () => { const h = document.querySelector('#which-programs-fit > h3'), s = h.parentElement; s.scrollIntoView(); const a = h.getBoundingClientRect().top;
+            scrollBy(0, 900); await new Promise(r => setTimeout(r, 100)); const b = h.getBoundingClientRect().top; scrollBy(0, s.offsetHeight); await new Promise(r => setTimeout(r, 100));
+            return [Math.round(a), Math.round(b), Math.round(h.getBoundingClientRect().bottom), CSS.supports('overflow', 'clip')] })()""")
+        check("in the notes the heading stays in view while its text is read, and then goes", stays[0] >= 53 and (stays[1] == 53 or not stays[3]) and stays[2] < 53, str(stays))
         check("the notes page runs no script and loads its fonts", found["scripts"] == 0 and found["fonts"] >= 2 and not noise, f"{found} {noise[:2]}")
         wide = []
         for w, h in ((720, 900), (400, 900), (280, 900), (390, 660), (660, 360), (390, 660), (660, 360), (390, 660)):  # the last ones turn a phone
@@ -725,7 +729,7 @@ async def main():
             await text.wait_for_timeout(200)
             if await text.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
                 wide.append(w)
-        cards = await text.evaluate("""() => { const t = document.querySelector('#pictures-and-programs ~ table'), c = t.querySelectorAll('tbody tr:first-child td');
+        cards = await text.evaluate("""() => { const t = document.querySelector('#pictures-and-programs > table'), c = t.querySelectorAll('tbody tr:first-child td');
             return [getComputedStyle(c[1], '::before').content, c[1].getBoundingClientRect().top >= c[0].getBoundingClientRect().bottom - 1] }""")
         check("on a phone a row of the notes' tables becomes a card, and nothing sticks out", not wide and cards[0] in ('"What was tried"', "attr(data-h)") and cards[1], f"{wide} {cards}")
         small = await text.evaluate("[...document.querySelectorAll('a, summary')].filter(e => e.offsetParent && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
