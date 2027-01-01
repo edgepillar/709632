@@ -336,8 +336,9 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    Discord and a search on X need an account and weren't.
 2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 and 17.2 on Apple's simulator of an iPhone 15 Pro: the
    first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, the
-   derivation with its result in view, the workshop, a live node, links to a section and to a theory, the passphrase box, and the phone on its side. That showed
+   derivation with its result in view, the workshop, a live node, links to a section and to a theory, the passphrase box, and the phone on its side; a day later, in 17.2,
+   the key with a blank behind it, and the way from the museum to a lens and back with Safari's Back button. That showed
    what nothing else had: no script before 17.4, the wrong landing of such links, the autocorrect in the workshop. No real
    phone was tried. appetize.io's public demo runs that simulator without an account (iOS 16.6 and newer); its `launchUrl`
-   opens a web address, `osVersion` picks the system, and a session lasts a minute. Send single keys, not pasted text, and
-   wait a second after every tap that moves the page.
+   opens a web address, `osVersion` picks the system, and a session lasts a minute. Tap the keys of the phone's own
+   keyboard, 0.7 seconds apart, and wait a second after every tap that moves the page. Now and then the demo has a queue.
