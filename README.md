@@ -67,6 +67,7 @@ python3 tools/converter_fit.py           # refit the converter from scratch, abo
 python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
 python3 tools/draw_with_image2ascii.py   # print both halves with a public program; needs Go
 python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
+python3 tools/homepage_frame.py FILE     # print the lower half without a miss from your copy of Zenon's old homepage
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
 node tools/editor_language.mjs           # which language the picture's editor was set to; its header says what it needs
 ```
@@ -96,7 +97,8 @@ with `.github/workflows/pages.yml`, which first rebuilds the page and runs both 
 ## Credits
 
 Puzzle research: TminusZ's Master Solve and the zenon-developer-commons puzzle folder, the HyperCore
-One forum, and b10c's notes on F2Pool's first Taproot blocks. Links are in `docs/PUZZLE.md`.
+One forum, and b10c's notes on F2Pool's first Taproot blocks. Links are in `docs/PUZZLE.md`. An outside
+reader checks this repository in its [issues](https://github.com/edgepillar/709632/issues) and has corrected several statements.
 
 ## License
 

@@ -21,7 +21,7 @@ const { OnigScanner, OnigString, loadWASM } = need("vscode-oniguruma");
 const EXTENSIONS = join(process.argv[2] || "vscode", "extensions");
 const { rows, greens } = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8"));
 const WORD = "#9CDCFE", REST = "#D4D4D4";
-const BEFORE = ["", "(", "[", "{"];                          // what stands on the line before the first row
+const BEFORE = ["", "(", "[", "{", "import {"];              // what stands on the line before the first row
 
 /* JSON with comments and trailing commas, as the editor's files have them */
 function read(file) {
@@ -80,7 +80,8 @@ for (const [language, scope] of languages) {
 const table = [...scores].map(([language, wrong]) => [language, ...wrong]);
 table.sort((a, b) => Math.min(...a.slice(1)) - Math.min(...b.slice(1)) || a[1] - b[1]);
 console.log(`${table.length} languages; letters out of 370 that differ from the picture\n`);
-console.log(["language".padEnd(18), ...BEFORE.map(b => (b ? `after ${b}` : "alone").padStart(8))].join(""));
-for (const [language, ...wrong] of table) console.log([language.padEnd(18), ...wrong.map(n => String(n).padStart(8))].join(""));
+const heads = BEFORE.map(b => (b ? `  after ${b}` : "alone").padStart(9));
+console.log(["language".padEnd(18), ...heads].join(""));
+for (const [language, ...wrong] of table) console.log([language.padEnd(18), ...wrong.map((n, i) => String(n).padStart(heads[i].length))].join(""));
 const all = table.filter(row => row.includes(0)).map(row => row[0]);
 console.log(`\nAll 370 as in the picture: ${all.join(", ") || "none"}`);

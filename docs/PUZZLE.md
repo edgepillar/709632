@@ -69,7 +69,9 @@ the high fee was good for: the package had to be in the very next block, wheneve
 
 So the puzzle's key was in the hands of Zenon's own people, which until now rested on the drawing and on the clues that came
 later. It also explains the fee of the terminal transaction: 1,008,000 sats is the million of the request. The 307,560 sats
-that were left stayed on the key until 26 January 2022. [A collection](https://github.com/0x3639/mr.kaine-tg-messages) of 1,383
+that were left stayed on the key until 26 January 2022. Then [they moved on](https://mempool.space/tx/cd7b40e5c7c62563a38a571e51f5e65d351be5369a8378a95715cb69aa8b69d1)
+with 12,000 others, and a day later [into a payment with 843 inputs](https://mempool.space/tx/39a0ee08ef332c6e9a7d3b139d489f16c2c8c1d0f516adc14ce717790a056316).
+So they were spent and not burned, as far as the chain shows; who got them isn't known ([issue 3](https://github.com/edgepillar/709632/issues/3)). [A collection](https://github.com/0x3639/mr.kaine-tg-messages) of 1,383
 posts by the same developer, 2019 to 2024, has nothing else about the puzzle.
 
 ## The hunt had three parts
@@ -189,7 +191,7 @@ December 2021, found no mention of another message in the block.
   block under Taproot's rules; the plain difference is 1,336. Hackers write "leet" as 1337, so this may be a nod. It is
   Conditional: nobody has confirmed it, and a genesis had to name some recent block. A community group noticed it in October 2026.
 - The puzzle stayed unsolved. A community poll (21 December 2021) chose "Burn" with 201 of 375 votes
-  (counts from the Master Solve alone). The burn followed on 23 December 2021 at 14:55:10 UTC (`ac3fb287…`),
+  (the same counts stand in the Master Solve and in [an archive of August 2024](https://raw.githubusercontent.com/ATSocy/Z-INDEX/5241634c8a891f090e0bd52e8ff7773de1fbeca1/knowledge-base/znn_twitter_archive/zenon_network_raw.txt)). The burn followed on 23 December 2021 at 14:55:10 UTC (`ac3fb287…`),
   with its counterpart at 14:56:10 (`c65cfdc5…`), both on Zenon's chain.
 - **The burn is signed by the key the twelve words derive.** The burn block (`ac3fb287…`, block 2 of the
   account) carries an Ed25519 public key and a signature. The public key is `6c0acefc…889a9f67`, the one
@@ -242,7 +244,16 @@ logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos fi
 | 0-2 | The top bar | replaced by strings A, B and C between `;` marks |
 
 Run one's miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A version that averages whole
-pixels instead of exact areas gets all 304.
+pixels instead of exact areas gets all 304. Which cell is missed depends on the placement: starts at (-13.63196, -6.12329)
+and (-13.65500, -6.13736), with cells of 2.03830 x 4.28320 and 2.04104 x 4.28555, get 303 as well, print `q` there, and
+miss (16, 25) or (16, 17) instead.
+
+**A real picture without a miss.** The last frame of the old homepage's animation, as archived on 12 October 2021, prints every
+character the converter can have made in the lower half: rows 11 to 18, row 9 and both edges of row 8, 344 of 344. It takes
+exact areas, the usual grey and the nearest step, and nothing is redrawn or recoloured (`tools/homepage_frame.py`). The
+grid has to sit just right, in cells of 15.507 x 32.4513 pixels from (666.324, 123.1233). (17, 20) lands on step 5.4991
+there, and `1` starts at 5.5; of the grids within a fiftieth of a pixel one in forty does the same. So that cell is a close
+call and no sign. An outside reader found this placement and the two above ([issue 2](https://github.com/edgepillar/709632/issues/2)); they were worked out again here.
 
 **Rows 4 to 7: a second run.** With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
 exactly where the drawing has it, row by row. The four misses are always the same cells, in each of 342 placements
@@ -286,8 +297,8 @@ diagonal in the lower half (`tools/crosscheck.py`).
 A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test with random conversions of
 both logos, with five filters and any brightness, contrast and borders between the letters. In a million pictures 6.5%
 have one row like that, 1% have two, and 6 pictures have three.
-Four things could make a converter treat the two edges differently. No picture or program found with any of them gets
-past 148 of 152:
+Five things could make a converter treat the two edges differently. No picture or program found with any of them gets
+past 148 of 152, unless something is fitted to the drawing:
 
 - Shading. On the project's banners from 26 October 2021 the emblem fades towards the lower right, with lines of equal
   brightness parallel to the diagonal, and the grey weights 0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the
@@ -296,6 +307,11 @@ past 148 of 152:
   and 151 when four cells of the left edge are changed instead. A darker band along the right edge would explain the three q's and get 150, but no
   logo found has one, and the `1` at (7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266
   pixels and archived in February 2022, misses 9 characters here and 30 in rows 11 to 18.
+- Steps of uneven width. An outside reader let the eight limits between the characters lie anywhere and fitted them together
+  with the crop ([issue 2](https://github.com/edgepillar/709632/issues/2)). Averaged over (22.61, 10.85) to (163.81, 109.48), the site's icon then prints the three q's,
+  and only the `1` at (7, 15) is off: 151 of 152. For that the last limit has to fall into a gap of 0.09 out of 765 between
+  the four cells. All 152 can't be had from that icon: no crop within 8 pixels of the one above, with any limits at all, gives
+  them. That was proved there, and again here with other code.
 - A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
   most and then lose three others. They do as well or better when the four marks are moved to other cells.
 - Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.
@@ -367,7 +383,7 @@ For the programs that do have it, what they make of a picture decides:
 | - | - | - |
 | jsAscii (2008) and its copies, ascii-camera, ascii-pixels, ascii-img-canvas-nodejs | They read every other row | No: 293 of 304 in rows 11 to 18 at best |
 | ascii-art, i2a, StringCamera, dialup-inc/ascii, ascii_movie | They round down, and i2a raises the contrast first | No: 333 of 344 in the lower half at best |
-| asciify-image | It adds the transparency value to the brightness | No: black comes out as `;`. From a logo without a background, its version of August 2021 prints only blanks, `i`, `1`, `t` and `f`, and none of the drawing's punctuation |
+| asciify-image | It adds the transparency value to the brightness | No: black comes out as `;`. Without a background a half-covered cell keeps its full colour, so light shades go missing. Its version of August 2021 prints no punctuation from two such logos and some from the logo of April 2019 ([issue 2](https://github.com/edgepillar/709632/issues/2)), whose bars come out as `t` and not `f` |
 | [ascii](https://pypi.org/project/ascii/) (2016, for Python) | Like image-to-ascii below, with Pillow's filter, but its ramp has no blank | No: black comes out as `.`. With a blank added, 339 of 344 in the lower half and 148 of 152 in rows 4 to 7 at best |
 | A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it a few characters in the lower half) |
@@ -376,7 +392,8 @@ For the programs that do have it, what they make of a picture decides:
 The usual grey has a real file for each half, taken as it is:
 
 - Lower half: the last frame of the old homepage's animation, cropped to 590 x 675 pixels at (666, 128) and shrunk to
-  38 x 21 characters with Pillow's box filter, gives 341 of 344. Crops of the same frame give 146 of 152 in rows 4 to 7.
+  38 x 21 characters with Pillow's box filter, gives 341 of 344. With a grid that needn't start on a whole pixel it gives all
+  344 (see "The result"). Crops of the same frame give 146 of 152 in rows 4 to 7.
 - Rows 4 to 7: the splash screen of the project's 2020 desktop wallet, 300 x 400 pixels with the logo in
   (0, 243, 54), cropped to 210 x 169 at (55, 80) and shrunk to 38 x 16 with Pillow's Lanczos filter, gives 148 of 152:
   the same four misses.
@@ -403,13 +420,14 @@ gives, out of 344 and 152:
 These are the rules, worked out in Python. The program itself does it, too: `tools/draw_with_image2ascii.py` draws the
 emblem in (113, 243, 80), cuts the picture twice and runs image2ascii. It prints 341 of 344 characters in the lower
 half, all but (8, 6), (14, 12) and (17, 20), and 147 of 152 in rows 4 to 7, all but the four odd ones and (4, 18).
-From the last frame itself it gets 334 and 145.
+From the last frame itself it gets 334 and 145. From the logo file of April 2019, converted the same way, it is reported to
+print 342 and 147 ([issue 2](https://github.com/edgepillar/709632/issues/2)); that file wasn't at hand here.
 
 So a ready-made program could have printed both halves from one screenshot. Copies like that may have been around: the light
-green of the site's icon, (111, 243, 77), is within three steps of what a Mac makes of the 2019 logo. The profile
-picture of [a trading group](https://t.me/znnotc) on Telegram even has the old emblem in (113, 241, 82), zoomed in.
-Nobody knows how old that one is, because Telegram shows a group's present picture in old posts, too. One thing speaks
-against a Mac: the posted picture was taken on Windows.
+green of the site's icon, (111, 243, 77), is within three steps of what a Mac makes of the 2019 logo, though no ordinary
+colour converts to exactly that green ([issue 2](https://github.com/edgepillar/709632/issues/2)). The profile picture of [a trading group](https://t.me/znnotc) on
+Telegram even has the old emblem in (113, 241, 82), zoomed in. Nobody knows how old that one is, because Telegram shows a
+group's present picture in old posts, too. One thing speaks against a Mac: the posted picture was taken on Windows.
 
 Without that shift, the emblem drawn with thicker stems in the icons' own light green gives 343 by image2ascii's rule
 and 339 by image-to-ascii's, and image2ascii's own library gets 301 of 304 in rows 11 to 18. The nearest file in light
@@ -427,10 +445,10 @@ explorer's small icon, and in the desktop wallet's vector drawing and its applic
   of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in a
   version from before the puzzle, and three of them do exactly that when left to themselves: python-bitcoin-utils for
   Python, and bitcoinjs-lib and bitcore-lib for JavaScript. python-bitcoinlib, bit, bitcoinlib and pycoin start with version
-  1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version. The fee of 5,760 sats was
-  set by hand: bitcore-lib, the only one of the three that works out a fee by itself, would take 169 times the rate for
-  such a transaction (version 8.25.10 was run), and 5,760 isn't a multiple of that. It is 36 times 160, the size in vbytes
-  rounded up, or 24 times 240, the size in bytes.
+  1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version. The fee of 5,760 sats
+  decides nothing. It is 36 times 160, the size in vbytes rounded up, or 24 times 240, the size in bytes. And bitcore-lib, the only
+  one of the three that works out a fee by itself, takes exactly that at 28,800 sats per 1,000 bytes, when the second output
+  is the change (version 8.25.10 was run; [issue 3](https://github.com/edgepillar/709632/issues/3)). By default it would take 20,000.
 - **The envelope** fits Python and Node.js. Both snippets print three strings of 24, 32 and 24 characters, like the ones in the
   drawing. With the puzzle's nonce they are the same strings. In Python, the library PyCryptodome does it with every setting
   at its default:
@@ -524,7 +542,7 @@ The two greens even tell what kind of code it was:
   1.59 of August changed its rules. Among the 128 languages of shiki, a collection of October 2021, two more do it: Apex, which
   belongs to Salesforce and needs no bracket, and Pug, which has JavaScript inside.
 - **The open bracket.** By itself, JavaScript takes the three words before a colon (rows 13, 14 and 16) for labels, and the theme
-  gives those a third colour: 23 characters would differ. Not so after an open `(` or `[`; then all 370 fit. None of 3,326
+  gives those a third colour: 23 characters would differ. Not so after an open `(` or `[`, or after `import {` ([issue 4](https://github.com/edgepillar/709632/issues/4)); then all 370 fit. A plain `{` isn't enough. None of 3,326
   files in 525 theme extensions paints labels like variables. With JavaScript and TypeScript the result is the same in 13
   versions of the editor, from November 2019 to April 2022.
 - **Somebody chose the language.** The editor can guess the language of a new file, and does so since August 2021. Its own model
@@ -562,7 +580,7 @@ plaintext (only the nonce, and so the bytes, change).
 | `z1qq` in row 7 | Every Zenon address starts with `z1q`, and this is the only one in any row, thanks to a `1` that the converter doesn't print | Mechanical; no address follows it |
 | q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones. The converter prints 34 of the 40 | Mechanical as a reading; rejected as a message |
 | 40 marks, 40 missing bits | The first eight words hold 88 of the 128 bits of a 12-word seed, which leaves 40, one for each mark. Published in an [article of 25 December 2025](https://medium.com/@coinselor/zenons-treasure-hunt-part-2-4cc79155efe8), seven months before the solve | Rejected: no wallet made this way was ever used, and the marks don't hold the real answer, neither plain nor under any cover tried |
-| Blocks 8221 and 175310, "321" | 0x8221175310 has no letter in it, so it splits into two block heights. 8221 was mined on 21 March 2009, 175310 at 02:21:20 UTC (3:21 one zone further east), and 3 years and 21 days lie between them | Mechanical. The digits alone are common, 1 in 10 for so few ones among the marks. The dates are rare: of 3 million random pairs, 10 match like that, whatever the date. But 175310 comes from rows 7 to 18, where the converter prints every mark except the close call at (17, 20). With its own mark there the number is 175314, mined at 02:36:37 |
+| Blocks 8221 and 175310, "321" | 0x8221175310 has no letter in it, so it splits into two block heights. 8221 was mined on 21 March 2009, 175310 at 02:21:20 UTC (3:21 one zone further east), and 3 years and 21 days lie between them | Mechanical. The digits alone are common, 1 in 10 for so few ones among the marks. The dates are rare: of 3 million random pairs, 10 match like that, whatever the date. But 175310 comes from rows 7 to 18, where the converter prints every mark, the one at (17, 20) as a close call. With the other mark there the number is 175314, mined at 02:36:37. And 8221 isn't the only number that fits: with the one `1` among the four odd cells in another of their places it is 9220, 8320 or 8230, and 8230 was mined on the same 21 March ([issue 2](https://github.com/edgepillar/709632/issues/2)) |
 | q count = E's last byte | 27 = 0x1b | Consistent with chance (~1 in 4 universes show some count match) |
 | G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (37.7% of random tags) |
 | 40-word reading (GLOBAL40) | 55 bytes = 440 bits = 40 BIP39 words, starting "already excess color connect" | Mechanical |
@@ -599,7 +617,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Videos | The 27 videos and clips that Zenon posted from 11 May to 24 November 2021, frame by frame (10,352 frames), and the sound of the five that have any. Seven show a card with a pattern of 4 x 4 squares in three shades, fixed for the whole video: one for each rank and one for "PLLR #1". They were read as bits, base-3 digits and words, in every orientation | No frame that flashes up and nothing written in the sound. The patterns read no better than random ones |
 | Another text logo by the same team | 288 repositories about Zenon, 304 text files archived from its sites and the saved posts and chats, for text pictures of any size. A second one made with the same program could give it away | Only copies of this drawing |
 | The raw output, before the letters were renamed | GitHub's code search for seven of its rows | Only in this repo |
-| The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 128 pixels wide, doesn't explain them either, whether its edges are soft or hard stair steps: the best miss the same four, and none prints all four |
+| The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 128 pixels wide, doesn't explain them either, whether its edges are soft or hard stair steps: the best miss the same four. Of 280,917 coarse versions of the site's icon 2,792 do print `q`, `q`, `q`, `1` there, but then at least 15 other characters are wrong ([issue 2](https://github.com/edgepillar/709632/issues/2), repeated here) |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z; blocks 660,000 to 712,999 also for the converter's raw letters | Only the puzzle's own rows |
 | Another drawing by the same hand | The same index, for pictures made of rows: several lines in one block, mostly repeated characters. A second drawing with its letters left alone would give the program away. The filter finds the puzzle | Four others in 270,000 blocks: an advertisement, a framed poem and two memorials, all built in other ways and without the ramp |
@@ -683,6 +701,9 @@ the four missing words, and cell 639 as the way out of the drawing. It fails:
 
 ## Sources
 
+- Outside checks of these notes, marked there as automated and AI-assisted: issues [1](https://github.com/edgepillar/709632/issues/1), [2](https://github.com/edgepillar/709632/issues/2), [3](https://github.com/edgepillar/709632/issues/3) and
+  [4](https://github.com/edgepillar/709632/issues/4) of this repository, since 31 December 2026. They corrected several statements here. Whatever is used from them was
+  worked out again first, or is marked as reported. They hold more controls than these notes repeat.
 - Puzzle folder, README, archive and Master Solve:
   https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle
 - go-zenon genesis: https://github.com/zenon-network/go-zenon/blob/master/chain/genesis/embedded_genesis_string.go
