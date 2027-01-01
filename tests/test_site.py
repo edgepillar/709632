@@ -135,6 +135,7 @@ async def main():
         await until(pg, "document.querySelector('#match').textContent.includes('atch')", timeout=30000)
         addr = await pg.text_content("#addr")
         check("derived address equals the published address", addr == TARGET, addr)
+        check("a browser that translates the page leaves the address alone", await pg.locator("#addr [translate=no]").count() == 1)
         check("the match cites Zenon's own post", "“Quest address” in Zenon's post of 23 December 2021" in await pg.text_content("#match"))
         pipe = await pg.eval_on_selector_all("#pipe code", "els => els.map(e => e.textContent)")
         check("Ed25519 key agrees with WebCrypto (or WebCrypto absent)",
@@ -296,6 +297,12 @@ async def main():
             val = float(re.sub(r"[^0-9.]", "", pct) or -1)
             check(f"meter '{pre}' rate {pct} within {lo}-{hi}%", lo <= val <= hi)
 
+        # A word of your own counts as soon as it is typed, whatever pattern was chosen before
+        await pg.check("input[name=pre][value=sel]", force=not await frames(pg))
+        await pg.fill("#cw", "zoo")
+        picked = await pg.evaluate("[document.querySelector('input[name=pre]:checked').value, document.querySelector('#pct').textContent]")
+        check("typing a word of your own picks its pattern", picked == ["word", "–"], str(picked))
+
         # Lock: find register and envelope
         await click("#showAll"); await click("#mergeBtn")
         check("all four strings found", (await pg.text_content("#kCount")).startswith("4/4 found"))
@@ -343,6 +350,19 @@ async def main():
             if w == 720:
                 thin = await pg.evaluate("Math.min(...[...document.querySelectorAll('.tl li > span:not(.src)')].map(e => e.getBoundingClientRect().width))")
                 check("the timeline's text has room at a medium width", thin > 360, str(thin))
+
+        # A browser that translates the page must leave the drawing, the words, the code and the address alone
+        bare = await pg.evaluate("""[...document.querySelectorAll('.tab, #tray, .words, .res .pt, #g40, .eq, code, pre, .mono:not(#aOut, #vLog), .finds .s')]
+            .filter(e => !e.closest('[translate=no]')).map(e => e.outerHTML.slice(0, 60))""")
+        check("a translated page keeps the drawing, the words and the code", not bare, str(bare[:3]))
+
+        # On paper: the drawing is dark on white, the tools are gone and the museum is open
+        await pg.emulate_media(media="print")
+        paper = await pg.evaluate("""(() => { const sum = (s, k) => getComputedStyle(document.querySelector(s))[k].match(/\\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0);
+            return [sum('#heroTab', 'color'), sum('.hero', 'backgroundColor'), sum('.stele', 'backgroundColor'), sum('h1', 'color'), getComputedStyle(document.querySelector('#heroTab')).textShadow,
+                [...document.querySelectorAll('button, form, .top, #workshop')].filter(e => e.offsetParent).length, [...document.querySelectorAll('.museum .fact')].filter(e => !e.offsetParent).length] })()""")
+        await pg.emulate_media(media="screen")
+        check("on paper the drawing is dark on white and the tools are gone", paper[0] < 250 and paper[1] == paper[2] == 765 and paper[3] < 100 and paper[4:] == ["none", 0, 0], str(paper))
 
         # Landmarks for screen readers
         marks = await pg.evaluate("['header', 'nav', 'main', 'footer'].map(t => document.querySelectorAll(t).length)")

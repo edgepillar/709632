@@ -32,6 +32,7 @@ def build(template: Path, data: Path, out: Path) -> None:
     for p in PLACEHOLDERS:
         assert t.count(p) == 1, f"{p} must appear exactly once in {template}"
     tools = re.search(r"\n(\.js,[^{]+)\{display:none!important\}", t)[1]
+    t = t.replace("<code>", "<code translate=no>")  # a browser that translates the page leaves code alone; no quotes, for the script's strings
     t = (t.replace("__DRAWING__", html.escape("\n".join(d["rows"])))
           .replace("__TOOLS__", tools)
           .replace("__ROWS__", json.dumps(d["rows"]))

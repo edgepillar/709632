@@ -167,6 +167,11 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   (those versions) and of 2023 (17.0, 116, 115), too. The script stands in a function, never in a bare block: until 1 January
   2027 it did, and nothing started in any Safari before 17.4. The test that takes newer functions away from a current browser
   couldn't show that; only the old engines did.
+- A browser that translates the page leaves the drawing, the words, the code and the address alone (`translate="no"`; the build
+  puts it on every `<code>`). Give it to anything new that must stay as it is.
+- On paper or as a PDF the page is dark on white, without the tools and with the museum open: the `<style media="print">`
+  block before the footer. Browsers leave backgrounds out there, so a new dark box needs a line in it.
+- A word typed into the meter's own box picks its pattern. A label doesn't do that for a box inside it.
 - When the script can't start, a line at the bottom of the screen says so and the tools go (`.stuck`, after the script; the
   script ends its start with the class `on`).
 - An older phone (iOS 15): with everything newer taken away the page still verifies, derives and asks a node. So no
