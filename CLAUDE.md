@@ -91,7 +91,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 
 - The first screen says what this is, that the puzzle is solved and that the prize is gone. On a phone that line stands above the drawing.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter.
-  On a phone the page scrolls to an answer that lies below its button.
+  On a phone the page scrolls to an answer that lies below its button. The derived address is in view after the press at
+  any window size, also at 1366 x 625, a common laptop with the browser's bars.
 - The rabbit hole explains its five labels at the top, and no other label is used there. On a phone a museum entry
   shows its claim and label, and opens with a tap.
 - Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
@@ -144,6 +145,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - A saved copy works without the internet, all but the two buttons that ask a server.
 - Colour is never the only sign in the lenses: what the converter didn't print is underlined too. In Windows' high contrast
   mode the drawing and the bars keep their colours, and a pressed button takes the system's highlight.
+- What only an iPhone does is switched off: larger text when it is turned (`text-size-adjust`), phone links for numbers
+  (`format-detection`), zoom on a double tap (`touch-action`) or on inputs below 16 px, autocorrect in the key and word boxes.
+  No other browser shows these, so the tests look for the settings.
 - An older phone (iOS 15): with everything newer taken away the page still verifies, derives and asks a node. So no
   `Array.at`, `AbortSignal.timeout` or `color-mix()`, and `overflow-x: clip` only after `hidden`.
 - No horizontal overflow at 1280, 720, 400 and 280 px (the outer screen of a folding phone). No script errors.
@@ -187,7 +191,7 @@ Design
   corners, and no motion besides the cursor blink and the dig animation, both off under reduced motion.
 - Icons and `og.png` share the look (black stele, green edge, orange tag); `scripts/assets.py` draws them.
 - Layout: two-column grids with `grid-template-areas`; side columns are sticky at >= 901 px
-  (tray, derivation pipeline, lens column, meter result); one column at <= 900 px, with the mobile
+  (tray, derivation pipeline, lens column, meter result), and only in windows tall enough to show them whole; one column at <= 900 px, with the mobile
   order set by the areas (title, lead, stele, text, facts; instruction, then stele, then register; words, then pipeline,
   then history).
 - Keep visible focus, `aria-live` on results, `prefers-reduced-motion`, 44 px touch targets.
@@ -248,5 +252,5 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    evidence would be the original file or word from its author. Another fit against the known logos won't be, nor
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found one more, and it prints black as dots.
-2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
+2. Try the page on a real iPhone, upright and on its side. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.

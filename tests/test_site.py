@@ -435,6 +435,12 @@ async def main():
         await ready(hand)
         low = await hand.evaluate("document.querySelector('.dek').getBoundingClientRect().bottom")
         check("a phone's first screen says what the page is about", 0 < low < 660, str(low))
+        key, res, hint = await hand.evaluate("['#key', '#res', '#hintBtn'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] })")
+        check("on a phone the answer to a key stands right below it", 0 < res[0] - key[1] < 90 and hint[0] > res[1], f"{key} {res} {hint}")
+        # What only an iPhone does: it zooms in on small inputs, enlarges text when it is turned and makes phone links of numbers
+        tiny = await hand.evaluate("[...document.querySelectorAll('input:not([type=radio], [type=range]), select')].filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.outerHTML.slice(0, 60))")
+        check("an iPhone has no reason to zoom, to enlarge text or to call numbers", not tiny and "-webkit-text-size-adjust:100%" in html
+              and '<meta name="format-detection" content="telephone=no">' in html, str(tiny))
 
         async def tap(selector):
             x, y = await hand.evaluate("s => { const e = document.querySelector(s); e.scrollIntoView({block: 'center'});"
@@ -460,6 +466,20 @@ async def main():
                                     " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
         check("touch targets are at least 44 px high", not small, str(small[:4]))
         await phone.close()
+
+        # A common laptop, 1366 x 768 with the browser's bars, and a large phone on its side: the address isn't cut off below the edge
+        for w, h in ((1366, 625), (932, 360)):
+            low = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
+            flat = await low.new_page()
+            await flat.goto(URL)
+            await ready(flat)
+            for i, x in zip((9, 10, 11, 12), "wall nation drive smoke".split()):
+                await flat.fill(f"#w{i}", x)
+            await flat.evaluate("document.querySelector('#deriveBtn').click()")
+            await until(flat, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
+            await flat.wait_for_timeout(200)
+            check(f"the derived address is in view at {w} x {h}", await flat.evaluate(inside, "#addr") and await flat.evaluate(inside, "#match"))
+            await low.close()
 
         # Colour is never the only sign: the changed characters are underlined too, and Windows' high contrast mode keeps the lenses
         firm = await b.new_context(**({"forced_colors": "active"} if os.environ.get("BROWSER", "chromium") == "chromium" else {}))

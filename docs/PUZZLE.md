@@ -361,7 +361,7 @@ For the programs that do have it, what they make of a picture decides:
 | - | - | - |
 | jsAscii (2008) and its copies, ascii-camera, ascii-pixels, ascii-img-canvas-nodejs | They read every other row | No: 293 of 304 in rows 11 to 18 at best |
 | ascii-art, i2a, StringCamera, dialup-inc/ascii, ascii_movie | They round down, and i2a raises the contrast first | No: 333 of 344 in the lower half at best |
-| asciify-image | It adds the transparency value to the brightness | No: black comes out as `;` |
+| asciify-image | It adds the transparency value to the brightness | No: black comes out as `;`. From a logo without a background, its version of August 2021 prints only blanks, `i`, `1`, `t` and `f`, and none of the drawing's punctuation |
 | [ascii](https://pypi.org/project/ascii/) (2016, for Python) | Like image-to-ascii below, with Pillow's filter, but its ramp has no blank | No: black comes out as `.`. With a blank added, 339 of 344 in the lower half and 148 of 152 in rows 4 to 7 at best |
 | A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it a few characters in the lower half) |

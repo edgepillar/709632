@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>709632</title>
 <meta name="description" content="In 2021, 19 transactions drew a treasure map into the Bitcoin block that switched on Taproot. The prize is gone, but you can still solve the puzzle, in your own browser and with real cryptography.">
 <link rel="canonical" href="https://709632.com/">
@@ -39,7 +40,8 @@
 :root{color-scheme:dark;--bg:#08090a;--ink:#dfe6e0;--mute:#8c978e;--line:#1f2622;--panel:#0c0f0d;--or:#f7931a;--orink:#1c1000;--gl:#3bda57;--ok:#4bd471;--bad:#ff7373;--warn:#ffb45e;
   --glow:rgba(59,218,87,.32);--edge:0 0 0 1px #17301f,0 0 44px rgba(59,218,87,.06);--soft:rgba(223,230,224,.38)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;background:var(--bg)}
+/* iPhone: a turned phone would enlarge the text and break the drawings, a double tap would zoom */
+html{scroll-padding-top:72px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button,input,select,label,#kTab{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
 ::selection{background:var(--gl);color:#000}
 h1,h2,h3{font-family:Inconsolata,Consolas,Menlo,monospace;font-stretch:112%;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
@@ -62,7 +64,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .b-ok{color:var(--ok)}.b-mech{color:var(--mute)}.b-cond{color:var(--warn)}.b-no{color:var(--bad)}.note{font-size:14px;color:var(--mute)}
 .stele{position:relative;background:#000;color:var(--gl);border-radius:4px;padding:clamp(14px,2.2vw,26px) clamp(10px,1.6vw,18px);box-shadow:var(--edge);width:fit-content;max-width:100%;margin-inline:auto}
 .stele::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
-.tab{position:relative;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;line-height:1.25;white-space:pre;user-select:none;text-shadow:0 0 7px rgba(59,218,87,.42)}
+.tab{position:relative;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;line-height:1.25;white-space:pre;-webkit-user-select:none;user-select:none;text-shadow:0 0 7px rgba(59,218,87,.42)}
 .tab .r{display:block;height:1.25em}.tab span{display:inline-block;width:1ch;text-align:center}
 [hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes blink{50%{opacity:0}}
@@ -85,7 +87,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .brand{display:inline-flex;align-items:center;min-height:44px;gap:.5em;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:800;font-stretch:115%;font-size:21px;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl);box-shadow:0 0 10px var(--glow)}
 .nav{display:flex;flex-wrap:wrap;gap:0 20px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px}.nav a{text-decoration:none;padding:9px 0;color:var(--mute)}.nav a:hover{color:var(--gl)}
-@media(min-width:900px){.top{position:sticky;top:0}}
+@media(min-width:900px) and (min-height:560px){.top{position:sticky;top:0}}
 @media(max-width:600px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#intro">709632</a><nav class="nav" aria-label="Sections"><a href="#hunt">Hunt</a><a href="#dig">Dig</a><a href="#lock">Lock</a><a href="#treasure">Treasure</a><a href="#rabbit-hole">Rabbit hole</a><a href="#workshop">Workshop</a><a href="#timeline">Timeline</a></nav></div></header>
@@ -93,7 +95,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 
 <style>
 .hero{position:relative;overflow:hidden;background:#000;color:var(--ink);border-bottom:1px solid var(--line);padding-top:clamp(36px,4.4vw,64px)}
-.wall{position:absolute;inset:0;padding:10px 12px;font:11px/1.5 Inconsolata,Consolas,Menlo,monospace;color:rgba(59,218,87,.085);word-break:break-all;overflow:hidden;user-select:none;pointer-events:none;
+.wall{position:absolute;inset:0;padding:10px 12px;font:11px/1.5 Inconsolata,Consolas,Menlo,monospace;color:rgba(59,218,87,.085);word-break:break-all;overflow:hidden;-webkit-user-select:none;user-select:none;pointer-events:none;
   -webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 96%);mask-image:linear-gradient(to bottom,#000 20%,transparent 96%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h" "st k" "st d" "st f";grid-template-rows:auto auto auto 1fr;gap:0 clamp(28px,4vw,64px);align-items:start}
 .hero h1{grid-area:h;font-size:clamp(34px,4.6vw,62px);font-stretch:115%;margin-bottom:clamp(22px,2.8vw,36px);max-width:21em}
@@ -167,7 +169,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .fee b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .console{margin-top:26px;border:1px solid var(--line);border-radius:3px;padding:16px;background:#000}.console .ch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#liveOut{margin:0}#liveOut:not(:empty){margin:0 0 12px}
 .log{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}.log li{padding:5px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}.log .y{color:var(--ok);font-weight:700}.log .n{color:var(--bad);font-weight:700}
-@media(min-width:901px){.kz .t{position:sticky;top:84px}}
+@media(min-width:901px) and (min-height:560px){.kz .t{position:sticky;top:84px}}
 @media(max-width:900px){.kz{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "t" "b"}.kz .t{margin-bottom:28px}}
 @media(max-width:600px){.tray .tx{display:none}}
 @media(max-width:360px){.fee{grid-template-columns:minmax(0,1fr) auto}.fee .bar{grid-row:2;grid-column:1/-1}}
@@ -204,14 +206,14 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px}.chip{border:1px solid var(--line);border-radius:3px;padding:8px 12px;font-size:15px;background:#000}.chip b{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:21px;color:var(--gl)}
 .env{display:flex;height:58px;border-radius:3px;overflow:hidden;margin:18px 0 10px;font-size:14px;font-weight:650;max-width:720px}
 .env div{display:grid;place-items:center;padding:0 6px;text-align:center;line-height:1.2}.env .n1{background:#000;color:var(--gl)}.env .n2{background:var(--or);color:var(--orink)}.env .n3{background:var(--ink);color:var(--bg)}
-.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"a r" "b r";gap:0 24px;align-items:start}.lock .ka{grid-area:a}.lock .kb{grid-area:b}.lock .res{grid-area:r}
 .lock input{width:100%;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:22px;border-color:var(--soft)}.lock input:focus{border-color:var(--gl)}
 .res{border-radius:4px;box-shadow:var(--edge);padding:18px;background:#000;color:var(--gl);font-family:Inconsolata,Consolas,Menlo,monospace;min-height:170px;font-size:15px;overflow-wrap:anywhere}
 .res .h{color:#9fd8ad}.res .st{margin-top:12px;font-weight:700}.res .st.bad{color:#ff8080}.res .pt{font-size:clamp(24px,3vw,34px);color:#fff;margin:12px 0;font-weight:700}
 .res .go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:3px;background:var(--or);color:#000;font-weight:700;text-decoration:none}
 .hints{display:grid;gap:10px;margin-top:14px}.hints button{justify-self:start}.hint{border-left:3px solid var(--or);padding:2px 0 2px 12px}
 .near{margin-top:14px;padding:12px 14px;border:1px solid var(--or);border-radius:3px;background:#000}
-@media(max-width:900px){.k1,.lock{grid-template-columns:minmax(0,1fr)}.k1{grid-template-rows:auto;grid-template-areas:"t" "s" "r"}.k1 .stele{margin:4px 0 22px}}
+@media(max-width:900px){.k1,.lock{grid-template-columns:minmax(0,1fr)}.lock{grid-template-rows:auto;grid-template-areas:"a" "r" "b"}.k1{grid-template-rows:auto;grid-template-areas:"t" "s" "r"}.k1 .stele{margin:4px 0 22px}}
 @media(max-width:600px){.steps>li{grid-template-columns:minmax(0,1fr)}.steps>li::before{margin-bottom:10px}.finds li{grid-template-columns:2em minmax(0,1fr);gap:2px 10px}.finds .w{grid-column:2}}
 </style>
 <section class="band alt" id="lock"><div class="wrap">
@@ -236,15 +238,17 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
   <li><div>
    <h3>Try the key</h3>
    <div class="lock">
-    <div>
+    <div class="ka">
      <p>About seven hours after the block, Zenon posted this clue: “The key to #Bitcoin smart contracts is _______”. Type the missing word. This page turns it into a key with SHA-256 and tries it. String E is the envelope's seal: with a wrong word, or a small letter where a capital belongs, it stays shut.</p>
      <label for="key" class="note">Key word</label>
-     <input id="key" value="bitcoin" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <input id="key" value="bitcoin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
      <p class="note" id="tries" style="margin-top:8px"></p>
-     <div class="hints" id="hints"><button id="hintBtn">Give me a hint</button></div>
-     <div class="near" id="near" hidden><b>Very close.</b> In March 2024 someone on the HyperCore One forum suggested exactly this: AES-256 with “taproot” as the password. The key is the SHA-256 of “Taproot”, with a capital T.</div>
     </div>
     <div class="res" id="res" aria-live="polite"></div>
+    <div class="kb">
+     <div class="near" id="near" hidden><b>Very close.</b> In March 2024 someone on the HyperCore One forum suggested exactly this: AES-256 with “taproot” as the password. The key is the SHA-256 of “Taproot”, with a capital T.</div>
+     <div class="hints" id="hints"><button id="hintBtn">Give me a hint</button></div>
+    </div>
    </div>
   </div></li>
  </ol>
@@ -266,7 +270,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .fate{list-style:none;padding:0;margin:12px 0 0}.fate li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.fate time{font-weight:700;white-space:nowrap}
 .src{font-size:13px;color:var(--mute);white-space:nowrap}
 pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:12px;font-size:14px;overflow-x:auto;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(min-width:901px){.hzr{position:sticky;top:84px}}
+/* a column that is taller than the window must not stick, or its end, the address, can't be reached */
+@media(min-width:901px) and (min-height:760px){.hzr{position:sticky;top:84px}}
 @media(max-width:900px){.hz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "f"}.hzr{margin-top:30px}}
 @media(max-width:600px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}.fate li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -335,7 +340,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 .meter{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;border-top:1px solid var(--soft);padding-top:20px}
 .presets{display:grid;gap:8px;margin:12px 0 14px}.presets label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;cursor:pointer;background:#000}.presets label:has(input:checked){border-color:var(--gl)}
 .presets input[type=radio]{min-height:auto;margin:4px 0 0;accent-color:var(--gl)}.presets .t{font-weight:700}.presets .ds{grid-column:2;font-size:14px;color:var(--mute)}.presets .cw{grid-column:2;max-width:14em}
-@media(min-width:901px){.meter>div:last-child,.tv .lr{position:sticky;top:84px}}
+@media(min-width:901px) and (min-height:560px){.meter>div:last-child,.tv .lr{position:sticky;top:84px}}
 .run{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .big{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:clamp(60px,8.4vw,104px);font-weight:800;font-stretch:110%;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--gl);text-shadow:0 0 24px var(--glow)}
 .rate{height:18px;background:var(--line);border-radius:2px;overflow:hidden;margin:14px 0}.rate i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
@@ -388,14 +393,14 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
   <form class="form" id="atForm">
    <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off"></label>
    <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off"></label>
-   <label for="aK">Key word<input id="aK" value="Engraved" maxlength="40" autocomplete="off"></label>
+   <label for="aK">Key word<input id="aK" value="Engraved" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
    <div class="row"><button class="solid" type="submit">Engrave</button><button type="button" id="aCopy">Copy the text</button></div>
    <p class="note" id="aNote">The values in the boxes are examples.</p>
   </form>
  </div>
  <div class="atd js">
   <h3 style="margin-top:24px">Decrypt your engraving</h3>
-  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button></div>
+  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button></div>
   <p id="aOut" class="mono" aria-live="polite" style="margin-top:10px"></p>
  </div>
  <div class="stele js"><div class="tab" id="aTab" role="img" aria-label="Your engraving"></div></div>
@@ -608,7 +613,7 @@ $("#key").addEventListener("input",()=>{clearTimeout(attempt.t);attempt.t=setTim
 $("#hintBtn").onclick=()=>{if(hi<3){$("#hintBtn").insertAdjacentHTML("beforebegin",`<div class="hint">${HINTS[hi++]}</div>`);if(hi===3)$("#hintBtn").textContent="Show the answer"}else{$("#key").value="Taproot";attempt()}};
 
 /* treasure */
-$("#words").innerHTML=PREFIX.map((w,i)=>`<li><span class="n">${i+1}</span>${w}</li>`).join("")+[9,10,11,12].map(i=>`<li class="fresh"><span class="n">${i}</span><input id="w${i}" aria-label="Word ${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="locked"></li>`).join("");
+$("#words").innerHTML=PREFIX.map((w,i)=>`<li><span class="n">${i+1}</span>${w}</li>`).join("")+[9,10,11,12].map(i=>`<li class="fresh"><span class="n">${i}</span><input id="w${i}" aria-label="Word ${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="locked"></li>`).join("");
 const wins=[9,10,11,12].map(i=>$("#w"+i));
 async function check(){const w=wins.map(x=>x.value.trim().toLowerCase()),cs=$("#cs");wins.forEach((x,i)=>x.parentElement.classList.toggle("bad",!!w[i]&&!WORDS.includes(w[i])));
 const miss=w.filter(x=>!x).length;if(miss){cs.textContent=`${miss} ${miss===1?"word":"words"} missing. Open the lock or type them yourself.`;return false}
@@ -642,12 +647,12 @@ const last=recv[recv.length-1];if(last)rows.push([recv.length>1?`${recv[0][0]}�
 o.innerHTML=`<p><b>${good} of ${list.length}</b> blocks from ${esc(node)} have the right hash and signature.</p><table><tr><th>Block</th><th>Date</th><th>What happened</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`}
 catch(e){o.innerHTML=`<p>No node answered (${esc(e.message||e)}). A firewall, a browser extension or a sandboxed preview may block port 35997. The signature check above works without a node.</p>`}btn.disabled=false};
 const step=async(i,txt)=>{const li=$$("#pipe li")[i];li.querySelector("code").textContent=txt;li.classList.add("done");await sleep(160)};
-/* on a phone the result lies below the button, so the page follows it */
+/* on a phone the result lies below the button, in a low window below the edge, so the page follows it */
 const narrow=()=>matchMedia("(max-width:900px)").matches;
 $("#deriveBtn").onclick=async()=>{const btn=$("#deriveBtn");if(!(await check())){unDerive();$("#addr").textContent="First you need 12 words with a valid checksum";return}btn.disabled=true;wins.forEach(x=>x.readOnly=true);if(narrow())show($(".hzr"));
 try{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="…"});$("#addr").textContent="deriving…";
 const{pub,addr}=await wallet([...PREFIX,...wins.map(x=>x.value.trim().toLowerCase())],step),b=await burned();await step(5,!b.ok?"the burn block didn't verify":H(pub)===b.key?`yes, on 23 December 2021 (block ${BURN.hash.slice(0,8)}…)`:`no, another key did: ${b.key.slice(0,16)}…`);
-$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the “Quest address” in Zenon's post of 23 December 2021.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false;wins.forEach(x=>x.readOnly=false);if(narrow())show($("#match"),"nearest")};
+$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the “Quest address” in Zenon's post of 23 December 2021.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false;wins.forEach(x=>x.readOnly=false);show($("#match"),"nearest")};
 $("#rpcCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#rpc").textContent);$("#rpcCopy").textContent="Copied"}catch(e){$("#rpcCopy").textContent="Couldn't copy. Select the text and copy it."}};
 
 /* rabbit hole: lenses */
@@ -737,7 +742,7 @@ const PRE=[
 {id:"mean",t:"Puzzle word",d:`At least one word from a fixed list of “puzzle words” (${MEANW.length} words) shows up in the 40-word reading.`,f:u=>g40(u).some(w=>MEANS.has(w))},
 {id:"res",t:"Two words from the leftovers",d:"The 22 bits left over from the strings give two BIP39 words. In the original: RAZOR NATURE.",f:()=>true},
 {id:"word",t:"Your own word",d:"Does the word you type appear in the 40-word reading?",f:u=>g40(u).includes(($("#cw").value||"").trim().toLowerCase())}];
-$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" spellcheck="false">`:""}</label>`).join("");
+$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`:""}</label>`).join("");
 /* a new choice makes the last figure worthless, and stops a run that is still counting */
 let turn=0;const blank=()=>{$("#pct").textContent="–";$("#rateBar").style.width="0"};
 const choose=()=>{turn++;$("#runBtn").disabled=false;blank();$("#mOut").textContent="Press “Run the meter” to test this pattern."};$("#presets").addEventListener("input",choose);$("#n").addEventListener("input",choose);
