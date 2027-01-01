@@ -29,8 +29,8 @@ Earlier research solved the puzzle. This project adds:
 - **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
   program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. Three commands repeat it.
 - **Four characters that don't belong.** The two edges of one stroke contradict each other there. Of a million random
-  conversions of the flat logos, six came out like that. So they were most likely changed by hand, and one of them makes
-  row 7 read `z1qq`, the way every Zenon address starts.
+  conversions of the flat logos, six came out like that. So they were most likely changed by hand. One search-and-replace
+  reaches all four, and the `1` among them makes row 7 read `z1qq`, the way every Zenon address starts.
 - **Who paid for it.** The evening before, a Zenon developer asked the project's public chat group for about a million sats
   to cover transaction fees. Two members sent them to the address that signed the drawing a few hours later. Members
   watched the drawing leave eight minutes before the block.

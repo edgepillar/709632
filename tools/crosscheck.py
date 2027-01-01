@@ -428,6 +428,9 @@ miss = [(r, c) for r in high for c in range(38) if high[r][c] != ROWS[r][c]]
 ok("a second run redraws rows 4 to 7: 148 of 152 characters", len(miss) == 4, miss)
 ok("its four misses are the same four, the last z of each row", miss == list(ODD) and all(high[r][c] == "z" != high[r][c + 1] for r, c in miss))
 printed = {**made, **high}  # row 3 isn't counted: only its middle was kept
+both = {**{r: second(r) for r in range(4, 8)}, **{r: convert(r) for r in range(8, 19)}}
+ok("from row 4 down the converter prints zqq only where the four odd characters are, so one search-and-replace reaches them all",
+   [(r, c) for r in both for c in range(36) if "".join(both[r])[c:c + 3] == "zqq"] == list(ODD))
 own = [ROWS[r][c] for r in printed for c in range(38) if (r, c) not in field and ROWS[r][c] in ".,:;1q" and printed[r][c] == ROWS[r][c]]
 ok("83 of the 98 control characters and 34 of the 40 q/1 marks are printed by the converter as they are", (len(own), sum(ch in "1q" for ch in own)) == (83, 34))
 left = [ROWS[r][c] for r in range(19) for c in range(38) if (r, c) not in field and ROWS[r][c] in ".,:;1q" and printed.get(r, " " * 38)[c] != ROWS[r][c]]

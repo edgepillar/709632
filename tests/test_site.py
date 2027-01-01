@@ -238,7 +238,7 @@ async def main():
         told = await pg.inner_text("#lRead")
         check("the converter counts the marks it doesn't print", "15 marks" in told and "24 bits at most" in told, told[-420:])
         check("the converter says what its four misses are and shows why", "changed by hand" in told and "goes ,;1z, the right one ,qqq," in told
-              and "row 7 read z1qq" in told, told[:900])
+              and "row 7 read z1qq" in told and "prints zqq in these places and nowhere else" in told, told[:900])
         tint_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "two greens" in t]
         check("museum rejects a message in the posted picture", len(tint_row) == 1 and "Rejected" in tint_row[0]
               and "all 370 characters" in tint_row[0], str(tint_row))

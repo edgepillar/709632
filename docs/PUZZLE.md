@@ -297,7 +297,9 @@ past 148 of 152:
   background all free, the best is 148 again. The picture of the project's GitHub account, which was opened on 17
   November 2021, has such a green: (0, 231, 0) on step 7.44. It gets 146.
 
-So a change by hand is the simplest explanation left, and three things fit it. With the three q's the right edge becomes
+So a change by hand is the simplest explanation left, and four things fit it. It takes one search-and-replace: from row 4
+down, the converter prints `zqq` in these four places and nowhere else (`tools/crosscheck.py`), so turning it into `qqq`
+reaches all four cells. Row 3 may end the same way, depending on the crop, but its end was changed anyway. Row 7 then needs one more change, from `q` to `1`. With the three q's the right edge becomes
 an even staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one
 column between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row 7 is row 6 with its `1` and a `q`
 exchanged, which the Master Solve had noticed. And the `1` turns row 7 into `z1qq`.

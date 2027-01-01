@@ -114,7 +114,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   the page breaks it.
 - The four misses are hardly a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
   other, and nothing does once those cells are z (`clash()` in crosscheck.py). Random conversions do that 6 times in a
-  million (`tools/edge_rule.py`), so say "most likely changed by hand", no more, and never "no converter can".
+  million (`tools/edge_rule.py`), so say "most likely changed by hand", no more, and never "no converter can". From row 4 down the converter prints
+  `zqq` only there, so one search-and-replace reaches all four.
 - Every Zenon address starts with z1q. Row 7 reads `z1qq`, because of the `1` at (7, 15). The museum calls it Mechanical:
   no address follows it, and none is written in the drawing.
 - The museum rejects the q and 1 bit stream: the converter prints 34 of the 40 marks as they are, and 83 of the 98 control
