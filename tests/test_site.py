@@ -657,7 +657,7 @@ async def main():
         await text.wait_for_timeout(300)
         source = (ROOT / "docs" / "PUZZLE.md").read_text(encoding="utf-8")
         found = await text.evaluate("""() => { const q = s => [...document.querySelectorAll(s)], ids = new Set(q('[id]').map(e => e.id));
-            return {top: document.getElementById('the-four-odd-characters').getBoundingClientRect().top, heads: q('article h2, article h3').length, menu: q('nav li').length, rows: q('tbody tr').length,
+            return {top: document.getElementById('the-four-odd-characters').getBoundingClientRect().top, heads: q('article h2, article h3, article h4').length, menu: q('nav li').length, rows: q('tbody tr').length,
                 lost: q('a[href^="#"]').map(a => a.hash.slice(1)).filter(h => !ids.has(h)), scripts: q('script').length, fonts: [...document.fonts].filter(f => f.status === 'loaded').length,
                 words: document.querySelector('article').innerText.includes('asks those who were there')} }""")
         heads = len(re.findall(r"(?m)^##+ ", source)) - 1  # the table of contents stands in the menu
@@ -671,7 +671,7 @@ async def main():
             await text.wait_for_timeout(200)
             if await text.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
                 wide.append(w)
-        cards = await text.evaluate("""() => { const t = document.querySelector('#what-was-searched ~ table'), c = t.querySelectorAll('tbody tr:first-child td');
+        cards = await text.evaluate("""() => { const t = document.querySelector('#pictures-and-programs ~ table'), c = t.querySelectorAll('tbody tr:first-child td');
             return [getComputedStyle(c[1], '::before').content, c[1].getBoundingClientRect().top >= c[0].getBoundingClientRect().bottom - 1] }""")
         check("on a phone a row of the notes' tables becomes a card, and nothing sticks out", not wide and cards[0] in ('"What was tried"', "attr(data-h)") and cards[1], f"{wide} {cards}")
         small = await text.evaluate("[...document.querySelectorAll('a, summary')].filter(e => e.offsetParent && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")

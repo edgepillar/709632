@@ -115,8 +115,20 @@ def page(source: Path, frame: Path, look: str, root: Path):
     heads = re.findall(r"(?m)^(##+) (.+)$", text[end:])
     told = re.findall(r"(?m)^ *- \[(.+)\]\(#(.+)\)$", text[start:end])
     assert told == [(t, slug(t)) for _, t in heads], "the table of contents in the notes doesn't match its headings"
-    menu = "\n".join(f'<li{"" if len(h) == 2 else " class=in"}><a href="#{slug(t)}">{inline(t, root, True)}</a></li>' for h, t in heads)
+    item = lambda h, t: f'<li{("", " class=in", " class=deep")[len(h) - 2]}><a href="#{slug(t)}">{inline(t, root, True)}</a></li>'
+    menu = "\n".join(item(h, t) for h, t in heads)
     body = blocks((text[:start] + text[end + 1:]).split("\n"), root)
+    # a phone's menu shows the main parts only, so there a part with many pieces starts with links to them
+    for n, (h, t) in enumerate(heads):
+        inner = []
+        for h2, t2 in heads[n + 1:]:
+            if len(h2) <= len(h):
+                break
+            if len(h2) == len(h) + 1:
+                inner.append(item("##", t2))
+        if len(inner) > 2:
+            end = body.index(f"</h{len(h)}>", body.index(f'<h{len(h)} id="{slug(t)}">')) + 5
+            body = body[:end] + "\n<ul class=parts>" + "".join(inner) + "</ul>" + body[end:]
     names = re.findall(r'<h\d id="([^"]+)"', body)
     assert len(set(names)) == len(names), "two headings share a name"
     lost = set(re.findall(r'href="#([^"]+)"', body)) - set(names)
