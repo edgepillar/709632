@@ -516,5 +516,52 @@ ok("the two greens cover every printed character, 296 and 74", set(tint) == {(r,
    and [list(tint.values()).count(g) for g in "w."] == [296, 74], len(tint))
 ok("a code editor's rule explains them all: one green inside words, the other outside", all((g == "w") == (k in words) for k, g in tint.items()))
 
+# 9. A second text in the envelope, for another key. AES-GCM doesn't forbid that, but it takes 16 bytes that may turn into noise
+# (https://eprint.iacr.org/2019/016). Here the four words fill all 23.
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+
+def mul(x, y):
+    """A product in the field that GCM's tag is made in, with 2^128 elements."""
+    z = 0
+    for i in range(127, -1, -1):
+        z ^= y if x >> i & 1 else 0
+        y = y >> 1 ^ (0xE1 << 120 if y & 1 else 0)
+    return z
+
+
+def power(x, n):
+    out = 1 << 127  # the field's one
+    while n:
+        out, x, n = mul(out, x) if n & 1 else out, mul(x, x), n >> 1
+    return out
+
+
+def tagger(word):
+    """The two numbers that make a tag from a ciphertext, for a key word and the puzzle's nonce."""
+    aes = Cipher(algorithms.AES(hashlib.sha256(word).digest()), modes.ECB()).encryptor()
+    h = int.from_bytes(aes.update(bytes(16)), "big")
+    return h, int.from_bytes(aes.update(mul(mul(int.from_bytes(nonce, "big"), h) ^ 128, h).to_bytes(16, "big")), "big")
+
+
+def tagged(c, h, s):
+    x = mul(mul(mul(int.from_bytes(c[:16], "big"), h) ^ int.from_bytes(c[16:].ljust(16, b"\0"), "big"), h) ^ 8 * len(c), h)
+    return (x ^ s).to_bytes(16, "big")
+
+
+(h1, s1), (h2, s2) = tagger(b"Taproot"), tagger(b"another key")
+ok("the tag, worked out by hand", tagged(ct, h1, s1) == tag, tag.hex()[:16])
+first = mul(mul(int.from_bytes(ct[16:].ljust(16, b"\0"), "big"), power(h1, 2) ^ power(h2, 2)) ^ mul(8 * len(ct), h1 ^ h2) ^ s1 ^ s2,
+            power(power(h1, 3) ^ power(h2, 3), 2**128 - 2)).to_bytes(16, "big")
+two = first + ct[16:] + tagged(first + ct[16:], h1, s1)
+both = [AESGCM(hashlib.sha256(w).digest()).decrypt(nonce, two, None) for w in (b"Taproot", b"another key")]
+ok("with the puzzle's nonce a text can be sealed for two keys, but its first 16 bytes are noise", both[0][16:] == pt.encode()[16:] and not both[0][:16].isascii(), both[0])
+spread = {0: 1}  # how many phrases of four words have how many letters
+for _ in range(4):
+    spread = {n: sum(k * sum(len(w) == n - m for w in WORDS) for m, k in spread.items()) for n in range(3, 33)}
+phrases = spread[len(ct) - 3] / 16  # with three blanks, and a checksum that fits the eight known words
+tries = 8 * len(ct + tag) - math.log2(phrases) - len(ct) * math.log2(95)
+ok("a second text of printable characters takes more than 2^120 nonces and keys", tries > 120, f"2^{tries:.1f}")
+
 print("\nALL PASS" if not fails else f"\n{fails} FAILED")
 sys.exit(1 if fails else 0)

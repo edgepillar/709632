@@ -146,6 +146,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   175310, one mark of it by a hair. With the other mark at (17, 20) the number ends in 175314 (`number()` in crosscheck.py).
 - The puzzle's address ends in `end` and shares `rn` with the prize address. The museum calls it Conditional and gives the odds,
   1 in 503 for a BIP39 word at the end, which the page works out from the list.
+- The museum rejects a second text in the envelope under another key: that takes 16 bytes that may turn into noise, and the
+  four words fill all 23 (`tools/crosscheck.py`, section 9). It calls a second wallet behind a passphrase Conditional: 6.8 million
+  were tried, but a passphrase can be anything.
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The museum rejects a second mark in block 709,828: the clue came an hour after it, at 13:35:49 UTC.

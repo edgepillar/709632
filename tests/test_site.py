@@ -254,6 +254,9 @@ async def main():
               and "nothing ties the writer to the puzzle" in trial[0], str(trial))
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
+        for claim, label, why in (("for another key", "Rejected", "the four words fill all 23"), ("secret thirteenth", "Conditional", "a passphrase can be anything")):
+            row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if claim in t]
+            check(f"museum on a second text or wallet, {claim}: {label}", len(row) == 1 and row[0].rstrip().endswith(label) and why in row[0], str(row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
         check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "34 of the 40" in bit_row[0] and "exactly 40 bits of the seed" in bit_row[0]
               and "no wallet made either way was ever used" in bit_row[0], str(bit_row))
@@ -623,7 +626,7 @@ async def main():
             await again.goto(whole.as_uri())
             await until(again, "!document.querySelector('#old') && document.querySelectorAll('#vLog .y').length >= 9", timeout=60000)
             twice = await again.evaluate("['#tray li', '#words li', '#museum li:not(.hd)', '#heroTab .tag', '#vLog .y'].map(s => document.querySelectorAll(s).length)")
-            check("a copy saved as it stands shows nothing twice", twice == [20, 12, 15, 4, 9], str(twice))
+            check("a copy saved as it stands shows nothing twice", twice == [20, 12, 17, 4, 9], str(twice))
         await again.close()
 
         # A browser in which the script can't start, here because of a mistake in it: the page says so, and nothing pretends to work
