@@ -18,6 +18,7 @@ python3 -m http.server -d public 8000     # preview at http://localhost:8000
 pip install -r requirements-dev.txt && python3 -m playwright install chromium firefox webkit   # once
 python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"; BROWSER=firefox or webkit
 SITE_URL=https://709632.com/ python3 tests/test_site.py   # the same checks against the live site
+python3 tests/live.py                     # the live page, the two explorers, the two nodes and every link; run it now and then
 swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/ 393 659   # Mac only: Safari's own engine
 python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 720, 400, 1280 dark)
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
@@ -38,6 +39,9 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
   the tests replace all of them with stand-ins.
 - The page's security policy forbids compiling text into code, so Playwright's `wait_for_function` can't run on it.
   Use `until()` from `tests/browser.py`.
+- In a virtual Mac WebKit's drawing process stops answering now and then, and a local run with `BROWSER=webkit` hangs with the
+  processor idle, usually among the links to sections. It isn't the page (looked into on 1 January 2027; painting all of it
+  takes a phone's screen 0.2 seconds of processor time). Stop the run and start it again. CI decides.
 - The tests serve `public/` on a free localhost port. WebKit draws no frames while the screen is off; the
   tests notice and skip the frame-based waits.
 
@@ -56,7 +60,8 @@ public/*.png|ico|svg   icons and link preview, committed; og:image points at htt
 public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths and weights, with their OFL texts
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
 .github/ISSUE_TEMPLATE/  forms for a theory, a correction and a problem; the page links to theory.yml below the museum
-tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher), safari.swift (the main
+tests/                 test_site.py (assertions), live.py (what lies outside: servers and links), screenshots.py,
+                       browser.py (shared launcher), safari.swift (the main
                        checks in the WebKit that ships with macOS; not in CI)
 tools/crosscheck.py    Python oracle for every fact the page proves
 tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
@@ -202,6 +207,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
 ## Rules
 
 Safety and honesty
+- Every source in the timeline is a link (the tests check it). Don't link to zenon.org: on 1 January 2027 it sent visitors on to
+  a swap service.
 - Never ask for, accept or store a visitor's own seed phrase or key. Only word boxes 9-12 are
   editable, and the "These words are public" warning stays visible next to them. The passphrase box in the museum goes with the
   puzzle's words alone and says not to type one that protects a wallet.
@@ -233,7 +240,7 @@ Design
   corners, and no motion besides the cursor blink and the dig animation, both off under reduced motion.
 - Icons and `og.png` share the look (black stele, green edge, orange tag); `scripts/assets.py` draws them.
 - Layout: two-column grids with `grid-template-areas`; side columns are sticky at >= 901 px
-  (tray, derivation pipeline, lens column, meter result), and only in windows tall enough to show them whole; one column at <= 900 px, with the mobile
+  (tray, derivation pipeline, lens column and the drawing next to it, meter result), and only in windows tall enough to show them whole; one column at <= 900 px, with the mobile
   order set by the areas (title, lead, stele, text, facts; instruction, then stele, then register; words, then pipeline,
   then history; lens buttons, then stele, then the converter's sliders, then the text).
 - Keep visible focus, `aria-live` on results, `prefers-reduced-motion`, 44 px touch targets.

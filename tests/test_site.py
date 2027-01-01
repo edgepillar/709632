@@ -100,6 +100,11 @@ async def main():
         check("when mempool.space doesn't answer, blockstream.info stands in and the page says so", told.startswith("19/19 transactions match") and "so blockstream.info stood in" in told, told)
         del errors[errors_before:]  # the browser logs the refused connection
 
+        # Don't trust, verify: every source in the two lists of dates can be opened
+        bare = await pg.evaluate("[...document.querySelectorAll('.src')].filter(e => !e.matches('a') && e.textContent.replace(/(\\d),(\\d)/g, '$1$2').split(',').length > e.querySelectorAll('a').length).map(e => e.textContent)")
+        dates = await pg.evaluate("[document.querySelectorAll('.fate li').length, document.querySelectorAll('.tl li').length, document.querySelectorAll('.src').length]")
+        check("every source in the lists of dates is a link", not bare and dates[0] + dates[1] == dates[2], f"{bare} {dates}")
+
         # Hunt: the first two parts, re-enacted
         await pg.fill("#quest1 input", "21,000,000"); await click("#quest1 button.solid")
         check("a wrong answer gets the wallet's reply", "You are getting closer!" in await pg.inner_text("#questOut1"))
@@ -334,6 +339,10 @@ async def main():
 
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
+        await pg.evaluate("document.querySelector('#lRead').scrollIntoView({block: 'end', behavior: 'instant'})")
+        await pg.wait_for_timeout(200)
+        box = await pg.evaluate("(() => { const r = document.querySelector('.tv .stele').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight] })()")
+        check("the drawing stays in view while the text about it goes by", 60 <= box[0] and box[1] <= box[2], str(box))
         told = await pg.inner_text("#lRead")
         check("the converter counts the marks it doesn't print", "15 marks" in told and "24 bits at most" in told, told[-420:])
         check("the converter says what its four misses are and shows why", "changed by hand" in told and "goes ,;1z, the right one ,qqq," in told

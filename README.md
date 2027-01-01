@@ -63,6 +63,7 @@ Tests:
 pip install -r requirements-dev.txt
 python3 -m playwright install chromium firefox webkit
 python3 tests/test_site.py               # browser checks; BROWSER=firefox or webkit for the other engines
+python3 tests/live.py                    # the live page, the servers it asks and its links
 swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/   # Mac only: Safari's own engine
 python3 tools/crosscheck.py              # independent Python checks
 python3 tools/converter_fit.py           # refit the converter from scratch, about three minutes
