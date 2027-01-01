@@ -627,7 +627,8 @@ async def main():
             await hand.evaluate(f"document.getElementById('{part}').scrollIntoView({{behavior: 'instant'}})")
             await hand.wait_for_timeout(300)
             menu.append(await hand.evaluate("""() => { const n = document.querySelector('.nav').getBoundingClientRect(), a = document.querySelector('.nav a[aria-current]'), r = a && a.getBoundingClientRect();
-                return [Math.round(n.top), Math.round(n.bottom), a && a.textContent, document.querySelectorAll('.nav a[aria-current]').length, !!r && r.left >= 0 && r.right <= innerWidth] }"""))
+                return [Math.round(n.top), Math.round(n.bottom), a && a.textContent, document.querySelectorAll('.nav a[aria-current]').length,
+                !!r && r.left >= 0 && r.right <= innerWidth && getComputedStyle(a).textDecorationLine === 'underline'] }"""))
         stays = await hand.evaluate("CSS.supports('overflow', 'clip')")
         check("on a phone the sections stay at the top and the present one is marked", [m[2:] for m in menu] == [["Lock", 1, True], ["Timeline", 1, True]]
               and all(m[0] == 0 and m[1] < 50 or not stays and m[1] < 0 for m in menu), str(menu))

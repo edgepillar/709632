@@ -88,7 +88,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .brand{display:inline-flex;align-items:center;min-height:44px;gap:.5em;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:800;font-stretch:115%;font-size:21px;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl);box-shadow:0 0 10px var(--glow)}
 .nav{display:flex;flex-wrap:wrap;gap:0 20px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px}.nav a{text-decoration:none;padding:9px 0;color:var(--mute)}@media(hover:hover){.nav a:hover{color:var(--gl)}}
-.nav a[aria-current]{color:var(--gl);text-decoration:underline 2px;text-underline-offset:7px}
+.nav a[aria-current]{color:var(--gl);text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 @media(min-width:700px) and (min-height:560px){.top{position:sticky;top:0}}
 @media(max-width:699.98px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
 /* on a phone the name scrolls away and the row with the sections stays, unless the phone lies on its side. The row sticks by itself, not the head as a whole: that crashed Safari 15.4 when the phone was turned. Browsers that old (no overflow:clip) keep the row at the start */
