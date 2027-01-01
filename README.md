@@ -20,7 +20,8 @@ Live at https://709632.com. It is an independent community project, not an offic
   what it is worth. The first
   lens recreates most of the drawing with a stock image-to-text ramp, the last one shows the two greens in
   the picture Zenon posted.
-- **Workshop**: engrave your own encrypted message in the same format.
+- **Workshop**: engrave your own encrypted message in the same format, and open one that someone sent you. The block's own
+  drawing opens there, too.
 
 ## What is new here
 

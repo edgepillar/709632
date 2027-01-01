@@ -463,6 +463,10 @@ explorer's small icon, and in the desktop wallet's vector drawing and its applic
     152 characters in rows 4 to 7 from the site's icon with lwip, which averages, and 140 with GraphicsMagick, which takes a
     soft filter for files with a palette or with transparency, and Lanczos for others. A true-colour copy of the icon gives the 148. In the lower half it gets
     337 to 342 of 344 from the emblem drawn in a light green, depending on the filter and on the green.
+  - Jimp, an image library in plain JavaScript, has no ramp, but a script of a few lines adds one. Its version of August
+    2020 was run on the old emblem in the green of 2019, with the usual grey: 340 of 344 in the lower half and 144 of 152
+    in rows 4 to 7, as with any plain averaging. Its own `greyscale()` weighs the colours otherwise (0.2126, 0.7152,
+    0.0722). That puts the old green on step 9.8, which is too bright.
   - sharp, the usual image library of Node.js, shrinks a picture in two steps (whole pixels first, then Lanczos). Copied on
     the old homepage's last frame and the wallet's splash screen, that does no better: 147 at best in rows 4 to 7.
   - A web page can let the browser do the shrinking. Today's Chromium and Firefox did it with four real files and four drawn emblems,
@@ -587,7 +591,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Videos | The 27 videos and clips that Zenon posted from 11 May to 24 November 2021, frame by frame (10,352 frames), and the sound of the five that have any. Seven show a card with a pattern of 4 x 4 squares in three shades, fixed for the whole video: one for each rank and one for "PLLR #1". They were read as bits, base-3 digits and words, in every orientation | No frame that flashes up and nothing written in the sound. The patterns read no better than random ones |
 | Another text logo by the same team | 288 repositories about Zenon, 304 text files archived from its sites and the saved posts and chats, for text pictures of any size. A second one made with the same program could give it away | Only copies of this drawing |
 | The raw output, before the letters were renamed | GitHub's code search for seven of its rows | Only in this repo |
-| The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 100 pixels wide, doesn't explain them either |
+| The four odd cells as overshoot | A sharpening filter makes cells just inside an edge a little darker, so the converter could have printed `L` there, which the renaming then missed | No: the darkest cells are one column further left. A coarse source picture, 12 to 128 pixels wide, doesn't explain them either, whether its edges are soft or hard stair steps: the best miss the same four, and none prints all four |
 | One crop for both runs | The same cut of the picture, converted at two whole-number sizes | No evidence for it: the obvious choice, 26 x 20 and 27 x 23 characters, misses 12, and sizes picked at random miss 9 to 15 |
 | Texts anywhere on Bitcoin | A public index of the texts of 20 characters and more in blocks 560,000 to 829,999 (2019 to February 2024, about 871,000 entries), searched for Zenon's names and addresses, the block number and runs of z; blocks 660,000 to 712,999 also for the converter's raw letters | Only the puzzle's own rows |
 | Another drawing by the same hand | The same index, for pictures made of rows: several lines in one block, mostly repeated characters. A second drawing with its letters left alone would give the program away. The filter finds the puzzle | Four others in 270,000 blocks: an advertisement, a framed poem and two memorials, all built in other ways and without the ramp |

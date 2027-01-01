@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uS+huFSn6Se3NRpG/e4kUI52YgWF9vnIse+xMw+z7SE='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-krt7yh1vNNbPJw7HKzGCsZR8KLfa9NcX8tiT1BWxE9E='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -401,24 +401,28 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 
 <style>
 .at{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"l r" "d r";gap:0 clamp(24px,4vw,56px);align-items:start}.atl{grid-area:l}.atd{grid-area:d}.at>.stele{grid-area:r}
-.form{display:grid;gap:14px;margin-top:6px}.form label{display:grid;gap:4px;font-weight:650;font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap}
+textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,monospace;padding:10px 12px;margin:4px 0 12px;border:1px solid var(--line);border-radius:3px;background:#000;color:var(--gl);caret-color:var(--gl);resize:vertical;white-space:pre;overflow:auto}textarea:focus{border-color:var(--gl)}textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.form{display:grid;gap:14px;margin-top:6px}.form p{margin:0}.form label{display:grid;gap:4px;font-weight:650;font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:900px){.at{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "d"}.at>.stele{margin-top:20px}}
 </style>
 <section class="band" id="workshop"><div class="wrap at">
  <div class="atl">
   <h2>Workshop: engrave your own</h2>
-  <p>The original drawing is a picture turned into nine shades: <code>space . , : ; q 1 q z</code>. The q stands for two of them. Pick up to three letters or digits and hide a message in the same format. It all stays on this page: nothing is sent to Bitcoin.</p>
+  <p>The original drawing is a picture turned into nine shades: <code>space . , : ; q 1 q z</code>. The q stands for two of them. Pick up to three letters or digits and hide a message in the same format. Then copy it and send it to someone: with the key word they can open it below. Nothing is sent to Bitcoin.</p>
   <form class="form" id="atForm">
    <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off"></label>
    <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off"></label>
    <label for="aK">Key word<input id="aK" value="Engraved" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
    <div class="row"><button class="solid" type="submit">Engrave</button><button type="button" id="aCopy">Copy the text</button></div>
    <p class="note" id="aNote">The values in the boxes are examples.</p>
+   <p class="note">Don't hide real secrets in it: a key made from one word is easy to guess.</p>
   </form>
  </div>
  <div class="atd js">
-  <h3 style="margin-top:24px">Decrypt your engraving</h3>
-  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button></div>
+  <h3 style="margin-top:24px">Open an engraving</h3>
+  <label for="aIn" class="note">Paste one that someone sent you, or leave this empty to open the one on this page.</label>
+  <textarea id="aIn" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button><button id="aOrig">Paste the drawing from the block</button></div>
   <p id="aOut" class="mono" aria-live="polite" style="margin-top:10px"></p>
  </div>
  <div class="stele js"><div class="tab" id="aTab" role="img" aria-label="Your engraving"></div></div>
@@ -812,7 +816,10 @@ bands.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(
 tablet($("#aTab"),rows,22);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent=""}
 $("#atForm").addEventListener("submit",forge);
 $("#aCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#aTab").dataset.text||"");$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
-$("#aDec").onclick=async()=>{if(!last)return;try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:last.iv,tagLength:128},key,cat(last.ct,last.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> ${esc(p.trim())}`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}};
+/* workshop: an engraving that comes as text. Chat programs cut the blanks at the ends of a line, so it goes by the borders and not by columns. The sealed text always ends in "=", and the z's after it only fill the row */
+const readArt=t=>{const rows=t.split("\n"),body=rows.flatMap(l=>(l.match(/;([\w+/=]{24});/)||[]).slice(1)),tag=rows.flatMap(l=>(l.match(/,([\w+/]{22}==)\./)||[]).slice(1))[0];if(body.length<2||!tag)return null;try{return{iv:b64d(body[0]),ct:b64d(body.slice(1).join("").replace(/=z*$/,"=")),tag:b64d(tag)}}catch(e){return null}};
+$("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aTry").focus();$("#aOut").textContent="Now type the key word from the lock."};
+$("#aDec").onclick=async()=>{const sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`;return}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> ${esc(p.trim())}`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}};
 
 /* start in a working state */
 (async()=>{const go=async(f)=>{try{await f()}catch(e){console.error(e)}};

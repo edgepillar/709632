@@ -302,6 +302,26 @@ async def main():
         await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
         check("workshop rejects the wrong key", "Tag mismatch" in await pg.text_content("#aOut"))
 
+        # Workshop: open an engraving that comes as text, also when a chat program has cut the blanks, and the block's own
+        async def opened(text, key):
+            await pg.fill("#aIn", text); await pg.fill("#aTry", key); await click("#aDec"); await pg.wait_for_timeout(300)
+            return await pg.text_content("#aOut")
+        await pg.fill("#aM", "a longer message that needs three rows of its own"); await pg.fill("#aK", "Second"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
+        sent = await pg.evaluate("document.querySelector('#aTab').dataset.text")
+        await pg.fill("#aM", "another"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
+        out = await opened("\n".join(line.strip() for line in sent.split("\n")), "Second")
+        check("the workshop opens an engraving someone sent", "a longer message that needs three rows of its own" in out, out)
+        await click("#aOrig")
+        check("the block's drawing can be pasted with one press", await pg.input_value("#aIn") == "\n".join(chain["rows"]))
+        out = await opened("\n".join(chain["rows"]), "Taproot")
+        check("the block's drawing opens in the workshop, too", "wall nation drive smoke" in out, out)
+        out = await opened("\n".join(chain["rows"]), "taproot")
+        check("and it stays shut with the wrong word", "Tag mismatch" in out and "wall" not in out, out)
+        out = await opened("hello", "Taproot")
+        check("other text is no engraving", "doesn't look like an engraving" in out, out)
+        out = await opened("", "Engraved")
+        check("an empty box goes back to the page's own engraving", "Tag mismatch" in out, out)
+
         # Dig: row order toggle
         await click("#oV"); await pg.wait_for_timeout(1000)
         first = await pg.eval_on_selector_all("#tray li", "els => els.slice(0,3).map(e => e.textContent.trim().slice(0,2))")

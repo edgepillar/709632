@@ -138,6 +138,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The timeline dates the three clue posts 14, 15 and 17 November 2021.
 - The workshop draws A to Z and 0 to 9 from outlines, not from a canvas: Tor Browser and LibreWolf return noise
   when a page reads a canvas back. Other characters use a canvas and say so when the browser blocks it.
+- The workshop opens an engraving that is pasted as text, also when a chat program has cut the blanks at the ends of its
+  lines, and the block's own drawing with `Taproot`. It warns not to hide real secrets: the key comes from one word.
 - Lenses: rooms 149, 148, 33, 22; T30 roof 11 cells; qzzq 149, 148, 55; CONTROL98 1001 / 1001;
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~36-40% (37.7% exactly), count match ~26-29%,
