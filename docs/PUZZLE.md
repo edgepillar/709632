@@ -96,6 +96,11 @@ of a wallet seed. Two video guides from those days show the wallet's screen, que
 - The community counted the same way. On 4 July 2021 someone asked if this was ["the second of three treasure hunt
   quests"](https://t.me/zenonnetwork/128107). On 14 November 2021 at 10:31 UTC, two hours before Zenon's first clue,
   someone saw the four strings and asked: ["the final four words of the treasure hunt ?"](https://t.me/zenon_community/143720)
+- **People waited four months for the third part.** On 11 July 2021 the keeper of the quest log [expected it any
+  Sunday](https://t.me/zenonquest/76) and reckoned with a seed of twelve words. On 2 November a member of the community group
+  [doubted that it would come](https://t.me/zenon_community/125376). On 8 November, six days before the block, another
+  wrote that the final clue would come ["before main net, they say"](https://t.me/zenon_community/133867). Nobody said
+  who "they" were, and no announcement turned up.
 - The Master Solve calls the origin of the first eight words an open question. These videos answer it, and so does an
   [article of 15 December 2021](https://medium.com/@coinselor/zenons-treasure-hunt-the-missing-4-words-c99cbef8c65)
   by a community member, which names both sets.
@@ -596,7 +601,8 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
 | The posted picture (15 November 2021) | File structure, transparency, lowest bits, letter positions, colours. Zenon wrote about hiding encrypted data in the lowest bits of pictures in May 2022 | Two shades: the colours a code editor gives to JavaScript. One changed bit would have shown |
 | Zenon's posts | All 801 in the archive, March 2019 to November 2023, by keyword; October to December 2021 in full | No hint at another message |
-| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, some 93,000 more of 2021 (the main group from 22 June to the end of the year, the community group from 22 to 29 May, 22 June to 9 July, 18 to 22 November and 22 December to the end of the year), and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words, the request for donations and a right guess on the first day; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
+| Telegram | Searched by keyword: the 16,525 posts in the project's two public groups from the week the puzzle came out, some 155,000 more of 2021 (the main group from 22 June to the end of the year, the community group from 22 to 29 May, 22 June to 9 July and 1 November to the end of the year), and the 32,659 that two public groups show for the time after the solve, 29 July to 31 December 2026 | The origin of the first eight words, the wait for the third part, the request for donations and a right guess on the first day; no hint at another message. Nobody says how the drawing was made, and nobody in 2026 speaks as its author |
+| Another puzzle of that weekend | A community member's [article of 13 November 2021](https://medium.com/@georgezgeorgez/a-message-to-humans-an-aliens-guide-to-lightning-network-watchtower-limitations-and-beyond-96138967fa9b), out 20 hours before the request for donations, ends with a puzzle of its own: 64 hexadecimal digits and the advice to look to the stars. The next day someone [named both in one breath](https://t.me/zenon_community/144646) | Nothing ties them together. The number is none of this puzzle's values, and no transaction on Bitcoin, Ethereum or Zenon. It isn't the plain hash of any of 1.8 million words and phrases either, nor a text under AES with one of them as the key. It looks unsolved |
 | The prize account | All 13 blocks | Genesis, the burn, 11 token transfers received in August 2026; no messages |
 
 ### An address picked by hand?

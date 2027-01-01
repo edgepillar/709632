@@ -341,8 +341,8 @@ async def main():
         check("timeline dates the clue posts 14, 15 and 17 November 2021", len(clues) == 1 and clues[0].startswith("14–17 November 2021")
               and all(d in clues[0] for d in ("(14 November)", "(15 November)", "(17 November)")), str(clues))
 
-        early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 5).map(e => e.innerText)")
-        check("timeline starts with the article that promised riddles, the first two parts and the evening before the block", early == ["28 May 2021", "23 June 2021", "4 July 2021", "13 November 2021",
+        early = await pg.eval_on_selector_all("#timeline li time", "els => els.slice(0, 6).map(e => e.innerText)")
+        check("timeline starts with the article that promised riddles, the first two parts, the wait and the evening before the block", early == ["28 May 2021", "23 June 2021", "4 July 2021", "8 November 2021", "13 November 2021",
               "14 November 2021, 05:15 UTC"], str(early))
         env = await pg.text_content("#envOut")
         check("the envelope names the tools that make one like it", "PyCryptodome takes 16" in env and "Node.js" in env
