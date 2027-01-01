@@ -2,7 +2,8 @@
 """Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html.
 
 The template holds six placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __BURN__, __WORDS__, __GREENS__.
-A seventh, __DRAWING__, puts the 19 rows into the page itself, for browsers with JavaScript off.
+A seventh, __DRAWING__, puts the 19 rows into the page itself, for browsers with JavaScript off. An eighth, __TOOLS__, repeats
+the list of what goes without JavaScript, for browsers in which the script can't start.
 The page's security policy allows that one script by its hash; the build works it out and fills in __SCRIPT_HASH__.
 Never edit public/index.html by hand; edit the template and rebuild.
 
@@ -15,10 +16,11 @@ import base64
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__BURN__", "__WORDS__", "__GREENS__", "__DRAWING__")
+PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__BURN__", "__WORDS__", "__GREENS__", "__DRAWING__", "__TOOLS__")
 
 
 def build(template: Path, data: Path, out: Path) -> None:
@@ -29,7 +31,9 @@ def build(template: Path, data: Path, out: Path) -> None:
     t = template.read_text(encoding="utf-8")
     for p in PLACEHOLDERS:
         assert t.count(p) == 1, f"{p} must appear exactly once in {template}"
+    tools = re.search(r"\n(\.js,[^{]+)\{display:none!important\}", t)[1]
     t = (t.replace("__DRAWING__", html.escape("\n".join(d["rows"])))
+          .replace("__TOOLS__", tools)
           .replace("__ROWS__", json.dumps(d["rows"]))
           .replace("__TXIDS__", json.dumps(d["txids"]))
           .replace("__RAW__", json.dumps(d["raw"]))

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O4tKdCm7GbmXwsHPFz3poGv+4K0BOVsU5yj3ODsOdPs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WEbxJ9d+thwoBBUXBMjz40ClVbY0z49zdjz1np5l0Qw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -77,7 +77,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 /* without JavaScript the story stays and the tools go */
 .js,main button,main form,main input,main select,.seg,.tray,.k1 .stele,.k1 .kr,.lock label,.res,.bell,.tv,.machine,.meter,.museum,.console,.pipe code,.addr,#words,#burnOut,#rpc{display:none!important}
 .hero .tab{font-size:min(16px,3.8vw)}.k1,.lock{display:block}
-.nojs{border:1px solid var(--or);border-radius:3px;background:#000;padding:14px 18px;margin:0 0 30px}.nojs p{margin:0 0 8px}.nojs summary{min-height:44px;padding:9px 0;cursor:pointer;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:700}
+.stuck{display:none!important}.nojs{border:1px solid var(--or);border-radius:3px;background:#000;padding:14px 18px;margin:0 0 30px}.nojs p{margin:0 0 8px}.nojs summary{min-height:44px;padding:9px 0;cursor:pointer;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:700}
 </style></noscript>
 </head>
 <body>
@@ -843,7 +843,7 @@ async function unseal(){const sent=$("#aIn").value.trim(),art=sent?readArt(sent)
 $("#aDec").onclick=()=>unseal().then(()=>near($("#aOut")));
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
-started=true;fit(...fits);
+started=true;fit(...fits);D.documentElement.classList.add("on");
 /* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again after every step, until the visitor moves */
 const goal=D.getElementById(location.hash.slice(1));let still=!!goal;for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
 const back=()=>{if(still)goal.scrollIntoView()};
@@ -853,5 +853,12 @@ await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(
 await go(verify);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
 })();
 </script>
+<!-- The browser reads this part after the script, so it shows only when the script couldn't start. Then the tools go, as they do without JavaScript, and the page says so -->
+<style>
+html:not(.on) :is(.js,main button,main form,main input,main select,.seg,.tray,.k1 .stele,.k1 .kr,.lock label,.res,.bell,.tv,.machine,.meter,.museum,.console,.pipe code,.addr,#words,#burnOut,#rpc){display:none!important}
+html:not(.on) .hero .tab{font-size:min(16px,3.8vw)}html:not(.on) :is(.k1,.lock){display:block}
+.stuck{position:sticky;bottom:0;z-index:6;background:#000;border-top:1px solid var(--or);padding:14px max(5vw,16px)}.stuck p{max-width:1240px;margin:0 auto;font-size:15px;line-height:1.5}.on .stuck{display:none}
+</style>
+<div class="stuck"><p><b>The tools on this page didn't start.</b> Your browser may be too old: they need Safari 15.4, Chrome 102, Firefox 99 or newer. The drawing and the story are here, and <a href="https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md">the full notes</a> have the answer.</p></div>
 </body>
 </html>

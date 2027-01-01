@@ -18,7 +18,7 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 
-from browser import PAGE, ROOT, URL, launch, ready, until
+from browser import PAGE, ROOT, URL, ask, launch, ready, until
 
 NODES = ("https://my.hc1node.com:35997/", "https://node.zenonhub.io:35997/")
 TARGET = "z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"
@@ -58,6 +58,7 @@ async def main():
         await ready(pg)
         outside = [u for u in asked if not u.startswith((URL, "data:", "blob:"))]
         check("loading the page asks no other site for anything", not outside, str(outside[:3]))
+        check("the page doesn't say that its tools didn't start", not await pg.is_visible(".stuck"))
         fonts = await pg.evaluate("document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/\"/g, '')))")
         check("both fonts load from this site", sorted(set(fonts)) == ["Archivo", "Inconsolata"], str(fonts))
 
@@ -483,8 +484,8 @@ async def main():
         check("a touched button doesn't keep the look of a pointer above it", not sticky and "@media(hover:hover)" in html, str(sticky))
 
         async def tap(selector, block="center"):
-            x, y = await hand.evaluate("([s, block]) => { const e = document.querySelector(s); e.scrollIntoView({block});"
-                                       " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", [selector, block])
+            x, y = await ask(hand, "(s, block) => { const e = document.querySelector(s); e.scrollIntoView({block});"
+                                   " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", selector, block)
             await hand.wait_for_timeout(100)
             await hand.touchscreen.tap(x, y)
             await hand.wait_for_timeout(200)
@@ -497,11 +498,11 @@ async def main():
         await tap("#deriveBtn")
         await until(hand, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
         inside = "s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }"
-        check("on a phone the derived address comes into view", await hand.evaluate(inside, "#addr") and await hand.evaluate(inside, "#match"))
+        check("on a phone the derived address comes into view", await ask(hand, inside, "#addr") and await ask(hand, inside, "#match"))
         await tap("#museum li:nth-child(2) .more")
         check("on a phone a museum entry opens with a tap", await hand.is_visible("#museum li:nth-child(2) .fact") and not await hand.is_visible("#museum li:nth-child(3) .fact"))
         await tap("#museum button[data-p]")
-        check("on a phone the meter's figure comes into view", await hand.evaluate(inside, "#pct"))
+        check("on a phone the meter's figure comes into view", await ask(hand, inside, "#pct"))
         # Most answers stand below their button. Each button is pressed at the lower edge of the screen, where its answer is out of sight
         for site in ("https://mempool.space/", *NODES):
             await hand.route(site + "**", lambda route: route.abort())
@@ -517,7 +518,7 @@ async def main():
                 await until(hand, "([s, t]) => { const e = document.querySelector(s), r = e.getBoundingClientRect();"
                                   " return e.textContent.includes(t) && r.top >= 0 && (r.bottom <= innerHeight || r.top < 80) }", arg=[answer, says], timeout=20000)
             except TimeoutError:
-                lost.append(f"{button} {await hand.evaluate('s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] }', answer)}")
+                lost.append(f"{button} {await ask(hand, 's => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] }', answer)}")
         check("on a phone every answer comes into view, wherever its button stood", not lost, "; ".join(lost))
         await tap(".lens button[data-l=conv]")
         order = await hand.evaluate("['.lens', '.tv .stele', '#cvX'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] })")
@@ -537,7 +538,7 @@ async def main():
                 await there.goto(f"{URL}#{part}")
                 await ready(there)
                 await there.wait_for_timeout(200)
-                top = await there.evaluate("s => document.getElementById(s).getBoundingClientRect().top", part)
+                top = await ask(there, "s => document.getElementById(s).getBoundingClientRect().top", part)
                 if not 0 <= top <= 100:
                     off[part] = round(top)
                 await there.close()
@@ -555,7 +556,7 @@ async def main():
             await flat.evaluate("(() => { const e = document.querySelector('#deriveBtn'); e.scrollIntoView({block: 'center'}); e.click() })()")
             await until(flat, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
             await flat.wait_for_timeout(200)
-            check(f"the derived address is in view at {w} x {h}", await flat.evaluate(inside, "#addr") and await flat.evaluate(inside, "#match"))
+            check(f"the derived address is in view at {w} x {h}", await ask(flat, inside, "#addr") and await ask(flat, inside, "#match"))
             await low.close()
 
         # Colour is never the only sign: the changed characters are underlined too, and Windows' high contrast mode keeps the lenses
@@ -582,6 +583,17 @@ async def main():
         check("the 404 page leads back home", lost.url == URL, lost.url)
         await lost.close()
 
+        # A browser in which the script can't start, here because of a mistake in it: the page says so, and nothing pretends to work
+        small = await b.new_context(viewport={"width": 320, "height": 800})
+        old = await small.new_page()
+        await old.route(URL, lambda route: route.fulfill(body=html.replace("<script>\n", "<script>\n@", 1), content_type="text/html; charset=utf-8"))
+        await old.goto(URL)
+        dead = [e for e in await old.query_selector_all("main button, main input, main select, .stele") if await e.is_visible()]
+        fits = await old.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        check("when the script can't start the page says so and hides the tools", await old.is_visible(".stuck")
+              and "too old" in await old.inner_text(".stuck") and len(dead) == 1 and await old.is_visible("#heroTab") and fits, f"{len(dead)} {fits}")
+        await small.close()
+
         # With JavaScript off, as in Tor Browser's safest mode: the drawing and the story stay, and nothing pretends to work
         plain = await b.new_context(java_script_enabled=False, viewport={"width": 320, "height": 800})
         off = await plain.new_page()
@@ -591,7 +603,7 @@ async def main():
         dead = [e for e in await off.query_selector_all("main button, main input, main select, .stele") if await e.is_visible()]
         check("without JavaScript no tool pretends to work", len(dead) == 1 and await off.is_visible("#heroTab"), str(len(dead)))
         check("without JavaScript the page says so and keeps the answer behind a click",
-              await off.is_visible(".nojs") and not await off.is_visible(".nojs a"))
+              await off.is_visible(".nojs") and not await off.is_visible(".nojs a") and not await off.is_visible(".stuck"))
         await off.locator(".nojs summary").click(force=True)
         check("the answer opens without JavaScript", await off.is_visible(".nojs a") and "wall nation drive smoke" in await off.inner_text(".nojs"))
         wide = await off.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")

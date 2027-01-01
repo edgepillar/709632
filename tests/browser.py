@@ -2,6 +2,7 @@
 import asyncio
 import functools
 import http.server
+import json
 import os
 import shutil
 import threading
@@ -58,11 +59,17 @@ async def launch(p, name=None):
                            "or set CHROME_PATH to a Chrome/Chromium binary.") from first
 
 
+async def ask(pg, function, *values):
+    """Call a function in the page. The values are written into the call: an old Playwright now and then loses them
+    on the way."""
+    return await pg.evaluate(f"({function})({', '.join(json.dumps(v) for v in values)})")
+
+
 async def until(pg, test, arg=None, timeout=30000):
     """Poll a condition. Playwright's own wait_for_function compiles text inside the page, which the page's
     security policy forbids."""
     for _ in range(timeout // 100):
-        if await pg.evaluate(test, arg):
+        if await (pg.evaluate(test) if arg is None else ask(pg, test, arg)):
             return
         await asyncio.sleep(0.1)
     raise TimeoutError(f"gave up after {timeout} ms: {test}")

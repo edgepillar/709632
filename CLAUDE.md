@@ -45,7 +45,7 @@ src/template.html      the page source. Edit this, never public/index.html
 src/404.html           the page for wrong addresses, copied to public/404.html by the build
 data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words,
                        and the two greens measured from the posted picture
-scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ __GREENS__ __DRAWING__, hashes the script for the
+scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ __GREENS__ __DRAWING__ __TOOLS__, hashes the script for the
                        security policy (__SCRIPT_HASH__) and writes public/index.html
 scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png (1200 x 630)
 public/index.html      built page, committed, served as-is by GitHub Pages
@@ -159,9 +159,12 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   (`format-detection`), zoom on a double tap (`touch-action`) or on inputs below 16 px, autocorrect in every box (it made
   `Btw` of `Btc` in the workshop).
   No other browser shows these, so the tests look for the settings.
-- Every Safari since 15.4 runs the page. CI makes all checks in Safari's engine of 2022 (15.4) and of 2023 (17.0), too. The
-  script stands in a function, never in a bare block: until 1 January 2027 it did, and nothing started in any Safari before
-  17.4. The test that takes newer functions away from a current browser couldn't show that; only the old engines did.
+- The page runs in Safari since 15.4, Chrome since 102 and Firefox since 99. CI makes all checks in the three engines of 2022
+  (those versions) and of 2023 (17.0, 116, 115), too. The script stands in a function, never in a bare block: until 1 January
+  2027 it did, and nothing started in any Safari before 17.4. The test that takes newer functions away from a current browser
+  couldn't show that; only the old engines did.
+- When the script can't start, a line at the bottom of the screen says so and the tools go (`.stuck`, after the script; the
+  script ends its start with the class `on`).
 - An older phone (iOS 15): with everything newer taken away the page still verifies, derives and asks a node. So no
   `Array.at`, `AbortSignal.timeout` or `color-mix()`, and `overflow-x: clip` only after `hidden`.
 - No horizontal overflow at 1280, 720, 400 and 280 px (the outer screen of a folding phone). No script errors.
@@ -235,7 +238,7 @@ GitHub Pages, custom domain `709632.com`. `.github/workflows/pages.yml` runs on 
 and by hand:
 - `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs
   `tools/crosscheck.py` and `tests/test_site.py` in Chromium, Firefox and WebKit.
-- `older-safari` runs `tests/test_site.py` in two older WebKits, in the containers Playwright published with them.
+- `older-browsers` runs `tests/test_site.py` in the browsers of 2022 and 2023, in the containers Playwright published with them.
 - `deploy` uploads `public/` and publishes it. It runs only while the repository variable
   `PAGES_LIVE` is `true`. The site went live on 7 December 2026, so every push to `main` that
   passes the checks is published at once. Set `PAGES_LIVE` to `false` to pause publishing.
