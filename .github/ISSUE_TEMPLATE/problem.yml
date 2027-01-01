@@ -1,0 +1,22 @@
+name: A problem with the page
+description: Something doesn't work or is hard to use on your device
+title: "Problem: "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Name the section and the button. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Which browser and device?
+      placeholder: Safari on an iPhone 12 with iOS 16
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?

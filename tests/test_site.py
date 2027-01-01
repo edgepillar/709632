@@ -447,6 +447,13 @@ async def main():
               "independent community project, not an official Zenon Network site" in foot)
         repo = await pg.eval_on_selector_all("footer a[href='https://github.com/edgepillar/709632']", "els => els.length")
         check("footer links to the GitHub repo", repo == 1, str(repo))
+        forms = {f.name for f in (ROOT / ".github" / "ISSUE_TEMPLATE").glob("*.yml")}
+        asks = await pg.eval_on_selector_all("a[href*='issues/new?template=']", "els => els.map(e => e.href.split('template=')[1])")
+        heads = re.findall(r"(?m)^#+ (.+)$", (ROOT / "docs" / "PUZZLE.md").read_text(encoding="utf-8"))
+        names = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in heads}
+        notes = await pg.eval_on_selector_all("a[href*='docs/PUZZLE.md']", "els => els.map(e => e.hash.slice(1))")
+        check("links to the notes and to the form for a theory lead somewhere", asks == ["theory.yml"] and set(asks) <= forms
+              and "" in notes and {n for n in notes if n} <= names and len(notes) >= 2, f"{asks} {notes}")
         rest = await pg.evaluate("(() => { const b = document.body.cloneNode(true);"
                                  " b.querySelectorAll('script,style,#museum').forEach(e => e.remove()); return b.textContent })()")
         check("'draft' appears only in the museum", "draft" not in rest.lower())

@@ -1,0 +1,36 @@
+name: A theory
+description: A pattern, a reading or a hint of a second message that isn't in the museum yet
+title: "Theory: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look first whether it is already in the [museum](https://709632.com/#museum) or in [the notes](https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md#second-layer-readings-and-their-status). If it is there and you think the verdict is wrong, use the form for corrections.
+  - type: textarea
+    id: claim
+    attributes:
+      label: What do you see?
+      description: One or two sentences. Say which rows, strings, transactions or posts it is about.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How can somebody else check it?
+      description: The steps, the numbers or the code, so that others get the same result without asking you.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What would show that it is wrong?
+      description: A reading that nothing could disprove can't be tested. If you know how often random data shows the same pattern, add it. The apophenia meter on the page helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: It names no private person, and it contains no seed phrase or private key that is in use.
+          required: true

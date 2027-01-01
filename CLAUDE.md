@@ -55,6 +55,7 @@ public/index.html      built page, committed, served as-is by GitHub Pages
 public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
 public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths and weights, with their OFL texts
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on
+.github/ISSUE_TEMPLATE/  forms for a theory, a correction and a problem; the page links to theory.yml below the museum
 tests/                 test_site.py (assertions), screenshots.py, browser.py (shared launcher), safari.swift (the main
                        checks in the WebKit that ships with macOS; not in CI)
 tools/crosscheck.py    Python oracle for every fact the page proves

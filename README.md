@@ -1,5 +1,7 @@
 # 709632
 
+[![The 19 rows that transactions drew into block 709,632, with the four hidden strings marked](public/og.png)](https://709632.com)
+
 A treasure map engraved into Bitcoin's Taproot block. Taproot began with block 709,632, on 14 November 2021.
 In that very block, 19 transactions drew the emblem of Zenon Network, a cryptocurrency project, row by row. Four
 strings in the drawing hide, encrypted, the last four of the twelve words that opened a prize wallet. The first
@@ -78,7 +80,7 @@ node tools/editor_language.mjs           # which language the picture's editor w
 Save the page and your copy works without the internet, all but the three buttons that ask a server.
 
 The page may run only its own script, which its security policy names by hash, and it can talk only to
-mempool.space and two Zenon nodes. To see that the live page is the one in this repo, compare:
+mempool.space, blockstream.info and two Zenon nodes. To see that the live page is the one in this repo, compare:
 
 ```bash
 curl -s https://709632.com/ | shasum -a 256
@@ -89,6 +91,11 @@ shasum -a 256 public/index.html
 
 The page is one static file plus two fonts, so any static host works. This repo deploys `public/` to GitHub Pages
 with `.github/workflows/pages.yml`, which first rebuilds the page and runs both test suites.
+
+## Found something?
+
+There is [a form](https://github.com/edgepillar/709632/issues/new/choose) for a theory that isn't in the museum yet, one for
+corrections and one for problems with the page. Whatever can be checked by somebody else is welcome.
 
 ## Working with Claude Code
 

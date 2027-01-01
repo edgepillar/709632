@@ -1,0 +1,31 @@
+name: A correction
+description: Something on the page or in the notes is wrong or misleading
+title: "Correction: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: A link to the section or the theory, or the file and the line.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do you know?
+      description: A source, a calculation or a command that others can repeat.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: It names no private person, and it contains no seed phrase or private key that is in use.
+          required: true
