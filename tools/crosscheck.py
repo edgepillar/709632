@@ -240,9 +240,9 @@ def checksum(words):
     return ent, bits[128:], f"{hashlib.sha256(ent).digest()[0] >> 4:04b}"
 
 
-def secret(words):
+def secret(words, passphrase=""):
     """Ed25519 private key at m/44'/73404'/0'."""
-    seed = hashlib.pbkdf2_hmac("sha512", " ".join(words).encode(), b"mnemonic", 2048)
+    seed = hashlib.pbkdf2_hmac("sha512", " ".join(words).encode(), b"mnemonic" + passphrase.encode(), 2048)
     I = hmac.new(b"ed25519 seed", seed, hashlib.sha512).digest()
     k, c = I[:32], I[32:]
     for i in (44, 73404, 0):
@@ -251,9 +251,9 @@ def secret(words):
     return Ed25519PrivateKey.from_private_bytes(k)
 
 
-def wallet(words):
+def wallet(words, passphrase=""):
     """Its public key and Zenon address."""
-    pub = secret(words).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    pub = secret(words, passphrase).public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
     return pub, bech32("z", to5(b"\x00" + hashlib.sha3_256(pub).digest()[:19]))
 
 
@@ -262,6 +262,7 @@ ok("BIP39 checksum 0110", have == want == "0110")
 pub, addr = wallet(PREFIX + pt.split())
 ok("Ed25519 public key", pub.hex().startswith("6c0acefcdd655294"), pub.hex())
 ok("Zenon address", addr == TARGET, addr)
+ok("with the passphrase Taproot the same words give another wallet", wallet(PREFIX + pt.split(), "Taproot")[1] == "z1qqccucvz26puayy89cq4lt2w8dj3860ravhyhv")
 
 # 4. Second-layer mechanics
 fb = [base64.b64decode(x) for x in (A, B, C, E)]

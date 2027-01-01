@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does the picture Zenon posted on 15 November 2021 hide anything besides the 19 rows? Run this on your own copy.
 
-It downloads nothing. Save the picture from the post, https://twitter.com/Zenon_Network/status/1460240120309760010,
+It downloads nothing. Save the picture from the post, https://x.com/Zenon_Network/status/1460240120309760010,
 in full size (https://pbs.twimg.com/media/FEPPbXSXoAUgpN7?format=png&name=orig), then:
 
   pip install pillow numpy

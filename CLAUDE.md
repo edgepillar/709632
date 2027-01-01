@@ -33,8 +33,8 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
 ```
 
 - If Playwright can't download Chromium, set `CHROME_PATH` to an installed Chrome/Chromium.
-- Loading the page asks no other site for anything; the tests enforce it. Only two buttons do, mempool.space
-  and the Zenon node, and the tests replace both with stand-ins.
+- Loading the page asks no other site for anything; the tests enforce it. Only three buttons do, the comparison with
+  mempool.space, the Zenon node and the passphrase box in the museum, and the tests replace them with stand-ins.
 - The page's security policy forbids compiling text into code, so Playwright's `wait_for_function` can't run on it.
   Use `until()` from `tests/browser.py`.
 - The tests serve `public/` on a free localhost port. WebKit draws no frames while the screen is off; the
@@ -83,7 +83,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
   `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`; `THIN`, `RUN2`, `run2()` for rows 4 to 7),
   `/* rabbit hole: lenses */` (`READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
-  `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
+  `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`, `arrive()`, `lookUp()`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid, as a span for every character where they are touched or coloured one by one, and as
   plain rows elsewhere. `fit()` scales the drawings to their boxes, all in one go, and a ResizeObserver repeats it.
@@ -148,7 +148,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   1 in 503 for a BIP39 word at the end, which the page works out from the list.
 - The museum rejects a second text in the envelope under another key: that takes 16 bytes that may turn into noise, and the
   four words fill all 23 (`tools/crosscheck.py`, section 9). It calls a second wallet behind a passphrase Conditional: 6.8 million
-  were tried, but a passphrase can be anything.
+  were tried, but a passphrase can be anything. Visitors can try one there. The node gets the address only, never what was typed.
+- Every theory in the museum has an address, `#theory-` and the first item of its line in `MUS`. People link to them, so don't
+  change those names. The link opens the entry on a phone and marks it (`arrive()`).
 - The museum rejects EXIT = 639: `draft edit enter exit` passes the checksum but derives
   `z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4`, not the prize address.
 - The museum rejects a second mark in block 709,828: the clue came an hour after it, at 13:35:49 UTC.
@@ -161,7 +163,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   q/1 stream 0x8221175310; leftovers `razor nature`; ART 102 gives `try make custom scale`.
 - Meter over 2,000 universes (random, so bands): selector ~36-40% (37.7% exactly), count match ~26-29%,
   puzzle word ~55-58%, leftovers 100%, `gold` ~2%.
-- A saved copy works without the internet, all but the two buttons that ask a server. Saved as "web page, complete" it holds
+- A saved copy works without the internet, all but the three buttons that ask a server. Saved as "web page, complete" it holds
   what the script had filled in and then runs it again, so the script empties a list before it fills it.
 - After a reload the controls stand at their start, where the drawing and the figures are: browsers put old values back into
   any control without `autocomplete="off"`.
@@ -197,7 +199,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 
 Safety and honesty
 - Never ask for, accept or store a visitor's own seed phrase or key. Only word boxes 9-12 are
-  editable, and the "These words are public" warning stays visible next to them.
+  editable, and the "These words are public" warning stays visible next to them. The passphrase box in the museum goes with the
+  puzzle's words alone and says not to type one that protects a wallet.
 - Keep "independent community project, not an official Zenon Network site" in the footer. No Zenon
   logos or brand assets, and no "zenon" in the domain name.
 - Never fake live data. A live call (mempool.space, a Zenon node) shows the real result or an honest error

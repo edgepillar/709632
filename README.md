@@ -17,7 +17,7 @@ Live at https://709632.com. It is an independent community project, not an offic
 - **Treasure**: complete the 12 words, derive the Zenon address step by step, and check that the same
   key signed the prize's burn in 2021. One button asks a public Zenon node for the account's blocks.
 - **Rabbit hole**: second-layer readings, an apophenia meter and a museum of theories, each with a label that says
-  what it is worth. The first
+  what it is worth and a link of its own. One of them takes your passphrase for a second wallet and looks it up. The first
   lens recreates most of the drawing with a stock image-to-text ramp, the last one shows the two greens in
   the picture Zenon posted.
 - **Workshop**: engrave your own encrypted message in the same format, and open one that someone sent you. The block's own
@@ -34,7 +34,7 @@ Earlier research solved the puzzle. This project adds:
   program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. From one picture of the old
   logo, in the green a screenshot on many Macs gives it, the same program prints both halves.
 - **Four characters that don't belong.** The two edges of one stroke contradict each other there. Of a million random
-  conversions of the flat logos, six came out like that. So they were most likely changed by hand. One search-and-replace
+  conversions of the flat logos, six had as many such rows, and none had them one below the other. So they were most likely changed by hand. One search-and-replace
   reaches all four, and the `1` among them makes row 7 read `z1qq`, the way every Zenon address starts.
 - **Who paid for it.** The evening before, a Zenon developer asked the project's public chat group for about a million sats
   to cover transaction fees. Two members sent them to the address that signed the drawing a few hours later. Members
@@ -75,7 +75,7 @@ node tools/editor_language.mjs           # which language the picture's editor w
 
 ## Check the live page
 
-Save the page and your copy works without the internet, all but the two buttons that ask a server.
+Save the page and your copy works without the internet, all but the three buttons that ask a server.
 
 The page may run only its own script, which its security policy names by hash, and it can talk only to
 mempool.space and two Zenon nodes. To see that the live page is the one in this repo, compare:

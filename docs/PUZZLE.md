@@ -51,7 +51,7 @@ who wrote under a pseudonym, asked the project's Telegram group for money to cov
 | - | - | - |
 | 21:57 | The request: "~1 million sats would be necessary to cover the tx fees" | [post](https://t.me/zenonnetwork/175744) |
 | 22:00 to 22:06 | Every donation is welcome, Taproot is 48 blocks away, and what isn't used will be burned | [post](https://t.me/zenonnetwork/175745), [post](https://t.me/zenonnetwork/175753), [post](https://t.me/zenonnetwork/175763) |
-| 22:11 | A member has sent 0.01 BTC. In the same minute Zenon's account counts down: ["Taproot activation in 47 blocks"](https://twitter.com/Zenon_Network/status/1459645118449950736) | [post](https://t.me/zenonnetwork/175767) |
+| 22:11 | A member has sent 0.01 BTC. In the same minute Zenon's account counts down: ["Taproot activation in 47 blocks"](https://x.com/Zenon_Network/status/1459645118449950736) | [post](https://t.me/zenonnetwork/175767) |
 | 22:16 | The first donation is mined in block 709586: 950,000 sats, 0.01 BTC less an exchange's fee. A member guesses that it will pay for some alien text in the Taproot block | [post](https://t.me/zenonnetwork/175792) |
 | 22:17 | A link to that very transaction, `eac1d93c…` | [post](https://t.me/zenonnetwork/175798) |
 | 22:39 | A link to the donation address: `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`, the puzzle's | [post](https://t.me/zenonnetwork/175912) |
@@ -84,7 +84,7 @@ of a wallet seed. Two video guides from those days show the wallet's screen, que
 
 | Part | When | Riddle | Answer | Words |
 | - | - | - | - | - |
-| 1 of 3 | [23 June 2021, 12:10 UTC](https://twitter.com/Zenon_Network/status/1407672390994309123) | "Engines require high plasma. Fusion capacity: MAX_MONEY / 10000" | Bitcoin's MAX_MONEY is 21,000,000 coins; fuse 2,100 QSR | `oblige dilemma hurry disorder` ([video, 1:50](https://www.youtube.com/watch?v=xFs4vUY2Nys&t=110s)) |
+| 1 of 3 | [23 June 2021, 12:10 UTC](https://x.com/Zenon_Network/status/1407672390994309123) | "Engines require high plasma. Fusion capacity: MAX_MONEY / 10000" | Bitcoin's MAX_MONEY is 21,000,000 coins; fuse 2,100 QSR | `oblige dilemma hurry disorder` ([video, 1:50](https://www.youtube.com/watch?v=xFs4vUY2Nys&t=110s)) |
 | 2 of 3 | [4 July 2021, by 18:41 UTC](https://t.me/zenonquest/71) | A gold-plated copper record, its diameter in inches, and the element on its cover that tells its age. It opens with "Remember, the winner takes it all!" | Voyager's Golden Record: 12 inches, uranium-238. Stake 238 ZNN for 12 days | `happy spoil shiver key` ([video, 1:55](https://www.youtube.com/watch?v=_5Z-j9iawAE&t=115s)) |
 | 3 of 3 | 14 November 2021 | "Look for the final piece of the puzzle in block 709.632", again with "The winner takes it all!" | The rest of this file | `wall nation drive smoke` |
 
@@ -174,9 +174,9 @@ Later posts from the same account:
 
 | Posted (UTC) | What it says | Why it matters |
 | - | - | - |
-| [11 December 2021, 18:18:11](https://twitter.com/Zenon_Network/status/1469733266093588483) | "Be the first to find the missing words", or the "quest prize" burns on 21 December | The goal is the missing words. Nothing else is asked for |
-| [21 December 2021, 12:37:31](https://twitter.com/Zenon_Network/status/1473271411192086533) | "Treasure Hunt is almost over!" | Opens the poll on the prize |
-| [23 December 2021, 18:40:36](https://twitter.com/Zenon_Network/status/1474087562142785537) | "Quest address: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"; the mystery "remains unsolved" | Zenon names the prize address, the one the twelve words derive |
+| [11 December 2021, 18:18:11](https://x.com/Zenon_Network/status/1469733266093588483) | "Be the first to find the missing words", or the "quest prize" burns on 21 December | The goal is the missing words. Nothing else is asked for |
+| [21 December 2021, 12:37:31](https://x.com/Zenon_Network/status/1473271411192086533) | "Treasure Hunt is almost over!" | Opens the poll on the prize |
+| [23 December 2021, 18:40:36](https://x.com/Zenon_Network/status/1474087562142785537) | "Quest address: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"; the mystery "remains unsolved" | Zenon names the prize address, the one the twelve words derive |
 
 The texts come from a public archive of the account (801 posts, March 2019 to November 2023, retweets left out);
 the forum record quotes the first and the last. A keyword search through all of them, and a full read of October to

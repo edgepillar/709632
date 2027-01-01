@@ -271,6 +271,54 @@ async def main():
         pair_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "8221 and 175310" in t]
         check("museum calls the two block numbers mechanical and shows the converter's own", len(pair_row) == 1 and "Mechanical" in pair_row[0]
               and "0x8221175310" in pair_row[0] and "ends in 175314" in pair_row[0], str(pair_row))
+        # Every theory has an address of its own, and the link to it marks it
+        pins = await pg.evaluate("[...document.querySelectorAll('#museum li:not(.hd)')].map(li => [li.id, li.querySelector('.pin').getAttribute('href')])")
+        check("every theory has its own address", len({i for i, _ in pins}) == len(pins) == 17 and all(h == "#" + i and i.startswith("theory-") for i, h in pins), str(pins))
+        await click("#theory-art .pin"); await click("#theory-exit .pin")
+        try:
+            await until(pg, "[...document.querySelectorAll('.here')].map(e => e.id).join() === 'theory-exit'", timeout=5000)
+            marked = True
+        except TimeoutError:
+            marked = False
+        check("a theory's link marks it and puts it into the address bar", marked and pg.url.endswith("#theory-exit"), pg.url)
+
+        # A visitor's own passphrase. The node hears about the address and nothing else
+        heard, known = [], "z1qqccucvz26puayy89cq4lt2w8dj3860ravhyhv"  # from the passphrase "Taproot", see tools/crosscheck.py
+
+        async def first_block(route):
+            head = {"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"}
+            if route.request.method == "OPTIONS":
+                return await route.fulfill(status=204, headers=head)
+            heard.append(json.loads(route.request.post_data))
+            found = [{"confirmationDetail": {"momentumTimestamp": 1637755200}}] if heard[-1]["params"][0] in (known, TARGET) else []
+            await route.fulfill(status=200, headers=head, content_type="application/json", body=json.dumps({"jsonrpc": "2.0", "id": 1, "result": {"list": found, "count": len(found)}}))
+
+        async def guess(word):
+            await pg.fill("#pp", word)
+            await pg.press("#pp", "Enter")
+            await until(pg, "!document.querySelector('#ppForm button').disabled")
+            return await pg.inner_text("#ppOut")
+        for n in NODES:
+            await pg.unroute(n)
+            await pg.route(n, first_block)
+        told = await guess("no such word")
+        check("a passphrase gives an address, and the node is asked about that alone", "Never used on Zenon's chain, says my.hc1node.com." in told and heard[-1]["params"][0] in told
+              and heard[-1] == {"jsonrpc": "2.0", "id": 1, "method": "ledger.getAccountBlocksByHeight", "params": [told.split()[0], 1, 1]}, f"{told} {heard[-1:]}")
+        told = await guess("Taproot")
+        check("the passphrase box derives what Python derives, and says since when a wallet is in use", told.startswith(known)
+              and "has been used, for the first time on 24 November 2021" in told and "before August 2026" in told, told)
+        told = await guess("")
+        check("without a passphrase it is the prize wallet", told.startswith(TARGET) and "the prize wallet" in told, told)
+        await pg.fill("#pp", "x")
+        check("a changed passphrase clears the answer", await pg.inner_text("#ppOut") == "")
+        for n in NODES:
+            await pg.unroute(n)
+            await pg.route(n, lambda route: route.abort())
+        errors_before = len(errors)
+        told = await guess("no such word")
+        check("without a node the passphrase box says so", "No node answered" in told and "isn't known" in told, told)
+        del errors[errors_before:]  # the browser logs the two refused connections
+
         await click("#museum button[data-q=conv]")
         check("the museum opens the converter", await pg.is_visible("#conv"))
         told = await pg.inner_text("#lRead")
@@ -531,11 +579,12 @@ async def main():
             await hand.route(site + "**", lambda route: route.abort())
         # Not with fill(): it moves the focus, and Firefox scrolls to the focused box some time later, in the middle of the next press
         await hand.evaluate("document.querySelector('#aTry').value = 'Engraved'")
+        await tap("#theory-passphrase .more")
         lost = []
         for button, answer, says in (("#quest1 button.solid", "#questOut1", "first."), ("#quest2 button[type=button]", "#questOut2", "one of the three parts"),
                                      ("#oV", "#tray", ""), ("#liveBtn", "#liveOut", "Couldn't reach"), ("#vBtn", "#vLog", "Took"), ("#hintBtn", "#hints .hint", ""),
                                      ("#nodeBtn", "#nodeOut", "No node answered"), (".lens button[data-l=par]", ".tv .stele", ""), ("#runBtn", "#mOut", "In random universes"),
-                                     ("#atForm button.solid", ".at .stele", ""), ("#aDec", "#aOut", "Tag verified")):
+                                     ("#ppForm button", "#ppOut", "No node answered"), ("#atForm button.solid", ".at .stele", ""), ("#aDec", "#aOut", "Tag verified")):
             await tap(button, "end")
             try:
                 await until(hand, "([s, t]) => { const e = document.querySelector(s), r = e.getBoundingClientRect();"
@@ -555,8 +604,8 @@ async def main():
         # A link to a section lands there, although the page fills in above it while it starts
         for w, h in ((1280, 800), (390, 844)):
             led = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
-            off = {}
-            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline"):
+            off, shut = {}, []
+            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline", "theory-second-key", "theory-exit"):
                 there = await led.new_page()
                 await there.goto(f"{URL}#{part}")
                 await ready(there)
@@ -564,8 +613,11 @@ async def main():
                 top = await ask(there, "s => document.getElementById(s).getBoundingClientRect().top", part)
                 if not 0 <= top <= 100:
                     off[part] = round(top)
+                if part.startswith("theory") and not (await there.is_visible(f"#{part}.here .fact") and await there.evaluate("document.querySelectorAll('.here').length") == 1):
+                    shut.append(part)
                 await there.close()
-            check(f"links to a section land there at {w} x {h}", not off, str(off))
+            check(f"links to a section or a theory land there at {w} x {h}", not off, str(off))
+            check(f"a link to a theory opens and marks it at {w} x {h}", not shut, str(shut))
             await led.close()
 
         # A common laptop, 1366 x 768 with the browser's bars, and a large phone on its side: the address isn't cut off below the edge
