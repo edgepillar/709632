@@ -252,8 +252,8 @@ miss (16, 25) or (16, 17) instead.
 character the converter can have made in the lower half: rows 11 to 18, row 9 and both edges of row 8, 344 of 344. It takes
 exact areas, the usual grey and the nearest step, and nothing is redrawn or recoloured (`tools/homepage_frame.py`). The
 grid has to sit just right, in cells of 15.507 x 32.4513 pixels from (666.324, 123.1233). (17, 20) lands on step 5.4991
-there, and `1` starts at 5.5; of the grids within a fiftieth of a pixel one in forty does the same. So that cell is a close
-call and no sign. An outside reader found this placement and the two above ([issue 2](https://github.com/edgepillar/709632/issues/2)); they were worked out again here.
+there, and `1` starts at 5.5. With its outer edges moved by up to a fiftieth of a pixel one grid in thirteen does the same, and
+with cells 0.0002 pixels lower it is a `1` again. So that cell is a close call and no sign. An outside reader found this placement and the two above ([issue 2](https://github.com/edgepillar/709632/issues/2)); they were worked out again here.
 
 **Rows 4 to 7: a second run.** With cells 1.93 times as tall as wide (2.08 in the lower half) the diagonal falls
 exactly where the drawing has it, row by row. The four misses are always the same cells, in each of 342 placements
@@ -297,8 +297,8 @@ diagonal in the lower half (`tools/crosscheck.py`).
 A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test with random conversions of
 both logos, with five filters and any brightness, contrast and borders between the letters. In a million pictures 6.5%
 have one row like that, 1% have two, and 6 pictures have three.
-Five things could make a converter treat the two edges differently. No picture or program found with any of them gets
-past 148 of 152, unless something is fitted to the drawing:
+Six things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
+152, unless something is fitted to the drawing:
 
 - Shading. On the project's banners from 26 October 2021 the emblem fades towards the lower right, with lines of equal
   brightness parallel to the diagonal, and the grey weights 0.2126, 0.7152 and 0.0722 put the diagonal at step 7.5, the
@@ -307,11 +307,20 @@ past 148 of 152, unless something is fitted to the drawing:
   and 151 when four cells of the left edge are changed instead. A darker band along the right edge would explain the three q's and get 150, but no
   logo found has one, and the `1` at (7, 15) is missed every time. The shaded emblem in the homepage's intro animation, 170 x 266
   pixels and archived in February 2022, misses 9 characters here and 30 in rows 11 to 18.
+- Another cut of the same picture. `tools/every_crop.go` tries 352,775,010 of them with the site's icon and image2ascii's own
+  arithmetic: every whole-pixel crop that keeps the emblem's full width and starts no lower than its top, and every number of
+  rows from 8 up. The limits between the characters may lie anywhere. In 15,182 cuts the other 148 characters can all come
+  out. In none of them can even one of the four be what it is on the chain. An outside reader found this first
+  ([issue 2](https://github.com/edgepillar/709632/issues/2)), and other code found the same numbers here.
 - Steps of uneven width. An outside reader let the eight limits between the characters lie anywhere and fitted them together
-  with the crop ([issue 2](https://github.com/edgepillar/709632/issues/2)). Averaged over (22.61, 10.85) to (163.81, 109.48), the site's icon then prints the three q's,
-  and only the `1` at (7, 15) is off: 151 of 152. For that the last limit has to fall into a gap of 0.09 out of 765 between
-  the four cells. All 152 can't be had from that icon: no crop within 8 pixels of the one above, with any limits at all, gives
-  them. That was proved there, and again here with other code.
+  with the crop ([issue 2](https://github.com/edgepillar/709632/issues/2)). Averaged over (22.61, 10.85) to (163.81, 109.48), the site's icon then prints the three
+  q's, and only the `1` at (7, 15) is off: 151 of 152. For that the last limit has to fall into a gap of 0.09 out of 765
+  between the four cells. All 152 can't be had from that icon by averaging: no crop within 8 pixels of the one above, with any
+  limits at all, gives them. That was proved there, and again here with other code.
+  A search here over five logo files and the outline above, with five filters, fractions of a pixel and any limits, says the
+  same of the rest. With bicubic and Lanczos filters 148 is the most, and none of the four is among them. Averaging and the two
+  softer filters can bring out the three q's, and averaging gets to 151. When all four are right, two others or more are
+  wrong, and four or more once the values are rounded to the 256 shades a picture has. This was a search and no proof.
 - A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
   most and then lose three others. They do as well or better when the four marks are moved to other cells.
 - Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.

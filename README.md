@@ -67,6 +67,7 @@ python3 tools/converter_fit.py           # refit the converter from scratch, abo
 python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
 python3 tools/draw_with_image2ascii.py   # print both halves with a public program; needs Go
 python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
+go run tools/every_crop.go FILE data/data.json   # the same with every crop of the site's icon; needs Go
 python3 tools/homepage_frame.py FILE     # print the lower half without a miss from your copy of Zenon's old homepage
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
 node tools/editor_language.mjs           # which language the picture's editor was set to; its header says what it needs

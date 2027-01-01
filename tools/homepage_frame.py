@@ -68,11 +68,16 @@ def main(path):
     hits = sum(made[r, c] == ROWS[r][c] for r, c in LOWER)
     check("rows 11 to 18, row 9 and both edges of row 8 come out as on the chain", hits == 344, f"{hits} of 344")
     check("the close call at (17, 20) falls on the side of q", 5.499 < step[17, 20] < 5.5, f"step {step[17, 20]:.4f}, 1 starts at 5.5")
-    # It is a hair's breadth: the same grid, moved and stretched by chance, by a fiftieth of a pixel at most
+    # It is a hair's breadth: each of the grid's four outer edges, moved by chance, by a fiftieth of a pixel at most
+    def full(grid):
+        made = letters(steps(grey, grid))
+        return all(made[r, c] == ROWS[r][c] for r, c in LOWER)
+    x, w, y, h = GRID
     rng = np.random.default_rng(709632)
-    near = [letters(steps(grey, np.array(GRID) + rng.uniform(-1, 1, 4) * [.02, .001, .02, .002])) for _ in range(300)]
-    full = sum(all(m[r, c] == ROWS[r][c] for r, c in LOWER) for m in near)
-    check("few grids next to it do the same", 0 < full < 30, f"{full} of 300")
+    near = sum(full((x + a, w + (b - a) / 38, y + c, h + (d - c) / 19)) for a, b, c, d in rng.uniform(-.02, .02, (300, 4)))
+    check("few grids next to it do the same", 0 < near < 60, f"{near} of 300")
+    low = letters(steps(grey, (x, w, y, h - .0002)))
+    check("cells lower by 0.0002 pixels print a 1 at (17, 20) again", low[17, 20] == "1")
     upper = sum(made[r, c] == ROWS[r][c] for r in range(4, 8) for c in range(38))
     check("rows 4 to 7 need a run of their own", upper < 120, f"{upper} of 152 with this grid")
     print("\nALL PASS" if not failed else f"\n{len(failed)} FAILED")

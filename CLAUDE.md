@@ -25,6 +25,7 @@ python3 tools/converter_fit.py            # refits the converter from a blind st
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
 python3 tools/draw_with_image2ascii.py    # the same with a public program, from one picture of the old emblem (pillow, Go)
 python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million (pillow)
+go run tools/every_crop.go FILE data/data.json   # every crop of the site's icon through image2ascii: none gives one of the four (Go, minutes)
 python3 tools/homepage_frame.py FILE      # 344 of 344 in the lower half from your own copy of the archived homepage (pillow, numpy)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 node tools/editor_language.mjs            # which language that picture's editor was set to; needs what its header lists
@@ -60,6 +61,7 @@ tools/converter_fit.py finds the converter's placement from scratch and tests th
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
 tools/draw_with_image2ascii.py  both halves from the real program image2ascii; a demonstration, too
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
+tools/every_crop.go    image2ascii's arithmetic over 353 million crops of the site's icon, for the four odd characters
 tools/homepage_frame.py  prints the lower half without a miss from a real picture, the old homepage's last frame
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 tools/editor_language.mjs  shows that its two greens are the colours of JavaScript or TypeScript code
