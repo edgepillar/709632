@@ -25,7 +25,7 @@ Live at https://709632.com. It is an independent community project, not an offic
 Earlier research solved the puzzle. This project adds:
 
 - **The first eight words.** They came from two quests in Zenon's test wallet in June and July 2021, and the wallet
-  itself counted three parts. The block is the third.
+  itself counted three parts. The block is the third. Videos and an article of 2021 had told it, later research had lost it.
 - **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
   program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. From one picture of the old
   logo, in the green a Mac's screenshot gives it, the same program prints both halves.

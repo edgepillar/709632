@@ -220,8 +220,8 @@ async def main():
         check("museum rejects EXIT = 639", len(exit_row) == 1 and exit_row[0].rstrip().endswith("Rejected")
               and "wall, nation, drive and smoke" in exit_row[0], str(exit_row))
         bit_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "hidden bit stream" in t]
-        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "34 of the 40" in bit_row[0]
-              and "no wallet the marks pick out was ever used" in bit_row[0], str(bit_row))
+        check("museum rejects the q and 1 bit stream", len(bit_row) == 1 and "Rejected" in bit_row[0] and "34 of the 40" in bit_row[0] and "exactly 40 bits of the seed" in bit_row[0]
+              and "no wallet made either way was ever used" in bit_row[0], str(bit_row))
         start_row = [t for t in await pg.eval_on_selector_all("#museum li", "els => els.map(e => e.innerText)") if "z1qq" in t]
         check("museum calls z1qq in row 7 a reading and says no address follows", len(start_row) == 1 and "Mechanical" in start_row[0]
               and "no address follows" in start_row[0], str(start_row))

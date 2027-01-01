@@ -121,7 +121,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Every Zenon address starts with z1q. Row 7 reads `z1qq`, because of the `1` at (7, 15). The museum calls it Mechanical:
   no address follows it, and none is written in the drawing.
 - The museum rejects the q and 1 bit stream: the converter prints 34 of the 40 marks as they are, and 83 of the 98 control
-  characters. (17, 20) isn't one of them: it prints `1` there, the chain has `q`.
+  characters. That the first eight words leave 40 bits of the seed open is a coincidence, tested both ways (PUZZLE.md). (17, 20) isn't one of them: it prints `1` there, the chain has `q`.
 - The museum calls blocks 8221 and 175310 Mechanical: 0x8221175310 is real and the dates match, but the converter prints
   175310 except for the close call at (17, 20). With its own mark the number ends in 175314 (`number()` in crosscheck.py).
 - The puzzle's address ends in `end` and shares `rn` with the prize address. The museum calls it Conditional and gives the odds,

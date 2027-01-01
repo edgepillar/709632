@@ -96,7 +96,9 @@ of a wallet seed. Two video guides from those days show the wallet's screen, que
 - The community counted the same way. On 4 July 2021 someone asked if this was ["the second of three treasure hunt
   quests"](https://t.me/zenonnetwork/128107). On 14 November 2021 at 10:31 UTC, two hours before Zenon's first clue,
   someone saw the four strings and asked: ["the final four words of the treasure hunt ?"](https://t.me/zenon_community/143720)
-- The Master Solve calls the origin of the first eight words an open question. These videos answer it.
+- The Master Solve calls the origin of the first eight words an open question. These videos answer it, and so does an
+  [article of 15 December 2021](https://medium.com/@coinselor/zenons-treasure-hunt-the-missing-4-words-c99cbef8c65)
+  by a community member, which names both sets.
 
 ### A rehearsal on the test network?
 
@@ -306,7 +308,8 @@ between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row
 exchanged, which the Master Solve had noticed. And the `1` turns row 7 into `z1qq`.
 
 The four also bring the q and 1 marks from 36, 24 q's and 12 ones, to 40, and the four strings hold exactly forty 11-bit
-words. That looked like a choice, one mark for each word. It leads nowhere: see "What was searched".
+words. That looked like a choice, one mark for each word. Forty is also the number of bits that the first eight words leave open in a
+12-word seed: 128 less 88. Neither leads anywhere: see "What was searched".
 
 **One picture is enough.** The old emblem does almost as well in rows 4 to 7. The last frame of the old homepage's
 animation, in its own green and with the Lanczos filter, misses 5 at best: the same four and (4, 18). Cropped at whole
@@ -455,7 +458,9 @@ speaks that its libraries need the fewest settings and that Pillow has a real fi
 took the picture need not have written the script, each of these libraries can be told otherwise, and image2ascii, which is
 written in Go, prints rows 4 to 7 as well.
 
-**What this adds to earlier work.** The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
+**What this adds to earlier work.** The idea is old. An [article of 15 December 2021](https://medium.com/@coinselor/zenons-treasure-hunt-the-missing-4-words-c99cbef8c65)
+says that the q's and the punctuation "were just generated automatically by the program", and names ascii-image-converter as an
+example. It had no ramp that fits. The Master Solve of 6 November 2026 tests AAlib, ascii-image-converter and an
 eight-step ramp with `q` above `1`. None of these gets more than 12 of the 40 `q` and `1` marks right, and the
 document leaves the drawing's production open. The stock ramp gets 34, because its `i` and `t` stand on both sides
 of `1` and both became `q`.
@@ -527,6 +532,7 @@ plaintext (only the nonce, and so the bytes, change).
 | CONTROL98 parity | 98 control characters (punctuation, q, 1) -> 196 bits; SHA-256 of the first 192 bits starts 1001, and the last 4 bits are 1001. The converter prints 83 of the 98 | Mechanical, 1-in-16 odds |
 | `z1qq` in row 7 | Every Zenon address starts with `z1q`, and this is the only one in any row, thanks to a `1` that the converter doesn't print | Mechanical; no address follows it |
 | q and 1 stream | q = 0, 1 = 1 -> 40 bits 0x8221175310; 27 q's and 13 ones. The converter prints 34 of the 40 | Mechanical as a reading; rejected as a message |
+| 40 marks, 40 missing bits | The first eight words hold 88 of the 128 bits of a 12-word seed, which leaves 40, one for each mark. Published in an [article of 25 December 2025](https://medium.com/@coinselor/zenons-treasure-hunt-part-2-4cc79155efe8), eight months before the solve | Rejected: no wallet made this way was ever used, and the marks aren't the real answer in disguise |
 | Blocks 8221 and 175310, "321" | 0x8221175310 has no letter in it, so it splits into two block heights. 8221 was mined on 21 March 2009, 175310 at 02:21:20 UTC (3:21 one zone further east), and 3 years and 21 days lie between them | Mechanical. The digits alone are common, 1 in 10 for so few ones among the marks. The dates are rare: of 3 million random pairs, 10 match like that, whatever the date. But 175310 comes from rows 7 to 18, where the converter prints every mark except the close call at (17, 20). With its own mark there the number is 175314, mined at 02:36:37 |
 | q count = E's last byte | 27 = 0x1b | Consistent with chance (~1 in 4 universes show some count match) |
 | G3 kernel | E has exactly one byte < 18 (0x09) | Consistent with chance (~1 in 3) |
@@ -584,6 +590,7 @@ up. Everything else came back empty. The scripts aren't in this repo.
 | Second-layer word lists | 133 candidates that pass the BIP39 checksum: windows of the 40-word reading, shifts, reorderings | Only the known solve has a Zenon account |
 | The 33 marks in rows 3 to 7 | 1,020 bit streams (six reading orders, every bit assignment), read as text and as four seed words | 272 of 4,320 word sets pass the checksum, chance gives 270; none of their addresses was ever used |
 | The q and 1 marks as a choice among the forty words | 312 ways to lay the 40 marks over the 40 words (every order of the strings, six reading orders, each also backwards), taking the words under the ones, under the q's or under the four changed marks. 1,967 lists pass the BIP39 checksum, as many as chance predicts | None was ever used, on Zenon (two accounts each) or on Bitcoin (four types of address) |
+| The marks as the rest of the seed | 858 seeds that start with the first eight words. The other 40 bits are the marks, in seven orders, forwards and backwards, with either mark as the one, also mixed with string C, or any 40 bits in a row of the strings. And the other way round: the marks against the real answer's 40 bits, covered with any of 43,982 stretches of the strings, the key, the key stream, hashes and names | None was ever used, on Zenon (three accounts each) or on Bitcoin (four types of address). The marks differ from the answer as much as random bits do |
 | A second wallet, by brute force | 72,267 seeds: every stretch of 128 to 256 bits in the strings, in any order and direction, the 98 control characters under every two-bit code, and hashes of 147 versions of the drawing. Compared with the 14,130 addresses in Zenon's genesis, and the first `bc1q` address of each looked up on Bitcoin | Only the controls: the prize wallet on Zenon, a well-known test phrase on Bitcoin |
 | The coins around the puzzle | The change of the second donor's wallet and what was left on the puzzle's key, followed until they reached a service | No other message |
 | The four changed characters in rows 4 to 7 | Their cell numbers as BIP39 words, counted seven ways; 552 keys for the envelope | 40 word sets pass the checksum, none of their addresses was ever used; no key opens it |
