@@ -380,11 +380,16 @@ out of 344 and 152:
 | image2ascii | 343 and 144 | 339 and 147 |
 | image-to-ascii | 341 and 145 | 336 and 147 |
 
-So a ready-made program, for Go or for Node.js, could have printed both halves from one screenshot. Copies like that
-were around: the light green of the site's icon, (111, 243, 77), is within three steps of what a Mac makes of the 2019
-logo. The profile picture of [a trading group](https://t.me/znnotc) on Telegram even has the old emblem in (113, 241,
-82), zoomed in. Nobody knows how old that one is, because Telegram shows a group's present picture in old posts, too.
-One thing speaks against a Mac: the posted picture was taken on Windows.
+These are the rules, worked out in Python. The program itself does it, too: `tools/draw_with_image2ascii.py` draws the
+emblem in (113, 243, 80), cuts the picture twice and runs image2ascii. It prints 341 of 344 characters in the lower
+half, all but (8, 6), (14, 12) and (17, 20), and 147 of 152 in rows 4 to 7, all but the four odd ones and (4, 18).
+From the last frame itself it gets 334 and 145.
+
+So a ready-made program could have printed both halves from one screenshot. Copies like that were around: the light
+green of the site's icon, (111, 243, 77), is within three steps of what a Mac makes of the 2019 logo. The profile
+picture of [a trading group](https://t.me/znnotc) on Telegram even has the old emblem in (113, 241, 82), zoomed in.
+Nobody knows how old that one is, because Telegram shows a group's present picture in old posts, too. One thing speaks
+against a Mac: the posted picture was taken on Windows.
 
 Without that shift, the emblem drawn with thicker stems in the icons' own light green gives 343 by image2ascii's rule
 and 339 by image-to-ascii's, and image2ascii's own library gets 301 of 304 in rows 11 to 18. The nearest file in light

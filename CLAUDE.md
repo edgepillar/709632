@@ -23,6 +23,7 @@ python3 tests/screenshots.py              # PNGs in tests/screenshots/ (1280, 72
 python3 tools/crosscheck.py               # independent Python re-derivation, must end with "ALL PASS"
 python3 tools/converter_fit.py            # refits the converter from a blind start, hold-out and shuffle controls (~3 min)
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
+python3 tools/draw_with_image2ascii.py    # the same with a public program, from one picture of the old emblem (pillow, Go)
 python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million (pillow)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 node tools/editor_language.mjs            # which language that picture's editor was set to; needs what its header lists
@@ -56,6 +57,7 @@ tests/                 test_site.py (assertions), screenshots.py, browser.py (sh
 tools/crosscheck.py    Python oracle for every fact the page proves
 tools/converter_fit.py finds the converter's placement from scratch and tests that the fit means something
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
+tools/draw_with_image2ascii.py  both halves from the real program image2ascii; a demonstration, too
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 tools/editor_language.mjs  shows that its two greens are the colours of JavaScript or TypeScript code
@@ -232,13 +234,13 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 
 1. Two things about the drawing's origin are open. The program is narrowed down to a private script with the usual
    grey or a ready-made one with the plain sum: image2ascii for Go (its own command prints rows 4-7 from the site's
-   icon) or image-to-ascii for Node.js. One real file fits both halves either way, the old homepage's last frame: with
-   the usual grey as it is, with the plain sum as a Mac's screenshot would hold it. The posted picture shows
-   JavaScript or TypeScript code, and the envelope and the rows fit a script for Node.js, or one in Python ("A hint
-   from the tools"). And nobody has said why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the
-   drawing comes from", lists what has been ruled out. New evidence would be the original file or word from its
-   author. Another fit against the known logos won't be, nor another search for programs: the wide ones of 31 December
-   2026 and 1 January 2027 (GitHub, gists, five package registries, Visual Studio Code extensions, online converters)
-   found one more, and it prints black as dots.
+   icon) or image-to-ascii for Node.js. One picture of the old emblem is enough either way: with the usual grey as it
+   is, with the plain sum in the green a Mac's screenshot gives it. image2ascii itself then prints 341 of 344 and 147
+   of 152 (tools/draw_with_image2ascii.py). The posted picture shows JavaScript or TypeScript code, and the envelope
+   and the rows fit a script for Node.js, or one in Python ("A hint from the tools"). And nobody has said why the four
+   characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing comes from", lists what has been ruled out. New
+   evidence would be the original file or word from its author. Another fit against the known logos won't be, nor
+   another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
+   registries, Visual Studio Code extensions, online converters) found one more, and it prints black as dots.
 2. Try the page on a real iPhone. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
    the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.

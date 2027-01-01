@@ -27,7 +27,8 @@ Earlier research solved the puzzle. This project adds:
 - **The first eight words.** They came from two quests in Zenon's test wallet in June and July 2021, and the wallet
   itself counted three parts. The block is the third.
 - **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
-  program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. Three commands repeat it.
+  program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. From one picture of the old
+  logo, in the green a Mac's screenshot gives it, the same program prints both halves.
 - **Four characters that don't belong.** The two edges of one stroke contradict each other there. Of a million random
   conversions of the flat logos, six came out like that. So they were most likely changed by hand. One search-and-replace
   reaches all four, and the `1` among them makes row 7 read `z1qq`, the way every Zenon address starts.
@@ -60,6 +61,7 @@ swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/  
 python3 tools/crosscheck.py              # independent Python checks
 python3 tools/converter_fit.py           # refit the converter from scratch, about three minutes
 python3 tools/draw_with_pillow.py        # print most of the drawing with Pillow
+python3 tools/draw_with_image2ascii.py   # print both halves with a public program; needs Go
 python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
 node tools/editor_language.mjs           # which language the picture's editor was set to; its header says what it needs
