@@ -18,6 +18,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -27,36 +28,26 @@ jobs:
         run: |
           python scripts/build.py
           git diff --exit-code public
-      - name: Install test tools
-        run: |
-          pip install -r requirements-dev.txt
-          python -m playwright install --with-deps chromium firefox webkit
       - name: Independent Python re-derivation
-        run: python tools/crosscheck.py
-      - name: Browser checks, Chromium
-        run: python tests/test_site.py
-      - name: Browser checks, Firefox
-        run: python tests/test_site.py
-        env:
-          BROWSER: firefox
-      - name: Browser checks, WebKit (Safari's engine)
-        run: python tests/test_site.py
-        env:
-          BROWSER: webkit
+        run: |
+          pip install cryptography ecdsa
+          python tools/crosscheck.py
 
-  # The browsers of 2022 and of 2023. Until 1 January 2027 nothing on the page started in any Safari before 17.4, and no
-  # current browser showed it
-  older-browsers:
+  # The browsers of 2022, of 2023 and of today, in the containers Playwright publishes with them, so nothing has to be installed.
+  # Until 1 January 2027 nothing on the page started in any Safari before 17.4, and no current browser showed it.
+  # Raise the last version now and then: https://mcr.microsoft.com/v2/playwright/python/tags/list
+  browsers:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        playwright: [1.22.0-focal, 1.37.0-jammy]  # WebKit 15.4, Chromium 102, Firefox 99; WebKit 17.0, Chromium 116, Firefox 115
+        playwright: [1.22.0-focal, 1.37.0-jammy, 1.66.1-noble]  # WebKit 15.4, Chromium 102, Firefox 99; 17.0, 116, 115; today's
         browser: [webkit, chromium, firefox]
     container: mcr.microsoft.com/playwright/python:v${{ matrix.playwright }}
     steps:
       - uses: actions/checkout@v7
-      - name: Browser checks, older browser
+      - name: Browser checks
         run: |
           V="${{ matrix.playwright }}"
           python3 -m pip install "playwright==${V%-*}"
@@ -64,9 +55,10 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
           HOME: /root  # Firefox starts only from a home folder of its own
+          PIP_BREAK_SYSTEM_PACKAGES: 1  # the container is there for nothing else
 
   deploy:
-    needs: [check, older-browsers]
+    needs: [check, browsers]
     if: github.ref == 'refs/heads/main' && vars.PAGES_LIVE == 'true'
     runs-on: ubuntu-latest
     permissions:

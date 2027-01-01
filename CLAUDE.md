@@ -254,9 +254,10 @@ Repo hygiene
 
 GitHub Pages, custom domain `709632.com`. `.github/workflows/pages.yml` runs on every push to `main`
 and by hand:
-- `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs
-  `tools/crosscheck.py` and `tests/test_site.py` in Chromium, Firefox and WebKit.
-- `older-browsers` runs `tests/test_site.py` in the browsers of 2022 and 2023, in the containers Playwright published with them.
+- `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs `tools/crosscheck.py`.
+- `browsers` runs `tests/test_site.py` in Chromium, Firefox and WebKit of 2022, of 2023 and of today, in the containers
+  Playwright publishes with them. Raise the newest version in the workflow now and then. Installing the browsers on the
+  host instead once hung for ten minutes and would have held up every deployment.
 - `deploy` uploads `public/` and publishes it. It runs only while the repository variable
   `PAGES_LIVE` is `true`. The site went live on 7 December 2026, so every push to `main` that
   passes the checks is published at once. Set `PAGES_LIVE` to `false` to pause publishing.
