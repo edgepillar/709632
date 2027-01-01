@@ -273,9 +273,10 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
    and Filestack's image service, which has the options of image-to-ascii.
-2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 on Apple's simulator of an iPhone 15 Pro: the
+2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 and 17.2 on Apple's simulator of an iPhone 15 Pro: the
    first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, the
-   derivation with its result in view, the workshop, links to a section, and the phone on its side. That showed the wrong
-   landing of such links and the autocorrect in the workshop, which nothing else had. No real phone was tried. appetize.io's
-   public demo runs that simulator without an account; its `launchUrl` opens a web address, and a session lasts a minute.
-   Send single keys, not pasted text, and wait a second after every tap that moves the page.
+   derivation with its result in view, the workshop, a live node, links to a section, and the phone on its side. That showed
+   what nothing else had: no script before 17.4, the wrong landing of such links, the autocorrect in the workshop. No real
+   phone was tried. appetize.io's public demo runs that simulator without an account (iOS 16.6 and newer); its `launchUrl`
+   opens a web address, `osVersion` picks the system, and a session lasts a minute. Send single keys, not pasted text, and
+   wait a second after every tap that moves the page.
