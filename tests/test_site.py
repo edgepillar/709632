@@ -617,9 +617,11 @@ async def main():
         check("after a reload the sliders stand where their labels say", float(slid[0]) == float(slid[1].split()[0]), str(slid))
         with tempfile.TemporaryDirectory() as folder:
             whole = Path(folder) / "saved.html"
+            # the copy already holds a full log, so mark it: the marked line goes when the script starts over
+            await again.evaluate("document.querySelector('#vLog').lastElementChild.id = 'old'")
             whole.write_bytes(("<!DOCTYPE html>\n" + await again.evaluate("document.documentElement.outerHTML")).encode())
             await again.goto(whole.as_uri())
-            await ready(again)
+            await until(again, "!document.querySelector('#old') && document.querySelectorAll('#vLog .y').length >= 9", timeout=60000)
             twice = await again.evaluate("['#tray li', '#words li', '#museum li:not(.hd)', '#heroTab .tag', '#vLog .y'].map(s => document.querySelectorAll(s).length)")
             check("a copy saved as it stands shows nothing twice", twice == [20, 12, 15, 4, 9], str(twice))
         await again.close()
