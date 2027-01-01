@@ -81,7 +81,11 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
   `/* rabbit hole: lenses */` (`READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
-- `tablet()` renders a 19 x 38 grid as spans; `fitter()` scales its font to the box with a ResizeObserver.
+- `tablet()` renders a 19 x 38 grid, as a span for every character where they are touched or coloured one by one, and as
+  plain rows elsewhere. `fit()` scales the drawings to their boxes, all in one go, and a ResizeObserver repeats it.
+- The start must stay light: every look at the layout after a change costs a cheap phone a quarter of a second, and the
+  first `toLocaleString` a third. On a processor six times slower than a Mac's, the page doesn't block for more than half a
+  second at a time (measured on 1 January 2027; it was a whole second before).
 - With JavaScript off (Tor Browser's safest mode) the `<noscript>` styles hide the tools and a box says so, with the
   answer behind a click. The drawing is in the page itself. Give anything that needs the script the class `js`.
 - On load the page verifies the chain data, tries the default key, renders the lens, engraves a

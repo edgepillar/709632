@@ -35,7 +35,8 @@ async def main():
         sys.exit("public/index.html is missing. Run: python3 scripts/build.py")
     async with async_playwright() as p:
         b = await launch(p)
-        pg = await b.new_page(viewport={"width": 1280, "height": 800})
+        # Without motion the page jumps to an answer. On a busy machine a smooth scroll can freeze halfway, and then nothing can be clicked
+        pg = await b.new_page(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
         errors, asked = [], []
         pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         pg.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)

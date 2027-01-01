@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-krt7yh1vNNbPJw7HKzGCsZR8KLfa9NcX8tiT1BWxE9E='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iu/zWxboJigGvsUQURAqvxm34pDtkSfx0zwLgYmP6V8='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -65,7 +65,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .stele{position:relative;background:#000;color:var(--gl);border-radius:4px;padding:clamp(14px,2.2vw,26px) clamp(10px,1.6vw,18px);box-shadow:var(--edge);width:fit-content;max-width:100%;margin-inline:auto}
 .stele::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
 .tab{position:relative;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;line-height:1.25;white-space:pre;-webkit-user-select:none;user-select:none;text-shadow:0 0 7px rgba(59,218,87,.42)}
-.tab .r{display:block;height:1.25em}.tab span{display:inline-block;width:1ch;text-align:center}
+.tab .r{display:block;height:1.25em}.tab span{display:inline-block;width:1ch;text-align:center}.tab.text span{display:inline}
 [hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -490,8 +490,9 @@ const sha256=async u=>new Uint8Array(await crypto.subtle.digest("SHA-256",u));
 const dsha=async u=>sha256(await sha256(u));
 const hmac=async(k,d)=>new Uint8Array(await crypto.subtle.sign("HMAC",await crypto.subtle.importKey("raw",k,{name:"HMAC",hash:"SHA-512"},false,["sign"]),d));
 const u32be=n=>{const o=new Uint8Array(4);new DataView(o.buffer).setUint32(0,n);return o};
-const fmt=n=>n.toLocaleString("en-US");
-const pct=x=>(100*x).toLocaleString("en-US",{maximumFractionDigits:1})+"%";
+/* toLocaleString would load the browser's whole language library, which takes a cheap phone a third of a second */
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,",");
+const pct=x=>(100*x).toFixed(1).replace(".0","")+"%";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const short=h=>h.slice(0,16)+"…"+h.slice(-8);
@@ -549,21 +550,25 @@ const g40=u=>w11(bits(cat(u.A,u.B,u.C,u.E)));
 async function checksum(ws){const idx=ws.map(w=>WORDS.indexOf(w));if(idx.some(i=>i<0))return null;const b=idx.map(i=>i.toString(2).padStart(11,"0")).join(""),ent=Uint8Array.from(b.slice(0,128).match(/.{8}/g),x=>parseInt(x,2));return{have:b.slice(128),want:((await sha256(ent))[0]>>4).toString(2).padStart(4,"0"),ent}}
 
 /* tablets that fit their box */
-const fits=[];
+const fits=[];let started=false;
 /* a new font size changes the observed box, so fit in the next frame; Safari reports a loop otherwise */
-const ro=new ResizeObserver(es=>requestAnimationFrame(()=>{for(const e of es){const f=fits.find(x=>x.box===e.target);if(f)fit(f)}}));
-function fit(f){const cs=getComputedStyle(f.pad),w=f.box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(f.pad===f.box?0:parseFloat(getComputedStyle(f.box).paddingLeft)+parseFloat(getComputedStyle(f.box).paddingRight));if(w<=0||w===f.w)return;f.w=w;f.el.style.fontSize="100px";const mw=f.probe().scrollWidth;f.el.style.fontSize=Math.max(6,Math.min(f.max,w*100/mw*.995)).toFixed(2)+"px"}
-function fitter(el,max,probe,box,pad){const f={el,max,probe,box,pad,w:0};fits.push(f);ro.observe(box);fit(f);return f}
-D.fonts&&D.fonts.ready.then(()=>fits.forEach(f=>{f.w=0;fit(f)}));
-function tablet(el,rows,max){el.innerHTML=rows.map((row,r)=>`<div class="r">${[...row].map((ch,c)=>`<span data-r="${r}" data-c="${c}">${esc(ch)}</span>`).join("")}</div>`).join("");
+const ro=new ResizeObserver(es=>requestAnimationFrame(()=>fit(...fits.filter(f=>es.some(e=>e.target===f.box)))));
+/* a look at the layout after a change makes the browser work out the whole page again. So look at all drawings, change them all, look again, and set the sizes */
+const room=f=>{const side=e=>{const c=getComputedStyle(e);return parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)};return f.box.clientWidth-side(f.pad)-(f.pad===f.box?0:side(f.box))};
+function fit(...fs){const todo=fs.map(f=>[f,room(f)]).filter(([f,w])=>w>0&&w!==f.w);for(const[f]of todo)f.el.style.fontSize="100px";const wide=todo.map(([f])=>f.probe().scrollWidth);todo.forEach(([f,w],i)=>{f.w=w;f.el.style.fontSize=Math.max(6,Math.min(f.max,w*100/wide[i]*.995)).toFixed(2)+"px"})}
+/* the drawings that are there from the start are fitted together at the end of the script, later ones at once */
+function fitter(el,max,probe,box,pad){const f={el,max,probe,box,pad,w:0};fits.push(f);ro.observe(box);if(started)fit(f);return f}
+D.fonts&&D.fonts.ready.then(()=>{fits.forEach(f=>f.w=0);fit(...fits)});
+/* a span for every character only where characters are touched or coloured one by one; the others are plain rows, which are much faster to lay out */
+function tablet(el,rows,max,plain){el.classList.toggle("text",!!plain);el.innerHTML=rows.map((row,r)=>`<div class="r">${plain?plain(row,r):[...row].map((ch,c)=>`<span data-r="${r}" data-c="${c}">${esc(ch)}</span>`).join("")}</div>`).join("");
 const st=el.parentElement;if(!el._f)el._f=fitter(el,max,()=>el.firstElementChild,st.parentElement,st);else{el._f.w=0;fit(el._f)}return{el,rows,cell:(r,c)=>el.children[r]&&el.children[r].children[c]}}
 const inField=(r,c)=>FIELDS.find(([,fr,c0,c1])=>fr===r&&c>=c0&&c<c1);
 
 /* hero */
 /* hero: byte wall */
 $("#wall").textContent=RAW.join("").repeat(4);
-const ht=tablet($("#heroTab"),ROWS,21);
-for(const[n,r,c0,c1]of FIELDS){for(let c=c0;c<c1;c++)ht.cell(r,c).classList.add("fd");$("#heroTab").insertAdjacentHTML("beforeend",`<b class="tag" style="top:${r*1.25}em;left:33ch">${n}</b>`)}
+tablet($("#heroTab"),ROWS,21,(row,r)=>{const f=FIELDS.find(x=>x[1]===r);return f?esc(row.slice(0,f[2]))+`<span class="fd">${esc(row.slice(f[2],f[3]))}</span>`+esc(row.slice(f[3])):esc(row)});
+for(const[n,r]of FIELDS){$("#heroTab").insertAdjacentHTML("beforeend",`<b class="tag" style="top:${r*1.25}em;left:33ch">${n}</b>`)}
 
 /* hunt: the first two parts */
 const amount=s=>Number(s.replace(/[^\d.]/g,"").replace(/^\d{1,3}(\.\d{3})+$/,m=>m.replaceAll(".","")));
@@ -813,7 +818,7 @@ async function forge(e){if(e)e.preventDefault();let bands;try{bands=[...($("#aL"
 const key=await crypto.subtle.importKey("raw",await sha256(te.encode(k)),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(16)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,te.encode(msg)));
 last={iv,ct:c.slice(0,-16),tag:c.slice(-16)};const rows=[`      ;${b64e(iv)};      `,...b64e(last.ct).match(/.{1,24}/g).map(s=>`      ;${s.padEnd(24,"z")};      `)];
 bands.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(last.tag)}.      `)});
-tablet($("#aTab"),rows,22);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent=""}
+tablet($("#aTab"),rows,22,esc);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent=""}
 $("#atForm").addEventListener("submit",forge);
 $("#aCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#aTab").dataset.text||"");$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
 /* workshop: an engraving that comes as text. Chat programs cut the blanks at the ends of a line, so it goes by the borders and not by columns. The sealed text always ends in "=", and the z's after it only fill the row */
@@ -821,8 +826,9 @@ const readArt=t=>{const rows=t.split("\n"),body=rows.flatMap(l=>(l.match(/;([\w+
 $("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aTry").focus();$("#aOut").textContent="Now type the key word from the lock."};
 $("#aDec").onclick=async()=>{const sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`;return}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> ${esc(p.trim())}`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}};
 
-/* start in a working state */
-(async()=>{const go=async(f)=>{try{await f()}catch(e){console.error(e)}};
+/* start in a working state, one step at a time so that the page can answer a touch in between */
+started=true;fit(...fits);
+(async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
 await go(verify);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()})})();
