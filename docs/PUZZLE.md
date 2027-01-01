@@ -493,11 +493,12 @@ of `1` and both became `q`.
 Sixteen bytes in Base64 take 24 characters, so strings A and E fill a bar from edge to edge, and so does B, the first
 24 characters of the longer ciphertext.
 The size was probably picked for that. How wide the source picture was isn't known: the drawing is 26 characters wide
-with six blanks on each side, and those may be padding. Two things speak for that. The emblem takes up 26 columns in the
-second run as well, 4 to 29 against 6 to 31, and both times it stands in the middle of them, to a tenth of a column. Then
-the picture was hardly wider than the emblem. None like that turned up: 577 emblems in pictures from the chats, the posts
-and the archived sites were converted whole, with any number of columns and rows, and the best get 287 of the 304
-characters in rows 11 to 18 and 147 of 152 in rows 4 to 7.
+with six blanks on each side, and those may be padding. In the lower half the emblem stands in the middle of the 26
+columns, to a twentieth of a column. For the second run that can't be said: rows 4 to 7 are only a slanted stroke, which
+looks the same when it slides along its slant, and placements that do equally well put the emblem on 26, 27 or 28 columns.
+No picture at hand prints either half without a crop. 577 emblems in pictures from the chats, the posts and the archived
+sites were converted whole, with any number of columns and rows, and the best get 287 of the 304 characters in rows 11 to
+18 and 147 of 152 in rows 4 to 7.
 
 **The posted picture.** The picture in the post of 15 November is a tinted screenshot of a code editor. Its letters
 are Consolas at 29.4 pixels on lines of 39.9 pixels: 2.1 times 14 and 19, which are Visual Studio Code's defaults on

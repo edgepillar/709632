@@ -117,6 +117,8 @@ async def main():
         # Lock: wrong key, near miss, right key
         res = await pg.text_content("#res")
         check("default key 'bitcoin' is rejected", "Tag mismatch" in res, res[-60:])
+        await pg.fill("#key", ""); await pg.wait_for_timeout(400)
+        check("an empty key field asks for a word", (await pg.text_content("#res")).startswith("Type a word"))
         await pg.fill("#key", "taproot"); await pg.wait_for_timeout(500)
         check("'taproot' shows the near-miss note", await pg.is_visible("#near"))
         await pg.fill("#key", "Taproot"); await pg.wait_for_timeout(700)

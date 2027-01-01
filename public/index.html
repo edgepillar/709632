@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TzHK6z5FNdD+mmXyMzw8H4gO5h4mPVEUW+q2mm0+VJg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Og+z0Iy7BH+yi89cp4RS/AWinGo2lcVWa8Z4XEIAfPk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -635,7 +635,7 @@ markFound();
 let seq=0,hi=0,solvedOnce=false;const tries=new Set();
 const HINTS=["<b>“Quantum computers can't break it.”</b> Zenon's third clue points to the cipher, AES with a key of 256 bits. SHA-256 makes one of that length from any word.","<b>_______</b> The word has seven letters. Bitcoin gained it with block 709,632.","<b>“Never doubt you can make history. You already have.”</b> Zenon's second clue. The post carried the hashtag #Taproot."];
 async function attempt(){const w=$("#key").value,my=++seq,k=await sha256(te.encode(w));let pt=null;try{const key=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);pt=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:NONCE,tagLength:128},key,cat(CT,TAG)))}catch(e){}
-if(my!==seq)return;if(w)tries.add(w);$("#tries").textContent=tries.size===1?"1 word tried.":`${tries.size} different words tried.`;
+if(my!==seq)return;if(!w){$("#res").innerHTML=`<div class="h">Type a word. It is tried as the key at once.</div>`;$("#near").hidden=true;return}tries.add(w);$("#tries").textContent=tries.size===1?"1 word tried.":`${tries.size} different words tried.`;
 $("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":"bad"}">${pt?"✓ Tag verified. The envelope is open.":"✗ Tag mismatch. Wrong key."}</div>${pt?`<div class="pt">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
 $("#near").hidden=!(!pt&&w.trim().toLowerCase()==="taproot");if(pt)solved(pt.split(" "))}
 $("#key").addEventListener("input",()=>{clearTimeout(attempt.t);attempt.t=setTimeout(attempt,110)});

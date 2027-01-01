@@ -263,5 +263,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
    and Filestack's image service, which has the options of image-to-ascii.
-2. Try the page on a real iPhone, upright and on its side. Playwright's WebKit with an iPhone's screen and touch passes every check, and so does
-   the engine of Safari on a Mac at three phone sizes, but no one has held it in their hand yet.
+2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 on Apple's simulator of an iPhone 15 Pro: the
+   first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, links to a
+   section, and the phone on its side. That showed the wrong landing of such links, which nothing else had. The derivation
+   and the workshop weren't tried there, and no real phone was. appetize.io's public demo runs that simulator without an
+   account; its `launchUrl` opens a web address, and a session lasts a minute. Type with single keys, not with pasted text.
