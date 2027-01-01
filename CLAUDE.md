@@ -231,6 +231,8 @@ and by hand:
   `PAGES_LIVE` is `true`. The site went live on 7 December 2026, so every push to `main` that
   passes the checks is published at once. Set `PAGES_LIVE` to `false` to pause publishing.
 
+If only the deploy job fails, repeat it with `gh run rerun <id> --failed`. Every attempt uploads under its own name.
+
 No build step runs on the host, so rebuild and commit `public/index.html` with every change. The
 mempool.space comparison button works once the page is on a real domain; it is blocked in sandboxed
 previews. The page needs a secure context: over plain `http://` the browser hides WebCrypto and the

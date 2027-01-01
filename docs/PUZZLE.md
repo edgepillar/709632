@@ -427,7 +427,10 @@ explorer's small icon, and in the desktop wallet's vector drawing and its applic
   of their 38 signatures have a long R value, so nobody looked for a shorter one. Nine common libraries were read in a
   version from before the puzzle, and three of them do exactly that when left to themselves: python-bitcoin-utils for
   Python, and bitcoinjs-lib and bitcore-lib for JavaScript. python-bitcoinlib, bit, bitcoinlib and pycoin start with version
-  1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version.
+  1, embit shortens R, as Bitcoin Core does, and btcd, for Go, asks the caller for the version. The fee of 5,760 sats was
+  set by hand: bitcore-lib, the only one of the three that works out a fee by itself, would take 169 times the rate for
+  such a transaction (version 8.25.10 was run), and 5,760 isn't a multiple of that. It is 36 times 160, the size in vbytes
+  rounded up, or 24 times 240, the size in bytes.
 - **The envelope** fits Python and Node.js. Both snippets print three strings of 24, 32 and 24 characters, like the ones in the
   drawing. With the puzzle's nonce they are the same strings. In Python, the library PyCryptodome does it with every setting
   at its default:
