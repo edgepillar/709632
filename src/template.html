@@ -129,7 +129,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
   <dt>Block</dt><dd>709,632, mined by F2Pool</dd>
   <dt>Time</dt><dd>14 November 2021, 05:15:27 UTC</dd>
   <dt>Hunt</dt><dd>Part three of three. Zenon's test wallet held the first two.</dd>
-  <dt>Prize</dt><dd>4,745.134 QSR, one of Zenon's two coins. Burned, which means destroyed, on 23 December 2021.</dd>
+  <dt>Prize</dt><dd>4,745.134 QSR, one of Zenon's two coins. Nobody solved the puzzle in time, so it was burned, which means destroyed, on 23 December 2021.</dd>
   <dt>Status</dt><dd>Solved on 1 August 2026. No second message has been found.</dd>
  </dl>
 </div></section>
@@ -143,6 +143,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 <section class="band alt" id="hunt"><div class="wrap">
  <h2>The hunt begins in a wallet</h2>
  <p>The block is the last part of a hunt for twelve words, the kind that open a wallet. The first two parts were quests in Zenon's test wallet in the summer of 2021, and each gave four of the words. Try them here. QSR and ZNN are Zenon's two coins.</p>
+ <p class="note">This is a re-enactment: the quest server is gone. The riddles, the answers and the wallet's replies come from two video guides made in those weeks, for <a href="https://www.youtube.com/watch?v=xFs4vUY2Nys">part one</a> and <a href="https://www.youtube.com/watch?v=_5Z-j9iawAE">part two</a>.</p>
  <div class="qs">
   <div>
    <h3>Part one, 23 June 2021</h3>
@@ -152,13 +153,12 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
   </div>
   <div>
    <h3>Part two, 4 July 2021</h3>
-   <p>The wallet begins with “Remember, the winner takes it all!” and describes a record made of gold-plated copper. It wants two numbers: the isotope on the record's cover that would tell a finder its age, and its width in inches. Stake the first for as many days as the second.</p>
+   <p>The wallet begins with “Remember, the winner takes it all!” and describes a record made of gold-plated copper. It wants two numbers. The first is the isotope on the record's cover that would tell a finder its age, the second is the record's width in inches. Stake the first, in ZNN, for as many days as the second.</p>
    <form id="quest2"><label>ZNN to stake<input inputmode="numeric" autocomplete="off"></label><label>For how many days<input inputmode="numeric" autocomplete="off"></label><button class="solid">Check</button><button type="button">Show the answer</button></form>
    <div class="bell" id="questOut2" aria-live="polite"><p class="note">The wallet's reply appears here.</p></div>
   </div>
  </div>
  <p>Part three is the block itself. <a href="https://x.com/Zenon_Network/status/1459863534330957825">Zenon's first clue</a> calls it “the final piece of the puzzle” and repeats the line from part two: “The winner takes it all!”</p>
- <p class="note">This is a re-enactment; Zenon's quest server is gone. The riddles, the answers and the wallet's replies come from two video guides made in those weeks, for <a href="https://www.youtube.com/watch?v=xFs4vUY2Nys">part one</a> and <a href="https://www.youtube.com/watch?v=_5Z-j9iawAE">part two</a>.</p>
 </div></section>
 
 <style>
@@ -225,7 +225,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 </style>
 <section class="band alt" id="lock"><div class="wrap">
  <h2>The lock: four finds, one envelope, one key</h2>
- <p>The four strings are one sealed envelope with the last four words inside. Opening it takes three steps. The third is real cryptography: this page tries your word as the key, and only the right one opens the envelope. Take a hint if you get stuck.</p>
+ <p>The four strings are one sealed envelope with the last four seed words inside. Opening it takes three steps. The third is real cryptography: this page tries your word as the key, and only the right one opens the envelope. Take a hint if you get stuck.</p>
  <ol class="steps">
   <li><div class="k1">
    <div class="kt"><h3>Find the four strings</h3><p>The drawing holds four strings in Base64, which writes data as letters, digits and = signs. Tap each one, or focus the drawing and use the arrow keys and Enter. A is already marked as an example.</p></div>
@@ -365,7 +365,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 </style>
 <section class="band alt" id="rabbit-hole"><div class="wrap">
  <h2>Rabbit hole: pattern or coincidence?</h2>
- <p>The puzzle is solved and the solution is proven. But over the years people have found dozens of other readings in the drawing: punctuation scales, mirror symmetries, hidden words. Is there a second message? None of these readings has produced one that can be verified, and Zenon's posts asked for nothing beyond “the missing words”. The first lens shows why: most of the drawing came straight out of a stock image-to-text converter. Look through the others, then test a pattern against random universes.</p>
+ <p>The puzzle is solved and the solution is proven. But over the years people have explored dozens of other readings of the drawing: punctuation scales, mirror symmetries, hidden words. Is there a second message? None of these readings has produced one that can be verified, and Zenon's posts asked for nothing beyond “the missing words”. The first lens shows why: most of the drawing came straight out of a stock image-to-text converter. Look through the others, then test a pattern against random universes.</p>
  <ul class="labels js" aria-label="What the labels mean"><li><span class="badge b-ok">Verified</span> Cryptography proves it.</li><li><span class="badge b-mech">Mechanical</span> The calculation is right, but nothing shows that anyone meant it.</li><li><span class="badge b-cond">Conditional</span> It needs an extra assumption.</li><li><span class="badge b-mech">Consistent with chance</span> Random data shows it often.</li><li><span class="badge b-no">Rejected</span> It's wrong.</li></ul>
  <p class="jump js"><span class="note">In this part:</span><a href="#lenses">Lenses</a><a href="#readings">Word readings</a><a href="#meter">Meter</a><a href="#theories">Museum</a></p>
  <div class="tv"><div class="stele"><div class="tab num" id="lTab" translate="no" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3 id="lenses">Lenses</h3><p class="note">Each one colours the drawing to show one way to read it.</p><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><p class="cap" id="lCap" aria-live="polite"></p><div class="conv" id="conv" hidden>
@@ -479,7 +479,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
 .museum li .fact{display:block!important}h2,h3{break-after:avoid}.stele,.tray,.bell,.museum li,.tl li,.fate li,.words,.env,table{break-inside:avoid}
 </style>
 <footer class="foot band"><div class="wrap">
- <div><p class="motto">Don't trust. Verify.</p><p>These words sit in the ExtraData field of Zenon's genesis. This page works the same way: every calculation happens here, in your browser. It fetches nothing from other sites unless you press a button that asks a Bitcoin explorer or a Zenon node. Your browser enforces that: the page's security policy names those servers and no others. It is an independent community project, not an official Zenon Network site.</p><p>The code is open source under the MIT license. <a href="https://github.com/edgepillar/709632">Read it on GitHub</a>, or save this page and open your copy: it works without the internet, all but those buttons.</p></div>
+ <div><p class="motto">Don't trust. Verify.</p><p>Every calculation on this page happens here, in your browser. It fetches nothing from other sites unless you press a button that asks a Bitcoin explorer or a Zenon node. Your browser enforces that: the page's security policy names those servers and no others. It is an independent community project, not an official Zenon Network site.</p><p>The code is open source under the MIT license. <a href="https://github.com/edgepillar/709632">Read it on GitHub</a>, or save this page and open your copy: it works without the internet, all but those buttons.</p></div>
  <div><h3>Sources</h3><ul>
   <li><a href="https://709632.com/notes">The notes to this page, with all sources</a></li>
   <li><a href="https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle">zenon-developer-commons, puzzle folder</a></li>
@@ -594,7 +594,7 @@ for(const[n,r]of FIELDS){$("#heroTab").insertAdjacentHTML("beforeend",`<b class=
 const amount=s=>Number(s.replace(/[^\d.]/g,"").replace(/^\d{1,3}(\.\d{3})+$/,m=>m.replaceAll(".","")));
 [{want:[21e6/1e4],is:"2,100 QSR",from:0,why:"MAX_MONEY is 21,000,000 coins. Divided by 10,000, that is 2,100."},
 {want:[238,12],is:"238 ZNN for 12 days",from:4,why:"Voyager's Golden Record is 12 inches wide and carries uranium-238 on its cover. Its slow decay works as a clock."}].forEach((q,i)=>{const f=$(`#quest${i+1}`),out=$(`#questOut${i+1}`),box=[...f.querySelectorAll("input")];
-const reply=(ok,shown)=>out.innerHTML=ok?`<p><b class="yes">${shown?`The answer is ${q.is}.`:"Right."}</b> It gives words ${q.from+1} to ${q.from+4}:</p><ol class="words" start="${q.from+1}" translate="no">${PREFIX.slice(q.from,q.from+4).map((w,k)=>`<li><span class="n">${q.from+k+1}</span>${w}</li>`).join("")}</ol><p class="note">${q.why} In 2021 the wallet said: “Expand this notification to see one of the three parts that will lead you to the treasure.”</p>`:`<p><b class="no">Wrong.</b> In 2021 the wallet's reply to wrong answers was “You are getting closer!”</p>`;
+const reply=(ok,shown)=>out.innerHTML=ok?`<p><b class="yes">${shown?`The answer is ${q.is}.`:"Right."}</b> It gives words ${q.from+1} to ${q.from+4}:</p><ol class="words" start="${q.from+1}" translate="no">${PREFIX.slice(q.from,q.from+4).map((w,k)=>`<li><span class="n">${q.from+k+1}</span>${w}</li>`).join("")}</ol><p class="note">${q.why} In 2021 the wallet told winners: “Expand this notification to see one of the three parts that will lead you to the treasure.” Expanding it revealed these words.</p>`:`<p><b class="no">Wrong.</b> In 2021 the wallet's reply to wrong answers was “You are getting closer!”</p>`;
 f.onsubmit=e=>{e.preventDefault();if(box.some(b=>!/\d/.test(b.value)))out.innerHTML=`<p class="note">Type ${box.length>1?"both numbers":"a number"} first.</p>`;else reply(box.every((b,k)=>amount(b.value)===q.want[k]));near(out)};
 f.querySelector("[type=button]").onclick=()=>{box.forEach((b,k)=>b.value=q.want[k]);reply(true,true);near(out)}});
 
