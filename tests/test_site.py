@@ -617,10 +617,24 @@ async def main():
             await tap(button, "end")
             try:
                 await until(hand, "([s, t]) => { const e = document.querySelector(s), r = e.getBoundingClientRect();"
-                                  " return e.textContent.includes(t) && r.top >= 0 && (r.bottom <= innerHeight || r.top < 80) }", arg=[answer, says], timeout=20000)
+                                  " return e.textContent.includes(t) && r.top >= 45 && (r.bottom <= innerHeight || r.top < 80) }", arg=[answer, says], timeout=20000)
             except TimeoutError:
                 lost.append(f"{button} {await ask(hand, 's => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] }', answer)}")
         check("on a phone every answer comes into view, wherever its button stood", not lost, "; ".join(lost))
+        # The row with the sections stays in reach, and marks where the visitor is
+        menu = []
+        for part in ("lock", "timeline"):
+            await hand.evaluate(f"document.getElementById('{part}').scrollIntoView({{behavior: 'instant'}})")
+            await hand.wait_for_timeout(300)
+            menu.append(await hand.evaluate("""() => { const n = document.querySelector('.nav').getBoundingClientRect(), a = document.querySelector('.nav a[aria-current]'), r = a && a.getBoundingClientRect();
+                return [Math.round(n.top), Math.round(n.bottom), a && a.textContent, document.querySelectorAll('.nav a[aria-current]').length, !!r && r.left >= 0 && r.right <= innerWidth] }"""))
+        check("on a phone the sections stay at the top and the present one is marked", [m[2:] for m in menu] == [["Lock", 1, True], ["Timeline", 1, True]]
+              and all(m[0] == 0 and m[1] < 50 for m in menu), str(menu))
+        await hand.set_viewport_size({"width": 660, "height": 360})
+        await hand.wait_for_timeout(200)
+        check("on a phone on its side the menu doesn't take room", await hand.evaluate("document.querySelector('.top').getBoundingClientRect().bottom") < 0)
+        await hand.set_viewport_size({"width": 390, "height": 660})
+        await hand.wait_for_timeout(200)
         await tap(".lens button[data-l=conv]")
         order = await hand.evaluate("['.lens', '.tv .stele', '#cvX'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] })")
         check("on a phone the lens buttons, the drawing and the converter's sliders follow each other", order[0][1] <= order[1][0]

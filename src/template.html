@@ -88,8 +88,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .brand{display:inline-flex;align-items:center;min-height:44px;gap:.5em;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:800;font-stretch:115%;font-size:21px;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl);box-shadow:0 0 10px var(--glow)}
 .nav{display:flex;flex-wrap:wrap;gap:0 20px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px}.nav a{text-decoration:none;padding:9px 0;color:var(--mute)}@media(hover:hover){.nav a:hover{color:var(--gl)}}
-@media(min-width:900px) and (min-height:560px){.top{position:sticky;top:0}}
-@media(max-width:600px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
+.nav a[aria-current]{color:var(--gl);text-decoration:underline 2px;text-underline-offset:7px}
+@media(min-width:700px) and (min-height:560px){.top{position:sticky;top:0}}
+/* on a phone the name scrolls away (50 px) and the row with the sections stays, unless the phone lies on its side */
+@media(max-width:699.98px) and (min-height:480px){.top{position:sticky;top:-50px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:699.98px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#intro" translate="no">709632</a><nav class="nav" aria-label="Sections"><a href="#hunt">Hunt</a><a href="#dig">Dig</a><a href="#lock">Lock</a><a href="#treasure">Treasure</a><a href="#rabbit-hole">Rabbit hole</a><a href="#workshop">Workshop</a><a href="#timeline">Timeline</a></nav></div></header>
 <main>
@@ -870,6 +873,10 @@ const readArt=t=>{const rows=t.split("\n"),body=rows.flatMap(l=>(l.match(/;([\w+
 $("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aOut").textContent="Now type the key word from the lock.";near($("#aOut"));$("#aTry").focus()};
 async function unseal(){const sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`;return}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> <span translate="no">${esc(p.trim())}</span>`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}}
 $("#aDec").onclick=()=>unseal().then(()=>near($("#aOut")));
+
+/* the menu marks the section that is two fifths down the screen, and shows its name where the row is wider than the screen */
+const menu=$(".nav"),spot=new IntersectionObserver(es=>{for(const e of es){const a=$$(".nav a").find(a=>a.hash==="#"+e.target.id);if(e.isIntersecting){a.setAttribute("aria-current","location");menu.scrollLeft=a.offsetLeft-menu.offsetLeft-64}else a.removeAttribute("aria-current")}},{rootMargin:"-40% 0px -60% 0px"});
+$$(".nav a").forEach(a=>spot.observe($(a.hash)));
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
 started=true;fit(...fits);D.documentElement.classList.add("on");

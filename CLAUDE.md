@@ -113,6 +113,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   Enter in a box presses its button. Without all twelve words the cursor goes to the first box that needs one.
 - The rabbit hole explains its five labels at the top, and no other label is used there. On a phone a museum entry
   shows its claim and label, and opens with a tap.
+- The menu stays at the top: all of it from 700 px on, on a phone only the row with the sections (45 px), and nothing on a phone
+  that lies on its side. It marks the section the visitor is in.
 - A link to a section (`#lock`) lands there, although the page fills in above it while it starts. Safari doesn't keep its
   place by itself, and measuring must not change sizes for a moment, or every browser ends up elsewhere.
 - Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
