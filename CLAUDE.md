@@ -24,7 +24,7 @@ python3 tools/crosscheck.py               # independent Python re-derivation, mu
 python3 tools/converter_fit.py            # refits the converter from a blind start, hold-out and shuffle controls (~3 min)
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
 python3 tools/draw_with_image2ascii.py    # the same with a public program, from one picture of the old emblem (pillow, Go)
-python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million (pillow)
+python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million, never one below the other (pillow)
 go run tools/every_crop.go FILE data/data.json   # every crop of the site's icon through image2ascii: none gives one of the four (Go, minutes)
 python3 tools/homepage_frame.py FILE      # 344 of 344 in the lower half from your own copy of the archived homepage (pillow, numpy)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
@@ -135,8 +135,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
 - The four misses are hardly a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each
-  other, and nothing does once those cells are z (`clash()` in crosscheck.py). Random conversions do that 6 times in a
-  million (`tools/edge_rule.py`), so say "most likely changed by hand", no more, and never "no converter can". From row 4 down the converter prints
+  other, and nothing does once those cells are z (`clash()` in crosscheck.py). Random conversions have three such rows 6 times in a
+  million, and never one below the other (`tools/edge_rule.py`), so say "most likely changed by hand", no more, and never "no converter can". From row 4 down the converter prints
   `zqq` only there, so one search-and-replace reaches all four.
 - Every Zenon address starts with z1q. Row 7 reads `z1qq`, because of the `1` at (7, 15). The museum calls it Mechanical:
   no address follows it, and none is written in the drawing.

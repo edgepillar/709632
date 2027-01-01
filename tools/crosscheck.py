@@ -341,7 +341,7 @@ ok("rows 3 to 7 hold 18 q/1 marks and 15 punctuation marks: 48 bits at most", (s
 
 # A straight stroke in one flat colour has two edges, and a converter fades both alike, whatever its filter, ramp, brightness,
 # crop and size: read inwards the steps never fall, and the right edge is the left one mirrored and shifted.
-STEP = {" ": (0, 0), ".": (1, 1), ",": (2, 2), ":": (3, 3), ";": (4, 4), "q": (5, 7), "1": (6, 6), "z": (8, 14)}
+STEPS = {" ": (0,), ".": (1,), ",": (2,), ":": (3,), ";": (4,), "q": (5, 7), "1": (6,), "z": (8,)}  # z stands for 8 and all above
 
 
 def fades(rows, span, lo, hi):
@@ -358,9 +358,15 @@ def fades(rows, span, lo, hi):
 
 def clash(a, b):
     """True if no shift between a and b makes them samples of one fade that never falls."""
-    def ahead(a, b):  # b's fade has to be further along than a's by more than this many columns
-        return max((i - j for i, x in enumerate(a) for j, y in enumerate(b) if STEP[x][1] < STEP[y][0]), default=-99)
-    return ahead(a, b) >= -ahead(b, a)
+    for shift in range(-len(b), len(a) + 1):
+        step = 0
+        for _, ch in sorted([(i, ch) for i, ch in enumerate(a)] + [(j + shift - 0.5, ch) for j, ch in enumerate(b)]):
+            step = next((s for s in STEPS[ch] if s >= step), None)
+            if step is None:
+                break
+        else:
+            return False
+    return True
 
 
 def clashes(edges):

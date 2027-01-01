@@ -6,11 +6,13 @@ other. In rows 5, 6 and 7 they do (docs/PUZZLE.md, "The four odd characters"). F
 rule, so this script puts it to the test: it converts both logos again and again with a random filter, crop, cell size,
 brightness, contrast and borders between the letters, and counts the rows on the Z's diagonal that contradict themselves.
 
-The drawing has three such rows in one picture. A million random pictures (four minutes) have 6 like that.
+The drawing has three such rows in one picture, one below the other. Of a million random pictures (some five minutes) 6
+have three, and none has them in neighbouring rows.
 
 Needs Pillow (pip install pillow). Takes about half a minute for the default 100,000 pictures.
 Usage: python3 tools/edge_rule.py [pictures]
 """
+import functools
 import random
 import sys
 from array import array
@@ -23,7 +25,7 @@ from draw_with_pillow import NEW, OLD, ROWS
 
 FILTERS = {"box": Image.BOX, "bilinear": Image.BILINEAR, "hamming": Image.HAMMING, "bicubic": Image.BICUBIC, "lanczos": Image.LANCZOS}
 LETTERS = " .,:;q1qz"      # the first nine steps of the stock ramp, renamed; anything darker is z as well
-STEP = {" ": (0, 0), ".": (1, 1), ",": (2, 2), ":": (3, 3), ";": (4, 4), "q": (5, 7), "1": (6, 6), "z": (8, 14)}
+STEPS = {" ": (0,), ".": (1,), ",": (2,), ":": (3,), ";": (4,), "q": (5, 7), "1": (6,), "z": (8,)}  # z stands for 8 and all above
 WIDE = 240                 # the logo's width in pixels, with as much black around it
 
 
@@ -43,11 +45,18 @@ def edges(row):
     return tuple((" " + s)[:s.index("z") + 2] for s in (text, text[::-1]))
 
 
+@functools.lru_cache(None)
 def clash(a, b):
     """True if no shift between a and b makes them samples of one fade that never falls."""
-    def ahead(a, b):
-        return max((i - j for i, x in enumerate(a) for j, y in enumerate(b) if STEP[x][1] < STEP[y][0]), default=-99)
-    return ahead(a, b) >= -ahead(b, a)
+    for shift in range(-len(b), len(a) + 1):
+        step = 0
+        for _, ch in sorted([(i, ch) for i, ch in enumerate(a)] + [(j + shift - 0.5, ch) for j, ch in enumerate(b)]):
+            step = next((s for s in STEPS[ch] if s >= step), None)
+            if step is None:
+                break
+        else:
+            return False
+    return True
 
 
 def convert(logo, rng):
@@ -70,17 +79,19 @@ def convert(logo, rng):
 
 def main():
     n, rng, logos = int(sys.argv[1]) if len(sys.argv) > 1 else 100_000, random.Random(709632), [drawn(OLD), drawn(NEW)]
-    count, most = Counter(), Counter()
+    count, most, close = Counter(), Counter(), 0
     for _ in range(n):
         name, rows = convert(rng.choice(logos), rng)
-        pairs = [e for e in map(edges, rows) if e]
-        broken = sum(clash(*e) for e in pairs)
-        count[name, "rows"] += len(pairs)
-        count[name, "broken"] += broken
-        most[broken] += 1
+        pairs = [edges(row) for row in rows]
+        broken = [bool(e) and clash(*e) for e in pairs]
+        count[name, "rows"] += sum(map(bool, pairs))
+        count[name, "broken"] += sum(broken)
+        most[sum(broken)] += 1
+        close += any(map(all, zip(broken, broken[1:], broken[2:])))
     for name in FILTERS:
         print(f"{name:9} {count[name, 'broken']:>6,} of {count[name, 'rows']:>7,} rows contradict themselves ({count[name, 'broken'] / max(1, count[name, 'rows']):.1%})")
-    print(f"{n:,} pictures: " + ", ".join(f"{most[k]:,} with {k or 'no'} such row{'s' * (k != 1)}" for k in sorted(most)))
+    print(f"{n:,} pictures: " + ", ".join(f"{most[k]:,} with {k or 'no'} such row{'s' * (k != 1)}" for k in sorted(most))
+          + f"; {close:,} with three in neighbouring rows")
     print("the drawing: " + ", ".join(f"row {r} {'contradicts itself' if clash(*edges(ROWS[r])) else 'is fine'}" for r in range(4, 8)))
 
 

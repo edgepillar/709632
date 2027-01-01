@@ -301,7 +301,9 @@ diagonal in the lower half (`tools/crosscheck.py`).
 
 A filter that ripples or blurs can bend this rule. `tools/edge_rule.py` puts it to the test with random conversions of
 both logos, with five filters and any brightness, contrast and borders between the letters. In a million pictures 6.5%
-have one row like that, 1% have two, and 6 pictures have three.
+have one row like that, 1% have two, and 6 pictures have three. None has three below one another, as the drawing does
+([issue 2](https://github.com/edgepillar/709632/issues/2)).
+
 Six things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
 152, unless something is fitted to the drawing:
 
@@ -372,7 +374,8 @@ drawing, not that it was made this way.
 - One program is enough for both halves. With the 2019 green and the usual grey, Lanczos and bicubic get 343 of the
   344 characters in rows 11 to 18, row 9 and the edges of row 8. In rows 4 to 7 Lanczos gets 148, bicubic 147 and
   plain averaging 144 of 152. That is too close to pick a filter.
-- The solid colour lies between steps 7.94 and 8.22 in the lower half.
+- The solid colour lies between steps 7.94 and 8.22 when the outline prints the lower half. The old homepage's last frame does
+  it at 7.89, its own brightness.
 - No logo file prints the drawing without a crop. 32 files were converted at every size that makes the emblem 20 to
   31 characters wide; the best gets 191 of the lower half's 208 characters. None of the 228 pictures in the archive
   of Zenon's posts does it at 38 columns either.
