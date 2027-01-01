@@ -191,7 +191,8 @@ December 2021, found no mention of another message in the block.
   block under Taproot's rules; the plain difference is 1,336. Hackers write "leet" as 1337, so this may be a nod. It is
   Conditional: nobody has confirmed it, and a genesis had to name some recent block. "We are all Satoshi" is also the last line
   of [a message that 145 addresses from Bitcoin's first months signed](https://github.com/bitcoin-dalla-teoria-alla-pratica/Bitcoin-in-Action/tree/master/Video%204%20-%20Satoshi%20e'%20morto%2C%20lunga%20vita%20a%20Satoshi%20-%20We%20are%20all%20Satoshi)
-  in May 2020. The saying is older than that, so it ties nobody to that message. A community group noticed it in October 2026.
+  in May 2020. Others use the saying, too: four texts on Bitcoin's chain from 2021 to 2023 have it. So it ties nobody to that
+  message. A community group noticed it in October 2026.
 - The puzzle stayed unsolved. A community poll (21 December 2021) chose "Burn" with 201 of 375 votes
   (the same counts stand in the Master Solve and in [an archive of August 2024](https://raw.githubusercontent.com/ATSocy/Z-INDEX/5241634c8a891f090e0bd52e8ff7773de1fbeca1/knowledge-base/znn_twitter_archive/zenon_network_raw.txt)). The burn followed on 23 December 2021 at 14:55:10 UTC (`ac3fb287…`),
   with its counterpart at 14:56:10 (`c65cfdc5…`), both on Zenon's chain.
