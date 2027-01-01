@@ -84,6 +84,9 @@ of a wallet seed. Two video guides from those days show the wallet's screen, que
 | 2 of 3 | 4 July 2021, by 18:51 UTC | A gold-plated copper record, its diameter in inches, and the element on its cover that tells its age. It opens with "Remember, the winner takes it all!" | Voyager's Golden Record: 12 inches, uranium-238. Stake 238 ZNN for 12 days | `happy spoil shiver key` ([video, 1:55](https://www.youtube.com/watch?v=_5Z-j9iawAE&t=115s)) |
 | 3 of 3 | 14 November 2021 | "Look for the final piece of the puzzle in block 709.632", again with "The winner takes it all!" | The rest of this file | `wall nation drive smoke` |
 
+- **It was announced early.** Zenon's article about the test wallet, [28 May 2021, 19:32 UTC](https://medium.com/@zenon.network/zenon-public-incentivized-testnet-overview-591db5fc9bc9),
+  ends with "Hidden riddles and Easter eggs are awaiting to be discovered." Whether that wallet hid anything besides the
+  hunt can't be checked any more: the test network's site is gone, and no copy of the wallet turned up.
 - **Zenon counted the parts itself.** Both notifications read "Expand this notification to see one of the three
   parts that will lead you to the treasure." Three parts of four words make the twelve-word seed, and all three
   are solved. The hunt has no fourth part, and it needs no second message in the drawing.
@@ -105,7 +108,8 @@ What speaks for it:
 - **The line is rare on chain.** No other text has it in 365,001 blocks of testnet3 (8 October 2020 to 28 April 2022, about
   2,000 different texts typed by people). For the main network that isn't known: the public index of its texts leaves out
   everything under 20 characters, and only the weeks of the clues and the burn were read in full.
-- **The timing.** Its coins had come from what looks like a test faucet, two days earlier. On 8 July, four days after part
+- **The timing.** Five days later Zenon's article promised hidden riddles, so the hunt was in the making. The text's coins
+  had come from what looks like a test faucet, two days before it. On 8 July, four days after part
   two, it sent what was left to an address that only collects, which looks like a faucet's return address.
 
 What speaks against it: the line is a common saying and the title of a famous song, the wallet wrote nothing else, and

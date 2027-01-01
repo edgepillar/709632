@@ -232,7 +232,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    grey (real files fit both halves) or one with the plain sum: image2ascii for Go (its own command prints rows 4-7
    from the site's icon) or image-to-ascii for Node.js. For those two, the picture that fits the lower half is known
    only zoomed in. The posted picture was taken in a JavaScript or TypeScript file, and the envelope and the rows fit
-   a script for Node.js, or one in Python, which speaks for the first ("A hint from the tools"). And nobody has said
+   a script for Node.js, or one in Python, ("A hint from the tools"). And nobody has said
    why the four characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing comes from", lists what has been
    ruled out. New evidence would be the original file, word from its author, or the whole picture of the thick-stemmed
    emblem in light green that a trading group's profile picture was cut from (July 2021). Another fit against the
