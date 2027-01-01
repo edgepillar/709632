@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>The notes, 709632</title>
+<meta name="description" content="Everything that is known about the puzzle in Bitcoin block 709,632, with its sources: the hunt, the solution, the prize, how the drawing was made, and every search for a second message.">
+<link rel="canonical" href="https://709632.com/notes">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="709632">
+<meta property="og:title" content="The notes to the block 709,632 puzzle">
+<meta property="og:description" content="Everything that is known about the puzzle, with its sources.">
+<meta property="og:url" content="https://709632.com/notes">
+<meta property="og:image" content="https://709632.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Written by scripts/build.py from docs/PUZZLE.md and src/notes.html. Edit those. There is no script on this page -->
+<style>
+__LOOK__
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:76px 0 20px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+::selection{background:var(--gl);color:#000}
+a{color:inherit;text-decoration-color:rgba(59,218,87,.6);text-underline-offset:3px}@media(hover:hover){a:hover{color:var(--gl)}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.brand{display:inline-flex;align-items:center;min-height:52px;gap:.5em;font:800 21px Inconsolata,Consolas,Menlo,monospace;font-stretch:115%;letter-spacing:.04em;text-decoration:none}
+.brand::before{content:"";width:.5em;height:.5em;background:var(--gl)}
+.top p{margin:0;display:flex;gap:0 22px}.top p a{display:inline-flex;align-items:center;min-height:44px;font:16px Inconsolata,Consolas,Menlo,monospace;color:var(--mute);text-decoration:none}@media(min-width:901px){.top p a+a{display:none}}
+main{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:17em minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+nav{position:sticky;top:80px;max-height:calc(100vh - 104px);overflow-y:auto;font-size:15px;line-height:1.35}
+nav ul{list-style:none;margin:0;padding:0}nav a{display:block;padding:6px 0;text-decoration:none;color:var(--mute)}nav .in a{padding-left:1.1em}
+summary{font:750 20px Inconsolata,Consolas,Menlo,monospace;margin-bottom:8px;cursor:pointer}
+article{max-width:50em}article>:first-child{margin-top:0}
+h1,h2,h3{font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;font-stretch:112%;margin:0 0 20px}h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:2.2em 0 .6em;padding-top:1.1em;border-top:1px solid var(--line)}h3{font-size:21px;font-weight:750;margin:2em 0 .5em}
+h2::before{content:"// ";content:"// " / "";color:var(--gl);font-weight:500}
+.pin{padding:8px 10px;margin:0 -4px;color:var(--mute);font-weight:500;text-decoration:none;font-size:.8em}h1 .pin{display:none}
+p,ul,table,pre{margin:0 0 1.1em}ul{padding-left:1.25em}li{margin:.35em 0}li::marker{color:var(--gl)}li>ul{margin:.35em 0}
+code,pre{font-family:Inconsolata,Consolas,Menlo,monospace}code{overflow-wrap:anywhere;color:#b9f5c4}
+pre{background:#000;border:1px solid var(--line);border-radius:3px;padding:14px 16px;overflow-x:auto;line-height:1.5}pre code{overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-top:1px solid var(--line)}th{border-top:0;color:var(--mute);font-weight:650}td:first-child{font-weight:650}
+.foot{border-top:1px solid var(--line);background:#000;padding:28px max(5vw,16px) 44px}.foot p{max-width:1240px;margin:0 auto;color:var(--mute);font-size:15px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:28px}nav{position:static;max-height:none;border-block:1px solid var(--line);padding:6px 0}nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding-bottom:8px}nav a{padding:12px 0}nav .in{display:none}summary{margin:0;padding:12px 0}}
+@media(min-width:901px){summary{list-style:none;cursor:default;pointer-events:none}summary::-webkit-details-marker{display:none}}
+/* a table of long texts doesn't fit a phone, so each row becomes a card: its first cell as a title, the others below with the name of their column */
+@media(max-width:760px){thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table,tbody,tr,td{display:block}tr{border-top:1px solid var(--line);padding:12px 0}td{border:0;padding:0 0 8px}td:first-child{font-size:16px}
+td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute);font-size:14px}}
+@media print{@page{margin:14mm 12mm}:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#bbb;--gl:#0a6a21}.top,nav,.pin{display:none}main{display:block;padding:0}article{max-width:none}code{color:#111}pre,.foot{background:#fff}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="/" translate="no">709632</a><p><a href="/">The puzzle</a><a href="#contents">Contents</a></p></div></header>
+<main>
+<nav id="contents" aria-label="Contents"><details open><summary>Contents</summary><ul>
+__MENU__
+</ul></details></nav>
+<article>
+__BODY__
+</article>
+</main>
+<footer class="foot"><p>It is an independent community project, not an official Zenon Network site. These notes are also <a href="https://github.com/edgepillar/709632/blob/main/docs/PUZZLE.md">on GitHub</a>, with their history. Something is wrong? <a href="https://github.com/edgepillar/709632/issues/new?template=correction.yml">Write a correction</a>.</p></footer>
+</body>
+</html>

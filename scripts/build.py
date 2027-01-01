@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html.
+"""Build the deployable page: src/template.html + data/data.json -> public/index.html. Also copies src/404.html, and turns
+docs/PUZZLE.md into public/notes.html with scripts/notes.py, in the frame src/notes.html.
 
 The template holds six placeholders inside its <script>: __ROWS__, __TXIDS__, __RAW__, __BURN__, __WORDS__, __GREENS__.
 A seventh, __DRAWING__, puts the 19 rows into the page itself, for browsers with JavaScript off. An eighth, __TOOLS__, repeats
@@ -8,7 +9,7 @@ The page's security policy allows that one script by its hash; the build works i
 Never edit public/index.html by hand; edit the template and rebuild.
 
 Usage:
-  python3 scripts/build.py                       # -> public/index.html and public/404.html
+  python3 scripts/build.py                       # -> public/index.html, public/404.html and public/notes.html
   python3 scripts/build.py --out /tmp/page.html  # build somewhere else
 """
 import argparse
@@ -18,6 +19,8 @@ import html
 import json
 import re
 from pathlib import Path
+
+import notes
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACEHOLDERS = ("__ROWS__", "__TXIDS__", "__RAW__", "__BURN__", "__WORDS__", "__GREENS__", "__DRAWING__", "__TOOLS__")
@@ -59,3 +62,7 @@ if __name__ == "__main__":
     if a.out == ap.get_default("out"):
         (ROOT / "public" / "404.html").write_bytes((ROOT / "src" / "404.html").read_bytes())
         print("wrote public/404.html")
+        look = re.search(r"(@font-face.*?\n:root\{.*?\})\n", Path(a.template).read_text(encoding="utf-8"), re.S)[1]  # fonts and colours
+        text = notes.page(ROOT / "docs" / "PUZZLE.md", ROOT / "src" / "notes.html", look, ROOT)
+        (ROOT / "public" / "notes.html").write_text(text, encoding="utf-8")
+        print(f"wrote public/notes.html: {len(text.encode())} bytes")

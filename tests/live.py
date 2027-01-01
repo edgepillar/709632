@@ -4,8 +4,8 @@
 - The live page is the one in public/index.html.
 - Both Bitcoin explorers give the 19 transactions exactly as they stand in data/data.json, and let the page read them.
 - Both Zenon nodes give the prize account with the burn block as it stands there, and let the page ask.
-- Every link on the page still opens, and none leads to another site than it says. Some sites turn scripts away; those are
-  listed, so that somebody can open them by hand.
+- Every link on the page and in the notes still opens, and none leads to another site than it says. Some sites turn scripts
+  away; those are listed, so that somebody can open them by hand. Links to web.archive.org are left out: it answers slowly.
 
 Needs only Python and a connection. It sends nothing but these requests.
 
@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://709632.com"
 DATA = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+NOTES = (ROOT / "public" / "notes.html").read_text(encoding="utf-8")
 POLICY = re.search(r"connect-src ([^;]+);", PAGE)[1].split()
 SAME = {"youtu.be": "youtube.com", "twitter.com": "x.com"}  # names that belong together
 failed = 0
@@ -109,16 +110,18 @@ def link(url):
 
 
 def main():
-    live = hashlib.sha256(fetch(SITE + "/")[2]).hexdigest()
-    mine = hashlib.sha256(PAGE.encode()).hexdigest()
-    check("the live page is the one in public/index.html", live == mine, f"{live[:12]} and {mine[:12]}")
+    for name, path, text in (("page", "/", PAGE), ("notes page", "/notes", NOTES)):
+        live = hashlib.sha256(fetch(SITE + path)[2]).hexdigest()
+        mine = hashlib.sha256(text.encode()).hexdigest()
+        check(f"the live {name} is the one in public/", live == mine, f"{live[:12]} and {mine[:12]}")
     for host in POLICY:
         (node if ":" in host.split("//")[1] else explorer)(host)
-    links = sorted({html.unescape(u) for u in re.findall(r"""href=["'](https?://[^"'$]+)["']""", PAGE)})
+    links = sorted({html.unescape(u) for u in re.findall(r"""href=["'](https?://[^"$]+?)["'][ >]""", PAGE + NOTES)} - {""})
+    links = [u for u in links if not u.startswith("https://web.archive.org/")]
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         found = dict(zip(links, pool.map(link, links)))
     bad = [f"{u}: {w[0]}" for u, w in found.items() if w and not w[1]]
-    check(f"the page's {len(links)} links open, and none leads elsewhere", not bad, "; ".join(bad))
+    check(f"the {len(links)} links open, and none leads elsewhere", not bad, "; ".join(bad))
     for u, w in found.items():
         if w and w[1]:
             print(f"look yourself: {u} ({w[0]})")

@@ -13,7 +13,8 @@ any puzzle content, numbers or claims.
 ## Commands
 
 ```bash
-python3 scripts/build.py                  # src/template.html + data/data.json -> public/index.html; copies src/404.html
+python3 scripts/build.py                  # src/template.html + data/data.json -> public/index.html; copies src/404.html;
+                                          # docs/PUZZLE.md + src/notes.html -> public/notes.html, so run it after a change to the notes
 python3 -m http.server -d public 8000     # preview at http://localhost:8000
 pip install -r requirements-dev.txt && python3 -m playwright install chromium firefox webkit   # once
 python3 tests/test_site.py                # end-to-end checks, must end with "ALL PASS"; BROWSER=firefox or webkit
@@ -50,12 +51,15 @@ python3 scripts/assets.py                 # icons and og.png; rerun when the tit
 ```
 src/template.html      the page source. Edit this, never public/index.html
 src/404.html           the page for wrong addresses, copied to public/404.html by the build
+src/notes.html         the frame of the notes page; its text is docs/PUZZLE.md
+scripts/notes.py       turns the Markdown of docs/PUZZLE.md into that page. It knows only what the notes use, and stops at the rest
 data/data.json         rows (19 x 38 chars, in funding-output order), txids, raw tx hex, burn block, BIP39 words,
                        and the two greens measured from the posted picture
 scripts/build.py       fills __ROWS__ __TXIDS__ __RAW__ __BURN__ __WORDS__ __GREENS__ __DRAWING__ __TOOLS__, hashes the script for the
                        security policy (__SCRIPT_HASH__) and writes public/index.html
 scripts/assets.py      renders public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png (1200 x 630)
 public/index.html      built page, committed, served as-is by GitHub Pages
+public/notes.html      the notes in the site's look, served at https://709632.com/notes. No script. The main page links there
 public/*.png|ico|svg   icons and link preview, committed; og:image points at https://709632.com/og.png
 public/fonts/          Inconsolata and Archivo, cut to Latin and the used widths and weights, with their OFL texts
 .github/workflows/     pages.yml: checks on every push, deploy to GitHub Pages when switched on

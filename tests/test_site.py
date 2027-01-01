@@ -460,7 +460,7 @@ async def main():
         asks = await pg.eval_on_selector_all("a[href*='issues/new?template=']", "els => els.map(e => e.href.split('template=')[1])")
         heads = re.findall(r"(?m)^#+ (.+)$", (ROOT / "docs" / "PUZZLE.md").read_text(encoding="utf-8"))
         names = {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in heads}
-        notes = await pg.eval_on_selector_all("a[href*='docs/PUZZLE.md']", "els => els.map(e => e.hash.slice(1))")
+        notes = await pg.eval_on_selector_all("a[href^='https://709632.com/notes']", "els => els.map(e => e.hash.slice(1))")
         check("links to the notes and to the form for a theory lead somewhere", asks == ["theory.yml"] and set(asks) <= forms
               and "" in notes and {n for n in notes if n} <= names and len(notes) >= 2, f"{asks} {notes}")
         rest = await pg.evaluate("(() => { const b = document.body.cloneNode(true);"
@@ -647,6 +647,36 @@ async def main():
                                     " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
         check("touch targets are at least 44 px high", not small, str(small[:4]))
         await phone.close()
+
+        # The notes: docs/PUZZLE.md in the site's own look, without a script
+        said = await b.new_context(viewport={"width": 1280, "height": 900}, java_script_enabled=True)
+        text = await said.new_page()
+        noise = []
+        text.on("console", lambda m: noise.append(m.text) if m.type == "error" else None)
+        await text.goto(f"{URL}notes.html#the-four-odd-characters")
+        await text.wait_for_timeout(300)
+        source = (ROOT / "docs" / "PUZZLE.md").read_text(encoding="utf-8")
+        found = await text.evaluate("""() => { const q = s => [...document.querySelectorAll(s)], ids = new Set(q('[id]').map(e => e.id));
+            return {top: document.getElementById('the-four-odd-characters').getBoundingClientRect().top, heads: q('article h2, article h3').length, menu: q('nav li').length, rows: q('tbody tr').length,
+                lost: q('a[href^="#"]').map(a => a.hash.slice(1)).filter(h => !ids.has(h)), scripts: q('script').length, fonts: [...document.fonts].filter(f => f.status === 'loaded').length,
+                words: document.querySelector('article').innerText.includes('asks those who were there')} }""")
+        heads = len(re.findall(r"(?m)^##+ ", source)) - 1  # the table of contents stands in the menu
+        rows = len(re.findall(r"(?m)^\|", source)) - 2 * len(re.findall(r"(?m)^\| -", source))
+        check("the notes page has every part and every row of docs/PUZZLE.md", found["heads"] == heads and found["menu"] == heads - 1 and found["rows"] == rows and found["words"], str(found))
+        check("a link to a part of the notes lands there, and none inside leads nowhere", 52 <= found["top"] <= 110 and not found["lost"], str(found))
+        check("the notes page runs no script and loads its fonts", found["scripts"] == 0 and found["fonts"] >= 2 and not noise, f"{found} {noise[:2]}")
+        wide = []
+        for w, h in ((720, 900), (400, 900), (280, 900), (390, 660), (660, 360), (390, 660), (660, 360), (390, 660)):  # the last ones turn a phone
+            await text.set_viewport_size({"width": w, "height": h})
+            await text.wait_for_timeout(200)
+            if await text.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
+                wide.append(w)
+        cards = await text.evaluate("""() => { const t = document.querySelector('#what-was-searched ~ table'), c = t.querySelectorAll('tbody tr:first-child td');
+            return [getComputedStyle(c[1], '::before').content, c[1].getBoundingClientRect().top >= c[0].getBoundingClientRect().bottom - 1] }""")
+        check("on a phone a row of the notes' tables becomes a card, and nothing sticks out", not wide and cards[0] in ('"What was tried"', "attr(data-h)") and cards[1], f"{wide} {cards}")
+        small = await text.evaluate("[...document.querySelectorAll('a, summary')].filter(e => e.offsetParent && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
+        check("touch targets in the notes are at least 44 px high", not small, str(small[:3]))
+        await said.close()
 
         # A link to a section lands there, although the page fills in above it while it starts
         for w, h in ((1280, 800), (390, 844)):
