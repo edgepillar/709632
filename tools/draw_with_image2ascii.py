@@ -7,8 +7,8 @@ Needs Go and Pillow:
   python3 tools/draw_with_image2ascii.py
 
 The program adds up red, green and blue and picks the nearest step of its own ramp. The 2019 logo's green, (0, 247, 33),
-is too dark for that. On a Mac a screenshot of it holds other numbers, (113, 243, 80), because the display counts colours
-in a wider space, and those fit. So this draws the emblem in that green, cuts it twice and lets the program do the rest.
+is too dark for that. On many Macs a screenshot of it holds other numbers, (113, 243, 80), because the display counts
+colours in a wider space, and those fit. So this draws the emblem in that green, cuts it twice and lets the program do the rest.
 The four characters that are missed in rows 4 to 7 are the four odd ones. It shows a way to make the drawing, not that it
 was made this way.
 """
