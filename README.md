@@ -48,12 +48,12 @@ Earlier research solved the puzzle. This project adds:
 - **No second layer.** The converter explains most of the marks people read as code, and every search so far came back
   empty. The searches are listed, so nobody has to repeat them.
 
-Details and sources are in [`docs/PUZZLE.md`](docs/PUZZLE.md).
+Details and sources are in [`docs/PUZZLE.md`](docs/PUZZLE.md), which the site shows at https://709632.com/notes.
 
 ## Run it
 
 ```bash
-python3 scripts/build.py                 # writes public/index.html
+python3 scripts/build.py                 # writes public/index.html and public/notes.html
 python3 -m http.server -d public 8000    # open http://localhost:8000
 ```
 
