@@ -74,6 +74,8 @@ async def main():
         log = await pg.eval_on_selector_all("#vLog li", "els => els.map(e => e.textContent)")
         checks = [l for l in log if l.startswith(("✓", "✗"))]
         check("verification log has 9 passing checks", len(checks) == 9 and all(l.startswith("✓") for l in checks), " | ".join(checks))
+        told = await pg.inner_text("#vSum")
+        check("one sentence says how the checks went", told.startswith("✓ All 9 checks passed at "), told)
         for needle in ("19/19", "bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end", "869020c3e598955b", "96534d9faf3b6260"):
             check(f"verification log mentions {needle}", any(needle in l for l in log))
 
@@ -107,11 +109,14 @@ async def main():
 
         # Hunt: the first two parts, re-enacted
         await pg.fill("#quest1 input", "21,000,000"); await click("#quest1 button.solid")
-        check("a wrong answer gets the wallet's reply", "You are getting closer!" in await pg.inner_text("#questOut1"))
+        out = await pg.inner_text("#questOut1")
+        check("a wrong answer is called wrong, and gets the wallet's reply", out.startswith("Wrong.") and "You are getting closer!" in out, out)
+        await pg.fill("#quest1 input", "gold"); await click("#quest1 button.solid")
+        check("a word where a number belongs gets a hint", (await pg.inner_text("#questOut1")).startswith("Type a number"))
         for typed in ("2.100", "2,100", "2100 QSR"):
             await pg.fill("#quest1 input", typed); await pg.press("#quest1 input", "Enter")
             out = await pg.inner_text("#questOut1")
-            check(f"part one accepts {typed}", "one of the three parts" in out and re.sub(r"[\s\d]+", " ", out).count("oblige dilemma hurry disorder") == 1, out)
+            check(f"part one accepts {typed}", out.startswith("Right.") and "one of the three parts" in out and re.sub(r"[\s\d]+", " ", out).count("oblige dilemma hurry disorder") == 1, out)
         await pg.fill("#quest2 input >> nth=0", "U-238"); await click("#quest2 button.solid")
         check("part two asks for both numbers", "both numbers" in await pg.inner_text("#questOut2"))
         await pg.fill("#quest2 input >> nth=1", "12 inches"); await click("#quest2 button.solid")
@@ -120,7 +125,7 @@ async def main():
         await pg.reload(); await ready(pg)
         await click("#quest2 button[type=button]")
         check("'Show the answer' fills in both numbers", [await pg.input_value(f"#quest2 input >> nth={i}") for i in (0, 1)] == ["238", "12"]
-              and "shiver" in await pg.inner_text("#questOut2"))
+              and "shiver" in await pg.inner_text("#questOut2") and (await pg.inner_text("#questOut2")).startswith("The answer is 238 ZNN"))
 
         # Lock: the drawing works from the keyboard (one step right and Enter picks string B)
         await pg.focus("#kTab")
@@ -128,18 +133,25 @@ async def main():
         check("arrow keys and Enter find a string", (await pg.text_content("#kCount")) == "2/4 found"
               and "String B found" in await pg.text_content("#kSay"), await pg.text_content("#kSay"))
         await pg.keyboard.press("ArrowUp"); await pg.keyboard.press("Home"); await pg.keyboard.press("Enter")
-        check("picking a blank says so", (await pg.text_content("#kSay")) == "Not part of a string.")
+        seen = await pg.evaluate("document.querySelector('#kSay').getBoundingClientRect().height")
+        check("picking a blank says so, where everybody sees it", (await pg.text_content("#kSay")).startswith("Not part of a string.") and seen > 15, str(seen))
+        named = await pg.evaluate("['#kTab', '#lTab'].map(s => getComputedStyle(document.querySelector(s + ' .r'), '::before').content)")
+        check("the rows of the drawings are numbered where the text names them", all("row" in n for n in named), str(named))
 
-        # Lock: wrong key, near miss, right key
-        res = await pg.text_content("#res")
-        check("default key 'bitcoin' is rejected", "Tag mismatch" in res, res[-60:])
-        await pg.fill("#key", ""); await pg.wait_for_timeout(400)
-        check("an empty key field asks for a word", (await pg.text_content("#res")).startswith("Type a word"))
-        await pg.fill("#key", "taproot"); await pg.wait_for_timeout(500)
+        # Lock: wrong key, near miss, right key. The box starts empty: what stood in it used to end up in front of the right word
+        check("the box for the key starts empty and asks for a word", await pg.input_value("#key") == "" and (await pg.text_content("#res")).startswith("Type a word")
+              and await pg.text_content("#tries") == "", await pg.text_content("#res"))
+        half = await pg.evaluate("""(async () => { const k = document.querySelector('#key');
+            for (const c of 'bitcoin') { k.value += c; k.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 200)) }
+            return [document.querySelector('#tries').textContent, document.querySelector('#res').textContent.includes('Wrong')] })()""")
+        await until(pg, "document.querySelector('#res').textContent.includes('Wrong key')", timeout=10000)
+        check("a wrong key is rejected, and half a word doesn't count as one", half == ["", False] and await pg.text_content("#tries") == "1 word tried.",
+              f"{half} {await pg.text_content('#tries')}")
+        await pg.fill("#key", "taproot"); await pg.press("#key", "Enter"); await pg.wait_for_timeout(300)
         check("'taproot' shows the near-miss note", await pg.is_visible("#near"))
-        await pg.fill("#key", "Taproot"); await pg.wait_for_timeout(700)
+        await pg.fill("#key", " Taproot "); await pg.wait_for_timeout(600)
         pt = (await pg.text_content("#res .pt")) or ""
-        check("'Taproot' opens the envelope", pt == "wall nation drive smoke", pt)
+        check("'Taproot' opens the envelope, also with a blank before and behind it", pt == "wall nation drive smoke", pt)
 
         # Treasure: words, checksum, derivation
         words = [await pg.input_value(f"#w{i}") for i in (9, 10, 11, 12)]
@@ -151,7 +163,8 @@ async def main():
         addr = await pg.text_content("#addr")
         check("derived address equals the published address", addr == TARGET, addr)
         check("a browser that translates the page leaves the address alone", await pg.locator("#addr [translate=no]").count() == 1)
-        check("the match cites Zenon's own post", "“Quest address” in Zenon's post of 23 December 2021" in await pg.text_content("#match"))
+        told = await pg.text_content("#match")
+        check("the end says that it is solved, and cites Zenon's own post", told.startswith("Solved.") and "“Quest address” in Zenon's post of 23 December 2021" in told, told)
         pipe = await pg.eval_on_selector_all("#pipe code", "els => els.map(e => e.textContent)")
         check("Ed25519 key agrees with WebCrypto (or WebCrypto absent)",
               "matches WebCrypto" in pipe[2] or "no WebCrypto Ed25519" in pipe[2], pipe[2])
@@ -168,7 +181,13 @@ async def main():
         check("changing a word takes the old result away", left == [0, "No address derived yet", "Target: " + TARGET], str(left))
         await click("#deriveBtn"); await pg.wait_for_timeout(300)
         left = await result()
-        check("a word that isn't on the list derives nothing", left == [0, "First you need 12 words with a valid checksum", "Target: " + TARGET], str(left))
+        told = await pg.text_content("#cs")
+        check("a word that isn't on the list derives nothing, and the page names it", left == [0, "First you need 12 words with a valid checksum", "Target: " + TARGET]
+              and told.startswith("Nothing to derive yet. “bitcoin” isn't on the list"), f"{left} {told}")
+        await pg.fill("#w12", "zoo"); await click("#deriveBtn"); await pg.wait_for_timeout(300)
+        told = await pg.text_content("#cs")
+        check("twelve words that don't fit together derive nothing, and the page says so", told.startswith("Nothing to derive yet. These twelve words don't fit together")
+              and "Invalid" in told and await pg.text_content("#addr") == "First you need 12 words with a valid checksum", told)
         await pg.fill("#w10", ""); await pg.press("#w9", "Enter"); await pg.wait_for_timeout(300)
         check("without all the words the cursor goes to the first box that needs one", await pg.evaluate("document.activeElement.id") == "w10")
 
@@ -177,7 +196,7 @@ async def main():
             for i, w in zip((9, 10, 11, 12), four.split()):
                 await pg.fill(f"#w{i}", w)
             await click("#deriveBtn")
-            await until(pg, "v => document.querySelector('#match').textContent.startsWith(v)"
+            await until(pg, "v => document.querySelector('#match').textContent.includes(v)"
                                        " && !document.querySelector('#deriveBtn').disabled", arg=verdict, timeout=30000)
             return await pg.text_content("#cs"), await pg.text_content("#addr")
         cs, addr = await derive("draft edit enter exit", "No match")
@@ -244,6 +263,10 @@ async def main():
         await click("#cv0")
         check("'Put it back' restores the match", (await pg.inner_text("#cvN")).startswith("303 of 304"))
 
+        ways = await pg.evaluate("""(() => { const q = s => [...document.querySelectorAll(s)];
+            return [q('a[href^="#"]').filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash), q('.jump a').length, q('.nav a').pop().href] })()""")
+        check("every link inside the page leads somewhere, and the menu ends with the notes", ways == [[], 4, "https://709632.com/notes"], str(ways))
+
         # Rabbit hole: every label in use is explained at the top of the section
         named = await pg.eval_on_selector_all(".labels .badge", "els => els.map(e => e.textContent)")
         used = set(await pg.eval_on_selector_all("#rabbit-hole .badge", "els => els.map(e => e.textContent)"))
@@ -299,6 +322,10 @@ async def main():
         except TimeoutError:
             marked = False
         check("a theory's link marks it and puts it into the address bar", marked and pg.url.endswith("#theory-exit"), pg.url)
+        await pg.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: t => { window.copied = t; return Promise.resolve() }}})")
+        await click("#theory-end .pin"); await pg.wait_for_timeout(100)
+        check("the # copies the link and says so", await pg.evaluate("window.copied") == "https://709632.com/#theory-end" and "link copied" in await pg.text_content("#theory-end .pin"),
+              str(await pg.evaluate("window.copied")))
 
         # A visitor's own passphrase. The node hears about the address and nothing else
         heard, known = [], "z1qqccucvz26puayy89cq4lt2w8dj3860ravhyhv"  # from the passphrase "Taproot", see tools/crosscheck.py
@@ -387,12 +414,23 @@ async def main():
         check("workshop decrypts with the right key", "Tag verified" in out and "meet me at the bazaar" in out, out)
         await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
         check("workshop rejects the wrong key", "Tag mismatch" in await pg.text_content("#aOut"))
+        await pg.fill("#aTry", ""); await click("#aDec"); await pg.wait_for_timeout(200)
+        check("workshop asks for the key word when there is none", (await pg.text_content("#aOut")).startswith("Type the key word"))
 
         # Workshop: open an engraving that comes as text, also when a chat program has cut the blanks, and the block's own
         async def opened(text, key):
             await pg.fill("#aIn", text); await pg.fill("#aTry", key); await click("#aDec"); await pg.wait_for_timeout(300)
             return await pg.text_content("#aOut")
-        await pg.fill("#aM", "a longer message that needs three rows of its own"); await pg.fill("#aK", "Second"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
+        # What is copied is what the boxes say, also without a press on "Engrave"
+        await pg.evaluate("""(() => { for (const [s, v] of [['#aL', 'BOB'], ['#aM', 'see you at nine'], ['#aK', 'Lantern']]) { const e = document.querySelector(s); e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }
+            document.querySelector('#aCopy').click() })()""")
+        await until(pg, "document.querySelector('#aCopy').textContent === 'Copied'", timeout=10000)
+        copied = await pg.evaluate("window.copied")
+        out = await opened(copied, "Lantern")
+        check("the text that is copied belongs to what stands in the boxes", len(copied.split("\n")) == 27 and "see you at nine" in out, f"{len(copied.split())} {out}")
+        await pg.fill("#aM", "a longer message that needs three rows of its own")
+        check("after a change the button offers a fresh copy", await pg.text_content("#aCopy") == "Copy the text")
+        await pg.fill("#aK", "Second"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
         sent = await pg.evaluate("document.querySelector('#aTab').dataset.text")
         await pg.fill("#aM", "another"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
         out = await opened("\n".join(line.strip() for line in sent.split("\n")), "Second")
@@ -569,8 +607,10 @@ async def main():
         hand = await phone.new_page()
         await hand.goto(URL)
         await ready(hand)
-        low = await hand.evaluate("document.querySelector('.dek').getBoundingClientRect().bottom")
-        check("a phone's first screen says what the page is about", 0 < low < 660, str(low))
+        low, text, press, drawing = await hand.evaluate("""(() => { const box = s => document.querySelector(s).getBoundingClientRect();
+            return [box('.dek').bottom, document.querySelector('.dek').innerText, box('.cta').bottom, box('.hero .stele').top] })()""")
+        check("a phone's first screen says what the page is about, that it's solved, and where to start", 0 < low < press < 660 and press < drawing
+              and "The puzzle is solved and the prize is gone" in text, f"{low} {press} {drawing}")
         key, res, hint = await hand.evaluate("['#key', '#res', '#hintBtn'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] })")
         check("on a phone the answer to a key stands right below it", 0 < res[0] - key[1] < 90 and hint[0] > res[1], f"{key} {res} {hint}")
         # What only an iPhone does: it zooms in on small inputs, enlarges text when it is turned and makes phone links of numbers
@@ -596,11 +636,24 @@ async def main():
         for i, w in zip((9, 10, 11, 12), "wall nation drive smoke".split()):
             await hand.fill(f"#w{i}", w)
         await tap("#deriveBtn")
-        await until(hand, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
+        await until(hand, "document.querySelector('#match').textContent.includes('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
         inside = "s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight }"
         check("on a phone the derived address comes into view", await ask(hand, inside, "#addr") and await ask(hand, inside, "#match"))
         await tap("#museum li:nth-child(2) .more")
         check("on a phone a museum entry opens with a tap", await hand.is_visible("#museum li:nth-child(2) .fact") and not await hand.is_visible("#museum li:nth-child(3) .fact"))
+        # A button in the museum leads far away, and the phone's Back returns from there: also when the address was the same before, and when the
+        # text above the museum got shorter in the meantime
+        await tap(".jump a[href='#lenses']")
+        lost = []
+        for theory in ("z1qq", "blocks"):
+            await tap(f"#theory-{theory} .more")
+            await tap(f"#theory-{theory} button[data-q]")
+            there = await ask(hand, inside, "#lCap") and await ask(hand, inside, ".tv .stele")
+            await hand.go_back()
+            await hand.wait_for_timeout(600)
+            if not there or not await ask(hand, inside, f"#theory-{theory} button[data-q]"):
+                lost.append(f"{theory} {there} {await hand.evaluate('[scrollY, location.hash]')}")
+        check("on a phone Back returns from a lens to the theory", not lost, "; ".join(lost))
         await tap("#museum button[data-p]")
         check("on a phone the meter's figure comes into view", await ask(hand, inside, "#pct"))
         # Most answers stand below their button. Each button is pressed at the lower edge of the screen, where its answer is out of sight
@@ -611,8 +664,8 @@ async def main():
         await tap("#theory-passphrase .more")
         lost = []
         for button, answer, says in (("#quest1 button.solid", "#questOut1", "first."), ("#quest2 button[type=button]", "#questOut2", "one of the three parts"),
-                                     ("#oV", "#tray", ""), ("#liveBtn", "#liveOut", "Couldn't reach"), ("#vBtn", "#vLog", "Took"), ("#hintBtn", "#hints .hint", ""),
-                                     ("#nodeBtn", "#nodeOut", "No node answered"), (".lens button[data-l=par]", ".tv .stele", ""), ("#runBtn", "#mOut", "In random universes"),
+                                     ("#oV", "#tray", ""), ("#liveBtn", "#liveOut", "Couldn't reach"), ("#vBtn", "#vSum", "checks passed"), ("#hintBtn", "#hints .hint", ""),
+                                     ("#nodeBtn", "#nodeOut", "No node answered"), (".lens button[data-l=par]", ".tv .stele", ""), (".lens button[data-l=rooms]", "#lCap", "two rooms"), ("#runBtn", "#mOut", "In random universes"),
                                      ("#ppForm button", "#ppOut", "No node answered"), ("#atForm button.solid", ".at .stele", ""), ("#aDec", "#aOut", "Tag verified")):
             await tap(button, "end")
             try:
@@ -630,7 +683,8 @@ async def main():
                 return [Math.round(n.top), Math.round(n.bottom), a && a.textContent, document.querySelectorAll('.nav a[aria-current]').length,
                 !!r && r.left >= 0 && r.right <= innerWidth && getComputedStyle(a).textDecorationLine === 'underline'] }"""))
         stays = await hand.evaluate("CSS.supports('overflow', 'clip')")
-        check("on a phone the sections stay at the top and the present one is marked", [m[2:] for m in menu] == [["Lock", 1, True], ["Timeline", 1, True]]
+        drawn = await frames(hand)  # the mark comes with a frame, so there is none where nothing is drawn
+        check("on a phone the sections stay at the top and the present one is marked", (not drawn or [m[2:] for m in menu] == [["Lock", 1, True], ["Timeline", 1, True]])
               and all(m[0] == 0 and m[1] < 50 or not stays and m[1] < 0 for m in menu), str(menu))
         await hand.set_viewport_size({"width": 660, "height": 360})
         await hand.wait_for_timeout(200)
@@ -660,9 +714,9 @@ async def main():
             return {top: document.getElementById('the-four-odd-characters').getBoundingClientRect().top, heads: q('article h2, article h3, article h4').length, menu: q('nav li').length, rows: q('tbody tr').length,
                 lost: q('a[href^="#"]').map(a => a.hash.slice(1)).filter(h => !ids.has(h)), scripts: q('script').length, fonts: [...document.fonts].filter(f => f.status === 'loaded').length,
                 words: document.querySelector('article').innerText.includes('asks those who were there')} }""")
-        heads = len(re.findall(r"(?m)^##+ ", source)) - 1  # the table of contents stands in the menu
+        heads = len(re.findall(r"(?m)^##+ ", source)) - 1  # all but the table of contents, which is the menu
         rows = len(re.findall(r"(?m)^\|", source)) - 2 * len(re.findall(r"(?m)^\| -", source))
-        check("the notes page has every part and every row of docs/PUZZLE.md", found["heads"] == heads and found["menu"] == heads - 1 and found["rows"] == rows and found["words"], str(found))
+        check("the notes page has every part and every row of docs/PUZZLE.md", found["heads"] == found["menu"] == heads and found["rows"] == rows and found["words"], str(found))
         check("a link to a part of the notes lands there, and none inside leads nowhere", 52 <= found["top"] <= 110 and not found["lost"], str(found))
         check("the notes page runs no script and loads its fonts", found["scripts"] == 0 and found["fonts"] >= 2 and not noise, f"{found} {noise[:2]}")
         wide = []
@@ -682,7 +736,7 @@ async def main():
         for w, h in ((1280, 800), (390, 844)):
             led = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
             off, shut = {}, []
-            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline", "theory-second-key", "theory-exit"):
+            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline", "theories", "theory-second-key", "theory-exit"):
                 there = await led.new_page()
                 await there.goto(f"{URL}#{part}")
                 await ready(there)
@@ -709,7 +763,7 @@ async def main():
             for i, x in zip((9, 10, 11, 12), "wall nation drive smoke".split()):
                 await flat.fill(f"#w{i}", x)
             await flat.evaluate("(() => { const e = document.querySelector('#deriveBtn'); e.scrollIntoView({block: 'center'}); e.click() })()")
-            await until(flat, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
+            await until(flat, "document.querySelector('#match').textContent.includes('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
             await flat.wait_for_timeout(200)
             check(f"the derived address is in view at {w} x {h}", await ask(flat, inside, "#addr") and await ask(flat, inside, "#match"))
             await low.close()

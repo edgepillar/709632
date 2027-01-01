@@ -4,7 +4,7 @@
 //   swiftc -O tests/safari.swift -o /tmp/safari && /tmp/safari https://709632.com/ 393 659
 //
 // It needs the Xcode command line tools and an https or localhost address, and it opens no visible window.
-// The "Ask a Zenon node" button is left alone, so nothing but the page itself is loaded.
+// The button that asks a Zenon node is left alone, so nothing but the page itself is loaded.
 import AppKit
 import WebKit
 
@@ -32,7 +32,7 @@ let checks: [(name: String, script: String, expected: String)] = [
   ("buttons are 44 px high", "const s = [...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5); return s.length + ' too small'", "0 too small"),
   ("part one opens", "$('#quest1 input').value = '2100'; $('#quest1 button.solid').click(); return ($('#questOut1').innerText.match(/oblige|dilemma|hurry|disorder/g) || []).join(' ')", "oblige dilemma hurry disorder"),
   ("Taproot opens the envelope", "const k = $('#key'); k.value = 'Taproot'; k.dispatchEvent(new Event('input', {bubbles: true})); await until(() => $('#res .pt')); return $('#res .pt')?.textContent || 'closed'", "wall nation drive smoke"),
-  ("the words lead to the address", "$('#deriveBtn').click(); await until(() => $('#match').textContent.startsWith('Match')); return $('#addr').textContent", "z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"),
+  ("the words lead to the address", "$('#deriveBtn').click(); await until(() => $('#match').textContent.includes('Match')); return $('#addr').textContent", "z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"),
   ("the converter redraws the emblem", "$('.lens button[data-l=conv]').click(); return $('#cvN').innerText.replace(/\\s+/g, ' ')", "303 of 304"),
   ("another site can't be reached", "return await fetch('https://example.org/').then(() => 'reached', () => 'stopped')", "stopped"),
 ]

@@ -82,20 +82,22 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
 
 ## How the page works
 
-- One HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end.
+- The main page is one HTML file. Each section has its own `<style>` block right before it; one `<script>` at the end. The notes
+  are a second page without a script, which the build writes from `docs/PUZZLE.md`.
 - A Content-Security-Policy meta tag allows only the page's own script, by its hash, and connections to
   mempool.space, blockstream.info and the two Zenon nodes. A new server or a second script has to be added there first.
 - No JS libraries and no build tooling beyond `build.py`. Crypto is written out in the script:
   secp256k1 ECDSA verify (BigInt, Jacobian), RIPEMD-160, SHA3-256 (Keccak-f), Ed25519 point math,
   bech32, BIP39 checksum, Zenon block hashing and Ed25519 verification. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
   (16-byte IVs). The in-page Ed25519 result is compared with WebCrypto Ed25519 when the browser has it.
-- Section ids: `#intro`, `#hunt`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`.
+- Section ids: `#intro`, `#hunt`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`. Inside the rabbit hole:
+  `#lenses`, `#readings`, `#meter`, `#theories`; the links at its start lead there.
 - Find code by its comment: `/* hunt: the first two parts */` (the two riddles, re-enacted), `/* dig: order */` (FLIP animation between block order and funding
   output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
   `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
   `zHash()`, `burnBox()`, the node button), `/* rabbit hole: converter */` (`EMBLEM`, `PLACE`, `recast()`; `THIN`, `RUN2`, `run2()` for rows 4 to 7),
-  `/* rabbit hole: lenses */` (`READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
-  `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`, `arrive()`, `lookUp()`), `/* workshop */`
+  `/* rabbit hole: lenses */` (`CAP`, `READ`, `lens()`, `GREENS`), `/* word machine */` (40-word reading, ART shift, address twin),
+  `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`, `arrive()`, `jump()`, `lookUp()`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid, as a span for every character where they are touched or coloured one by one, and as
   plain rows elsewhere. `fit()` scales the drawings to their boxes, all in one go, and a ResizeObserver repeats it.
@@ -104,13 +106,26 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   second at a time (measured on 1 January 2027; it was a whole second before).
 - With JavaScript off (Tor Browser's safest mode) the `<noscript>` styles hide the tools and a box says so, with the
   answer behind a click. The drawing is in the page itself. Give anything that needs the script the class `js`.
-- On load the page verifies the chain data, tries the default key, renders the lens, engraves a
-  sample and runs the meter once, so every panel shows real output without a click.
+- On load the page verifies the chain data, renders the lens, engraves a sample and runs the meter once, so these panels show
+  real output without a click. The box for the key starts empty.
 
 ## Invariants (the tests enforce these)
 
-- The first screen says what this is, that the puzzle is solved and that the prize is gone. On a phone that line stands above the drawing.
-- An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter.
+- The first screen says what this is, that the puzzle is solved and that the prize is gone. On a phone that line and the button to start with
+  stand above the drawing.
+- The next five come from a first-time visitor who was watched on 1 January 2027 (a browser, a phone's screen, no background):
+  - A verdict comes first and in plain words: "Right." or "Wrong." in the hunt, "All 9 checks passed" above the verification log,
+    "Nothing to derive yet" with the reason right under the twelve words, "Solved." at the end.
+  - Nothing stands in a box that a visitor types into: examples are grey (`placeholder`), and an empty box in the workshop counts as
+    its example. `bitcoin` used to stand in the box for the key and ended up in front of the right word.
+  - Blanks around a word don't matter, since a phone's keyboard adds them. The right key opens the envelope at once, a wrong one is
+    judged after a pause of 0.9 seconds or on Enter, and half a word isn't counted.
+  - Each lens says in one sentence above the drawing what it shows (`CAP`), and on a phone both fit the screen. Where a text names
+    rows, the drawing has row numbers (`.num`), counted from 0.
+  - A button in the museum that leads to another part adds a step to the history (`jump()`), so that a phone's Back returns to the
+    theory. The `#` behind a theory copies its public address.
+- An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter, and the
+  engraving follows its boxes, so the text that is copied is never an older one.
   The derived address is in view after the press at any window size, also at 1366 x 625, a common laptop with the browser's bars.
 - Every answer comes into view, wherever its button stood: a button's handler ends with `near(answer)`, or `near(answer, job)`
   when it takes a while. A phone's keyboard goes away first, and a late answer doesn't pull back a visitor who has moved on.
@@ -140,7 +155,7 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   `happy spoil shiver key` (4 July 2021) and the block. The hunt section re-enacts the first two (answers 2,100 QSR,
   and 238 ZNN for 12 days) and says so, the timeline has them, and the museum's first entry rejects a fourth.
 - The puzzle was paid for by two donations, asked for by a Zenon developer in the project's Telegram group on the evening of
-  13 November 2021 (PUZZLE.md, "The evening before"). Call that developer a Zenon developer, without the pseudonym.
+  13 November 2021 (PUZZLE.md, "Who paid"). Call that developer a Zenon developer, without the pseudonym.
 - `WINNER TAKES IT ALL`, the hunt's own line, stands on testnet3 since 23 May 2021. The museum calls the rehearsal Conditional.
   Its wallet looks like the second donor's, which says nothing about the author.
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
@@ -278,7 +293,7 @@ Repo hygiene
 
 GitHub Pages, custom domain `709632.com`. `.github/workflows/pages.yml` runs on every push to `main`
 and by hand:
-- `check` rebuilds the page and fails if the committed `public/index.html` is stale, then runs `tools/crosscheck.py`.
+- `check` rebuilds both pages and fails if what is committed in `public/` is stale, then runs `tools/crosscheck.py`.
 - `browsers` runs `tests/test_site.py` in Chromium, Firefox and WebKit of 2022, of 2023 and of today, in the containers
   Playwright publishes with them. Raise the newest version in the workflow now and then. Installing the browsers on the
   host instead once hung for ten minutes and would have held up every deployment.
@@ -288,7 +303,7 @@ and by hand:
 
 If only the deploy job fails, repeat it with `gh run rerun <id> --failed`. Every attempt uploads under its own name.
 
-No build step runs on the host, so rebuild and commit `public/index.html` with every change. The
+No build step runs on the host, so rebuild and commit `public/` with every change, to the notes as well. The
 mempool.space comparison button works once the page is on a real domain; it is blocked in sandboxed
 previews. The page needs a secure context: over plain `http://` the browser hides WebCrypto and the
 checks fail, so Enforce HTTPS stays on.
@@ -315,7 +330,9 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    evidence would be the original file or word from its author; issue 5 asks for it, and the page links there twice. Another fit against the known logos won't be, nor
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
-   and Filestack's image service, which has the options of image-to-ascii.
+   and Filestack's image service, which has the options of image-to-ascii. Nor another search of what people wrote: the public
+   Telegram groups, Reddit, Bitcointalk and two forums were read on 1 January 2027 (PUZZLE.md, "What people wrote"). Zenon's
+   Discord and a search on X need an account and weren't.
 2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 and 17.2 on Apple's simulator of an iPhone 15 Pro: the
    first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, the
    derivation with its result in view, the workshop, a live node, links to a section and to a theory, the passphrase box, and the phone on its side. That showed

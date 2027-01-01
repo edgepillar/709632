@@ -112,7 +112,7 @@ def page(source: Path, frame: Path, look: str, root: Path):
     """The whole page. `look` holds the fonts and colours of the main page, so that both stay alike."""
     text = source.read_text(encoding="utf-8")
     start, end = text.index("## Contents\n"), text.index("\n## ", text.index("## Contents\n") + 5)
-    heads = re.findall(r"(?m)^(##+) (.+)$", text[end:])
+    heads = [h for h in re.findall(r"(?m)^(##+) (.+)$", text) if h[1] != "Contents"]
     told = re.findall(r"(?m)^ *- \[(.+)\]\(#(.+)\)$", text[start:end])
     assert told == [(t, slug(t)) for _, t in heads], "the table of contents in the notes doesn't match its headings"
     item = lambda h, t: f'<li{("", " class=in", " class=deep")[len(h) - 2]}><a href="#{slug(t)}">{inline(t, root, True)}</a></li>'

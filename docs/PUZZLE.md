@@ -19,8 +19,9 @@ statement rests on a single secondary source, it says so.
 
 ## Contents
 
+- [In short](#in-short)
 - [On chain](#on-chain)
-- [The evening before](#the-evening-before)
+- [Who paid: the evening before](#who-paid-the-evening-before)
 - [The hunt had three parts](#the-hunt-had-three-parts)
   - [A rehearsal on the test network?](#a-rehearsal-on-the-test-network)
 - [The solve](#the-solve)
@@ -67,7 +68,7 @@ statement rests on a single secondary source, it says so.
   previous block.
 - **Funding transaction** `dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d`
   (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two donations that had reached
-  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see [The evening before](#the-evening-before). It is built the way wallet programs
+  the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see [Who paid](#who-paid-the-evening-before). It is built the way wallet programs
   do it, unlike the rows (see [A hint from the tools](#a-hint-from-the-tools)).
 - **19 row transactions.** Row N spends funding output N and has two outputs:
   - an OP_RETURN with exactly 38 bytes, which is row N of the drawing;
@@ -80,7 +81,7 @@ statement rests on a single secondary source, it says so.
   Fee 1,008,000 sats, about 744 sat/vB. A miner counts a child together with its parents (CPFP), so the
   package averages about 255 sat/vB and stands at the front of the block. The rows didn't need that to
   get in: they paid more per vbyte than 1,910 of the other 2,022 transactions, and some of those paid 1 sat/vB.
-  But it made sure, and nobody could know how full the block would be (see [The evening before](#the-evening-before)). Bitcoin Core's way of filling a
+  But it made sure, and nobody could know how full the block would be (see [Who paid](#who-paid-the-evening-before)). Bitcoin Core's way of filling a
   block, replayed on the block's own transactions, puts all 2,042 of them where they are. Without the terminal it puts the
   rows at 111 to 129, in the same order ([issue 3](https://github.com/edgepillar/709632/issues/3), worked out again here).
 - **Order.** Inside the block the rows sit in txid order (internal byte order, which is how Bitcoin
@@ -97,7 +98,7 @@ statement rests on a single secondary source, it says so.
   (matches the Master Solve). With a newline after each row: 741 bytes,
   SHA-256 `96534d9faf3b6260987939fdb6994cd5b97eed18a175b0620c4ea5256c0c5607`.
 
-## The evening before
+## Who paid: the evening before
 
 The puzzle was paid for by donations, and the request for them is still public. On 13 November 2021 a developer of Zenon,
 who wrote under a pseudonym, asked the project's Telegram group for money to cover transaction fees:
@@ -186,7 +187,7 @@ What speaks against it: the line is a common saying and the title of a famous so
 nothing ties its owner to the puzzle.
 
 An earlier version of these notes called the rehearsal likely, because the wallet builds its transactions like one that paid
-500,000 sats into the puzzle's key. That argument is gone: the payment was a donation (see [The evening before](#the-evening-before)), so its
+500,000 sats into the puzzle's key. That argument is gone: the payment was a donation (see [Who paid](#who-paid-the-evening-before)), so its
 wallet says nothing about the author.
 
 ## The solve
@@ -239,6 +240,9 @@ the forum record quotes the first and the last. A keyword search through all of 
 December 2021, found no mention of another message in the block.
 
 ## The prize
+
+Nobody got it. 4,745.134 QSR waited in the prize wallet for the last four words, and they were burned on 23 December 2021,
+with the puzzle unsolved.
 
 - Zenon's genesis (24 November 2021) assigned the address 474,513,400,000 raw QSR units, that is
   4,745.134 QSR (go-zenon genesis file). The amount is no clue. Zenon's posts of 14 and 17 November give the prize as 4,745,134 PP, the
@@ -311,7 +315,7 @@ logo, cells of 1.943 x 3.745 units, a start at (-8.115, -3.331) and a Lanczos fi
 | 11-18 | Run one: stems, diagonal, both gaps | 303 of 304 characters |
 | 9 | Run one: a full bar | 38 of 38, not tuned for |
 | 8 | Run one: the two edge characters, `,` left and `.` right. String E replaced the 24 between them | 2 of 2, not tuned for |
-| 10 | Run one: a bar with 15 paler cells; the drawing has `z` there | filled in by hand |
+| 10 | Run one: a bar with 15 paler cells; the drawing has `z` there | row 9 again, letter for letter |
 | 4-7 | Run two: the Z's diagonal, all but one character in each row | 148 of 152 characters |
 | 3 | Run two again: the lower edge of the top bar, then the diagonal | the middle, `zzzzzzz`; the ends reworked |
 | 0-2 | The top bar | replaced by strings A, B and C between `;` marks |
@@ -320,6 +324,9 @@ Run one's miss, `q` at (17, 20), is 70.7% covered; `1` starts at 68.75%. A versi
 pixels instead of exact areas gets all 304. Which cell is missed depends on the placement: starts at (-13.63196, -6.12329)
 and (-13.65500, -6.13736), with cells of 2.03830 x 4.28320 and 2.04104 x 4.28555, get 303 as well, print `q` there, and
 miss (16, 25) or (16, 17) instead.
+
+Rows 9 and 10 are the only two that are alike. So nobody had to type 15 letters: one line, pasted twice, gives row 10 as it is. An
+outside reader pointed that out ([issue 2](https://github.com/edgepillar/709632/issues/2)).
 
 ### A real picture without a miss
 
@@ -733,7 +740,8 @@ older archive applies numerology to what are, cryptographically, random GCM byte
 
 One-off searches whose answer is yes or no: an address with a history, a key that matches, a tag that
 verifies. Each had a positive control (the prize address, Q's address or the known solve) that did show
-up. Everything else came back empty. The scripts aren't in this repo.
+up. Everything else came back empty. The scripts aren't in this repo. Where the program behind the drawing was looked for stands
+in [Which programs fit](#which-programs-fit).
 
 #### Pictures and programs
 
