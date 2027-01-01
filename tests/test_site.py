@@ -130,7 +130,7 @@ async def main():
         check("solved words fill boxes 9-12", words == ["wall", "nation", "drive", "smoke"], str(words))
         cs = await pg.text_content("#cs")
         check("checksum is 0110 and valid", "0110, expected 0110" in cs and "Valid" in cs, cs)
-        await click("#deriveBtn")
+        await pg.press("#w12", "Enter")
         await until(pg, "document.querySelector('#match').textContent.includes('atch')", timeout=30000)
         addr = await pg.text_content("#addr")
         check("derived address equals the published address", addr == TARGET, addr)
@@ -152,6 +152,8 @@ async def main():
         await click("#deriveBtn"); await pg.wait_for_timeout(300)
         left = await result()
         check("a word that isn't on the list derives nothing", left == [0, "First you need 12 words with a valid checksum", "Target: " + TARGET], str(left))
+        await pg.fill("#w10", ""); await pg.press("#w9", "Enter"); await pg.wait_for_timeout(300)
+        check("without all the words the cursor goes to the first box that needs one", await pg.evaluate("document.activeElement.id") == "w10")
 
         # Treasure: the words of the museum's EXIT = 639 entry pass the checksum but miss the address
         async def derive(four, verdict):
@@ -287,7 +289,7 @@ async def main():
             if pre == "cnt":
                 stale = await pg.evaluate("[document.querySelector('#pct').textContent, document.querySelector('#mOut').textContent]")
                 check("choosing another pattern takes the old figure away", stale[0] == "–" and stale[1].startswith("Press"), str(stale))
-            await click("#runBtn")
+            await (pg.press("#cw", "Enter") if pre == "word" else click("#runBtn"))
             await until(pg, "!document.querySelector('#runBtn').disabled", timeout=60000)
             pct = await pg.text_content("#pct")
             val = float(re.sub(r"[^0-9.]", "", pct) or -1)
@@ -299,7 +301,7 @@ async def main():
         check("envelope diagram appears after joining B and C", await pg.is_visible("#envOut"))
 
         # Workshop: engrave and decrypt
-        await pg.fill("#aTry", "Engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
+        await pg.fill("#aTry", "Engraved"); await pg.press("#aTry", "Enter"); await pg.wait_for_timeout(300)
         out = await pg.text_content("#aOut")
         check("workshop decrypts with the right key", "Tag verified" in out and "meet me at the bazaar" in out, out)
         await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
@@ -464,10 +466,13 @@ async def main():
         tiny = await hand.evaluate("[...document.querySelectorAll('input:not([type=radio], [type=range]), select')].filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.outerHTML.slice(0, 60))")
         check("an iPhone has no reason to zoom, to enlarge text or to call numbers", not tiny and "-webkit-text-size-adjust:100%" in html
               and '<meta name="format-detection" content="telephone=no">' in html, str(tiny))
+        loose = await hand.evaluate("[...document.querySelectorAll('input, textarea')].filter(e => !['radio', 'range'].includes(e.type)"
+                                    " && e.inputMode !== 'numeric' && e.getAttribute('autocorrect') !== 'off').map(e => e.id)")
+        check("an iPhone has no leave to change what is typed", not loose, str(loose))
 
-        async def tap(selector):
-            x, y = await hand.evaluate("s => { const e = document.querySelector(s); e.scrollIntoView({block: 'center'});"
-                                       " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", selector)
+        async def tap(selector, block="center"):
+            x, y = await hand.evaluate("([s, block]) => { const e = document.querySelector(s); e.scrollIntoView({block});"
+                                       " const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", [selector, block])
             await hand.wait_for_timeout(100)
             await hand.touchscreen.tap(x, y)
             await hand.wait_for_timeout(200)
@@ -485,6 +490,27 @@ async def main():
         check("on a phone a museum entry opens with a tap", await hand.is_visible("#museum li:nth-child(2) .fact") and not await hand.is_visible("#museum li:nth-child(3) .fact"))
         await tap("#museum button[data-p]")
         check("on a phone the meter's figure comes into view", await hand.evaluate(inside, "#pct"))
+        # Most answers stand below their button. Each button is pressed at the lower edge of the screen, where its answer is out of sight
+        for site in ("https://mempool.space/", *NODES):
+            await hand.route(site + "**", lambda route: route.abort())
+        # Not with fill(): it moves the focus, and Firefox scrolls to the focused box some time later, in the middle of the next press
+        await hand.evaluate("document.querySelector('#aTry').value = 'Engraved'")
+        lost = []
+        for button, answer, says in (("#quest1 button.solid", "#questOut1", "first."), ("#quest2 button[type=button]", "#questOut2", "one of the three parts"),
+                                     ("#oV", "#tray", ""), ("#liveBtn", "#liveOut", "Couldn't reach"), ("#vBtn", "#vLog", "Took"), ("#hintBtn", "#hints .hint", ""),
+                                     ("#nodeBtn", "#nodeOut", "No node answered"), (".lens button[data-l=par]", ".tv .stele", ""), ("#runBtn", "#mOut", "In random universes"),
+                                     ("#atForm button.solid", ".at .stele", ""), ("#aDec", "#aOut", "Tag verified")):
+            await tap(button, "end")
+            try:
+                await until(hand, "([s, t]) => { const e = document.querySelector(s), r = e.getBoundingClientRect();"
+                                  " return e.textContent.includes(t) && r.top >= 0 && (r.bottom <= innerHeight || r.top < 80) }", arg=[answer, says], timeout=20000)
+            except TimeoutError:
+                lost.append(f"{button} {await hand.evaluate('s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] }', answer)}")
+        check("on a phone every answer comes into view, wherever its button stood", not lost, "; ".join(lost))
+        await tap(".lens button[data-l=conv]")
+        order = await hand.evaluate("['.lens', '.tv .stele', '#cvX'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.bottom] })")
+        check("on a phone the lens buttons, the drawing and the converter's sliders follow each other", order[0][1] <= order[1][0]
+              and 0 < order[2][0] - order[1][1] < 120, str(order))
         small = await hand.evaluate("[...document.querySelectorAll('a, button, select, input:not([type=radio])')].filter(e => e.offsetParent"
                                     " && getComputedStyle(e).display !== 'inline' && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 60))")
         check("touch targets are at least 44 px high", not small, str(small[:4]))
@@ -514,7 +540,7 @@ async def main():
             await ready(flat)
             for i, x in zip((9, 10, 11, 12), "wall nation drive smoke".split()):
                 await flat.fill(f"#w{i}", x)
-            await flat.evaluate("document.querySelector('#deriveBtn').click()")
+            await flat.evaluate("(() => { const e = document.querySelector('#deriveBtn'); e.scrollIntoView({block: 'center'}); e.click() })()")
             await until(flat, "document.querySelector('#match').textContent.startsWith('Match') && !document.querySelector('#deriveBtn').disabled", timeout=30000)
             await flat.wait_for_timeout(200)
             check(f"the derived address is in view at {w} x {h}", await flat.evaluate(inside, "#addr") and await flat.evaluate(inside, "#match"))

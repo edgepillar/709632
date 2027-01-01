@@ -41,7 +41,7 @@
   --glow:rgba(59,218,87,.32);--edge:0 0 0 1px #17301f,0 0 44px rgba(59,218,87,.06);--soft:rgba(223,230,224,.38)}
 *{box-sizing:border-box;min-width:0}
 /* iPhone: a turned phone would enlarge the text and break the drawings, a double tap would zoom */
-html{scroll-padding-top:72px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button,input,select,label,#kTab{touch-action:manipulation}
+html{scroll-padding:72px 0 20px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button,input,select,label,#kTab{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
 ::selection{background:var(--gl);color:#000}
 h1,h2,h3{font-family:Inconsolata,Consolas,Menlo,monospace;font-stretch:112%;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
@@ -241,7 +241,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
     <div class="ka">
      <p>About seven hours after the block, Zenon posted this clue: “The key to #Bitcoin smart contracts is _______”. Type the missing word. This page turns it into a key with SHA-256 and tries it. String E is the envelope's seal: with a wrong word, or a small letter where a capital belongs, it stays shut.</p>
      <label for="key" class="note">Key word</label>
-     <input id="key" value="bitcoin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+     <input id="key" value="bitcoin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
      <p class="note" id="tries" style="margin-top:8px"></p>
     </div>
     <div class="res" id="res" aria-live="polite"></div>
@@ -265,7 +265,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .pipe li{position:relative;padding:0 0 11px 22px;line-height:1.4}.pipe li::before{content:"";position:absolute;left:-8px;top:5px;width:15px;height:15px;border-radius:2px;background:var(--bg);border:1px solid var(--soft)}
 .pipe li.done::before{background:var(--gl);border-color:var(--gl);box-shadow:0 0 12px var(--glow)}.pipe b,.pipe code{display:block}.pipe code{font-size:14px;color:var(--mute)}#nodeOut:not(:empty){margin-top:14px}#nodeOut td:not(:last-child){white-space:nowrap}
 .addr{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:clamp(17px,2.1vw,23px);font-weight:700;overflow-wrap:anywhere;padding:14px 16px;border-radius:4px;box-shadow:var(--edge);text-shadow:0 0 8px rgba(59,218,87,.4);background:#000;color:var(--gl);margin:10px 0}
-#match{scroll-margin:24px}
 .warn{border:1px solid var(--bad);border-radius:3px;background:#000;padding:12px 14px;margin:22px 0 0}
 .fate{list-style:none;padding:0;margin:12px 0 0}.fate li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.fate time{font-weight:700;white-space:nowrap}
 .src{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -332,7 +331,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 .conv{border:1px solid var(--line);border-radius:3px;background:#000;padding:14px 16px 16px;margin:0 0 18px}.conv .seg{margin:0 0 6px}.conv .seg button{font-size:15px;padding:8px 12px}
 .conv .n{margin:8px 0 6px;font-size:15px}.conv .n b{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:26px;color:var(--gl);margin-right:.1em}
 .conv .sl{display:grid;grid-template-columns:6.4em minmax(0,1fr) 7em;gap:10px;align-items:center;min-height:44px;font-size:15px}.conv output{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15px;color:var(--mute);text-align:right}
-.conv input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--gl)}.conv>button{font-size:15px;margin-top:6px}
+.conv input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--gl)}.conv>button{font-size:15px;margin-top:6px}.conv .key4{margin-top:16px}
 .machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:20px}
 .machine>section{border-top:1px solid var(--soft);padding-top:16px}
 .g40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 10px;font-size:15px;font-family:Inconsolata,Consolas,Menlo,monospace;margin:8px 0 12px}.g40 b{color:var(--ink)}.g40 span{color:var(--mute)}
@@ -347,7 +346,8 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 .museum{list-style:none;margin:16px 0 0;padding:0}.museum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12em;gap:6px 26px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
 .museum li.hd{font-weight:700;padding:6px 0;border-top:0}.museum .fact{color:var(--mute)}.museum .v{display:grid;gap:8px;justify-items:start}.museum button{font-size:14px;padding:6px 12px}.museum .more{display:none}.museum .fact:focus{outline:none}
 @media(max-width:360px){.conv .sl{grid-template-columns:minmax(0,1fr) auto}.conv .sl input{grid-row:2;grid-column:1/-1}}
-@media(max-width:900px){.tv .stele{margin-inline:auto}.tv,.meter{grid-template-columns:minmax(0,1fr)}.machine{grid-template-columns:minmax(0,1fr)}.museum li{grid-template-columns:minmax(0,1fr);gap:10px}.museum li.hd{display:none}
+/* on a phone the lens buttons stand above the drawing and everything else below it, so that a press shows what it does */
+@media(max-width:900px){.tv,.meter{grid-template-columns:minmax(0,1fr)}.tv{gap:0}.tv .lr{display:contents}.tv h3,.tv .lens{order:-1}.tv .stele{margin:0 auto 20px}.tv .conv,.tv .read{max-width:42em}.machine{grid-template-columns:minmax(0,1fr)}.museum li{grid-template-columns:minmax(0,1fr);gap:10px}.museum li.hd{display:none}
 .museum .v{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.museum .more{display:inline-block}.museum .fact{order:1}.museum li:not(.open) .fact{display:none}}
 </style>
 <section class="band alt" id="rabbit-hole"><div class="wrap">
@@ -356,11 +356,11 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  <ul class="labels js" aria-label="What the labels mean"><li><span class="badge b-ok">Verified</span> Cryptography proves it.</li><li><span class="badge b-mech">Mechanical</span> The calculation is right, but nothing shows that anyone meant it.</li><li><span class="badge b-cond">Conditional</span> It needs an extra assumption.</li><li><span class="badge b-mech">Consistent with chance</span> Random data shows it often.</li><li><span class="badge b-no">Rejected</span> It's wrong.</li></ul>
  <div class="tv"><div class="stele"><div class="tab" id="lTab" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3>Lenses</h3><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><div class="conv" id="conv" hidden>
   <div class="seg" role="group" aria-label="Version of the drawing"><button data-v="chain">On chain</button><button data-v="conv">Recreated</button><button data-v="raw">Raw letters</button></div>
-  <div class="key4" id="cvKey"></div>
-  <p class="n" id="cvN" aria-live="polite"></p>
   <div class="sl"><label for="cvX">Move across</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0"><output id="cvXo" for="cvX"></output></div>
   <div class="sl"><label for="cvY">Move down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0"><output id="cvYo" for="cvY"></output></div>
   <button id="cv0">Put it back</button>
+  <div class="key4" id="cvKey"></div>
+  <p class="n" id="cvN" aria-live="polite"></p>
  </div><div class="read" id="lRead" aria-live="polite"></div></div></div>
  <p class="js" style="margin:48px 0 0">Wallets turn numbers into words with a fixed list of 2,048, so any 11 bits can be read as a word. Three readings that use this:</p>
  <div class="machine">
@@ -392,9 +392,9 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
   <h2>Workshop: engrave your own</h2>
   <p>The original drawing is a picture turned into nine shades: <code>space . , : ; q 1 q z</code>. The q stands for two of them. Pick up to three letters or digits and hide a message in the same format. Then copy it and send it to someone: with the key word they can open it below. Nothing is sent to Bitcoin.</p>
   <form class="form" id="atForm">
-   <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off"></label>
-   <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off"></label>
-   <label for="aK">Key word<input id="aK" value="Engraved" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+   <label for="aL">Letters<input id="aL" value="ZN" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+   <label for="aM">Secret message<input id="aM" value="meet me at the bazaar" maxlength="60" autocomplete="off" autocorrect="off" enterkeyhint="go"></label>
+   <label for="aK">Key word<input id="aK" value="Engraved" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
    <div class="row"><button class="solid" type="submit">Engrave</button><button type="button" id="aCopy">Copy the text</button></div>
    <p class="note" id="aNote">The values in the boxes are examples.</p>
    <p class="note">Don't hide real secrets in it: a key made from one word is easy to guess.</p>
@@ -404,7 +404,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
   <h3 style="margin-top:24px">Open an engraving</h3>
   <label for="aIn" class="note">Paste one that someone sent you, or leave this empty to open the one on this page.</label>
   <textarea id="aIn" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
-  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button><button id="aOrig">Paste the drawing from the block</button></div>
+  <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button><button id="aOrig">Paste the drawing from the block</button></div>
   <p id="aOut" class="mono" aria-live="polite" style="margin-top:10px"></p>
  </div>
  <div class="stele js"><div class="tab" id="aTab" role="img" aria-label="Your engraving"></div></div>
@@ -558,8 +558,8 @@ const amount=s=>Number(s.replace(/[^\d.]/g,"").replace(/^\d{1,3}(\.\d{3})+$/,m=>
 [{want:[21e6/1e4],from:0,why:"MAX_MONEY is 21,000,000 coins. Divided by 10,000, that is 2,100."},
 {want:[238,12],from:4,why:"Voyager's Golden Record is 12 inches wide and carries uranium-238 on its cover. Its slow decay works as a clock. So: 238 ZNN for 12 days."}].forEach((q,i)=>{const f=$(`#quest${i+1}`),out=$(`#questOut${i+1}`),box=[...f.querySelectorAll("input")];
 const reply=ok=>out.innerHTML=ok?`<p>“Expand this notification to see one of the three parts that will lead you to the treasure.”</p><ol class="words" start="${q.from+1}">${PREFIX.slice(q.from,q.from+4).map((w,k)=>`<li><span class="n">${q.from+k+1}</span>${w}</li>`).join("")}</ol><p class="note">${q.why}</p>`:`<p class="no">“You are getting closer!”</p><p class="note">That was the wallet's reply to wrong answers.</p>`;
-f.onsubmit=e=>{e.preventDefault();if(box.some(b=>!b.value.trim()))return out.innerHTML=`<p class="note">Type ${box.length>1?"both numbers":"a number"} first.</p>`;reply(box.every((b,k)=>amount(b.value)===q.want[k]))};
-f.querySelector("[type=button]").onclick=()=>{box.forEach((b,k)=>b.value=q.want[k]);reply(true)}});
+f.onsubmit=e=>{e.preventDefault();if(box.some(b=>!b.value.trim()))out.innerHTML=`<p class="note">Type ${box.length>1?"both numbers":"a number"} first.</p>`;else reply(box.every((b,k)=>amount(b.value)===q.want[k]));near(out)};
+f.querySelector("[type=button]").onclick=()=>{box.forEach((b,k)=>b.value=q.want[k]);reply(true);near(out)}});
 
 /* dig: order */
 const tray=$("#tray");
@@ -574,7 +574,7 @@ function order(mode){const first=new Map(items.map(li=>[li,li.getBoundingClientR
 for(const li of items){const dy=first.get(li)-li.getBoundingClientRect().top;li.style.transition="none";li.style.transform=dy?`translateY(${dy}px)`:""}
 requestAnimationFrame(()=>requestAnimationFrame(()=>items.forEach(li=>{li.style.transition="transform .8s cubic-bezier(.2,.75,.2,1)";li.style.transform=""})));
 $("#oTx").setAttribute("aria-pressed",String(mode!=="v"));$("#oV").setAttribute("aria-pressed",String(mode==="v"))}
-$("#oTx").onclick=()=>order("tx");$("#oV").onclick=()=>order("v");
+$("#oTx").onclick=()=>{order("tx");near(tray)};$("#oV").onclick=()=>{order("v");near(tray)};
 
 /* dig: verification */
 function parse(u){let i=4;const seg=u[4]===0&&u[5]===1;if(seg)i=6;const vi=()=>{const v=u[i++];if(v<0xfd)return v;const n=v===0xfd?2:v===0xfe?4:8;let x=0;for(let k=0;k<n;k++)x+=u[i+k]*2**(8*k);i+=n;return x};
@@ -596,8 +596,9 @@ const addr=bech("bc",[0,...to5(h160)]),prog=txs.every(t=>H(t.outs[1].spk)==="001
 const flat=te.encode(ROWS.join("")),lf=te.encode(ROWS.map(r=>r+"\n").join("")),a=H(await sha256(flat)),b=H(await sha256(lf));
 line(a===ART722,`SHA-256 of the 722-byte canvas is ${short(a)}, the value earlier research published.`);line(b===ART741,`SHA-256 of the 741-byte version with line breaks is ${short(b)}.`);
 log.insertAdjacentHTML("beforeend",`<li class="note">Took ${Math.round(performance.now()-t0)} ms. The code lives in this page; no server was asked.</li>`)}
-$("#vBtn").onclick=()=>verify().catch(e=>{$("#vLog").textContent="Verification stopped: "+e.message});
-$("#liveBtn").onclick=async()=>{const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`,{signal:within(12000)});if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent=`Couldn't reach mempool.space (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks above don't depend on it.`}};
+$("#vBtn").onclick=()=>near($("#vLog"),verify().catch(e=>{$("#vLog").textContent="Verification stopped: "+e.message}));
+async function live(){const o=$("#liveOut");o.textContent="Connecting to mempool.space…";try{let s=0;for(let v=0;v<19;v++){const r=await fetch(`https://mempool.space/api/tx/${TXIDS[v]}/hex`,{signal:within(12000)});if(!r.ok)throw new Error(r.status);if((await r.text()).trim()===RAW[v])s++}o.textContent=`${s}/19 transactions match the raw hex on chain, byte for byte.`}catch(e){o.textContent=`Couldn't reach mempool.space (${e.message||e}). Your network, a browser extension or a sandboxed preview may block outside requests. The checks below don't depend on it.`}}
+$("#liveBtn").onclick=()=>near($("#liveOut"),live());
 
 /* lock */
 const kt=tablet($("#kTab"),ROWS,22),found=new Set(["A"]);
@@ -612,7 +613,7 @@ $("#kTab").addEventListener("keydown",e=>{const go={ArrowUp:[kc.r-1,kc.c],ArrowD
 $("#showAll").onclick=()=>{FIELDS.forEach(f=>found.add(f[0]));markFound()};
 const chipData=[["A",FA],["B",FB],["C",FC],["E",FE]];
 $("#chips").innerHTML=chipData.map(([n,s])=>`<div class="chip" id="chip${n}"><b>${n}</b> ${s.length} characters, <b>${b64d(s).length}</b> bytes</div>`).join("");
-$("#mergeBtn").onclick=()=>{$("#chipB").innerHTML=`<b>B+C</b> 32 characters, <b>23</b> bytes`;$("#chipC").remove();$("#envOut").hidden=false;$("#mergeBtn").disabled=true;$("#mergeBtn").textContent="Joined"};
+$("#mergeBtn").onclick=()=>{$("#chipB").innerHTML=`<b>B+C</b> 32 characters, <b>23</b> bytes`;$("#chipC").remove();$("#envOut").hidden=false;$("#mergeBtn").disabled=true;$("#mergeBtn").textContent="Joined";near($("#envOut p"))};
 markFound();
 let seq=0,hi=0,solvedOnce=false;const tries=new Set();
 const HINTS=["<b>“Quantum computers can't break it.”</b> Zenon's third clue points to the cipher, AES with a key of 256 bits. SHA-256 makes one of that length from any word.","<b>_______</b> The word has seven letters. Bitcoin gained it with block 709,632.","<b>“Never doubt you can make history. You already have.”</b> Zenon's second clue. The post carried the hashtag #Taproot."];
@@ -621,10 +622,10 @@ if(my!==seq)return;if(!w){$("#res").innerHTML=`<div class="h">Type a word. It is
 $("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":"bad"}">${pt?"✓ Tag verified. The envelope is open.":"✗ Tag mismatch. Wrong key."}</div>${pt?`<div class="pt">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
 $("#near").hidden=!(!pt&&w.trim().toLowerCase()==="taproot");if(pt)solved(pt.split(" "))}
 $("#key").addEventListener("input",()=>{clearTimeout(attempt.t);attempt.t=setTimeout(attempt,110)});
-$("#hintBtn").onclick=()=>{if(hi<3){$("#hintBtn").insertAdjacentHTML("beforebegin",`<div class="hint">${HINTS[hi++]}</div>`);if(hi===3)$("#hintBtn").textContent="Show the answer"}else{$("#key").value="Taproot";attempt()}};
+$("#hintBtn").onclick=()=>{if(hi<3){$("#hintBtn").insertAdjacentHTML("beforebegin",`<div class="hint">${HINTS[hi++]}</div>`);if(hi===3)$("#hintBtn").textContent="Show the answer";near($("#hintBtn"))}else{$("#key").value="Taproot";attempt().then(()=>near($("#res")))}};
 
 /* treasure */
-$("#words").innerHTML=PREFIX.map((w,i)=>`<li><span class="n">${i+1}</span>${w}</li>`).join("")+[9,10,11,12].map(i=>`<li class="fresh"><span class="n">${i}</span><input id="w${i}" aria-label="Word ${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="locked"></li>`).join("");
+$("#words").innerHTML=PREFIX.map((w,i)=>`<li><span class="n">${i+1}</span>${w}</li>`).join("")+[9,10,11,12].map(i=>`<li class="fresh"><span class="n">${i}</span><input id="w${i}" aria-label="Word ${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="locked"></li>`).join("");
 const wins=[9,10,11,12].map(i=>$("#w"+i));
 async function check(){const w=wins.map(x=>x.value.trim().toLowerCase()),cs=$("#cs");wins.forEach((x,i)=>x.parentElement.classList.toggle("bad",!!w[i]&&!WORDS.includes(w[i])));
 const miss=w.filter(x=>!x).length;if(miss){cs.textContent=`${miss} ${miss===1?"word":"words"} missing. Open the lock or type them yourself.`;return false}
@@ -652,18 +653,19 @@ async function burnBox(){const b=await burned(),{pub}=await wallet([...PREFIX,"w
 const within=ms=>{const c=new AbortController();setTimeout(()=>c.abort(new Error(`no answer in ${ms/1000} seconds`)),ms);return c.signal};
 const NODES=["https://my.hc1node.com:35997","https://node.zenonhub.io:35997"];
 async function askNode(body){let err;for(const n of NODES)try{const r=await fetch(n,{method:"POST",headers:{"content-type":"application/json"},body,signal:within(12000)});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return{node:new URL(n).hostname,list:j.result.list||[]}}catch(e){err=e}throw err}
-$("#nodeBtn").onclick=async()=>{const btn=$("#nodeBtn"),o=$("#nodeOut");btn.disabled=true;o.innerHTML="<p>Waiting for an answer…</p>";try{const{node,list}=await askNode($("#rpc").textContent);let good=0;for(const b of list)if(await zCheck(b))good++;
+async function ledger(){const btn=$("#nodeBtn"),o=$("#nodeOut");btn.disabled=true;o.innerHTML="<p>Waiting for an answer…</p>";try{const{node,list}=await askNode($("#rpc").textContent);let good=0;for(const b of list)if(await zCheck(b))good++;
 const qsr=b=>`${(Number(b.amount)/1e8).toLocaleString("en-US",{minimumFractionDigits:3})} ${b.token&&b.token.symbol==="QSR"?"QSR":"tokens"}`,rows=[],recv=[];for(const b of list){const at=b.confirmationDetail?when(b.confirmationDetail.momentumTimestamp).split(",")[0]:"not confirmed yet";if(b.height===1)rows.push([1,at,"Genesis. The prize is assigned here."]);else if(b.blockType===2)rows.push([b.height,at,b.hash===BURN.hash?`${qsr(b)} sent to be burned.`:`${qsr(b)} sent to ${esc(b.toAddress.slice(0,12))}…`]);else recv.push([b.height,at])}
 const last=recv[recv.length-1];if(last)rows.push([recv.length>1?`${recv[0][0]}–${last[0]}`:last[0],last[1],`${recv.length} incoming ${recv.length===1?"transfer":"transfers"} of tokens anyone can send. The words are public, so anyone can accept them too.`]);
 o.innerHTML=`<p><b>${good} of ${list.length}</b> blocks from ${esc(node)} have the right hash and signature.</p><table><tr><th>Block</th><th>Date</th><th>What happened</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`}
-catch(e){o.innerHTML=`<p>No node answered (${esc(e.message||e)}). A firewall, a browser extension or a sandboxed preview may block port 35997. The signature check above works without a node.</p>`}btn.disabled=false};
+catch(e){o.innerHTML=`<p>No node answered (${esc(e.message||e)}). A firewall, a browser extension or a sandboxed preview may block port 35997. The signature check above works without a node.</p>`}btn.disabled=false}
+$("#nodeBtn").onclick=()=>near($("#nodeOut"),ledger());
 const step=async(i,txt)=>{const li=$$("#pipe li")[i];li.querySelector("code").textContent=txt;li.classList.add("done");await sleep(160)};
 /* on a phone the result lies below the button, in a low window below the edge, so the page follows it */
 const narrow=()=>matchMedia("(max-width:900px)").matches;
-$("#deriveBtn").onclick=async()=>{const btn=$("#deriveBtn");if(!(await check())){unDerive();$("#addr").textContent="First you need 12 words with a valid checksum";return}btn.disabled=true;wins.forEach(x=>x.readOnly=true);if(narrow())show($(".hzr"));
+$("#deriveBtn").onclick=async()=>{const btn=$("#deriveBtn");if(!(await check())){unDerive();$("#addr").textContent="First you need 12 words with a valid checksum";const x=wins.find(x=>!WORDS.includes(x.value.trim().toLowerCase()));if(x)x.focus();return}btn.disabled=true;wins.forEach(x=>x.readOnly=true);away();if(narrow())show($(".hzr"));
 try{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="…"});$("#addr").textContent="deriving…";
 const{pub,addr}=await wallet([...PREFIX,...wins.map(x=>x.value.trim().toLowerCase())],step),b=await burned();await step(5,!b.ok?"the burn block didn't verify":H(pub)===b.key?`yes, on 23 December 2021 (block ${BURN.hash.slice(0,8)}…)`:`no, another key did: ${b.key.slice(0,16)}…`);
-$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the “Quest address” in Zenon's post of 23 December 2021.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false;wins.forEach(x=>x.readOnly=false);show($("#match"),"nearest")};
+$("#addr").textContent=addr;$("#match").innerHTML=addr===TARGET?`<span class="badge b-ok">Match</span> Identical to the “Quest address” in Zenon's post of 23 December 2021.`:`<span class="badge b-no">No match</span> Target: ${TARGET}`}catch(e){$("#addr").textContent="Derivation stopped: "+e.message}btn.disabled=false;wins.forEach(x=>x.readOnly=false);if(seen($(".hzr")))show($("#match"),"nearest")};
 $("#rpcCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#rpc").textContent);$("#rpcCopy").textContent="Copied"}catch(e){$("#rpcCopy").textContent="Couldn't copy. Select the text and copy it."}};
 
 /* rabbit hole: lenses */
@@ -731,8 +733,8 @@ if(name==="q1")for(let r=0;r<19;r++)for(let c=0;c<38;c++){const s=lt.cell(r,c),c
 if(name==="greens")for(const[r,c,w]of GR)lt.cell(r,c).classList.add(w?"c2":"c0");
 if(name==="fields")for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)lt.cell(r,c).classList.add("f"+n);
 if(fresh)$("#lRead").innerHTML=READ[name]();$$(".lens button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===name)))}
-$$(".lens button").forEach(b=>b.onclick=()=>lens(b.dataset.l));
-$$("#conv .seg button").forEach(b=>b.onclick=()=>{cv.v=b.dataset.v;lens("conv")});
+$$(".lens button").forEach(b=>b.onclick=()=>{lens(b.dataset.l);near($(".tv .stele"))});
+$$("#conv .seg button").forEach(b=>b.onclick=()=>{cv.v=b.dataset.v;lens("conv");near($(".tv .stele"))});
 const nudge=()=>{cv.dx=+$("#cvX").value;cv.dy=+$("#cvY").value;if(cv.v==="chain"&&(cv.dx||cv.dy))cv.v="conv";recast();lens("conv")};$("#cvX").oninput=$("#cvY").oninput=nudge;$("#cv0").onclick=()=>{$("#cvX").value=$("#cvY").value=0;nudge()};
 
 /* word machine */
@@ -753,7 +755,7 @@ const PRE=[
 {id:"mean",t:"Puzzle word",d:`At least one word from a fixed list of “puzzle words” (${MEANW.length} words) shows up in the 40-word reading.`,f:u=>g40(u).some(w=>MEANS.has(w))},
 {id:"res",t:"Two words from the leftovers",d:"The 22 bits left over from the strings give two BIP39 words. In the original: RAZOR NATURE.",f:()=>true},
 {id:"word",t:"Your own word",d:"Does the word you type appear in the 40-word reading?",f:u=>g40(u).includes(($("#cw").value||"").trim().toLowerCase())}];
-$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`:""}</label>`).join("");
+$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">`:""}</label>`).join("");
 /* a new choice makes the last figure worthless, and stops a run that is still counting */
 let turn=0;const blank=()=>{$("#pct").textContent="–";$("#rateBar").style.width="0"};
 const choose=()=>{turn++;$("#runBtn").disabled=false;blank();$("#mOut").textContent="Press “Run the meter” to test this pattern."};$("#presets").addEventListener("input",choose);$("#n").addEventListener("input",choose);
@@ -764,7 +766,7 @@ for(let i=0;i<n;i+=250){const m=Math.min(250,n-i),batch=await Promise.all(Array.
 if(my!==turn)return;for(const u of batch){if(p.f(u))hit++;if(p.id==="res"&&ex.length<3)ex.push(resOf(u))}done+=m;$("#pct").textContent=pct(hit/done);$("#rateBar").style.width=(100*hit/done)+"%";await sleep(0)}
 const o=p.f(ORIG),r=hit/n,v=!o?"Since the original doesn't show it, this pattern says nothing about the drawing.":r>=.05?"So this pattern is no evidence of a hidden message: random envelopes show it often.":"A rare pattern. But count how many patterns were tried: try enough of them and one is bound to look rare.";
 $("#mOut").innerHTML=`In the original: <b>${o?"present":"absent"}</b>. In random universes: <b>${fmt(hit)}</b> of ${fmt(n)}. ${v}${ex.length?`<br><span class="note">Examples from random universes: ${ex.map(esc).join(", ")}</span>`:""}`}finally{if(my===turn)btn.disabled=false}}
-$("#runBtn").onclick=run;
+$("#runBtn").onclick=()=>near($("#mOut").parentElement,run());
 
 /* museum */
 const MUS=[
@@ -785,6 +787,14 @@ const MUS=[
 ["The picture Zenon posted on 15 November 2021 hides a message of its own.","It does hold something you can't see: letters in two greens, six steps apart. They are the colours a code editor gives to JavaScript, one for words and one for the rest. Inside an open bracket they explain all "+GR.length+" characters. No other pixel is out of place.","b-no","Rejected",null,"greens"]];
 $("#museum").innerHTML=`<li class="hd"><span>Claim</span><span>What was found</span><span>Status</span></li>`+MUS.map(([c,f,b,l,p,q],i)=>`<li><div>${c}</div><div class="fact" id="fact${i}" tabindex="-1">${f}</div><div class="v"><span class="badge ${b}">${l}</span><button class="more" aria-expanded="false" aria-controls="fact${i}">What was found</button>${p?`<button data-p="${p}">Test it in the meter</button>`:""}${q?`<button data-q="${q}">${q==="conv"?"Open the converter":"Open the lens"}</button>`:""}</div></li>`).join("");
 const show=(el,block="start")=>el.scrollIntoView({block,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+/* a phone's keyboard goes before an answer is shown, it would cover it */
+const away=()=>{const on=D.activeElement;if(on&&on.matches("input,textarea")&&matchMedia("(pointer:coarse)").matches)on.blur()};
+/* an answer comes into view wherever its button stood. When it takes a while the page goes there again at the end, but not if the visitor has moved on */
+const seen=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+const near=(el,job)=>{const t=performance.now(),go=()=>show(el,"nearest");away();go();if(job)job.finally(()=>{if(performance.now()-t<1e3||seen(el))go()})};
+/* Enter in a box presses its button, as it does in a form */
+const enter=(box,f)=>box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f()}});
+enter($("#key"),()=>near($("#res")));wins.forEach(x=>enter(x,()=>$("#deriveBtn").click()));enter($("#cw"),()=>$("#runBtn").click());enter($("#aTry"),()=>$("#aDec").click());
 /* museum: on a phone each entry shows its claim and label, and opens with a tap */
 $("#museum").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("more")){const li=b.closest("li"),on=li.classList.toggle("open");b.setAttribute("aria-expanded",String(on));b.textContent=on?"Close":"What was found";if(on)li.querySelector(".fact").focus({preventScroll:true});return}if(b.dataset.q){lens(b.dataset.q);show($(".tv"));return}$(`input[name=pre][value=${b.dataset.p}]`).checked=true;show(narrow()?$("#pct"):$(".meter"));run()});
 
@@ -798,17 +808,18 @@ return Array.from({length:rows},(_,r)=>`      ,${Array.from({length:cols},(_,k)=
 function pixels(ch,cols,rows){const cw=10,chh=25,cv=D.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;const x=cv.getContext("2d",{willReadFrequently:true}),read=()=>x.getImageData(0,0,cv.width,cv.height).data;x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);if(read().some((v,i)=>i%4<3&&v>16))throw new Error("canvas");x.fillStyle="#fff";
 x.font="900 200px Archivo, Arial, sans-serif";x.textAlign="left";x.textBaseline="alphabetic";const m=x.measureText(ch),L=m.actualBoundingBoxLeft,Rr=m.actualBoundingBoxRight,A=m.actualBoundingBoxAscent,De=m.actualBoundingBoxDescent,sx=cv.width*.96/Math.max(1,L+Rr),sy=cv.height*.94/Math.max(1,A+De);
 x.setTransform(sx,0,0,sy,cv.width/2-sx*(Rr-L)/2,cv.height/2+sy*(A-De)/2);x.fillText(ch,0,0);const d=read();return(r,k)=>{let sum=0;for(let y=0;y<chh;y++)for(let q=0;q<cw;q++)sum+=d[((r*chh+y)*cv.width+k*cw+q)*4];return sum/(cw*chh)/255}}
-async function forge(e){if(e)e.preventDefault();let bands;try{bands=[...($("#aL").value.trim()||"ZN")].slice(0,3).map(band)}catch(err){$("#aNote").textContent="This browser doesn't let a page read back its own canvas, and other characters need that. A to Z and 0 to 9 always work.";return}let msg=$("#aM").value||" ";if(te.encode(msg).length%3===0)msg+=" ";const k=$("#aK").value;
+async function forge(e){if(e)e.preventDefault();let bands;try{bands=[...($("#aL").value.trim()||"ZN")].slice(0,3).map(band)}catch(err){$("#aNote").textContent="This browser doesn't let a page read back its own canvas, and other characters need that. A to Z and 0 to 9 always work.";if(e)near($("#aNote"));return}let msg=$("#aM").value||" ";if(te.encode(msg).length%3===0)msg+=" ";const k=$("#aK").value;
 const key=await crypto.subtle.importKey("raw",await sha256(te.encode(k)),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(16)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,te.encode(msg)));
 last={iv,ct:c.slice(0,-16),tag:c.slice(-16)};const rows=[`      ;${b64e(iv)};      `,...b64e(last.ct).match(/.{1,24}/g).map(s=>`      ;${s.padEnd(24,"z")};      `)];
 bands.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(last.tag)}.      `)});
-tablet($("#aTab"),rows,22,esc);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent=""}
+tablet($("#aTab"),rows,22,esc);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows × 38 bytes. Each engraving uses a fresh random nonce.`;$("#aOut").textContent="";if(e)near($("#aTab").parentElement)}
 $("#atForm").addEventListener("submit",forge);
 $("#aCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#aTab").dataset.text||"");$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
 /* workshop: an engraving that comes as text. Chat programs cut the blanks at the ends of a line, so it goes by the borders and not by columns. The sealed text always ends in "=", and the z's after it only fill the row */
 const readArt=t=>{const rows=t.split("\n"),body=rows.flatMap(l=>(l.match(/;([\w+/=]{24});/)||[]).slice(1)),tag=rows.flatMap(l=>(l.match(/,([\w+/]{22}==)\./)||[]).slice(1))[0];if(body.length<2||!tag)return null;try{return{iv:b64d(body[0]),ct:b64d(body.slice(1).join("").replace(/=z*$/,"=")),tag:b64d(tag)}}catch(e){return null}};
-$("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aTry").focus();$("#aOut").textContent="Now type the key word from the lock."};
-$("#aDec").onclick=async()=>{const sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`;return}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> ${esc(p.trim())}`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}};
+$("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aOut").textContent="Now type the key word from the lock.";near($("#aOut"));$("#aTry").focus()};
+async function unseal(){const sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`;return}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode($("#aTry").value)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> ${esc(p.trim())}`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}}
+$("#aDec").onclick=()=>unseal().then(()=>near($("#aOut")));
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
 started=true;fit(...fits);

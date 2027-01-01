@@ -95,8 +95,10 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 
 - The first screen says what this is, that the puzzle is solved and that the prize is gone. On a phone that line stands above the drawing.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter.
-  On a phone the page scrolls to an answer that lies below its button. The derived address is in view after the press at
-  any window size, also at 1366 x 625, a common laptop with the browser's bars.
+  The derived address is in view after the press at any window size, also at 1366 x 625, a common laptop with the browser's bars.
+- Every answer comes into view, wherever its button stood: a button's handler ends with `near(answer)`, or `near(answer, job)`
+  when it takes a while. A phone's keyboard goes away first, and a late answer doesn't pull back a visitor who has moved on.
+  Enter in a box presses its button. Without all twelve words the cursor goes to the first box that needs one.
 - The rabbit hole explains its five labels at the top, and no other label is used there. On a phone a museum entry
   shows its claim and label, and opens with a tap.
 - A link to a section (`#lock`) lands there, although the page fills in above it while it starts. Safari doesn't keep its
@@ -154,7 +156,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status
 - Colour is never the only sign in the lenses: what the converter didn't print is underlined too. In Windows' high contrast
   mode the drawing and the bars keep their colours, and a pressed button takes the system's highlight.
 - What only an iPhone does is switched off: larger text when it is turned (`text-size-adjust`), phone links for numbers
-  (`format-detection`), zoom on a double tap (`touch-action`) or on inputs below 16 px, autocorrect in the key and word boxes.
+  (`format-detection`), zoom on a double tap (`touch-action`) or on inputs below 16 px, autocorrect in every box (it made
+  `Btw` of `Btc` in the workshop).
   No other browser shows these, so the tests look for the settings.
 - An older phone (iOS 15): with everything newer taken away the page still verifies, derives and asks a node. So no
   `Array.at`, `AbortSignal.timeout` or `color-mix()`, and `overflow-x: clip` only after `hidden`.
@@ -201,7 +204,7 @@ Design
 - Layout: two-column grids with `grid-template-areas`; side columns are sticky at >= 901 px
   (tray, derivation pipeline, lens column, meter result), and only in windows tall enough to show them whole; one column at <= 900 px, with the mobile
   order set by the areas (title, lead, stele, text, facts; instruction, then stele, then register; words, then pipeline,
-  then history).
+  then history; lens buttons, then stele, then the converter's sliders, then the text).
 - Keep visible focus, `aria-live` on results, `prefers-reduced-motion`, 44 px touch targets.
 
 Working agreements
@@ -264,7 +267,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
    and Filestack's image service, which has the options of image-to-ascii.
 2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 on Apple's simulator of an iPhone 15 Pro: the
-   first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, links to a
-   section, and the phone on its side. That showed the wrong landing of such links, which nothing else had. The derivation
-   and the workshop weren't tried there, and no real phone was. appetize.io's public demo runs that simulator without an
-   account; its `launchUrl` opens a web address, and a session lasts a minute. Type with single keys, not with pasted text.
+   first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, the
+   derivation with its result in view, the workshop, links to a section, and the phone on its side. That showed the wrong
+   landing of such links and the autocorrect in the workshop, which nothing else had. No real phone was tried. appetize.io's
+   public demo runs that simulator without an account; its `launchUrl` opens a web address, and a session lasts a minute.
+   Send single keys, not pasted text, and wait a second after every tap that moves the page.
