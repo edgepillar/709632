@@ -339,6 +339,9 @@ async def main():
                 await pg.reload(); await ready(pg)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
+            if w == 720:
+                thin = await pg.evaluate("Math.min(...[...document.querySelectorAll('.tl li > span:not(.src)')].map(e => e.getBoundingClientRect().width))")
+                check("the timeline's text has room at a medium width", thin > 360, str(thin))
 
         # Landmarks for screen readers
         marks = await pg.evaluate("['header', 'nav', 'main', 'footer'].map(t => document.querySelectorAll(t).length)")
@@ -469,6 +472,8 @@ async def main():
         loose = await hand.evaluate("[...document.querySelectorAll('input, textarea')].filter(e => !['radio', 'range'].includes(e.type)"
                                     " && e.inputMode !== 'numeric' && e.getAttribute('autocorrect') !== 'off').map(e => e.id)")
         check("an iPhone has no leave to change what is typed", not loose, str(loose))
+        sticky = await hand.evaluate("[...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => (r.selectorText || '').includes(':hover')).map(r => r.selectorText)")
+        check("a touched button doesn't keep the look of a pointer above it", not sticky and "@media(hover:hover)" in html, str(sticky))
 
         async def tap(selector, block="center"):
             x, y = await hand.evaluate("([s, block]) => { const e = document.querySelector(s); e.scrollIntoView({block});"

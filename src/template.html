@@ -49,12 +49,13 @@ h2{font-size:clamp(28px,3.2vw,40px);font-stretch:100%;margin-bottom:18px}
 h2::before{content:"// ";content:"// " / "";color:var(--gl);font-weight:500}
 h3{font-size:20px;font-stretch:100%;font-weight:750;margin-bottom:8px}
 p{margin:0 0 1em;max-width:66ch}
-a{color:inherit;text-decoration-color:rgba(59,218,87,.6);text-underline-offset:3px}a:hover{color:var(--gl)}
+a{color:inherit;text-decoration-color:rgba(59,218,87,.6);text-underline-offset:3px}@media(hover:hover){a:hover{color:var(--gl)}}
 code,pre,.mono{font-family:Inconsolata,Consolas,Menlo,monospace}code{overflow-wrap:anywhere}
 .wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(40px,5.5vw,84px) max(5vw,16px)}.alt{background:var(--panel);border-block:1px solid var(--line)}
 button{font:inherit;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;font-weight:700;min-height:44px;padding:9px 18px;border-radius:3px;border:1px solid var(--soft);background:transparent;color:inherit;cursor:pointer}
-button:not(:disabled):hover{border-color:var(--gl);color:var(--gl)}
-button.solid{background:var(--gl);color:#000;border-color:var(--gl)}button.solid:not(:disabled):hover{color:#000;box-shadow:0 0 22px var(--glow)}
+/* only where there is a pointer: a phone keeps this look on the button that was touched last */
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--gl);color:var(--gl)}}
+button.solid{background:var(--gl);color:#000;border-color:var(--gl)}@media(hover:hover){button.solid:not(:disabled):hover{color:#000;box-shadow:0 0 22px var(--glow)}}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:#000;color:var(--ink);caret-color:var(--gl)}
@@ -86,7 +87,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 30px;min-height:60px}
 .brand{display:inline-flex;align-items:center;min-height:44px;gap:.5em;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:800;font-stretch:115%;font-size:21px;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl);box-shadow:0 0 10px var(--glow)}
-.nav{display:flex;flex-wrap:wrap;gap:0 20px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px}.nav a{text-decoration:none;padding:9px 0;color:var(--mute)}.nav a:hover{color:var(--gl)}
+.nav{display:flex;flex-wrap:wrap;gap:0 20px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px}.nav a{text-decoration:none;padding:9px 0;color:var(--mute)}@media(hover:hover){.nav a:hover{color:var(--gl)}}
 @media(min-width:900px) and (min-height:560px){.top{position:sticky;top:0}}
 @media(max-width:600px){.top .wrap{gap:0;padding-top:6px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}.nav a{flex:none}.nav::-webkit-scrollbar{display:none}}
 </style>
@@ -103,7 +104,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .hero .d{grid-area:d}.hero .st{grid-area:st;margin:0}.hero .facts{grid-area:f}
 .hero .dek{grid-area:k;font-size:18px;line-height:1.6;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 30px}.cta a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:3px;border:1px solid var(--soft);font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;font-weight:700;text-decoration:none;background:#000}
-.cta a:hover{border-color:var(--gl);color:var(--gl)}.cta a.solid{background:var(--gl);border-color:var(--gl);color:#000}.cta a.solid:hover{color:#000;box-shadow:0 0 22px var(--glow)}
+@media(hover:hover){.cta a:hover{border-color:var(--gl);color:var(--gl)}}.cta a.solid{background:var(--gl);border-color:var(--gl);color:#000}@media(hover:hover){.cta a.solid:hover{color:#000;box-shadow:0 0 22px var(--glow)}}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--line);background:rgba(0,0,0,.72)}
 .facts dt,.facts dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.facts dt{padding-right:22px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;color:var(--mute)}
 .hero .stele{margin-inline:0}
@@ -413,7 +414,8 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
 <style>
 .tl{list-style:none;margin:20px 0 0;padding:0}.tl li{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) auto;gap:4px 28px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
 .tl time{font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:700;font-size:18px;line-height:1.3;color:var(--gl)}
-@media(max-width:700px){.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.tl li{grid-template-columns:12em minmax(0,1fr)}.tl .src{grid-column:2}}
+@media(max-width:700px){.tl li{grid-template-columns:minmax(0,1fr)}.tl .src{grid-column:1}}
 </style>
 <section class="band alt" id="timeline"><div class="wrap">
  <h2>Timeline</h2>
