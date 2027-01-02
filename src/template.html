@@ -840,11 +840,12 @@ const myWord=()=>($("#cw").value.trim()||$("#cw").placeholder).toLowerCase(),ali
 $("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" placeholder="gold" aria-label="Word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">`:""}</label>`).join("");
 /* a new choice makes the last figure worthless, and stops a run that is still counting */
 let turn=0;const blank=()=>{$("#pct").textContent="–";$("#rateBar").style.width="0"};
-const name=()=>{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value);$("#mName").textContent=p.id==="word"?`Your own word, “${myWord()}”`:p.t;return p};
+/* the name above the figure. A screen reader hears it, so the word itself joins only when the meter runs, not letter by letter */
+const name=word=>{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value),t=p.t+(word&&p.id==="word"?`, “${myWord()}”`:"");if($("#mName").textContent!==t)$("#mName").textContent=t;return p};
 const choose=()=>{turn++;$("#runBtn").disabled=false;blank();name();$("#mOut").textContent="Press “Run the meter” to test this pattern."};$("#presets").addEventListener("input",choose);$("#n").addEventListener("input",choose);
 /* a click or a key in the box for a word of your own picks that pattern; a label doesn't do that for a box inside it */
 const own=()=>{const r=$("input[name=pre][value=word]");if(!r.checked){r.checked=true;choose()}};$("#cw").addEventListener("input",own);$("#cw").addEventListener("click",own);
-async function run(){const my=++turn,btn=$("#runBtn");btn.disabled=true;$("#mOut").textContent="Counting…";try{const p=name(),n=+$("#n").value;
+async function run(){const my=++turn,btn=$("#runBtn");btn.disabled=true;$("#mOut").textContent="Counting…";try{const p=name(true),n=+$("#n").value;
 if(p.id==="word"&&!WORDS.includes(myWord())){blank();$("#mOut").innerHTML=`<span style="color:var(--bad)">“${esc(myWord())}” isn't one of the 2,048 words that wallets use.</span> Try ${listed(alike(myWord())).replace(/ and ([^ ]+)$/," or $1")}.`;return}
 const key=await crypto.subtle.importKey("raw",await sha256(te.encode("Taproot")),"AES-GCM",false,["encrypt"]),pt=te.encode("wall nation drive smoke");let hit=0,done=0;const ex=[];
 for(let i=0;i<n;i+=250){const m=Math.min(250,n-i),batch=await Promise.all(Array.from({length:m},()=>{const iv=crypto.getRandomValues(new Uint8Array(16));return crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,pt).then(c=>{c=new Uint8Array(c);return{A:iv,B:c.slice(0,18),C:c.slice(18,23),E:c.slice(23)}})}));
@@ -890,7 +891,7 @@ const unfold=(li,on)=>{const b=li.querySelector(".more");li.classList.toggle("op
 const arrive=()=>{const li=D.getElementById(location.hash.slice(1));$$(".museum .here").forEach(x=>x.classList.remove("here"));if(li&&li.matches(".museum li")){unfold(li,true);li.classList.add("here")}};
 arrive();addEventListener("hashchange",arrive);
 /* a button that leads to another part leaves a step behind, so that a phone's Back returns to it and doesn't leave the site. The browser would go to the old height, but another lens has a longer or a shorter text above the museum. So the step remembers the theory, for one time: later on the same step may be left from elsewhere */
-const mark=()=>{const s=history.state||{};if(!s.key){s.key="at"+Math.random();history.replaceState(s,"")}return s.key};
+const mark=()=>{const s=history.state||{};if(!s.key){s.key="at"+Math.random();try{history.replaceState(s,"")}catch(e){}}return s.key};
 const jump=(b,id,el)=>{try{mark();history.replaceState({...history.state,from:b.closest("li").id},"");history.pushState(null,"","#"+id);mark()}catch(e){}show(el)};
 addEventListener("popstate",e=>{const li=e.state&&D.getElementById(e.state.from);if(!li)return;history.replaceState({key:e.state.key},"");for(const ms of[0,120])setTimeout(()=>li.querySelector("[data-q],[data-p]").scrollIntoView({block:"center"}),ms)});
 const copyPin=a=>{const done=()=>{a.textContent="# link copied";$("#pinSay").textContent="Link copied.";setTimeout(()=>{a.textContent="#";$("#pinSay").textContent=""},2500)};try{navigator.clipboard.writeText($("link[rel=canonical]").href+a.hash).then(done,()=>{})}catch(e){}};

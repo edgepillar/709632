@@ -432,8 +432,8 @@ async def main():
         # A word of your own counts as soon as it is typed, whatever pattern was chosen before
         await pg.check("input[name=pre][value=sel]", force=not await frames(pg))
         await pg.fill("#cw", "zoo")
-        picked = await pg.evaluate("[document.querySelector('input[name=pre]:checked').value, document.querySelector('#pct').textContent]")
-        check("typing a word of your own picks its pattern", picked == ["word", "–"], str(picked))
+        picked = await pg.evaluate("[document.querySelector('input[name=pre]:checked').value, document.querySelector('#pct').textContent, document.querySelector('#mName').textContent]")
+        check("typing a word of your own picks its pattern, and a screen reader doesn't hear every letter of it", picked == ["word", "–", "Your own word"], str(picked))
         await pg.fill("#cw", "treasure"); await pg.press("#cw", "Enter"); await pg.wait_for_timeout(200)
         told = await pg.inner_text("#mOut")
         tips = re.findall(r"[a-z]+", told.split("Try ")[-1].replace(" or ", " "))
