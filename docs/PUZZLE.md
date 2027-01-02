@@ -671,7 +671,8 @@ columns, to a twentieth of a column. For the second run that can't be said: rows
 looks the same when it slides along its slant, and placements that do equally well put the emblem on 26, 27 or 28 columns.
 No picture at hand prints either half without a crop. 577 emblems in pictures from the chats, the posts and the archived
 sites were converted whole, with any number of columns and rows, and the best get 287 of the 304 characters in rows 11 to
-18 and 147 of 152 in rows 4 to 7.
+18 and 147 of 152 in rows 4 to 7. jp2a spreads the rows differently, so the larger ones were tried its way, too: 317 of the lower half's
+344 characters at best with its own number of rows, and 144 of 152 in rows 4 to 7 with any. So somebody cut the emblem out, or used a file that isn't known.
 
 ### The posted picture
 
