@@ -137,7 +137,7 @@ def page(source: Path, frame: Path, look: str, root: Path):
     # A link leads to the section: a heading that stays has no fixed place to go to
     first, *pieces = re.split(r"(?m)^(?=<h[2-9] id=)", body)
     assert len(pieces) == len(heads), "a heading that doesn't start a line"
-    body = first + "\n".join("<section" + re.sub(r"^<(h\d)( id=\S+)>", r"\2><\1>", x.rstrip()) + "</section>" for x in pieces)
+    body = first + "\n".join("<section" + " class=part" * x.startswith("<h2") + re.sub(r"^<(h\d)( id=\S+)>", r"\2><\1>", x.rstrip()) + "</section>" for x in pieces)
     out = frame.read_text(encoding="utf-8")
     for mark, what in (("__LOOK__", look), ("__MENU__", menu), ("__BODY__", body)):
         assert out.count(mark) == 1, f"{mark} must appear exactly once in {frame}"

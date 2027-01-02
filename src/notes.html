@@ -35,7 +35,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset
 .top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
 .brand{display:inline-flex;align-items:center;min-height:52px;gap:.5em;font:800 21px Inconsolata,Consolas,Menlo,monospace;font-stretch:115%;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl)}
-.top p{margin:0;display:flex;gap:0 22px}.top p a{display:inline-flex;align-items:center;min-height:44px;font:16px Inconsolata,Consolas,Menlo,monospace;color:var(--mute);text-decoration:none}@media(min-width:901px){.top p a+a{display:none}}
+.top p{margin:0;display:flex;gap:0 22px}.top p a{display:inline-flex;align-items:center;min-height:44px;font:16px Inconsolata,Consolas,Menlo,monospace;color:var(--mute);text-decoration:none}@media(min-width:901px){.top p a+a{display:none}}@media(max-width:340px){.top div{flex-wrap:nowrap;gap:0 10px}.brand{font-size:17px}.top p{gap:0 12px}.top p a{font-size:14px}}
 main{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:17em minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 nav{position:sticky;top:80px;max-height:calc(100vh - 104px);overflow-y:auto;font-size:15px;line-height:1.35}
 nav ul{list-style:none;margin:0;padding:0}nav a{display:block;padding:6px 0;text-decoration:none;color:var(--mute)}nav .in a{padding-left:1.1em}nav .deep a{padding-left:2.2em}
@@ -43,7 +43,7 @@ summary{font:750 20px Inconsolata,Consolas,Menlo,monospace;margin-bottom:8px;cur
 article{max-width:50em}article>:first-child{margin-top:0}
 h1,h2,h3,h4{font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;font-stretch:112%;margin:0 0 20px}h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:0 0 .5em}h3{font-size:21px;font-weight:750;margin:0 0 .4em}h4{font-size:18px;font-weight:700;margin:0 0 .4em}
-section{padding-top:30px}section:has(>h2){margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+section{padding-top:30px}.part{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 /* the heading of the piece that is being read stays below the bar, and the next one pushes it away. A link to a piece still lands right under the bar. Safari before 16 keeps the headings in the text */
 section{scroll-margin-top:-84px}@supports(overflow:clip){section>h2,section>h3,section>h4{position:sticky;top:53px;z-index:1;background:var(--bg);box-shadow:0 5px 5px var(--bg);padding:8px 0 7px;margin-top:-8px}}
 h2::before{content:"// ";content:"// " / "";color:var(--gl);font-weight:500}

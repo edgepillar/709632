@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZc09h4ajun9bnAf9+pe9Su4dLsAIxbBgAzoPPZzIsE='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ROqmjn4mCxKMSgPZQOkrwa71pnfks+a2gsNofV92wK0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -224,7 +224,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:40px;counter-reset:s}
 .steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px}
 .steps>li::before{counter-increment:s;content:counter(s,decimal-leading-zero);width:44px;height:44px;border-radius:3px;border:1px solid var(--gl);color:var(--gl);display:grid;place-items:center;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:800;font-size:19px}
-.k1{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"t s" "r s";gap:0 24px;align-items:start}.k1 .kt{grid-area:t}.k1 .kr{grid-area:r}.k1 .stele{grid-area:s}
+.k1{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"t s" "r s";gap:0 24px;align-items:start}.k1 .kt{grid-area:t}.k1 .kr{grid-area:r}.k1 .ks{grid-area:s}
 .say{width:0;min-width:100%;min-height:1.5em;margin:12px 0 0;font-size:14px;line-height:1.5;text-align:center;color:#9fd8ad}
 #kTab:focus{outline:none}#kTab:focus-visible{outline:2px solid var(--or);outline-offset:8px;border-radius:2px}#kTab:focus-visible span.cur{background:var(--or);color:#000;text-shadow:none}#kTab span{cursor:pointer}#kTab span.hit{background:var(--gl);color:#000}#kTab span.miss{background:#6b1d1d}
 .finds{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--soft)}.finds li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.finds b{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:20px;color:var(--or)}.finds .s{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;overflow-wrap:anywhere}.finds li:not(.on) .s{color:var(--mute)}.finds .w{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -238,7 +238,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .res .go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:3px;background:var(--or);color:#000;font-weight:700;text-decoration:none}
 .hints{display:grid;gap:10px;margin-top:14px}.hints button{justify-self:start}.hint{border-left:3px solid var(--or);padding:2px 0 2px 12px}
 .near{margin-top:14px;padding:12px 14px;border:1px solid var(--or);border-radius:3px;background:#000}
-@media(max-width:900px){.k1,.lock{grid-template-columns:minmax(0,1fr)}.lock{grid-template-rows:auto;grid-template-areas:"a" "r" "b"}.k1{grid-template-rows:auto;grid-template-areas:"t" "s" "r"}.k1 .stele{margin:4px 0 22px}}
+@media(max-width:900px){.k1,.lock{grid-template-columns:minmax(0,1fr)}.lock{grid-template-rows:auto;grid-template-areas:"a" "r" "b"}.k1{grid-template-rows:auto;grid-template-areas:"t" "s" "r"}.k1 .ks{margin:4px 0 22px}}
 @media(max-width:600px){.steps>li{grid-template-columns:minmax(0,1fr)}.steps>li::before{margin-bottom:10px}.finds li{grid-template-columns:2em minmax(0,1fr);gap:2px 10px}.finds .w{grid-column:2}}
 </style>
 <section class="band alt" id="lock"><div class="wrap">
@@ -248,7 +248,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
   <li><div class="k1">
    <div class="kt"><h3>Find the four strings</h3><p>The drawing holds four strings in Base64, which writes data as letters, digits and = signs. Tap each one, or focus the drawing and use the arrow keys and Enter. A is already marked as an example.</p></div>
    <div class="kr"><p><b id="kCount" aria-live="polite">1/4 found</b></p><ol class="finds" id="finds" aria-label="Find register"></ol><button id="showAll">Show all</button></div>
-   <div class="stele"><div class="tab num" id="kTab" translate="no" tabindex="0" role="application" aria-label="The drawing, 19 rows of 38 characters. Move with the arrow keys and pick with Enter."></div><p class="say" id="kSay" aria-live="polite">Rows and columns are counted from 0.</p></div>
+   <div class="ks"><div class="stele"><div class="tab num" id="kTab" translate="no" tabindex="0" role="application" aria-label="The drawing, 19 rows of 38 characters. Move with the arrow keys and pick with Enter."></div><p class="say" id="kSay" aria-live="polite">Rows and columns are counted from 0.</p></div></div>
   </div></li>
   <li><div>
    <h3>Weigh the bytes</h3><p>Decode the Base64 and each string turns into a pile of bytes. Do the numbers look familiar?</p>
@@ -296,7 +296,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .src{font-size:13px;color:var(--mute);white-space:nowrap}
 pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:12px;font-size:14px;overflow-x:auto;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 /* a column that is taller than the window must not stick, or its end, the address, can't be reached */
-@media(min-width:901px) and (min-height:760px){.hzr{position:sticky;top:84px}}
+@media(min-width:901px) and (min-height:900px){.hzr{position:sticky;top:84px}}
 @media(max-width:900px){.hz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "f"}.hzr{margin-top:30px}}
 @media(max-width:600px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}.fate li{grid-template-columns:minmax(0,1fr);padding-bottom:0}.fate .src{display:block;font-size:15px}.fate a.src,.fate .src a{display:inline-flex;align-items:center;min-height:44px}.fate a.src{display:flex;width:fit-content}}
 </style>
@@ -386,7 +386,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  <p>The puzzle is solved and the solution is proven. But over the years people have explored dozens of other readings of the drawing: punctuation scales, mirror symmetries, hidden words. Is there a second message? None of these readings has produced one that can be verified, and Zenon's posts asked for nothing beyond “the missing words”. The first lens shows why: most of the drawing came straight out of a stock image-to-text converter. Look through the others, then test a pattern against random universes.</p>
  <ul class="labels js" aria-label="What the labels mean"><li><span class="badge b-ok">Verified</span> Cryptography proves it.</li><li><span class="badge b-mech">Mechanical</span> The calculation is right, but nothing shows that anyone meant it.</li><li><span class="badge b-cond">Conditional</span> It needs an extra assumption.</li><li><span class="badge b-mech">Consistent with chance</span> Random data shows it often.</li><li><span class="badge b-no">Rejected</span> It's wrong.</li></ul>
  <p class="jump js"><span class="note">In this part:</span><a href="#lenses">Lenses</a><a href="#readings">Word readings</a><a href="#meter">Meter</a><a href="#theories">Museum</a><a href="#open">Still open</a></p>
- <div class="tv"><div class="stele"><div class="tab num" id="lTab" translate="no" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3 id="lenses">Lenses</h3><p class="note">Each one colours the drawing to show one way to read it.</p><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><p class="cap" id="lCap" aria-live="polite"></p><div class="conv" id="conv" hidden>
+ <div class="tv" id="lenses"><div class="stele"><div class="tab num" id="lTab" translate="no" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3>Lenses</h3><p class="note">Each one colours the drawing to show one way to read it.</p><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><p class="cap" id="lCap" aria-live="polite"></p><div class="conv" id="conv" hidden>
   <div class="seg" role="group" aria-label="Version of the drawing"><button data-v="chain">On chain</button><button data-v="conv">Recreated</button><button data-v="raw">Raw letters</button></div>
   <div class="sl"><label for="cvX">Move across</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvXo" for="cvX"></output></div>
   <div class="sl"><label for="cvY">Move down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvYo" for="cvY"></output></div>
@@ -412,18 +412,19 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  </div>
  <h3 class="js" id="theories" style="margin-top:52px">Museum of beautiful theories</h3>
  <p class="js" id="musN"></p>
+ <p class="vh" id="pinSay" aria-live="polite"></p>
  <ol class="museum" id="museum"></ol>
  <p class="js" style="margin:22px 0 12px">Is one missing? <a href="https://github.com/edgepillar/709632/issues/new?template=theory.yml">Describe it on GitHub</a>, with a way to check it. <a href="https://709632.com/notes#second-layer-readings-and-their-status">The notes</a> have the evidence behind every verdict.</p>
  <h3 id="open" style="margin-top:44px">Still open: how was it drawn?</h3>
- <p>Two things can't be found out from the chain: which program and picture made the drawing, and why <a href="#lenses">four of its characters</a>, the q, q, q and 1 in rows 4 to 7, aren't what a converter prints there. Every public source that turned up was searched without an answer, so only somebody who was there can tell.</p>
+ <p>Two things can't be found out from the chain: which program and picture made the drawing, and why <a href="#lenses" data-q="conv">four of its characters</a>, the q, q, q and 1 in rows 4 to 7, aren't what a converter prints there. Every public source that turned up was searched without an answer, so only somebody who was there can tell.</p>
  <p>Do you know, or do you still have the file? Two public programs come close: <a href="https://709632.com/notes#jp2a-and-the-lower-half">jp2a</a> for the lower half and <a href="https://709632.com/notes#a-real-tool-and-a-real-file">image2ascii</a> for rows 4 to 7. If one of them rings a bell, a yes is enough. So is a file name or a screenshot, and you don't need to say who you are. <a href="https://github.com/edgepillar/709632/issues/5">Answer on GitHub</a>; it asks for an account, but any name will do.</p>
 </div></section>
 
 <style>
-.at{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"l r" "d r";gap:0 clamp(24px,4vw,56px);align-items:start}.atl{grid-area:l}.atd{grid-area:d}.at>.stele{grid-area:r}
+.at{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"l r" "d r";gap:0 clamp(24px,4vw,56px);align-items:start}.atl{grid-area:l}.atd{grid-area:d}.ar{grid-area:r}
 textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,monospace;padding:10px 12px;margin:4px 0 12px;border:1px solid var(--line);border-radius:3px;background:#000;color:var(--gl);caret-color:var(--gl);resize:vertical;white-space:pre;overflow:auto}textarea:focus{border-color:var(--gl)}textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .form{display:grid;gap:14px;margin-top:6px}.form p{margin:0}.form label{display:grid;gap:4px;font-weight:650;font-size:15px}.row{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:900px){.at{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "d"}.at>.stele{margin-top:20px}}
+@media(max-width:900px){.at{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "d"}.ar{margin-top:20px}}
 </style>
 <section class="band" id="workshop"><div class="wrap at">
  <div class="atl">
@@ -446,7 +447,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
   <div class="row"><input id="aTry" placeholder="key word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Decryption key" style="flex:1 1 180px"><button id="aDec">Decrypt</button><button id="aOrig">Paste the drawing from the block</button></div>
   <p id="aOut" class="mono" aria-live="polite" style="margin-top:10px"></p>
  </div>
- <div class="stele js"><div class="tab" id="aTab" translate="no" role="img" aria-label="Your engraving"></div></div>
+ <div class="ar js"><div class="stele"><div class="tab" id="aTab" translate="no" role="img" aria-label="Your engraving"></div></div></div>
 </div></section>
 
 <style>
@@ -706,7 +707,7 @@ if(!ok)return no(said);$("#cs").innerHTML=said;return true}
 /* a changed word makes the last derivation worthless, so it goes */
 const unDerive=()=>{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="waiting"});$("#addr").textContent="No address derived yet";$("#match").className="note";$("#match").textContent=`Target: ${TARGET}`};
 wins.forEach(x=>x.addEventListener("input",()=>{unDerive();check()}));
-function solved(ws){if(solvedOnce)return;solvedOnce=true;ws.forEach((w,i)=>{if(!wins[i].value)wins[i].value=w});check()}
+function solved(ws){if(solvedOnce)return;solvedOnce=true;unDerive();ws.forEach((w,i)=>{if(!wins[i].value)wins[i].value=w});check()}
 /* treasure: words -> seed -> key -> address */
 async function wallet(ws,step=async()=>{},pass=""){const base=await crypto.subtle.importKey("raw",te.encode(ws.join(" ")),"PBKDF2",false,["deriveBits"]);
 const seed=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-512",salt:te.encode("mnemonic"+pass.normalize("NFKD")),iterations:2048},base,512));await step(0,"seed "+short(H(seed)));
@@ -815,6 +816,7 @@ if(name==="greens")for(const[r,c,w]of GR)lt.cell(r,c).classList.add(w?"c2":"c0")
 if(name==="fields")for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)lt.cell(r,c).classList.add("f"+n);
 if(fresh){$("#lCap").textContent=CAP[name];$("#lRead").innerHTML=READ[name]()}$$(".lens button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===name)))}
 $$(".lens button").forEach(b=>b.onclick=()=>{lens(b.dataset.l);near($(".tv .stele"))});
+$$("a[data-q]").forEach(a=>a.addEventListener("click",()=>lens(a.dataset.q)));
 $$("#conv .seg button").forEach(b=>b.onclick=()=>{cv.v=b.dataset.v;lens("conv");near($(".tv .stele"))});
 const nudge=()=>{cv.dx=+$("#cvX").value;cv.dy=+$("#cvY").value;if(cv.v==="chain"&&(cv.dx||cv.dy))cv.v="conv";recast();lens("conv")};$("#cvX").oninput=$("#cvY").oninput=nudge;$("#cv0").onclick=()=>{$("#cvX").value=$("#cvY").value=0;nudge()};
 
@@ -887,10 +889,10 @@ const unfold=(li,on)=>{const b=li.querySelector(".more");li.classList.toggle("op
 /* each has its own address. Whoever follows it finds the entry open and marked */
 const arrive=()=>{const li=D.getElementById(location.hash.slice(1));$$(".museum .here").forEach(x=>x.classList.remove("here"));if(li&&li.matches(".museum li")){unfold(li,true);li.classList.add("here")}};
 arrive();addEventListener("hashchange",arrive);
-/* a button that leads to another part leaves a step behind, so that a phone's Back returns to it and doesn't leave the site. The browser would go to the old height, but another lens has a longer or a shorter text above the museum. So the step remembers the theory */
+/* a button that leads to another part leaves a step behind, so that a phone's Back returns to it and doesn't leave the site. The browser would go to the old height, but another lens has a longer or a shorter text above the museum. So the step remembers the theory, for one time: later on the same step may be left from elsewhere */
 const jump=(b,id,el)=>{try{history.replaceState({from:b.closest("li").id},"");history.pushState(null,"","#"+id)}catch(e){}show(el)};
-addEventListener("popstate",e=>{const li=e.state&&D.getElementById(e.state.from);if(li)for(const ms of[0,120])setTimeout(()=>li.querySelector("[data-q],[data-p]").scrollIntoView({block:"center"}),ms)});
-const copyPin=a=>{const done=()=>{a.textContent="# link copied";setTimeout(()=>a.textContent="#",2500)};try{navigator.clipboard.writeText($("link[rel=canonical]").href+a.hash).then(done,()=>{})}catch(e){}};
+addEventListener("popstate",e=>{const li=e.state&&D.getElementById(e.state.from);if(!li)return;history.replaceState(null,"");for(const ms of[0,120])setTimeout(()=>li.querySelector("[data-q],[data-p]").scrollIntoView({block:"center"}),ms)});
+const copyPin=a=>{const done=()=>{a.textContent="# link copied";$("#pinSay").textContent="Link copied.";setTimeout(()=>{a.textContent="#";$("#pinSay").textContent=""},2500)};try{navigator.clipboard.writeText($("link[rel=canonical]").href+a.hash).then(done,()=>{})}catch(e){}};
 $("#museum").addEventListener("click",e=>{const a=e.target.closest(".pin"),b=e.target.closest("button");if(a)copyPin(a);if(!b||b.form)return;if(b.classList.contains("more")){const li=b.closest("li"),on=!li.classList.contains("open");unfold(li,on);if(on)li.querySelector(".fact").focus({preventScroll:true});return}if(b.dataset.q){lens(b.dataset.q);jump(b,"lenses",narrow()?$("#lCap"):$(".tv"));return}$(`input[name=pre][value=${b.dataset.p}]`).checked=true;jump(b,"meter",narrow()?$("#pct"):$(".meter"));run()});
 
 /* museum: the twelve words with a visitor's passphrase. The first block of a wallet says since when it is in use */
@@ -912,35 +914,38 @@ return Array.from({length:rows},(_,r)=>`      ,${Array.from({length:cols},(_,k)=
 function pixels(ch,cols,rows){const cw=10,chh=25,cv=D.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;const x=cv.getContext("2d",{willReadFrequently:true}),read=()=>x.getImageData(0,0,cv.width,cv.height).data;x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);if(read().some((v,i)=>i%4<3&&v>16))throw new Error("canvas");x.fillStyle="#fff";
 x.font="900 200px Archivo, Arial, sans-serif";x.textAlign="left";x.textBaseline="alphabetic";const m=x.measureText(ch),L=m.actualBoundingBoxLeft,Rr=m.actualBoundingBoxRight,A=m.actualBoundingBoxAscent,De=m.actualBoundingBoxDescent,sx=cv.width*.96/Math.max(1,L+Rr),sy=cv.height*.94/Math.max(1,A+De);
 x.setTransform(sx,0,0,sy,cv.width/2-sx*(Rr-L)/2,cv.height/2+sy*(A-De)/2);x.fillText(ch,0,0);const d=read();return(r,k)=>{let sum=0;for(let y=0;y<chh;y++)for(let q=0;q<cw;q++)sum+=d[((r*chh+y)*cv.width+k*cw+q)*4];return sum/(cw*chh)/255}}
-/* workshop: a box that is left empty counts as its example. The engraving follows the boxes, so that the text to copy is never an older one */
-const filled=s=>$(s).value.trim()||$(s).placeholder;let behind=false,forged=0;
-async function forge(e){if(e)e.preventDefault();clearTimeout(forge.t);const my=++forged;let bands;try{bands=[...filled("#aL")].slice(0,3).map(band)}catch(err){$("#aNote").textContent="This browser doesn't let a page read back its own canvas, and other characters need that. A to Z and 0 to 9 always work.";if(e)near($("#aNote"));return false}let msg=filled("#aM");if(te.encode(msg).length%3===0)msg+=" ";const k=filled("#aK");
-const key=await crypto.subtle.importKey("raw",await sha256(te.encode(k)),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(16)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,te.encode(msg)));if(my!==forged)return false;
-last={iv,ct:c.slice(0,-16),tag:c.slice(-16)};const rows=[`      ;${b64e(iv)};      `,...b64e(last.ct).match(/.{1,24}/g).map(s=>`      ;${s.padEnd(24,"z")};      `)];
-bands.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(last.tag)}.      `)});
-tablet($("#aTab"),rows,22,esc);$("#aTab").dataset.text=rows.join("\n");$("#aNote").textContent=`${rows.length} rows of 38 characters. They open with the key word “${k}”. A fresh random number goes into each engraving, so no two are alike.`;$("#aOut").textContent="";$("#aCopy").textContent="Copy the text";behind=false;if(e)near($("#aTab").parentElement);return true}
-$("#atForm").addEventListener("submit",forge);
-$("#atForm").addEventListener("input",()=>{behind=true;$("#aCopy").textContent="Copy the text";clearTimeout(forge.t);forge.t=setTimeout(forge,250)});
-$("#aCopy").onclick=async()=>{if(behind&&!await forge())return near($("#aNote"));try{await navigator.clipboard.writeText($("#aTab").dataset.text||"");$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
+/* workshop: a box that is left empty counts as its example. The engraving is worked out at every change, so that the text is ready when the button to copy it is pressed: Safari copies only inside the press itself. It is drawn a moment later, when the typing stops */
+const filled=s=>$(s).value.trim()||$(s).placeholder,bands={};let drawn=null,forged=0;
+async function forge(){const my=++forged;let art;try{art=[...filled("#aL")].slice(0,3).map(ch=>bands[ch]||(bands[ch]=band(ch)))}catch(err){last=null;return}let msg=filled("#aM");if(te.encode(msg).length%3===0)msg+=" ";const k=filled("#aK");
+const key=await crypto.subtle.importKey("raw",await sha256(te.encode(k)),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(16)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,te.encode(msg)));if(my!==forged)return;
+const ct=c.slice(0,-16),tag=c.slice(-16),rows=[`      ;${b64e(iv)};      `,...b64e(ct).match(/.{1,24}/g).map(s=>`      ;${s.padEnd(24,"z")};      `)];
+art.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(tag)}.      `)});last={iv,ct,tag,rows,word:k}}
+/* a screen reader hears about it after a press, not at every pause in the typing */
+function paint(pressed){clearTimeout(paint.t);drawn=last;const note=$("#aNote"),box=$("#aTab").parentElement;note.setAttribute("aria-live",pressed?"polite":"off");box.hidden=!last;$("#aCopy").textContent="Copy the text";if(!$("#aIn").value.trim())$("#aOut").textContent="";
+if(!last){note.textContent="This browser doesn't let a page read back its own canvas, and other characters need that. A to Z and 0 to 9 always work.";return}
+tablet($("#aTab"),last.rows,22,esc);$("#aTab").dataset.text=last.rows.join("\n");note.textContent=`${last.rows.length} rows of 38 characters. They open with the key word “${last.word}”. A fresh random number goes into each engraving, so no two are alike.`}
+$("#atForm").addEventListener("submit",async e=>{e.preventDefault();await forge();paint(true);near(last?$("#aTab").parentElement:$("#aNote"))});
+$("#atForm").addEventListener("input",()=>{$("#aCopy").textContent="Copy the text";clearTimeout(paint.t);forge().then(()=>{clearTimeout(paint.t);paint.t=setTimeout(paint,250)})});
+$("#aCopy").onclick=async()=>{if(drawn!==last)paint(true);if(!last)return near($("#aNote"));try{await navigator.clipboard.writeText(last.rows.join("\n"));$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
 /* workshop: an engraving that comes as text. Chat programs cut the blanks at the ends of a line, so it goes by the borders and not by columns. The sealed text always ends in "=", and the z's after it only fill the row */
 const readArt=t=>{const rows=t.split("\n"),body=rows.flatMap(l=>(l.match(/;([\w+/=]{24});/)||[]).slice(1)),tag=rows.flatMap(l=>(l.match(/,([\w+/]{22}==)\./)||[]).slice(1))[0];if(body.length<2||!tag)return null;try{return{iv:b64d(body[0]),ct:b64d(body.slice(1).join("").replace(/=z*$/,"=")),tag:b64d(tag)}}catch(e){return null}};
 $("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aOut").textContent="Now type the key word from the lock.";near($("#aOut"));$("#aTry").focus()};
-async function unseal(){const word=$("#aTry").value.trim(),sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`;return}if(!word){$("#aOut").textContent="Type the key word first.";$("#aTry").focus();return}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode(word)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> <span translate="no">${esc(p.trim())}</span>`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}}
-$("#aDec").onclick=()=>unseal().then(()=>near($("#aOut")));
+async function unseal(){const word=$("#aTry").value.trim(),sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=sent?`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`:"There is no engraving on this page to open.";return}if(!word){$("#aOut").textContent="Type the key word first.";return true}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode(word)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> <span translate="no">${esc(p.trim())}</span>`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}}
+$("#aDec").onclick=()=>unseal().then(wordless=>{near($("#aOut"));if(wordless)$("#aTry").focus({preventScroll:true})});
 
 /* the menu marks the section that is two fifths down the screen, and shows its name where the row is wider than the screen */
 const menu=$(".nav"),spot=new IntersectionObserver(es=>{for(const e of es){const a=$$(".nav a").find(a=>a.hash==="#"+e.target.id);if(e.isIntersecting){a.setAttribute("aria-current","location");menu.scrollLeft+=a.getBoundingClientRect().left-menu.getBoundingClientRect().left-64}else a.removeAttribute("aria-current")}},{rootMargin:"-40% 0px -60% 0px"});
-$$(".nav a[href^='#']").forEach(a=>spot.observe($(a.hash)));
+$$(".nav a").forEach(a=>{if(a.hash)spot.observe($(a.hash))});$("#tries").textContent="";
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
 started=true;fit(...fits);D.documentElement.classList.add("on");
-/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again after every step, until the visitor moves */
-const goal=D.getElementById(location.hash.slice(1));let still=!!goal;for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
+/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again after every step, until the visitor moves. After a reload or Back the browser knows the place better than the address does */
+const goal=D.getElementById(location.hash.slice(1)),came=(performance.getEntriesByType("navigation")[0]||{}).type;let still=!!goal&&came!=="reload"&&came!=="back_forward";for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
 const back=()=>{if(still)goal.scrollIntoView()};
 (async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}back()};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
-await go(recheck);await go(()=>forge());await go(()=>{$("#n").value="2000";return run()});speak("polite")})();
+await go(recheck);await go(async()=>{await forge();paint()});await go(()=>{$("#n").value="2000";return run()});speak("polite")})();
 })();
 </script>
 <!-- The browser reads this part after the script, so it shows only when the script couldn't start. Then the tools go, as they do without JavaScript, and the page says so -->

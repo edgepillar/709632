@@ -38,7 +38,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset
 .top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
 .brand{display:inline-flex;align-items:center;min-height:52px;gap:.5em;font:800 21px Inconsolata,Consolas,Menlo,monospace;font-stretch:115%;letter-spacing:.04em;text-decoration:none}
 .brand::before{content:"";width:.5em;height:.5em;background:var(--gl)}
-.top p{margin:0;display:flex;gap:0 22px}.top p a{display:inline-flex;align-items:center;min-height:44px;font:16px Inconsolata,Consolas,Menlo,monospace;color:var(--mute);text-decoration:none}@media(min-width:901px){.top p a+a{display:none}}
+.top p{margin:0;display:flex;gap:0 22px}.top p a{display:inline-flex;align-items:center;min-height:44px;font:16px Inconsolata,Consolas,Menlo,monospace;color:var(--mute);text-decoration:none}@media(min-width:901px){.top p a+a{display:none}}@media(max-width:340px){.top div{flex-wrap:nowrap;gap:0 10px}.brand{font-size:17px}.top p{gap:0 12px}.top p a{font-size:14px}}
 main{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:17em minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 nav{position:sticky;top:80px;max-height:calc(100vh - 104px);overflow-y:auto;font-size:15px;line-height:1.35}
 nav ul{list-style:none;margin:0;padding:0}nav a{display:block;padding:6px 0;text-decoration:none;color:var(--mute)}nav .in a{padding-left:1.1em}nav .deep a{padding-left:2.2em}
@@ -46,7 +46,7 @@ summary{font:750 20px Inconsolata,Consolas,Menlo,monospace;margin-bottom:8px;cur
 article{max-width:50em}article>:first-child{margin-top:0}
 h1,h2,h3,h4{font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;font-stretch:112%;margin:0 0 20px}h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin:0 0 .5em}h3{font-size:21px;font-weight:750;margin:0 0 .4em}h4{font-size:18px;font-weight:700;margin:0 0 .4em}
-section{padding-top:30px}section:has(>h2){margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+section{padding-top:30px}.part{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 /* the heading of the piece that is being read stays below the bar, and the next one pushes it away. A link to a piece still lands right under the bar. Safari before 16 keeps the headings in the text */
 section{scroll-margin-top:-84px}@supports(overflow:clip){section>h2,section>h3,section>h4{position:sticky;top:53px;z-index:1;background:var(--bg);box-shadow:0 5px 5px var(--bg);padding:8px 0 7px;margin-top:-8px}}
 h2::before{content:"// ";content:"// " / "";color:var(--gl);font-weight:500}
@@ -115,7 +115,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <article>
 <h1 id="the-block-709632-puzzle-verified-facts">The block 709632 puzzle: verified facts&nbsp;<a class=pin href="#the-block-709632-puzzle-verified-facts" aria-label="Link to this part">#</a></h1>
 <p>What raw data can prove was re-derived from it (see <a href="https://github.com/edgepillar/709632/blob/main/tools/crosscheck.py"><code translate=no>tools/crosscheck.py</code></a> and the page's own verification log). The rest comes from the sources listed at the end, or from one-off searches and fits whose scripts aren't in this repo; they are described so that others can repeat them. When a statement rests on a single secondary source, it says so.</p>
-<section id="in-short"><h2>In short&nbsp;<a class=pin href="#in-short" aria-label="Link to this part">#</a></h2>
+<section class=part id="in-short"><h2>In short&nbsp;<a class=pin href="#in-short" aria-label="Link to this part">#</a></h2>
 <ul>
 <li>On 14 November 2021, 19 transactions wrote the emblem of Zenon Network into block 709,632, the first under Taproot's rules.</li>
 <li>The drawing is the third and last part of a treasure hunt. The first two parts gave eight words of a wallet. This one holds the other four, sealed with AES-256-GCM.</li>
@@ -124,7 +124,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <li>No second message is known. Most of the marks that people read as code are shades that such a converter prints.</li>
 <li>Two things are open: which program and picture made the drawing, and why four characters in rows 4 to 7 aren't what a converter prints there.</li>
 </ul></section>
-<section id="on-chain"><h2>On chain&nbsp;<a class=pin href="#on-chain" aria-label="Link to this part">#</a></h2>
+<section class=part id="on-chain"><h2>On chain&nbsp;<a class=pin href="#on-chain" aria-label="Link to this part">#</a></h2>
 <ul>
 <li><b>Block 709632</b>, the Taproot activation block, mined by F2Pool on 14 November 2021 at 05:15:27 UTC (the puzzle README's 00:15:27 is US Eastern time). It came about 18 minutes after the previous block.</li>
 <li><b>Funding transaction</b> <code translate=no>dd3bbc563197a6cddc78ad4a432dc92ba9c207809fc10db7d2716937d27c5d4d</code> (block 709594, 13 November 2021, 23:51:41 UTC): 19 outputs of 75,000 sats each. It spends two donations that had reached the key at 22:16 (950,000 sats) and 22:54 UTC (500,000 sats), see <a href="#who-paid-the-evening-before">Who paid</a>. It is built the way wallet programs do it, unlike the rows (see <a href="#a-hint-from-the-tools">A hint from the tools</a>).</li>
@@ -139,7 +139,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <li><b>Checked against the live chain</b> (mempool.space API, 7 December 2026): all 19 embedded raw hexes match byte for byte; the rows sit at positions 4-22 of block 709632 in exactly the page's "Block order", with the terminal at position 23; the terminal's 19 inputs spend the rows in row order (0-18); the terminal's weight is 5,419 (vsize 1,355, so 1,008,000 sats is about 744 sat/vB); the funding transaction is in block 709594 with 19 outputs of 75,000 sats; block 709632's timestamp is 05:15:27 UTC, 18.2 minutes after block 709631.</li>
 <li><b>Canvas.</b> 19 rows x 38 bytes = 722 bytes, SHA-256 <code translate=no>869020c3e598955bfc71244923c1fb557a5e0d4cadd89443012c8232bfa618d7</code> (matches the Master Solve). With a newline after each row: 741 bytes, SHA-256 <code translate=no>96534d9faf3b6260987939fdb6994cd5b97eed18a175b0620c4ea5256c0c5607</code>.</li>
 </ul></section>
-<section id="who-paid-the-evening-before"><h2>Who paid: the evening before&nbsp;<a class=pin href="#who-paid-the-evening-before" aria-label="Link to this part">#</a></h2>
+<section class=part id="who-paid-the-evening-before"><h2>Who paid: the evening before&nbsp;<a class=pin href="#who-paid-the-evening-before" aria-label="Link to this part">#</a></h2>
 <p>The puzzle was paid for by donations, and the request for them is still public. On 13 November 2021 a developer of Zenon, who wrote under a pseudonym, asked the project's Telegram group for money to cover transaction fees:</p>
 <table role=table>
 <thead role=rowgroup><tr role=row><th role=columnheader>UTC</th><th role=columnheader>What happened</th><th role=columnheader>Where</th></tr></thead>
@@ -162,7 +162,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <p>Two days later a member of the other group <a href="https://t.me/zenon_community/152056">told the story the same way</a> to a newcomer.</p>
 <p>The drawing went out about ten minutes after block 709631 at the latest, and at least eight before the next. That is what the high fee was good for: the package had to be in the very next block, whenever it came.</p>
 <p>So the puzzle's key was in the hands of Zenon's own people, which until now rested on the drawing and on the clues that came later. It also explains the fee of the terminal transaction: 1,008,000 sats is the million of the request. The 307,560 sats that were left stayed on the key until 26 January 2022. Then <a href="https://mempool.space/tx/cd7b40e5c7c62563a38a571e51f5e65d351be5369a8378a95715cb69aa8b69d1">they moved on</a> with 12,000 others, and a day later <a href="https://mempool.space/tx/39a0ee08ef332c6e9a7d3b139d489f16c2c8c1d0f516adc14ce717790a056316">into a payment with 843 inputs</a>. So they were spent and not burned, as far as the chain shows; who got them isn't known (<a href="https://github.com/edgepillar/709632/issues/3">issue 3</a>). <a href="https://github.com/0x3639/mr.kaine-tg-messages">A collection</a> of 1,383 posts by the same developer, 2019 to 2024, has nothing else about the puzzle.</p></section>
-<section id="the-hunt-had-three-parts"><h2>The hunt had three parts&nbsp;<a class=pin href="#the-hunt-had-three-parts" aria-label="Link to this part">#</a></h2>
+<section class=part id="the-hunt-had-three-parts"><h2>The hunt had three parts&nbsp;<a class=pin href="#the-hunt-had-three-parts" aria-label="Link to this part">#</a></h2>
 <p>The block is the last part of a treasure hunt that began almost five months earlier. The first two parts were quests in Syrius, the wallet of Zenon's test network. Solving one brought up a notification with four words of a wallet seed. Two video guides from those days show the wallet's screen, quests and notifications included.</p>
 <table role=table>
 <thead role=rowgroup><tr role=row><th role=columnheader>Part</th><th role=columnheader>When</th><th role=columnheader>Riddle</th><th role=columnheader>Answer</th><th role=columnheader>Words</th></tr></thead>
@@ -188,7 +188,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 </ul>
 <p>What speaks against it: the line is a common saying and the title of a famous song, the wallet wrote nothing else, and nothing ties its owner to the puzzle.</p>
 <p>An earlier version of these notes called the rehearsal likely, because the wallet builds its transactions like one that paid 500,000 sats into the puzzle's key. That argument is gone: the payment was a donation (see <a href="#who-paid-the-evening-before">Who paid</a>), so its wallet says nothing about the author.</p></section>
-<section id="the-solve"><h2>The solve&nbsp;<a class=pin href="#the-solve" aria-label="Link to this part">#</a></h2>
+<section class=part id="the-solve"><h2>The solve&nbsp;<a class=pin href="#the-solve" aria-label="Link to this part">#</a></h2>
 <table role=table>
 <thead role=rowgroup><tr role=row><th role=columnheader>String</th><th role=columnheader>Where</th><th role=columnheader>Base64</th><th role=columnheader>Bytes</th><th role=columnheader>Role</th></tr></thead>
 <tbody role=rowgroup>
@@ -205,7 +205,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <li>Derivation: PBKDF2-HMAC-SHA512 (2,048 rounds, salt "mnemonic") -&gt; SLIP-0010 ed25519 path m/44'/73404'/0' -&gt; Ed25519 public key <code translate=no>6c0acefcdd655294d8fb7472517702b95f1f2170b359fbdf4766b0c5889a9f67</code> -&gt; SHA3-256 -&gt; 0x00 + first 19 bytes = <code translate=no>00e71967a159ea711911ed92acbae3319d0e96b4</code> -&gt; bech32 with prefix "z" -&gt; <code translate=no>z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s</code>.</li>
 <li>The words are public. Anything sent to that address is lost; the page says so next to the boxes.</li>
 </ul></section>
-<section id="the-clue-posts"><h2>The clue posts&nbsp;<a class=pin href="#the-clue-posts" aria-label="Link to this part">#</a></h2>
+<section class=part id="the-clue-posts"><h2>The clue posts&nbsp;<a class=pin href="#the-clue-posts" aria-label="Link to this part">#</a></h2>
 <table role=table>
 <thead role=rowgroup><tr role=row><th role=columnheader>Posted (UTC)</th><th role=columnheader>Clue</th><th role=columnheader>What it points to</th></tr></thead>
 <tbody role=rowgroup>
@@ -223,7 +223,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <tr role=row><td role=cell data-h="Posted (UTC)"><a href="https://x.com/Zenon_Network/status/1474087562142785537">23 December 2021, 18:40:36</a></td><td role=cell data-h="What it says">"Quest address: z1qrn3jeapt848zxg3akf2ewhrxxwsa945sj798s"; the mystery "remains unsolved"</td><td role=cell data-h="Why it matters">Zenon names the prize address, the one the twelve words derive</td></tr>
 </tbody></table>
 <p>The texts come from a public archive of the account (801 posts, March 2019 to November 2023, retweets left out); the forum record quotes the first and the last. A keyword search through all of them, and a full read of October to December 2021, found no mention of another message in the block.</p></section>
-<section id="the-prize"><h2>The prize&nbsp;<a class=pin href="#the-prize" aria-label="Link to this part">#</a></h2>
+<section class=part id="the-prize"><h2>The prize&nbsp;<a class=pin href="#the-prize" aria-label="Link to this part">#</a></h2>
 <p>Nobody got it. 4,745.134 QSR waited in the prize wallet for the last four words, and they were burned on 23 December 2021, with the puzzle unsolved.</p>
 <ul>
 <li>Zenon's genesis (24 November 2021) assigned the address 474,513,400,000 raw QSR units, that is 4,745.134 QSR (go-zenon genesis file). The amount is no clue. Zenon's posts of 14 and 17 November give the prize as 4,745,134 PP, the points of its test network, and <a href="https://t.me/zenonnetwork/182108">a thousand points became one QSR</a>. Of the 14,088 addresses that got QSR in the genesis, 3,158 have three decimals like this one, and 19 got more.</li>
@@ -232,7 +232,7 @@ td:not(:first-child)::before{content:attr(data-h);display:block;color:var(--mute
 <li><b>The burn is signed by the key the twelve words derive.</b> The burn block (<code translate=no>ac3fb287…</code>, block 2 of the account) carries an Ed25519 public key and a signature. The public key is <code translate=no>6c0acefc…889a9f67</code>, the one in "The solve". The block's hash, rebuilt from its fields, and the signature over it both check out (<a href="https://github.com/edgepillar/709632/blob/main/tools/crosscheck.py"><code translate=no>tools/crosscheck.py</code></a>, section 7; the page does the same). So the words match a key that was in use in December 2021, long before anyone published them. Signing the block again with the words gives the same signature, byte for byte. Ed25519's standard leaves nothing to chance there, so nothing is hidden in it.</li>
 <li>The puzzle README dates the solve to 1 August 2026; the guide was added on 3 August. TminusZ's Master Solve (6 November 2026, 174 pages, 8,024 sources) documents the search for a second layer and leaves it open.</li>
 </ul></section>
-<section id="where-the-drawing-comes-from"><h2>Where the drawing comes from&nbsp;<a class=pin href="#where-the-drawing-comes-from" aria-label="Link to this part">#</a></h2>
+<section class=part id="where-the-drawing-comes-from"><h2>Where the drawing comes from&nbsp;<a class=pin href="#where-the-drawing-comes-from" aria-label="Link to this part">#</a></h2>
 <ul class=parts><li><a href="#the-converter">The converter</a></li><li><a href="#the-renaming">The renaming</a></li><li><a href="#z-1-and-q">z, 1 and q</a></li><li><a href="#the-emblem">The emblem</a></li><li><a href="#the-result">The result</a></li><li><a href="#a-real-picture-without-a-miss">A real picture without a miss</a></li><li><a href="#rows-4-to-7-a-second-run">Rows 4 to 7: a second run</a></li><li><a href="#a-real-tool-and-a-real-file">A real tool and a real file</a></li><li><a href="#row-3">Row 3</a></li><li><a href="#the-four-odd-characters">The four odd characters</a></li><li><a href="#one-picture-is-enough">One picture is enough</a></li><li><a href="#does-the-fit-mean-anything">Does the fit mean anything?</a></li><li><a href="#a-recipe-with-drawn-logos">A recipe with drawn logos</a></li><li><a href="#what-kind-of-program">What kind of program</a></li><li><a href="#which-programs-fit">Which programs fit</a></li><li><a href="#jp2a-and-the-lower-half">jp2a and the lower half</a></li><li><a href="#a-hint-from-the-tools">A hint from the tools</a></li><li><a href="#what-this-adds-to-earlier-work">What this adds to earlier work</a></li><li><a href="#the-size">The size</a></li><li><a href="#the-posted-picture">The posted picture</a></li><li><a href="#what-isnt-known">What isn't known</a></li><li><a href="#what-it-means-for-a-second-layer">What it means for a second layer</a></li></ul>
 <p>The drawing is the output of an ordinary image-to-text converter with its letters renamed. It fits two runs: one for the lower half, one for rows 3 to 7. Someone then typed the four strings over it, filled in the bars and touched up an edge.</p></section>
 <section id="the-converter"><h3>The converter&nbsp;<a class=pin href="#the-converter" aria-label="Link to this part">#</a></h3>
@@ -348,6 +348,7 @@ go run github.com/qeesung/image2ascii@v1.0.1 -f crop.png -w 38 -g 14 -c=false</c
 <p>jp2a is one of the best-known programs that turn pictures into text on a command line. Its own ramp is another one, so it was passed over until 2 January 2027. Its version 1.1.0 of October 2020 was the current one when the puzzle appeared, and prints the lower half without a miss from the last frame of the old homepage's animation:</p>
 <pre tabindex=0><code translate=no>jp2a --background=dark --width=76 --chars=" .,:;i1tfLCG08@" emblem.png</code></pre>
 <p><code translate=no>emblem.png</code> is a cut of 1,180 x 648 pixels at (294, 237) from the frame, which has 1,920 x 1,080, on black. Nothing is recoloured, and the number of rows, 21, is jp2a's own. <a href="https://github.com/edgepillar/709632/blob/main/tools/draw_with_jp2a.py"><code translate=no>tools/draw_with_jp2a.py</code></a> repeats it from your copy of the archived page.</p>
+<p>The posted picture was taken on Windows, and a ready-made jp2a for Windows has existed since September 2006. That version, 1.0.6, reads JPEG files only, and neighbouring cells share the pixel on their border. Its way gets 343 of 344 from JPEG copies of the frame, at any usual quality (run with 1.1.0, whose code for JPEG files is the same), and all 344 from the emblem drawn in the green of 2019 (worked out, not run).</p>
 <p>The number of rows matters. The lower half's cells are 2.08 times as tall as wide, and in some 200 cuts of this frame that print it without a miss they lie between 2.06 and 2.10. Programs usually aim at 2. jp2a aims at 2 as well, but it spreads the picture over one row less than it prints, so with n rows its cells come out 2 x n / (n - 1) times as tall, give or take the rounding: 2.07 to 2.09 for 23 to 30 rows. A script that cuts the number of rows down to a whole number ends up there often, too. So this speaks for jp2a and doesn't prove it.</p>
 <p>For rows 4 to 7 it has nothing new. Their cells are only 1.9 to 2 times as tall as wide, and jp2a makes them so only when it is told to. It also rounds the borders between the columns to whole pixels, so columns three apart can be alike, and the four odd characters stand three columns apart. In more than a million tries with small and large pictures, each improved step by step, that never brought out the four with everything else in place: the best miss just those four again.</p></section>
 <section id="a-hint-from-the-tools"><h3>A hint from the tools&nbsp;<a class=pin href="#a-hint-from-the-tools" aria-label="Link to this part">#</a></h3>
@@ -399,7 +400,7 @@ console.log(...[nonce, text, cipher.getAuthTag()].map(x =&gt; x.toString("base64
 <p>Nobody has said which of the programs that fit was used, whether both halves come from one picture, and why the four characters in rows 4 to 7 were changed. The chain can't tell. <a href="https://github.com/edgepillar/709632/issues/5">Issue 5</a> asks those who were there.</p></section>
 <section id="what-it-means-for-a-second-layer"><h3>What it means for a second layer&nbsp;<a class=pin href="#what-it-means-for-a-second-layer" aria-label="Link to this part">#</a></h3>
 <p>The converter's q's, 1's and punctuation are shades of grey, so they can't carry a message. It prints 83 of the 98 control characters and 34 of the 40 q/1 marks exactly as they are. What remains are 15 marks: the close call at (17, 20), <code translate=no>q</code>, <code translate=no>q</code>, <code translate=no>q</code> and <code translate=no>1</code> in rows 4 to 7, four in row 3, and the six semicolons around strings A, B and C. That is 24 bits at most. A 12-word seed needs 128.</p></section>
-<section id="second-layer-readings-and-their-status"><h2>Second layer: readings and their status&nbsp;<a class=pin href="#second-layer-readings-and-their-status" aria-label="Link to this part">#</a></h2>
+<section class=part id="second-layer-readings-and-their-status"><h2>Second layer: readings and their status&nbsp;<a class=pin href="#second-layer-readings-and-their-status" aria-label="Link to this part">#</a></h2>
 <ul class=parts><li><a href="#what-was-searched">What was searched</a></li><li><a href="#an-address-picked-by-hand">An address picked by hand?</a></li><li><a href="#exit--639">EXIT = 639</a></li></ul>
 <p>The Master Solve has seven labels for evidence, among them Authenticated, Mechanical, Conditional, Rejected within scope and Open. The page uses Verified / Mechanical / Conditional / Consistent with chance / Rejected, where "Consistent with chance" means the apophenia meter finds the pattern often in random encryptions with the same key and plaintext (only the nonce, and so the bytes, change).</p>
 <table role=table>
@@ -520,7 +521,7 @@ console.log(...[nonce, text, cipher.getAuthTag()].map(x =&gt; x.toString("base64
 <li>The rule moves printed cells onto blank ones: 527 and 603 are in the empty right margin. Cell 639 is one of ten commas in column 31.</li>
 <li>639 is also the last character of a <a href="https://web.archive.org/web/20211114094625/https://www.reddit.com/r/Bitcoin/comments/qtk492/someone_tried_to_put_some_ascii_art_into_the/hkkj0ij/">Reddit comment</a> from 14 November 2021, 09:39:54 UTC, once its line breaks are removed. The comment lists the rows in another order, each with four leading spaces fewer, so its last character is the <code translate=no>;</code> in canvas cell 107, not cell 639.</li>
 </ul></section>
-<section id="data-provenance"><h2>Data provenance&nbsp;<a class=pin href="#data-provenance" aria-label="Link to this part">#</a></h2>
+<section class=part id="data-provenance"><h2>Data provenance&nbsp;<a class=pin href="#data-provenance" aria-label="Link to this part">#</a></h2>
 <ul>
 <li><a href="https://github.com/edgepillar/709632/blob/main/data/data.json"><code translate=no>data/data.json</code></a>
 <ul>
@@ -532,7 +533,7 @@ console.log(...[nonce, text, cipher.getAuthTag()].map(x =&gt; x.toString("base64
 <li><code translate=no>greens</code>: the shade of every letter in the posted picture, columns 6 to 31: <code translate=no>w</code> for green 218, <code translate=no>.</code> for 212. Measured by <a href="https://github.com/edgepillar/709632/blob/main/tools/official_picture.py"><code translate=no>tools/official_picture.py</code></a>.</li>
 </ul></li>
 </ul></section>
-<section id="sources"><h2>Sources&nbsp;<a class=pin href="#sources" aria-label="Link to this part">#</a></h2>
+<section class=part id="sources"><h2>Sources&nbsp;<a class=pin href="#sources" aria-label="Link to this part">#</a></h2>
 <ul>
 <li>Outside checks of these notes, marked there as automated and AI-assisted: issues <a href="https://github.com/edgepillar/709632/issues/1">1</a>, <a href="https://github.com/edgepillar/709632/issues/2">2</a>, <a href="https://github.com/edgepillar/709632/issues/3">3</a> and <a href="https://github.com/edgepillar/709632/issues/4">4</a> of this repository, since 31 December 2026. They corrected several statements here. Whatever is used from them was worked out again first, or is marked as reported. They hold more controls than these notes repeat.</li>
 <li>Puzzle folder, README, archive and Master Solve: <a href="https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle">https://github.com/TminusZ/zenon-developer-commons/tree/main/docs/research/puzzle</a></li>

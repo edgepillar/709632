@@ -73,6 +73,7 @@ python3 tools/draw_with_image2ascii.py   # print both halves with a public progr
 python3 tools/edge_rule.py               # try to print the four odd characters from a flat logo
 go run tools/every_crop.go FILE data/data.json   # the same with every crop of the site's icon; needs Go
 python3 tools/homepage_frame.py FILE     # print the lower half without a miss from your copy of Zenon's old homepage
+python3 tools/draw_with_jp2a.py FILE     # the same with a public program; needs jp2a
 python3 tools/official_picture.py FILE   # check your own copy of the picture Zenon posted
 node tools/editor_language.mjs           # which language the picture's editor was set to; its header says what it needs
 ```
@@ -97,7 +98,8 @@ with `.github/workflows/pages.yml`, which first rebuilds the page and runs both 
 ## Found something?
 
 There is [a form](https://github.com/edgepillar/709632/issues/new/choose) for a theory that isn't in the museum yet, one for
-corrections and one for problems with the page. Whatever can be checked by somebody else is welcome.
+corrections and one for problems with the page. Whatever can be checked by somebody else is welcome. [CONTRIBUTING.md](CONTRIBUTING.md)
+says how to send a change, and what decides whether it goes in.
 
 ## Working with Claude Code
 

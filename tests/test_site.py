@@ -140,6 +140,9 @@ async def main():
         named = await pg.evaluate("['#kTab', '#lTab'].map(s => getComputedStyle(document.querySelector(s + ' .r'), '::before').content)")
         check("the rows of the drawings are numbered where the text names them", all("row" in n for n in named), str(named))
 
+        await pg.evaluate("document.querySelector('#deriveBtn').click()"); await pg.wait_for_timeout(200)
+        early = await pg.text_content("#addr")
+
         # Lock: wrong key, near miss, right key. The box starts empty: what stood in it used to end up in front of the right word
         check("the box for the key starts empty and asks for a word", await pg.input_value("#key") == "" and (await pg.text_content("#res")).startswith("Type a word")
               and await pg.text_content("#tries") == "", await pg.text_content("#res"))
@@ -158,6 +161,8 @@ async def main():
         # Treasure: words, checksum, derivation
         words = [await pg.input_value(f"#w{i}") for i in (9, 10, 11, 12)]
         check("solved words fill boxes 9-12", words == ["wall", "nation", "drive", "smoke"], str(words))
+        now = await pg.text_content("#addr")
+        check("an early press on the button leaves nothing behind when the lock fills in the words", early.startswith("First you need") and now == "No address derived yet", f"{early} {now}")
         cs = await pg.text_content("#cs")
         check("checksum is 0110 and valid", "0110, expected 0110" in cs and "Valid" in cs, cs)
         await pg.press("#w12", "Enter")
@@ -387,6 +392,13 @@ async def main():
         check("the lens names the language the colours belong to", "only JavaScript and TypeScript colour these rows like this" in told
               and "60 languages" in told and "gives to JavaScript" in tint_row[0], told[-300:])
 
+        await click(".lens button[data-l=rooms]")
+        await pg.evaluate("document.querySelector('#open').scrollIntoView({behavior: 'instant'})")
+        await click("#open + p a")
+        await pg.wait_for_timeout(300)
+        spot = await pg.evaluate("[document.querySelector('.tv .stele').getBoundingClientRect().top, document.querySelector('.lens [aria-pressed=true]').dataset.l]")
+        check("the link to the four characters shows them from the top, in the converter", 60 <= spot[0] <= 110 and spot[1] == "conv", str(spot))
+
         # Apophenia meter: rough rates over 2,000 universes (random, so wide bands)
         bands = {"sel": (30, 47), "cnt": (20, 35), "mean": (48, 64), "res": (100, 100), "word": (0, 6)}
         for pre, (lo, hi) in bands.items():
@@ -425,15 +437,23 @@ async def main():
             await pg.fill("#aIn", text); await pg.fill("#aTry", key); await click("#aDec"); await pg.wait_for_timeout(300)
             return await pg.text_content("#aOut")
         # What is copied is what the boxes say, also without a press on "Engrave"
-        await pg.evaluate("""(() => { for (const [s, v] of [['#aL', 'BOB'], ['#aM', 'see you at nine'], ['#aK', 'Lantern']]) { const e = document.querySelector(s); e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }
-            document.querySelector('#aCopy').click() })()""")
+        # Safari copies only inside the press itself, so the text has to be ready by then, although the drawing follows a quarter of a second later
+        await pg.fill("#aIn", "something pasted")
+        await pg.evaluate("document.querySelector('#aOut').textContent = 'an answer about it'")
+        inside = await pg.evaluate("""(async () => { for (const [s, v] of [['#aL', 'BOB'], ['#aM', 'see you at nine'], ['#aK', 'Lantern']]) { const e = document.querySelector(s); e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }
+            await new Promise(r => setTimeout(r, 60)); window.copied = null; document.querySelector('#aCopy').click(); return window.copied !== null })()""")
         await until(pg, "document.querySelector('#aCopy').textContent === 'Copied'", timeout=10000)
         copied = await pg.evaluate("window.copied")
+        check("the text is copied inside the press itself", inside)
+        check("an answer about a pasted engraving stays when something is typed above it", await pg.text_content("#aOut") == "an answer about it")
         out = await opened(copied, "Lantern")
         check("the text that is copied belongs to what stands in the boxes", len(copied.split("\n")) == 27 and "see you at nine" in out, f"{len(copied.split())} {out}")
         await pg.fill("#aM", "a longer message that needs three rows of its own")
         check("after a change the button offers a fresh copy", await pg.text_content("#aCopy") == "Copy the text")
+        await pg.wait_for_timeout(500)
+        calm = await pg.get_attribute("#aNote", "aria-live")
         await pg.fill("#aK", "Second"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
+        check("a screen reader hears about an engraving after a press, not at every pause in the typing", [calm, await pg.get_attribute("#aNote", "aria-live")] == ["off", "polite"], str(calm))
         sent = await pg.evaluate("document.querySelector('#aTab').dataset.text")
         await pg.fill("#aM", "another"); await click("#atForm button.solid"); await pg.wait_for_timeout(300)
         out = await opened("\n".join(line.strip() for line in sent.split("\n")), "Second")
@@ -455,12 +475,15 @@ async def main():
         check("funding output order starts 00, 01, 02", first == ["00", "01", "02"], str(first))
 
         # Layout: no horizontal overflow
-        for w in (1280, 720, 400, 280):
+        for w in (1280, 1000, 910, 720, 400, 280):
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
             if not await frames(pg):  # resize observers wait for frames as well, so start over at this width
                 await pg.reload(); await ready(pg)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
+            out = await pg.evaluate("""[...document.querySelectorAll('.stele')].filter(s => s.offsetParent).map(s => { const r = document.createRange(); r.selectNodeContents(s.querySelector('.r'));
+                return Math.round(r.getBoundingClientRect().right - s.getBoundingClientRect().right) }).filter(x => x > 0)""")
+            check(f"every drawing fits its box at {w}px", not out, str(out))
             if w == 720:
                 thin = await pg.evaluate("Math.min(...[...document.querySelectorAll('.tl li > span:not(.src)')].map(e => e.getBoundingClientRect().width))")
                 check("the timeline's text has room at a medium width", thin > 360, str(thin))
@@ -668,6 +691,19 @@ async def main():
             if not there or not await ask(hand, inside, f"#theory-{theory} button[data-q]"):
                 lost.append(f"{theory} {there} {await hand.evaluate('[scrollY, location.hash]')}")
         check("on a phone Back returns from a lens to the theory", not lost, "; ".join(lost))
+        # ... and only once: whoever goes on from there by the menu comes back to where they left
+        await hand.evaluate("document.querySelector('#quest2').scrollIntoView({block: 'center', behavior: 'instant'})")
+        await hand.wait_for_timeout(300)
+        left = await hand.evaluate("scrollY")
+        await hand.evaluate("document.querySelector('.nav a[href=\"#timeline\"]').click()")
+        await hand.wait_for_timeout(300)
+        await hand.go_back()
+        await hand.wait_for_timeout(600)
+        there = await hand.evaluate("scrollY")
+        check("on a phone Back after that returns to where the visitor was", abs(there - left) < 120, f"{left} {there}")
+        await hand.evaluate("document.querySelector('#aTry').value = ''")
+        await tap("#aDec")
+        check("on a phone the box for the key word keeps the cursor when it is needed", await hand.evaluate("document.activeElement.id") == "aTry")
         await tap("#museum button[data-p]")
         check("on a phone the meter's figure comes into view", await ask(hand, inside, "#pct"))
         # Most answers stand below their button. Each button is pressed at the lower edge of the screen, where its answer is out of sight
@@ -743,6 +779,10 @@ async def main():
             await text.wait_for_timeout(200)
             if await text.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
                 wide.append(w)
+        await text.set_viewport_size({"width": 300, "height": 700})
+        bar = await text.evaluate("document.querySelector('.top').getBoundingClientRect().height")
+        check("the bar of the notes stays one line on the narrowest phone, so that it covers no heading", bar <= 54, str(bar))
+        await text.set_viewport_size({"width": 390, "height": 660})
         cards = await text.evaluate("""() => { const t = document.querySelector('#pictures-and-programs > table'), c = t.querySelectorAll('tbody tr:first-child td');
             return [getComputedStyle(c[1], '::before').content, c[1].getBoundingClientRect().top >= c[0].getBoundingClientRect().bottom - 1] }""")
         check("on a phone a row of the notes' tables becomes a card, and nothing sticks out", not wide and cards[0] in ('"What was tried"', "attr(data-h)") and cards[1], f"{wide} {cards}")
@@ -773,8 +813,22 @@ async def main():
             check(f"a link to a theory opens and marks it at {w} x {h}", not shut, str(shut))
             await led.close()
 
-        # A common laptop, 1366 x 768 with the browser's bars, and a large phone on its side: the address isn't cut off below the edge
-        for w, h in ((1366, 625), (932, 360)):
+        # A reload keeps the visitor's place, whatever the address says
+        anew = await b.new_page(viewport={"width": 390, "height": 660}, reduced_motion="reduce")
+        await anew.goto(URL + "#lenses")
+        await until(anew, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+        await anew.evaluate("document.querySelector('#workshop').scrollIntoView({behavior: 'instant'})")
+        await anew.wait_for_timeout(500)
+        async with anew.expect_event("load"):  # in Firefox Playwright's own reload() counts as a new visit
+            await anew.evaluate("setTimeout(() => location.reload(), 0)")
+        await until(anew, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+        await anew.wait_for_timeout(400)
+        place = await anew.evaluate("document.querySelector('#workshop').getBoundingClientRect().top")
+        check("a reload keeps the visitor's place", abs(place) < 700, str(place))
+        await anew.close()
+
+        # Common laptops with and without the browser's bars, and a large phone on its side: the address and the end aren't cut off below the edge
+        for w, h in ((1366, 625), (1366, 768), (1024, 768), (932, 360)):
             low = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
             flat = await low.new_page()
             await flat.goto(URL)

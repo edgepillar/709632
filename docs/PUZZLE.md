@@ -575,6 +575,10 @@ jp2a --background=dark --width=76 --chars=" .,:;i1tfLCG08@" emblem.png
 `emblem.png` is a cut of 1,180 x 648 pixels at (294, 237) from the frame, which has 1,920 x 1,080, on black. Nothing is recoloured, and the number of rows, 21, is jp2a's
 own. `tools/draw_with_jp2a.py` repeats it from your copy of the archived page.
 
+The posted picture was taken on Windows, and a ready-made jp2a for Windows has existed since September 2006. That version, 1.0.6, reads JPEG files only, and
+neighbouring cells share the pixel on their border. Its way gets 343 of 344 from JPEG copies of the frame, at any usual quality (run with
+1.1.0, whose code for JPEG files is the same), and all 344 from the emblem drawn in the green of 2019 (worked out, not run).
+
 The number of rows matters. The lower half's cells are 2.08 times as tall as wide, and in some 200 cuts of this frame that print it
 without a miss they lie between 2.06 and 2.10. Programs usually aim at 2. jp2a aims at 2 as well, but it spreads the picture over one row less than it prints, so
 with n rows its cells come out 2 x n / (n - 1) times as tall, give or take the rounding: 2.07 to 2.09 for 23 to 30 rows. A script that cuts the number of rows down to a
