@@ -43,6 +43,7 @@ statement rests on a single secondary source, it says so.
   - [A recipe with drawn logos](#a-recipe-with-drawn-logos)
   - [What kind of program](#what-kind-of-program)
   - [Which programs fit](#which-programs-fit)
+  - [jp2a and the lower half](#jp2a-and-the-lower-half)
   - [A hint from the tools](#a-hint-from-the-tools)
   - [What this adds to earlier work](#what-this-adds-to-earlier-work)
   - [The size](#the-size)
@@ -495,7 +496,11 @@ Apart from the many copies of AsciiEffect, the ramp is rare. It was looked for i
   its article of January 2017 show `;i1tfLCG0` in this order, on black. It needs an account. Its options are those of
   image-to-ascii below, so it probably runs that program
 
-For the programs that do have it, what they make of a picture decides:
+A program need not contain the ramp, though. Some take the characters from whoever uses them, and then a search for the ramp
+misses them. Two that were well known in 2021 were tried with it: jp2a, and ascii-image-converter, which the article of 15 December
+2021 names as an example.
+
+What a program makes of a picture decides:
 
 | Programs | How they pick a letter | Fit |
 | - | - | - |
@@ -505,7 +510,9 @@ For the programs that do have it, what they make of a picture decides:
 | [ascii](https://pypi.org/project/ascii/) (2016, for Python) | Like image-to-ascii below, with Pillow's filter, but its ramp has no blank | No: black comes out as `.`. With a blank added, 339 of 344 in the lower half and 148 of 152 in rows 4 to 7 at best |
 | A Go script in a [gist](https://gist.github.com/fan123199/3bf8d1e33af7086d318d40fbc25d2078) of 2018, with its proportions set for Visual Studio Code on Windows | Five points per cell, rounded down, and no blank in its ramp | No: 273 of 304 in rows 11 to 18 at best, even with a blank added |
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it a few characters in the lower half) |
-| A script of one's own with the usual grey (0.299, 0.587, 0.114); no public program that works like this turned up | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
+| [jp2a](https://github.com/Talinx/jp2a) (2006, in C), given these characters with `--chars` | Whole cells, the nearest step, the usual grey | Yes for the lower half: 344 of 344 from a real picture, with the number of rows it picks by itself ([below](#jp2a-and-the-lower-half)). Rows 4 to 7 need flatter cells than it makes: 145 of 152 at best from real files, 147 with the number of rows set by hand |
+| [ascii-image-converter](https://github.com/TheZoraiz/ascii-image-converter) (2021, in Go), given these characters with `-m` | Lanczos, the usual grey, rounded down (worked out from its code) | No: 336 of 344 in the lower half at best, with the brightness left free. In rows 4 to 7 it gets to 148 |
+| A script of one's own with the usual grey (0.299, 0.587, 0.114) | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
 The usual grey has a real file for each half, taken as it is:
 
@@ -553,6 +560,29 @@ green is the logo of the project's block explorer, archived on 19 October 2021. 
 green, (102, 255, 102), is brighter and lands on step 8.5: image2ascii itself gets 334 of 344 from it at best, in
 1,440 crops around the best fit. Everywhere else the light green logo has thin stems: on the website, in the
 explorer's small icon, and in the desktop wallet's vector drawing and its application icon of March 2019.
+
+### jp2a and the lower half
+
+jp2a is one of the best-known programs that turn pictures into text on a command line. Its own ramp is another one, so it was passed
+over until 2 January 2027. Its version 1.1.0 of October 2020 was the current one when the puzzle appeared, and prints the lower half
+without a miss from the last frame of the old homepage's animation:
+
+```
+jp2a --background=dark --width=76 --chars=" .,:;i1tfLCG08@" emblem.png
+```
+
+`emblem.png` is a cut of 1,180 x 648 pixels at (294, 237) from the frame, which has 1,920 x 1,080, on black. Nothing is recoloured, and the number of rows, 21, is jp2a's
+own. `tools/draw_with_jp2a.py` repeats it from your copy of the archived page.
+
+The number of rows matters. The lower half's cells are 2.08 times as tall as wide, and in some 200 cuts of this frame that print it
+without a miss they lie between 2.06 and 2.10. Programs usually aim at 2. jp2a aims at 2 as well, but it spreads the picture over one row less than it prints, so
+with n rows its cells come out 2 x n / (n - 1) times as tall, give or take the rounding: 2.07 to 2.09 for 23 to 30 rows. A script that cuts the number of rows down to a
+whole number ends up there often, too. So this speaks for jp2a and doesn't prove it.
+
+For rows 4 to 7 it has nothing new. Their cells are only 1.9 to 2 times as tall as wide, and jp2a makes them so only when it is told to.
+It also rounds the borders between the columns to whole pixels, so columns three apart can be alike, and the four odd characters stand three
+columns apart. In more than a million tries with small and large pictures, each improved step by step, that never brought out the four
+with everything else in place: the best miss just those four again.
 
 ### A hint from the tools
 

@@ -252,7 +252,8 @@ async def main():
         check("recreated rows 9, 11 to 16 and 18 are identical", same == [9, 11, 12, 13, 14, 15, 16, 18], str(same))
         check("row 8 keeps the converter's two edge characters", out[8][6] + out[8][31] == ",.", out[8])
         missed = [(r, c) for r in range(4, 8) for c in range(38) if out[r][c] != data["rows"][r][c]]
-        check("the lens names the tool that prints rows 4 to 7", "image2ascii" in await pg.inner_text("#lRead"))
+        told = await pg.inner_text("#lRead")
+        check("the lens names the tools that print rows 4 to 7 and the lower half", "image2ascii" in told and "jp2a" in told)
         check("a second run recreates rows 4 to 7 but for one character each", missed == [(4, 24), (5, 21), (6, 18), (7, 15)]
               and "148 of 152" in count, f"{missed} {count}")
         await click("#conv button[data-v=chain]")

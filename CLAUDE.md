@@ -29,6 +29,7 @@ python3 tools/draw_with_image2ascii.py    # the same with a public program, from
 python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million, never one below the other (pillow)
 go run tools/every_crop.go FILE data/data.json   # every crop of the site's icon through image2ascii: none gives one of the four (Go, minutes)
 python3 tools/homepage_frame.py FILE      # 344 of 344 in the lower half from your own copy of the archived homepage (pillow, numpy)
+python3 tools/draw_with_jp2a.py FILE      # the same with a public program, jp2a, from the same file (jp2a, pillow, numpy)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
 node tools/editor_language.mjs            # which language that picture's editor was set to; needs what its header lists
 python3 scripts/assets.py                 # icons and og.png; rerun when the title, colours or drawing change
@@ -76,6 +77,7 @@ tools/draw_with_image2ascii.py  both halves from the real program image2ascii; a
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
 tools/every_crop.go    image2ascii's arithmetic over 353 million crops of the site's icon, for the four odd characters
 tools/homepage_frame.py  prints the lower half without a miss from a real picture, the old homepage's last frame
+tools/draw_with_jp2a.py  lets the real jp2a do it, with nothing set but the width and the characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 tools/editor_language.mjs  shows that its two greens are the colours of JavaScript or TypeScript code
 docs/PUZZLE.md         verified facts, sources, readings and their status. Starts with a summary and a table of contents; a new
@@ -334,8 +336,9 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
 ## Backlog
 
 1. Two things about the drawing's origin are open. The program is narrowed down to a private script with the usual
-   grey or a ready-made one with the plain sum: image2ascii for Go (its own command prints rows 4-7 from the site's
-   icon) or image-to-ascii for Node.js. One picture of the old emblem is enough either way: with the usual grey as it
+   grey or a ready-made one: jp2a with the characters given by hand (found on 2 January 2027; prints the lower half without a
+   miss, tools/draw_with_jp2a.py), image2ascii for Go (its own command prints rows 4-7 from the site's icon) or image-to-ascii for
+   Node.js. One picture of the old emblem is enough either way: with the usual grey as it
    is, with the plain sum in the green a Mac's screenshot gives it. image2ascii itself then prints 341 of 344 and 147
    of 152 (tools/draw_with_image2ascii.py). The posted picture shows JavaScript or TypeScript code, and the envelope
    and the rows fit a script for Node.js, or one in Python ("A hint from the tools"). And nobody has said why the four

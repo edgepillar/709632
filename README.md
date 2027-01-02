@@ -33,7 +33,8 @@ Earlier research solved the puzzle. This project adds:
   itself counted three parts. The block is the third. Videos and an article of 2021 had said
   so, but later research lost track of them.
 - **How the drawing was made.** It is the output of a stock image-to-text converter with its letters renamed. A public
-  program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. From one picture of the old
+  program prints rows 4 to 7 from the icon of Zenon's own site: 148 of 152 characters match. Another one, jp2a, prints the lower half without a miss
+  from the old homepage. From one picture of the old
   logo, in the green a screenshot on many Macs gives it, the same program prints both halves.
 - **Four characters that don't belong.** The two edges of one stroke contradict each other there. Of a million random
   conversions of the flat logos, six had as many such rows, and none had them one below the other. So they were most likely changed by hand. One search-and-replace
