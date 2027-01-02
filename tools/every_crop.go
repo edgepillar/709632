@@ -3,8 +3,12 @@
 // This goes through every whole-pixel crop of the icon that keeps the emblem's full width and starts at or above its top, and through
 // every number of rows from 8 up: 352,775,010 settings. Each goes through image2ascii's own way of shrinking a picture (nfnt/resize, Lanczos3, whole
 // numbers only, written out again below). The ramp's limits may lie anywhere, as long as their order stays. Where the other 148 characters come out
-// right, can any of the four be what it is on the chain? An outside reader asked first and found the same numbers (issue 2 of this
-// repository). It takes about two minutes and nothing but Go:
+// right, can any of the four be what it is on the chain?
+//
+// The same is asked of a program that dithers by a fixed pattern, so that neighbouring cells have limits of their own: two sets of limits,
+// as on a checkerboard, or four in a 2 x 2 pattern. With those all 152 characters can come out, but then row 3 can't keep the seven z of its
+// middle, (3, 21) to (3, 27). An outside reader asked all of this first and found the same numbers (issue 2 of this repository). It takes a
+// few minutes and nothing but Go:
 //
 //	curl -L -o icon.png https://arquivo.pt/wayback/20211012141244id_/https://zenon.network/favicon/apple-touch-icon.png
 //	go run tools/every_crop.go icon.png data/data.json
@@ -18,7 +22,6 @@ import (
 	"math"
 	"os"
 	"runtime"
-	"strings"
 	"sync"
 )
 
@@ -95,6 +98,11 @@ func start() (s seen) {
 		s.low[i], s.high[i] = math.MaxInt, -1
 	}
 	return
+}
+
+func (s seen) copy() seen {
+	s.q = append([]int{}, s.q...)
+	return s
 }
 
 // add says whether ordered limits can still give every character seen so far
@@ -183,7 +191,19 @@ func main() {
 		return int(v[0]) + int(v[1]) + int(v[2])
 	}
 
-	tried, right, hits := 0, 0, [4]int{}
+	ends := []cell{{3, 21, 8}, {3, 27, 8}} // of the seven z in row 3
+	patterns := []struct {
+		name string
+		sets int
+		of   func(cell) int
+	}{
+		{"four sets of limits in a 2 x 2 pattern", 4, func(c cell) int { return c.row&1*2 + c.column&1 }},
+		{"two sets of limits, as on a checkerboard", 2, func(c cell) int { return (c.row + c.column) & 1 }},
+		{"one set of limits, as in image2ascii", 1, func(c cell) int { return 0 }},
+	}
+	// how often the other 148 characters can come out, all 152, and all 152 with both ends in row 3
+	type count [3][3]int
+	tried, found, hits := 0, count{}, [4]int{}
 	var lock sync.Mutex
 	var all sync.WaitGroup
 	heights := make(chan int)
@@ -192,35 +212,58 @@ func main() {
 		go func() {
 			defer all.Done()
 			for height := range heights {
-				n, good, hit := 0, 0, [4]int{}
+				n, good, hit := 0, count{}, [4]int{}
 				for rows := 8; rows <= height; rows++ {
 					var down [8]taps
-					for r := 4; r < 8; r++ {
+					for r := 3; r < 8; r++ {
 						down[r] = weights(r, float64(height)/float64(rows))
 					}
 					for top := 0; top <= 13 && top+height <= size; top++ {
 					setting:
 						for _, p := range crops {
 							n++
-							s := start()
-							for _, c := range cells {
-								if !s.add(c.rank, bright(p, top, height, down[c.row], c.column)) {
+							for k, pattern := range patterns { // what fails with four sets fails with two, and what fails with two fails with one
+								var s [4]seen
+								for i := range pattern.sets {
+									s[i] = start()
+								}
+								fits := func(cells []cell) bool {
+									for _, c := range cells {
+										if !s[pattern.of(c)].add(c.rank, bright(p, top, height, down[c.row], c.column)) {
+											return false
+										}
+									}
+									return true
+								}
+								if !fits(cells) {
 									continue setting
 								}
-							}
-							good++
-							for i, c := range odd {
-								with := s
-								with.q = append([]int{}, s.q...)
-								if with.add(c.rank, bright(p, top, height, down[c.row], c.column)) {
-									hit[i]++
+								good[k][0]++
+								if pattern.sets == 1 {
+									for i, c := range odd {
+										with := s[0].copy()
+										if with.add(c.rank, bright(p, top, height, down[c.row], c.column)) {
+											hit[i]++
+										}
+									}
+								}
+								if fits(odd) {
+									good[k][1]++
+									if fits(ends) {
+										good[k][2]++
+									}
 								}
 							}
 						}
 					}
 				}
 				lock.Lock()
-				tried, right = tried+n, right+good
+				tried += n
+				for k := range found {
+					for i := range found[k] {
+						found[k][i] += good[k][i]
+					}
+				}
 				for i := range hits {
 					hits[i] += hit[i]
 				}
@@ -233,12 +276,18 @@ func main() {
 	}
 	close(heights)
 	all.Wait()
-	fmt.Printf("%d settings, %d of them with the other 148 characters right\n", tried, right)
-	for i, c := range odd {
-		fmt.Printf("  (%d, %d) can be the chain's %s in %d of these\n", c.row, c.column, strings.ToValidUTF8(string(data.Rows[c.row][c.column]), ""), hits[i])
+	fmt.Printf("%d settings\n", tried)
+	for k := len(patterns) - 1; k >= 0; k-- {
+		fmt.Printf("\n%s: the other 148 characters can come out in %d of them, all 152 in %d, and with both ends of the z in row 3 in %d\n",
+			patterns[k].name, found[k][0], found[k][1], found[k][2])
+		if patterns[k].sets == 1 {
+			for i, c := range odd {
+				fmt.Printf("  (%d, %d) can be the chain's %c in %d of these\n", c.row, c.column, data.Rows[c.row][c.column], hits[i])
+			}
+		}
 	}
-	if tried != 352775010 || right != 15182 || hits != [4]int{} {
-		log.Fatal("\nFAILED: 352775010, 15182 and four zeros were expected")
+	if tried != 352775010 || hits != [4]int{} || found != (count{{105266, 3406, 0}, {70039, 832, 0}, {15182, 0, 0}}) {
+		log.Fatal("\nFAILED: other numbers were expected")
 	}
-	fmt.Println("\nALL PASS: not one of the four can come from this icon and this program, wherever the limits lie")
+	fmt.Println("\nALL PASS: not one of the four can come from this icon and this program, wherever the limits lie, nor can a fixed pattern give them together with row 3")
 }

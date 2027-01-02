@@ -27,7 +27,7 @@ python3 tools/converter_fit.py            # refits the converter from a blind st
 python3 tools/draw_with_pillow.py         # prints most of the drawing with Pillow, in two runs (pip install pillow)
 python3 tools/draw_with_image2ascii.py    # the same with a public program, from one picture of the old emblem (pillow, Go)
 python3 tools/edge_rule.py                # random conversions: three rows that contradict themselves in 6 of a million, never one below the other (pillow)
-go run tools/every_crop.go FILE data/data.json   # every crop of the site's icon through image2ascii: none gives one of the four (Go, minutes)
+go run tools/every_crop.go FILE data/data.json   # every crop of the site's icon through image2ascii: none gives one of the four, nor does a dithering pattern (Go, minutes)
 python3 tools/homepage_frame.py FILE      # 344 of 344 in the lower half from your own copy of the archived homepage (pillow, numpy)
 python3 tools/draw_with_jp2a.py FILE      # the same with a public program, jp2a, from the same file (jp2a, pillow, numpy)
 python3 tools/official_picture.py FILE    # checks your own copy of the picture Zenon posted (pillow, numpy)
@@ -76,7 +76,7 @@ tools/converter_fit.py finds the converter's placement from scratch and tests th
 tools/draw_with_pillow.py  the same rows from a real image library; a demonstration, not part of the checks
 tools/draw_with_image2ascii.py  both halves from the real program image2ascii; a demonstration, too
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
-tools/every_crop.go    image2ascii's arithmetic over 353 million crops of the site's icon, for the four odd characters
+tools/every_crop.go    image2ascii's arithmetic over 353 million crops of the site's icon, for the four odd characters, also with a dithering pattern
 tools/homepage_frame.py  prints the lower half without a miss from a real picture, the old homepage's last frame
 tools/draw_with_jp2a.py  lets the real jp2a do it, with nothing set but the width and the characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
@@ -180,7 +180,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
 - The match after a derivation cites the "Quest address" in Zenon's post of 23 December 2021.
 - The two greens of the posted picture: 296 characters in one, 74 in the other, all 370 explained by a code editor's
   word rule. They are the colours of JavaScript or TypeScript code with something left open before the rows, such as a bracket. Say no more than that:
-  the code may sit inside another kind of file, and when the picture was taken isn't known. The museum rejects them as a message.
+  the code may sit inside another kind of file, the editor may have recognized the language by itself, and when the picture was taken isn't
+  known. The museum rejects them as a message.
 - The security policy lets the page's own script run and no other, and stops requests to any other site. Nothing on
   the page breaks it.
 - The four misses are hardly a converter's work: in rows 5 to 7 the left and right edge of the Z's diagonal contradict each

@@ -365,6 +365,11 @@ Counting from 0, rows 4 to 7 of the output are `.:itfffffti,`, `,;1ffffffti,`, `
 same columns as on the chain. Renamed, they match it in 148 of 152 characters: all but the four odd ones. This doesn't
 prove that the author used this program, but it is the first real one that prints them from a real file.
 
+It works without choosing a size, too, as an outside reader found ([issue 2](https://github.com/edgepillar/709632/issues/2#issuecomment-8296632314)). Left to itself, the program fills the terminal. In one of 22
+lines, not on Windows, it makes 28 x 22 characters of `crop((38, 8, 144, 169))`, which is the emblem with a narrow border. With
+four blanks in front these give the same 148 of 152, and `:1zzzzzzz` in row 3 where the drawing has it. One line more or
+less, and the same crop gets 125 or 130.
+
 ### Row 3
 
 The command above prints `,:,::::::::,,,:1fffffffti,` in row 3, columns 5 to 30. The drawing has
@@ -393,7 +398,7 @@ It isn't impossible: an outside reader picked a cell width that moves the diagon
 contrast that do it ([issue 2](https://github.com/edgepillar/709632/issues/2)). That is a narrow corner. Of 20,000 settings close
 to it, 15 do.
 
-Six things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
+Seven things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
 152, unless something is fitted to the drawing:
 
 - Shading. On the project's banners from 26 October 2021 the emblem fades towards the lower right, with lines of equal
@@ -422,6 +427,10 @@ Six things could bring the four out of a converter after all. No picture or prog
   over eight pictures gets to 151 here.
 - A rounding error that is passed on to the next cell, as in dithering. Nine such schemes explain three of the four at
   most and then lose three others. They do as well or better when the four marks are moved to other cells.
+- Dithering by a fixed pattern, so that neighbouring cells have limits of their own. With one set of limits for even and
+  one for odd cells, as on a checkerboard, 832 of the 352,775,010 cuts can give all 152, and 3,406 with four sets in a 2 x 2 pattern. But
+  then row 3 can't keep the seven z in its middle: no cut allows both ends of them, (3, 21) and (3, 27). An outside reader
+  found this, too ([issue 2](https://github.com/edgepillar/709632/issues/2#issuecomment-8298377494)), and `tools/every_crop.go` says the same.
 - Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.
 - A flat colour right on the border between `t` and `f`, where a ripple can tip a full cell. A single row like 5 or 6
   can come out that way just above the middle bar, but not three in a row: with brightness, contrast curve and
@@ -430,7 +439,10 @@ Six things could bring the four out of a converter after all. No picture or prog
 
 So a change by hand is the simplest explanation left, and four things fit it. It takes one search-and-replace: from
 row 4 down, the converter prints `zqq` in these four places and nowhere else (`tools/crosscheck.py`), so turning it
-into `qqq` reaches all four cells. Row 7 then needs one more change, from `q` to `1`. Row 3 may end in `zqq` as well,
+into `qqq` reaches all four cells. Row 7 then needs one more change, from `q` to `1`. A single rule can do it all: put in place of each of these
+`z` the character below left of it, as the converter printed it. With both crops above that is `q`, `q`, `q` and `1` (an outside reader, [issue 5](https://github.com/edgepillar/709632/issues/5#issuecomment-8297029689)).
+It takes a lucky crop, though. Of the 30 whole-pixel cuts that print the other 148 with the program's own limits, 3 have a `1`
+below row 7, and 23 a `q`. Row 3 may end in `zqq` as well,
 depending on the crop, but its end was changed in another way. With the three q's the right edge becomes an even
 staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one column
 between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row 7 is row 6 with its `1` and a `q`
@@ -708,8 +720,10 @@ The two greens even tell what kind of code it was:
   before is, since the editor then waits for the rest of that statement. None of 3,326
   files in 525 theme extensions paints labels like variables. With JavaScript and TypeScript the result is the same in 13
   versions of the editor, from November 2019 to April 2022.
-- **Somebody chose the language.** The editor can guess the language of a new file, and does so since August 2021. Its own model
-  takes the rows for MATLAB (83%) and gives JavaScript 0.3%.
+- **How the editor knew the language.** It can guess the language of a new file, and does so since August 2021. Its own model
+  takes the rows for MATLAB (83%) and gives JavaScript 0.3%. With a script above them it guesses right: with 40 lines in 35 of
+  40 scripts, with 10 lines in one (an outside reader noticed it, [issue 4](https://github.com/edgepillar/709632/issues/4#issuecomment-8298862896)). So there was more code above the rows than the picture shows, or the file's
+  name said what it was, or somebody chose the language.
 - **What is missing.** Rows without quotes are full of errors in JavaScript, and the editor underlines those in red. The picture has
   no trace of it. So the checking was off or not done yet, or the code sat where the editor doesn't check it, such as a block of
   JavaScript in a Markdown file. HTML, Markdown, PHP and other files with JavaScript inside give the same colours.
