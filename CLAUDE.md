@@ -344,8 +344,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
    and Filestack's image service, which has the options of image-to-ascii. Nor another search of what people wrote: the public
-   Telegram groups, Reddit, Bitcointalk and two forums were read on 1 January 2027 (PUZZLE.md, "What people wrote"). Zenon's
-   Discord and a search on X need an account and weren't.
+   Telegram groups, Reddit, Bitcointalk, 4chan and two forums were read on 1 and 2 January 2027 (PUZZLE.md, "What people wrote").
+   Zenon's Discord and a search on X need an account and weren't. Nor the source of Zenon's site: its logos were tried.
 2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 and 17.2 on Apple's simulator of an iPhone 15 Pro: the
    first screen, the menu, the museum, the key typed on the phone's keyboard, the words carried to the treasure, the
    derivation with its result in view, the workshop, a live node, links to a section and to a theory, the passphrase box, and the phone on its side; a day later, in 17.2,
