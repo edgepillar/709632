@@ -497,8 +497,8 @@ Apart from the many copies of AsciiEffect, the ramp is rare. It was looked for i
   image-to-ascii below, so it probably runs that program
 
 A program need not contain the ramp, though. Some take the characters from whoever uses them, and then a search for the ramp
-misses them. Two that were well known in 2021 were tried with it: jp2a, and ascii-image-converter, which the article of 15 December
-2021 names as an example.
+misses them. Three that were well known in 2021 were tried with it: jp2a, Ascii Generator 2 for Windows, and ascii-image-converter, which
+the article of 15 December 2021 names as an example.
 
 What a program makes of a picture decides:
 
@@ -512,6 +512,7 @@ What a program makes of a picture decides:
 | image2ascii (2018, in Go) and its ports; image-to-ascii (2014, for Node.js) has nearly the same rule but shrinks differently | Whole cells, the nearest step, brightness as red plus green plus blue | Yes: the light green of the project's icons lands on step 8.0 (7.9 in image-to-ascii, which costs it a few characters in the lower half) |
 | [jp2a](https://github.com/Talinx/jp2a) (2006, in C), given these characters with `--chars` | Whole cells, the nearest step, the usual grey | Yes for the lower half: 344 of 344 from a real picture, with the number of rows it picks by itself ([below](#jp2a-and-the-lower-half)). Rows 4 to 7 need flatter cells than it makes: 145 of 152 at best from real files, 147 with the number of rows set by hand |
 | [ascii-image-converter](https://github.com/TheZoraiz/ascii-image-converter) (2021, in Go), given these characters with `-m` | Lanczos, the usual grey, rounded down (worked out from its code) | No: 336 of 344 in the lower half at best, with the brightness left free. In rows 4 to 7 it gets to 148 |
+| [Ascii Generator 2](https://sourceforge.net/projects/ascgen2/) (2005, for Windows), with this ramp typed in | A bicubic filter, the usual grey, the nearest step. By default it also stretches the contrast, sharpens and dithers (worked out from its code, with Pillow's filter) | Not with its usual settings: 136 of 152 in rows 4 to 7 and 325 of 344 in the lower half at best. With the sharpening switched off 147 and 343. Its dithering lightens every second cell like a chessboard, and the four odd characters all stand on one colour of it, but it brings out none of them |
 | A script of one's own with the usual grey (0.299, 0.587, 0.114) | Whole cells, the nearest step | Yes: the green of the 2019 emblem lands on step 8.2 |
 
 The usual grey has a real file for each half, taken as it is:

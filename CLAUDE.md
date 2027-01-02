@@ -346,7 +346,8 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    evidence would be the original file or word from its author; issue 5 asks for it, and so does `#open` on the page. Another fit against the known logos won't be, nor
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
-   and Filestack's image service, which has the options of image-to-ascii. Nor another search of what people wrote: the public
+   and Filestack's image service, which has the options of image-to-ascii. What those searches couldn't see are programs that take the
+   characters from the user; jp2a, ascii-image-converter and Ascii Generator 2 were tried on 2 January 2027. Nor another search of what people wrote: the public
    Telegram groups, Reddit, Bitcointalk, 4chan and two forums were read on 1 and 2 January 2027 (PUZZLE.md, "What people wrote").
    Zenon's Discord and a search on X need an account and weren't. Nor the source of Zenon's site: its logos were tried.
 2. Hold the page in a hand. On 1 January 2027 it was tried in iOS Safari 18.2 and 17.2 on Apple's simulator of an iPhone 15 Pro: the
