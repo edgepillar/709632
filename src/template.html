@@ -65,7 +65,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .b-ok{color:var(--ok)}.b-mech{color:var(--mute)}.b-cond{color:var(--warn)}.b-no{color:var(--bad)}.note{font-size:14px;color:var(--mute)}
 .stele{position:relative;background:#000;color:var(--gl);border-radius:4px;padding:clamp(14px,2.2vw,26px) clamp(10px,1.6vw,18px);box-shadow:var(--edge);width:fit-content;max-width:100%;margin-inline:auto}
 .stele::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
-.tab{position:relative;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:16px;line-height:1.25;white-space:pre;-webkit-user-select:none;user-select:none;text-shadow:0 0 7px rgba(59,218,87,.42)}
+.tab{position:relative;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15.61px;line-height:1.25;white-space:pre;-webkit-user-select:none;user-select:none;text-shadow:0 0 7px rgba(59,218,87,.42)}
 .tab .r{display:block;height:1.25em}.num{counter-reset:row -1}.num .r{counter-increment:row}.num .r::before{content:counter(row,decimal-leading-zero) " ";color:#79a783}.tab span{display:inline-block;width:1ch;text-align:center}.tab.text span{display:inline}
 [hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes blink{50%{opacity:0}}
@@ -76,7 +76,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 <noscript><style>
 /* without JavaScript the story stays and the tools go */
 .js,main button,main form,main input,main select,.seg,.tray,.k1 .stele,.k1 .kr,.lock label,.res,.bell,.tv,.machine,.meter,.museum,.console,.pipe code,.addr,#words,#burnOut,#rpc{display:none!important}
-.hero .tab{font-size:min(16px,3.8vw)}.k1,.lock{display:block}#open+p a{text-decoration:none;pointer-events:none}
+.hero .tab{font-size:min(15.61px,3.8vw)}.k1,.lock{display:block}#open+p a{text-decoration:none;pointer-events:none}
 .stuck{display:none!important}.nojs{border:1px solid var(--or);border-radius:3px;background:#000;padding:14px 18px;margin:0 0 30px}.nojs p{margin:0 0 8px}.nojs summary{min-height:44px;padding:9px 0;cursor:pointer;font-family:Inconsolata,Consolas,Menlo,monospace;font-weight:700}
 </style></noscript>
 </head>
@@ -166,7 +166,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .kz .a{grid-area:a}.kz .b{grid-area:b}.kz .t{grid-area:t}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--soft);border-radius:3px;overflow:hidden;margin:4px 0 24px}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--gl);color:#000}
 .tray{overflow-x:hidden;overflow-x:clip;background:#000;color:var(--gl);border-radius:4px;padding:18px clamp(10px,1.6vw,18px);box-shadow:var(--edge);text-shadow:0 0 7px rgba(59,218,87,.3)}
-.tray ol{list-style:none;margin:0;padding:0;font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.3;font-size:min(15px,4.4vw)}
+.tray ol{list-style:none;margin:0;padding:0;font-family:Inconsolata,Consolas,Menlo,monospace;line-height:1.3;font-size:min(14.78px,4.4vw)}
 .tray li{display:flex;gap:1.5ch;white-space:pre;will-change:transform}.tray .m{color:#79a783}.tray li.term{color:#fff;margin-top:.5em}
 .fee{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:15px}
 .bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
@@ -263,7 +263,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 
 <style>
 .hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"l r" "f r";gap:0 clamp(24px,4vw,56px);align-items:start}.hzl{grid-area:l}.hzr{grid-area:r}.hzf{grid-area:f}
-.words{list-style:none;margin:18px 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+/* the longest words have eight letters, 118 px with their number. The twelve stand in four columns, three or two, the four of a riddle in four, two or one */
+.words{list-style:none;margin:18px 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(118px,25% - 6px),1fr));gap:8px}.bell .words{grid-template-columns:repeat(auto-fit,minmax(max(118px,25% - 6px,min(50% - 4px,(500px - 100%)*999)),1fr))}
 .words li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:3px;padding:0 10px;min-height:46px;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:17px;background:#000}
 .words .n{color:var(--mute);font-size:14px;min-width:1.4em}
 .words input{border:0;padding:0;min-height:44px;width:100%;font-family:inherit;font-size:17px;background:transparent;border-radius:0}
@@ -280,7 +281,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 /* a column that is taller than the window must not stick, or its end, the address, can't be reached */
 @media(min-width:901px) and (min-height:900px){.hzr{position:sticky;top:84px}}
 @media(max-width:900px){.hz{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "f"}.hzr{margin-top:30px}}
-@media(max-width:600px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}.fate li{grid-template-columns:minmax(0,1fr);padding-bottom:0}.fate .src{display:block;font-size:15px}.fate a.src,.fate .src a{display:inline-flex;align-items:center;min-height:44px}.fate a.src{display:flex;width:fit-content}}
+@media(max-width:600px){.fate li{grid-template-columns:minmax(0,1fr);padding-bottom:0}.fate .src{display:block;font-size:15px}.fate a.src,.fate .src a{display:inline-flex;align-items:center;min-height:44px}.fate a.src{display:flex;width:fit-content}}
 </style>
 <section class="band" id="treasure"><div class="wrap hz">
  <div class="hzl">
@@ -580,7 +581,12 @@ const ro=new ResizeObserver(es=>requestAnimationFrame(()=>fit(...fits.filter(f=>
 /* a look at the layout after a change makes the browser work out the whole page again. So look at all drawings first and change them afterwards. A row is measured by its text, at the size it has: to blow it up for measuring would move the page under a visitor who came with a link to a section */
 const room=f=>{const side=e=>{const c=getComputedStyle(e);return parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)};return f.box.clientWidth-side(f.pad)-(f.pad===f.box?0:side(f.box))};
 const wide=e=>{const t=D.createRange();t.selectNodeContents(e);return t.getBoundingClientRect().width};
-function fit(...fs){const todo=fs.map(f=>[f,room(f)]).filter(([f,w])=>w>0&&w!==f.w).map(([f,w])=>[f,w,parseFloat(getComputedStyle(f.el).fontSize)/wide(f.probe())/(f.more?f.more():1)]);for(const[f,w,k]of todo)if(isFinite(k)){f.w=w;f.el.style.fontSize=Math.max(6,Math.min(f.max,w*k*.995)).toFixed(2)+"px"}}
+/* the size a drawing has now, how wide that makes it, and a character's width in the screen's pixels */
+const look=f=>{const p=f.probe(),x=wide(p);return{f,px:parseFloat(getComputedStyle(f.el).fontSize),x:x*(f.more?f.more():1),ch:x/p.textContent.length*devicePixelRatio}};
+function fit(...fs){const todo=fs.map(f=>[room(f),f]).filter(([w,f])=>w>0&&w!==f.w).map(([w,f])=>[w,look(f)]).filter(([,o])=>o.x>0),size=(f,px)=>{f.el.style.fontSize=Math.max(6,px).toFixed(2)+"px"};
+for(const[w,{f,px,x}]of todo){f.w=w;size(f,Math.min(f.max,w*px/x*.995))}
+/* on an ordinary screen some browsers round every character to whole pixels (Chromium and WebKit on Linux do), and 38 of them end up to 19 px wider than worked out. Only there, look again and take the next smaller width. The smallest and the largest sizes (15.61, 14.78, 20.93, 21.88) are odd on purpose: with them no character is a whole number of pixels wide by chance, and a phone is spared the second look */
+if(todo.every(([,o])=>Math.abs(o.ch-Math.round(o.ch))<.02))for(const[w,{f,px,x,ch}]of todo.map(([w,o])=>[w,look(o.f)]))if(x>w)size(f,px*Math.floor(w/x*ch)/ch)}
 /* the drawings that are there from the start are fitted together at the end of the script, later ones at once */
 function fitter(el,max,probe,box,pad,more){const f={el,max,probe,box,pad,more,w:0};fits.push(f);ro.observe(box);if(started)fit(f);return f}
 D.fonts&&D.fonts.ready.then(()=>{fits.forEach(f=>f.w=0);fit(...fits);back()});
@@ -592,7 +598,7 @@ const inField=(r,c)=>FIELDS.find(([,fr,c0,c1])=>fr===r&&c>=c0&&c<c1);
 /* hero */
 /* hero: byte wall */
 $("#wall").textContent=RAW.join("").repeat(4);
-tablet($("#heroTab"),ROWS,21,(row,r)=>{const f=FIELDS.find(x=>x[1]===r);return f?esc(row.slice(0,f[2]))+`<span class="fd">${esc(row.slice(f[2],f[3]))}</span>`+esc(row.slice(f[3])):esc(row)});
+tablet($("#heroTab"),ROWS,20.93,(row,r)=>{const f=FIELDS.find(x=>x[1]===r);return f?esc(row.slice(0,f[2]))+`<span class="fd">${esc(row.slice(f[2],f[3]))}</span>`+esc(row.slice(f[3])):esc(row)});
 for(const[n,r]of FIELDS){$("#heroTab").insertAdjacentHTML("beforeend",`<b class="tag" style="top:${r*1.25}em;left:33ch">${n}</b>`)}
 
 /* hunt: the first two parts */
@@ -612,7 +618,7 @@ const byTx=[...items].sort((a,b)=>keyTx(+a.dataset.v)<keyTx(+b.dataset.v)?-1:1);
 /* a copy saved as "web page, complete" holds what the script had filled in, and then runs it again: so start from empty */
 tray.textContent="";$$(".hint").forEach(e=>e.remove());byTx.forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=true;
 /* a row of the list is its number, its id where there is room for it, a gap of 1.5 characters and 38 characters */
-fitter(tray,16,()=>tray.firstElementChild.lastElementChild,tray.parentElement,tray.parentElement,()=>(getComputedStyle($(".tx",tray)).display==="none"?41.5:50.5)/38);
+fitter(tray,15.61,()=>tray.firstElementChild.lastElementChild,tray.parentElement,tray.parentElement,()=>(getComputedStyle($(".tx",tray)).display==="none"?41.5:50.5)/38);
 function order(mode){const first=new Map(items.map(li=>[li,li.getBoundingClientRect().top]));(mode==="v"?items:byTx).forEach(li=>tray.appendChild(li));tray.appendChild(term);term.hidden=mode!=="v";
 for(const li of items){const dy=first.get(li)-li.getBoundingClientRect().top;li.style.transition="none";li.style.transform=dy?`translateY(${dy}px)`:""}
 requestAnimationFrame(()=>requestAnimationFrame(()=>items.forEach(li=>{li.style.transition="transform .8s cubic-bezier(.2,.75,.2,1)";li.style.transform=""})));
@@ -651,7 +657,7 @@ catch(e){o.textContent=`Couldn't reach ${EXPLORERS.join(" or ")} (${e.message||e
 $("#liveBtn").onclick=()=>near($("#liveOut"),live());
 
 /* lock */
-const kt=tablet($("#kTab"),ROWS,22),found=new Set(["A"]);
+const kt=tablet($("#kTab"),ROWS,21.88),found=new Set(["A"]);
 function markFound(){for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)kt.cell(r,c).classList.toggle("hit",found.has(n));$("#finds").innerHTML=FIELDS.map(([n,r,c0,c1])=>`<li class="${found.has(n)?"on":""}"><b>${n}</b><span class="s" translate="no">${found.has(n)?esc(ROWS[r].slice(c0,c1)):"· · · · · ·"}</span><span class="w">row ${r}, columns ${c0}–${c1-1}</span></li>`).join("");$("#kCount").textContent=found.size===4?"4/4 found. Now weigh the bytes.":`${found.size}/4 found`;$("#mergeBtn").disabled=found.size<4;$("#mergeWhy").hidden=found.size===4}
 const kSay=s=>{$("#kSay").textContent=s};
 function pick(s){const f=inField(+s.dataset.r,+s.dataset.c);if(f){found.add(f[0]);markFound();kSay(`String ${f[0]} found. ${found.size} of 4.`)}else{s.classList.add("miss");setTimeout(()=>s.classList.remove("miss"),350);kSay("Not part of a string. Capital letters give them away.")}}
@@ -787,7 +793,7 @@ greens:()=>`<div class="key4"><span><i class="sw" style="background:var(--gl)"><
 let lt=null,cur="";
 /* converter: what the colours mean, on the chain's version and on the recreated ones */
 const CVKEY=v=>(v==="chain"?[["var(--gl)","from the converter"],["var(--or)","the four strings"],["#ff9cc4","not from the converter, underlined"],["#8b1f1f","the one miss in rows 11 to 18"]]:[["var(--gl)","as on the chain"],["#8b1f1f","differs from the chain"],["#3d5846","typed over later"]]).map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("");
-function lens(name){const fresh=name!==cur;cur=name;const rows=name==="qzzq"?MV:name!=="conv"||cv.v==="chain"?ROWS:cv.v==="raw"?cv.raw:cv.out;$("#conv").hidden=name!=="conv";$("#cvKey").innerHTML=CVKEY(cv.v);$$("#conv .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cv.v)));if(!lt||lt.rows!==rows)lt=tablet($("#lTab"),rows,21);$("#lTab").dataset.lens=name;$$("#lTab span").forEach(s=>s.className="");const paint=(cells,cls)=>cells.forEach(([r,c])=>{const s=lt.cell(r,c);if(s)s.classList.add(cls)});
+function lens(name){const fresh=name!==cur;cur=name;const rows=name==="qzzq"?MV:name!=="conv"||cv.v==="chain"?ROWS:cv.v==="raw"?cv.raw:cv.out;$("#conv").hidden=name!=="conv";$("#cvKey").innerHTML=CVKEY(cv.v);$$("#conv .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cv.v)));if(!lt||lt.rows!==rows)lt=tablet($("#lTab"),rows,20.93);$("#lTab").dataset.lens=name;$$("#lTab span").forEach(s=>s.className="");const paint=(cells,cls)=>cells.forEach(([r,c])=>{const s=lt.cell(r,c);if(s)s.classList.add(cls)});
 if(name==="conv")for(let r=0;r<19;r++)for(let c=0;c<38;c++){const s=lt.cell(r,c),same=cv.out[r][c]===ROWS[r][c],gap=rows[r][c]===" ";if((r>10||HIGH.includes(r)&&cv.v!=="chain")&&!same)s.classList.add("xx");else if(cv.v!=="chain"){if(!same)s.classList.add("dim")}else if(inField(r,c))s.classList.add("ps");else if(!gap&&(r<3||r<11&&!same))s.classList.add("hd")}
 if(name==="rooms"){paint(UP,"u");paint(LO,"lo")}
 if(name==="t30"){paint(LO,"lo");paint(LO.map(([r,c])=>[30-r,37-c]),"u");paint(ROOF,"roof")}
@@ -905,7 +911,7 @@ art.forEach((lines,i)=>{rows.push(...lines);if(i===0)rows.push(`      ,${b64e(ta
 /* a screen reader hears about it after a press, not at every pause in the typing */
 function paint(pressed){clearTimeout(paint.t);drawn=last;const note=$("#aNote"),box=$("#aTab").parentElement;note.setAttribute("aria-live",pressed?"polite":"off");box.hidden=!last;$("#aCopy").textContent="Copy the text";if(!$("#aIn").value.trim())$("#aOut").textContent="";
 if(!last){note.textContent="This browser doesn't let a page read back its own canvas, and other characters need that. A to Z and 0 to 9 always work.";return}
-tablet($("#aTab"),last.rows,22,esc);$("#aTab").dataset.text=last.rows.join("\n");note.textContent=`${last.rows.length} rows of 38 characters. They open with the key word “${last.word}”. A fresh random number goes into each engraving, so no two are alike.`}
+tablet($("#aTab"),last.rows,21.88,esc);$("#aTab").dataset.text=last.rows.join("\n");note.textContent=`${last.rows.length} rows of 38 characters. They open with the key word “${last.word}”. A fresh random number goes into each engraving, so no two are alike.`}
 $("#atForm").addEventListener("submit",async e=>{e.preventDefault();await forge();paint(true);near(last?$("#aTab").parentElement:$("#aNote"))});
 $("#atForm").addEventListener("input",()=>{$("#aCopy").textContent="Copy the text";clearTimeout(paint.t);forge().then(()=>{clearTimeout(paint.t);paint.t=setTimeout(paint,250)})});
 $("#aCopy").onclick=async()=>{if(drawn!==last)paint(true);if(!last)return near($("#aNote"));try{await navigator.clipboard.writeText(last.rows.join("\n"));$("#aCopy").textContent="Copied"}catch(e){$("#aCopy").textContent="Couldn't copy"}};
@@ -937,7 +943,7 @@ await go(recheck);await go(async()=>{await forge();paint()});await go(()=>{$("#n
 <!-- The browser reads this part after the script, so it shows only when the script couldn't start. Then the tools go, as they do without JavaScript, and the page says so -->
 <style>
 html:not(.on) :is(__TOOLS__){display:none!important}
-html:not(.on) .hero .tab{font-size:min(16px,3.8vw)}html:not(.on) :is(.k1,.lock){display:block}
+html:not(.on) .hero .tab{font-size:min(15.61px,3.8vw)}html:not(.on) :is(.k1,.lock){display:block}
 .stuck{position:sticky;bottom:0;z-index:6;background:#000;border-top:1px solid var(--or);padding:14px max(5vw,16px)}.stuck p{max-width:1240px;margin:0 auto;font-size:15px;line-height:1.5}.on .stuck{display:none}
 </style>
 <div class="stuck"><p><b>The tools on this page didn't start.</b> Your browser may be too old. They were tested with Safari 15.4, Chrome 102, Firefox 99 and newer. The drawing and the story are here, and <a href="https://709632.com/notes">the full notes</a> have the answer.</p></div>

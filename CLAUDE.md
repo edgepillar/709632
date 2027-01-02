@@ -107,7 +107,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   `/* apophenia meter */` (`PRE` presets, `run()`), `/* museum */` (`MUS`, `arrive()`, `jump()`, `lookUp()`), `/* workshop */`
   (`GLYPHS` outlines, `band()`, the canvas fallback `pixels()`, `forge()`), `/* start in a working state */` (init order).
 - `tablet()` renders a 19 x 38 grid, as a span for every character where they are touched or coloured one by one, and as
-  plain rows elsewhere. `fit()` scales the drawings to their boxes, all in one go, and a ResizeObserver repeats it.
+  plain rows elsewhere. `fit()` scales the drawings to their boxes, all in one go, and a ResizeObserver repeats it. On an
+  ordinary screen Chromium and WebKit on Linux round every character to whole pixels, which made a drawing up to 19 px wider than worked
+  out. So `fit()` measures a second time there, and only there. No browser on a Mac does that: only CI shows it.
 - The start must stay light: every look at the layout after a change costs a cheap phone a quarter of a second, and the
   first `toLocaleString` a third. On a processor six times slower than a Mac's, the page doesn't block for more than half a
   second at a time (measured on 1 January 2027; it was a whole second before).
@@ -235,7 +237,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   script ends its start with the class `on`).
 - An older phone (iOS 15): with everything newer taken away the page still verifies, derives and asks a node. So no
   `Array.at`, `AbortSignal.timeout` or `color-mix()`, and `overflow-x: clip` only after `hidden`.
-- No horizontal overflow at 1280, 720, 400 and 280 px (the outer screen of a folding phone). No script errors.
+- No horizontal overflow at 1280, 1000, 910, 720, 400 and 280 px (the outer screen of a folding phone), and every drawing and seed word fits its box
+  there. From 901 px on there are two columns, so 901 to 1030 px is as narrow for them as a phone. No script errors.
 - Without JavaScript the drawing is there, no button or box is visible, and the page fits 320 px.
 - Wrong addresses get `404.html`. The stele works from the keyboard (arrow keys, Home, End, Enter) and by
   touch. Everything you can press is at least 44 px high, and every section sits inside `<main>`.

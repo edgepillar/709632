@@ -479,6 +479,7 @@ async def main():
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
             if not await frames(pg):  # resize observers wait for frames as well, so start over at this width
                 await pg.reload(); await ready(pg)
+            await pg.evaluate("[1, 2].forEach(n => document.querySelector(`#quest${n} button[type=button]`).click())")  # all sixteen words are there
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
             for _ in range(20):  # on a slow machine the drawings take a moment to follow
@@ -488,6 +489,9 @@ async def main():
                     break
                 await pg.wait_for_timeout(200)
             check(f"every drawing fits its box at {w}px", not out, str(out))
+            words = await pg.evaluate("""[...document.querySelectorAll('.words li')].filter(l => l.getClientRects().length && !l.querySelector('input')).map(l => { const r = document.createRange(); r.selectNodeContents(l);
+                return [l.textContent, Math.round(r.getBoundingClientRect().right - l.getBoundingClientRect().right)] })""")
+            check(f"every seed word fits its box at {w}px", len(words) == 16 and all(x[1] < -1 for x in words), str([len(words)] + [x for x in words if x[1] >= -1]))
             if w == 720:
                 thin = await pg.evaluate("Math.min(...[...document.querySelectorAll('.tl li > span:not(.src)')].map(e => e.getBoundingClientRect().width))")
                 check("the timeline's text has room at a medium width", thin > 360, str(thin))
