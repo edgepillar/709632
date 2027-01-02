@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+UBAH+GWI66u+ssTug5Y4EgOO4XzkvRXytvW4HH95cQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IvTS2sdYSJFwYSph93w2K5G3GW/rhzLNbfuy8kIzwhw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -142,7 +142,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
       ,zzzzq  ,qzzzzzz1,  1zzzz,      
       ,zzzzq    .;qzzzzzq:1zzzz,      
       ,zzzzq       ,qzzzzzzzzzz,      
-      ,zzzzq         .;qzzzzzzz,      <b class="tag" style="top:0em;left:33ch">A</b><b class="tag" style="top:1.25em;left:33ch">B</b><b class="tag" style="top:2.5em;left:33ch">C</b><b class="tag" style="top:10em;left:33ch">E</b></div></div><figcaption class="legend">The orange tags mark the four strings. There is no D: the letters come from earlier research.</figcaption></figure>
+      ,zzzzq         .;qzzzzzzz,      <b class="tag" style="top:0em;left:33ch">A</b><b class="tag" style="top:1.25em;left:33ch">B</b><b class="tag" style="top:2.5em;left:33ch">C</b><b class="tag" style="top:10em;left:33ch">E</b></div></div><figcaption class="legend">The orange letters mark the four strings. There is no D: the names come from earlier research.</figcaption></figure>
  <dl class="facts">
   <dt>Block</dt><dd>709,632, mined by F2Pool</dd>
   <dt>Time</dt><dd>14 November 2021, 05:15:27 UTC</dd>
@@ -176,7 +176,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
    <div class="bell" id="questOut2" aria-live="polite"><p class="note">The wallet's reply appears here.</p></div>
   </div>
  </div>
- <p>Part three is the block itself. <a href="https://x.com/Zenon_Network/status/1459863534330957825">Zenon's first clue</a> calls it “the final piece of the puzzle” and repeats the line from part two: “The winner takes it all!”</p>
+ <p>Part three is the block itself. <a href="https://x.com/Zenon_Network/status/1459863534330957825">Zenon's first clue</a> calls it “the final piece of the puzzle” and repeats the line from part two: “The winner takes it all!” You solve it at <a href="#lock">the lock</a>. On the way there you can see how the drawing got onto the chain.</p>
 </div></section>
 
 <style>
@@ -199,6 +199,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 <section class="band" id="dig"><div class="wrap kz">
  <div class="a">
   <h2>The dig: in what order do the rows sit on chain?</h2>
+  <p class="note">There is nothing to solve in this part. The hunt goes on at <a href="#lock">the lock</a>.</p>
   <p>The drawing took 21 transactions. The first, the funding transaction, splits the money into 19 coins of 75,000 sats each, all at the same address. (A sat is a hundred-millionth of a bitcoin.) The next 19 spend one coin each, and each writes a row of 38 characters into its OP_RETURN, a field for a short note that stays on the chain. The last one gathers what the rows left over and writes ZENON NETWORK.</p>
   <p>In the block the rows stand in an order that has nothing to do with the picture, so the drawing looks scrambled. The right order is stored in the transactions themselves: row N spends coin N of the funding transaction.</p>
   <div class="seg" role="group" aria-label="Order"><button id="oTx" aria-pressed="true">Block order</button><button id="oV" aria-pressed="false">Right order</button></div>
@@ -232,7 +233,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 .env{display:flex;height:58px;border-radius:3px;overflow:hidden;margin:18px 0 10px;font-size:14px;font-weight:650;max-width:720px}
 .env div{display:grid;place-items:center;padding:0 6px;text-align:center;line-height:1.2}.env .n1{background:#000;color:var(--gl)}.env .n2{background:var(--or);color:var(--orink)}.env .n3{background:var(--ink);color:var(--bg)}
 .lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"a r" "b r";gap:0 24px;align-items:start}.lock .ka{grid-area:a}.lock .kb{grid-area:b}.lock .res{grid-area:r}
-.lock input{width:100%;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:22px;border-color:var(--soft)}.lock input:focus{border-color:var(--gl)}
+.lock input{flex:1 1 210px;width:auto;min-width:0;font-family:Inconsolata,Consolas,Menlo,monospace;font-size:22px;border-color:var(--soft)}#tries b{color:var(--ink)}.lock input:focus{border-color:var(--gl)}
 .res{border-radius:4px;box-shadow:var(--edge);padding:18px;background:#000;color:var(--gl);font-family:Inconsolata,Consolas,Menlo,monospace;min-height:170px;font-size:15px;overflow-wrap:anywhere}
 .res .h{color:#9fd8ad}.res .st{margin-top:12px;font-weight:700}.res .st.bad{color:#ff8080}.res .pt{font-size:clamp(24px,3vw,34px);color:#fff;margin:12px 0;font-weight:700}
 .res .go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:3px;background:var(--or);color:#000;font-weight:700;text-decoration:none}
@@ -243,7 +244,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
 </style>
 <section class="band alt" id="lock"><div class="wrap">
  <h2>The lock: four finds, one envelope, one key</h2>
- <p>The four strings are one sealed envelope with the last four seed words inside. Opening it takes three steps. The third is real cryptography: this page tries your word as the key, and only the right one opens the envelope. Take a hint if you get stuck.</p>
+ <p>The four strings are one sealed envelope with the last four of the twelve words inside. It takes three steps, but the third works without the others. That one is real cryptography: this page tries your word as the key, and only the right one opens the envelope. Take a hint if you get stuck.</p>
  <ol class="steps">
   <li><div class="k1">
    <div class="kt"><h3>Find the four strings</h3><p>The drawing holds four strings in Base64, which writes data as letters, digits and = signs. Tap each one, or focus the drawing and use the arrow keys and Enter. A is already marked as an example.</p></div>
@@ -251,13 +252,13 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
    <div class="ks"><div class="stele"><div class="tab num" id="kTab" translate="no" tabindex="0" role="application" aria-label="The drawing, 19 rows of 38 characters. Move with the arrow keys and pick with Enter."></div><p class="say" id="kSay" aria-live="polite">Rows and columns are counted from 0.</p></div></div>
   </div></li>
   <li><div>
-   <h3>Weigh the bytes</h3><p>Decode the Base64 and each string turns into a pile of bytes. Do the numbers look familiar?</p>
+   <h3>Weigh the bytes</h3><p>Decode the Base64 and each string turns into a pile of bytes. Two of the piles belong together. Join them, and the sizes show how the message was packed.</p>
    <div class="chips" id="chips"></div>
    <button id="mergeBtn" disabled>Join B and C</button> <span class="note" id="mergeWhy" style="margin-left:8px">Find all four strings first.</span>
    <div id="envOut" hidden>
     <div class="env" role="img" aria-label="16-byte nonce, 23-byte ciphertext, 16-byte tag"><div class="n1" style="width:29.09%">nonce<br>16 bytes</div><div class="n2" style="width:41.82%">ciphertext<br>23 bytes</div><div class="n3" style="width:29.09%">tag<br>16 bytes</div></div>
-    <p>16, 23 and 16 bytes: an AES-GCM envelope. B and C are really one text; the 32-character string didn't fit in a 24-column row, so it wrapped onto the next one. A 23-byte ciphertext means a 23-character plaintext. AES takes a key of 16, 24 or 32 bytes, and the SHA-256 of a word is exactly as long as the longest. Zenon's third clue points the same way: “Quantum computers can't break it.”</p>
-    <p>The nonce, a random number used once, is a clue about the author's tools. It usually has 12 bytes. Python's library PyCryptodome takes 16 when left to itself, and many scripts for Node.js choose 16 as well. Both give the text and the tag apart, like here.</p>
+    <p>16, 23 and 16 bytes: that is how AES-GCM, a common way to encrypt, packs a message. It takes a random number (the nonce), the encrypted text (the ciphertext) and a seal (the tag), which shows whether a key is the right one. B and C are really one text: its 32 characters didn't fit into a row of 24, so it wrapped onto the next one. An encrypted text is as long as the message, so the message has 23 characters. AES wants a key of 16, 24 or 32 bytes, and SHA-256 turns any word into 32. Zenon's third clue points the same way: “Quantum computers can't break it.”</p>
+    <p>The nonce is a clue about the author's tools. It usually has 12 bytes. Python's library PyCryptodome takes 16 when left to itself, and many scripts for Node.js choose 16 as well. Both give the text and the seal apart, like here.</p>
    </div>
   </div></li>
   <li><div>
@@ -266,7 +267,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#00
     <div class="ka">
      <p>About seven hours after the block, Zenon posted this clue: “The key to #Bitcoin smart contracts is _______”. Type the missing word. This page turns it into a key with SHA-256 and tries it. String E is the envelope's seal: with a wrong word, or a small letter where a capital belongs, it stays shut.</p>
      <label for="key" class="note">Key word</label>
-     <input id="key" placeholder="the missing word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+     <div class="row"><input id="key" placeholder="the missing word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="solid" id="keyBtn">Try it</button></div>
      <p class="note" id="tries" style="margin-top:8px"></p>
     </div>
     <div class="res" id="res" aria-live="polite"></div>
@@ -304,10 +305,10 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 <section class="band" id="treasure"><div class="wrap hz">
  <div class="hzl">
   <h2>The treasure: from twelve words to a Zenon address</h2>
-  <p>The hunt had three parts, and each gave four words. <a href="#hunt">The first two</a> gave words one to eight; the lock holds the last four. If all twelve pass the BIP39 checksum, they form a valid wallet seed.</p>
+  <p>The hunt had three parts, and each gave four words. <a href="#hunt">The first two</a> gave words one to eight; the lock holds the last four. Wallets take such words from a fixed list of 2,048, and part of the last one is a checksum: it shows whether all twelve belong together.</p>
   <ol class="words" id="words" translate="no" aria-label="Twelve words"></ol>
   <p id="cs" aria-live="polite"></p>
-  <button class="solid" id="deriveBtn">Derive the address</button>
+  <div class="row"><button class="solid" id="deriveBtn">Derive the address</button><button id="fill" hidden>Use the words from the lock</button></div>
   <div class="warn"><b>These words are public.</b> Anything sent to this address is lost. This page never asks for your own words; only the last four boxes can be edited.</div>
  </div>
  <div class="hzf">
@@ -360,7 +361,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 .conv{border:1px solid var(--line);border-radius:3px;background:#000;padding:14px 16px 16px;margin:0 0 18px}.conv .seg{margin:0 0 6px}.conv .seg button{font-size:15px;padding:8px 12px}
 .conv .n{margin:8px 0 6px;font-size:15px}.conv .n b{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:26px;color:var(--gl);margin-right:.1em}
 .conv .sl{display:grid;grid-template-columns:6.4em minmax(0,1fr) 7em;gap:10px;align-items:center;min-height:44px;font-size:15px}.conv output{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:15px;color:var(--mute);text-align:right}
-.conv input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--gl)}.conv>button{font-size:15px;margin-top:6px}.conv .key4{margin-top:16px}
+.conv input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--gl)}.conv>button{font-size:15px;margin-top:6px}.conv>.note{margin:12px 0 0}.conv .key4{margin-top:16px}
 .machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:20px}
 .machine>section{border-top:1px solid var(--soft);padding-top:16px}
 .g40{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 10px;font-size:15px;font-family:Inconsolata,Consolas,Menlo,monospace;margin:8px 0 12px}.g40 b{color:var(--ink)}.g40 span{color:var(--mute)}
@@ -371,7 +372,7 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
 @media(min-width:901px) and (min-height:560px){.meter>div:last-child,.tv .lr{position:sticky;top:84px}}
 @media(min-width:901px) and (min-height:660px){.tv .stele{position:sticky;top:84px}}
 .run{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.big{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:clamp(60px,8.4vw,104px);font-weight:800;font-stretch:110%;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--gl);text-shadow:0 0 24px var(--glow)}
+.mn{margin:0 0 6px;font-weight:700}.big{font-family:Inconsolata,Consolas,Menlo,monospace;font-size:clamp(60px,8.4vw,104px);font-weight:800;font-stretch:110%;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--gl);text-shadow:0 0 24px var(--glow)}
 .rate{height:18px;background:var(--line);border-radius:2px;overflow:hidden;margin:14px 0}.rate i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
 .museum{list-style:none;margin:16px 0 0;padding:0}.museum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12em;gap:6px 26px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
 .museum li.hd{font-weight:700;padding:6px 0;border-top:0}.museum .fact{color:var(--mute)}.museum .v{display:grid;gap:8px;justify-items:start}.museum button{font-size:14px;padding:6px 12px}.museum .more{display:none}.museum .fact:focus{outline:none}
@@ -389,9 +390,10 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
  <p class="jump js"><span class="note">In this part:</span><a href="#lenses">Lenses</a><a href="#readings">Word readings</a><a href="#meter">Meter</a><a href="#theories">Museum</a><a href="#open">Still open</a></p>
  <div class="tv" id="lenses"><div class="stele"><div class="tab num" id="lTab" translate="no" role="img" aria-label="The drawing under the selected lens"></div></div><div class="lr"><h3>Lenses</h3><p class="note">Each one colours the drawing to show one way to read it.</p><div class="lens" role="group" aria-label="Lenses"><button data-l="conv">Converter</button><button data-l="rooms">Empty rooms</button><button data-l="t30">T30 mirror</button><button data-l="qzzq">qzzq move</button><button data-l="par">Parity</button><button data-l="q1">q and 1</button><button data-l="fields">Fields</button><button data-l="greens">Two greens</button></div><p class="cap" id="lCap" aria-live="polite"></p><div class="conv" id="conv" hidden>
   <div class="seg" role="group" aria-label="Version of the drawing"><button data-v="chain">On chain</button><button data-v="conv">Recreated</button><button data-v="raw">Raw letters</button></div>
-  <div class="sl"><label for="cvX">Move across</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvXo" for="cvX"></output></div>
-  <div class="sl"><label for="cvY">Move down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvYo" for="cvY"></output></div>
-  <button id="cv0">Put it back</button>
+  <div class="sl"><label for="cvX">Emblem right</label><input type="range" id="cvX" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvXo" for="cvX"></output></div>
+  <div class="sl"><label for="cvY">Emblem down</label><input type="range" id="cvY" min="-1" max="1" step="0.05" value="0" autocomplete="off"><output id="cvYo" for="cvY"></output></div>
+  <button id="cv0">Put the emblem back</button>
+  <p class="note">A converter lays the picture under a grid and turns each square into a character. Move the emblem by a part of a square, and the match falls apart.</p>
   <div class="key4" id="cvKey"></div>
   <p class="n" id="cvN" aria-live="polite"></p>
  </div><div class="read" id="lRead"></div></div></div>
@@ -409,13 +411,13 @@ pre.rpc{background:#000;border:1px solid var(--line);border-radius:3px;padding:1
    <div class="presets" id="presets" role="radiogroup" aria-label="Patterns"></div>
    <div class="run"><label for="n" class="note">Universes</label><select id="n"><option>500</option><option selected>2000</option><option>10000</option></select><button class="solid" id="runBtn">Run the meter</button></div>
   </div>
-  <div aria-live="polite"><div class="big" id="pct">0%</div><div class="rate"><i id="rateBar"></i></div><p id="mOut" class="read">Counting…</p></div>
+  <div aria-live="polite"><p class="mn" id="mName"></p><div class="big" id="pct">0%</div><div class="rate"><i id="rateBar"></i></div><p id="mOut" class="read">Counting…</p></div>
  </div>
  <h3 class="js" id="theories" style="margin-top:52px">Museum of beautiful theories</h3>
  <p class="js" id="musN"></p>
  <p class="vh" id="pinSay" aria-live="polite"></p>
  <ol class="museum" id="museum"></ol>
- <p class="js" style="margin:22px 0 12px">Is one missing? <a href="https://github.com/edgepillar/709632/issues/new?template=theory.yml">Describe it on GitHub</a>, with a way to check it. <a href="https://709632.com/notes#second-layer-readings-and-their-status">The notes</a> have the evidence behind every verdict.</p>
+ <p class="js" style="margin:22px 0 12px">Is one missing? <a href="https://github.com/edgepillar/709632/issues/new?template=theory.yml">Describe it on GitHub</a>, with a way to check it (it asks for an account). <a href="https://709632.com/notes#second-layer-readings-and-their-status">The notes</a> have the evidence behind every verdict.</p>
  <h3 id="open" style="margin-top:44px">Still open: how was it drawn?</h3>
  <p>Two things can't be found out from the chain: which program and picture made the drawing, and why <a href="#lenses" data-q="conv">four of its characters</a>, the q, q, q and 1 in rows 4 to 7, aren't what a converter prints there. Every public source that turned up was searched without an answer, so only somebody who was there can tell.</p>
  <p>Do you know, or do you still have the file? Two public programs come close: <a href="https://709632.com/notes#jp2a-and-the-lower-half">jp2a</a> for the lower half and <a href="https://709632.com/notes#a-real-tool-and-a-real-file">image2ascii</a> for rows 4 to 7. If one of them rings a bell, a yes is enough. So is a file name or a screenshot, and you don't need to say who you are. <a href="https://github.com/edgepillar/709632/issues/5">Answer on GitHub</a>; it asks for an account, but any name will do.</p>
@@ -435,7 +437,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
    <label for="aL">Letters<input id="aL" placeholder="ZN" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
    <label for="aM">Secret message<input id="aM" placeholder="meet me at the bazaar" maxlength="60" autocomplete="off" autocorrect="off" enterkeyhint="go"></label>
    <label for="aK">Key word<input id="aK" placeholder="Engraved" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
-   <p class="note">The grey words are examples. They count where you leave a box empty.</p>
+   <p class="note">The grey words are examples. They count where you leave a box empty. In the key word capital letters count.</p>
    <div class="row"><button class="solid" type="submit">Engrave</button><button type="button" id="aCopy">Copy the text</button></div>
    <p class="note" id="aNote" aria-live="polite"></p>
    <p class="note">Don't hide real secrets in it: a key made from one word is easy to guess.</p>
@@ -474,7 +476,7 @@ textarea{display:block;width:100%;font:16px/1.25 Inconsolata,Consolas,Menlo,mono
   <li><time>21–23 December 2021</time><span>A community poll chooses the burn with 201 votes. The prize is burned with the puzzle unsolved, and Zenon's post names the “Quest address”: the one the twelve words derive.</span><span class="src"><a href="https://x.com/Zenon_Network/status/1474087562142785537">Zenon's post</a>, <a href="https://github.com/TminusZ/zenon-developer-commons/blob/main/docs/research/puzzle/TminusZ_Zenon_Master_Solve_2026-11-06.md">Master Solve</a></span></li>
   <li><time>23–25 March 2024</time><span>On the HyperCore One forum, someone suggests AES-256 with the password “taproot”.</span><span class="src"><a href="https://forum.hypercore.one/t/12-seed-word-treasure-hunt/421">Forum</a></span></li>
   <li><time>1 August 2026</time><span>The puzzle is solved: AES-256-GCM with the key SHA-256(“Taproot”).</span><span class="src"><a href="https://github.com/TminusZ/zenon-developer-commons/blob/main/docs/research/puzzle/README.md">The solution</a></span></li>
-  <li><time>6 November 2026</time><span>TminusZ's Master Solve: 174 pages, 8,024 sources. It leaves the second layer open.</span><span class="src"><a href="https://github.com/TminusZ/zenon-developer-commons/blob/main/docs/research/puzzle/TminusZ_Zenon_Master_Solve_2026-11-06.md">Master Solve</a></span></li>
+  <li><time>6 November 2026</time><span>TminusZ's “Master Solve” collects what is known about the puzzle: 174 pages, 8,024 sources. It leaves open whether the drawing holds a second message.</span><span class="src"><a href="https://github.com/TminusZ/zenon-developer-commons/blob/main/docs/research/puzzle/TminusZ_Zenon_Master_Solve_2026-11-06.md">Master Solve</a></span></li>
   <li><time>31 December 2026</time><span>This site redraws the drawing with a stock image-to-text ramp: 303 of 304 characters match in the lower half and 148 of 152 in rows 4 to 7. A public tool prints those four rows from the icon of Zenon's own site. That leaves a second message almost nowhere to hide. A day later it turns out that the envelope can't hold one either, and on 2 January a public program from 2006, jp2a, prints the lower half without a miss.</span><span class="src"><a href="#rabbit-hole">Rabbit hole</a></span></li>
  </ol>
 </div></section>
@@ -689,31 +691,38 @@ const chipData=[["A",FA],["B",FB],["C",FC],["E",FE]];
 $("#chips").innerHTML=chipData.map(([n,s])=>`<div class="chip" id="chip${n}"><b>${n}</b> ${s.length} characters, <b>${b64d(s).length}</b> bytes</div>`).join("");
 $("#mergeBtn").onclick=()=>{$("#chipB").innerHTML=`<b>B+C</b> 32 characters, <b>23</b> bytes`;$("#chipC").remove();$("#envOut").hidden=false;$("#mergeBtn").disabled=true;$("#mergeBtn").textContent="Joined";near($("#envOut p"))};
 markFound();
-let seq=0,hi=0,solvedOnce=false,later=[];const tries=new Set();
+let seq=0,hi=0,later=[];const NEAR=$("#near").innerHTML;const tries=new Set();
 const HINTS=["<b>_______</b> Seven letters. It's the name of the Bitcoin upgrade that began with this very block.","<b>“Never doubt you can make history. You already have.”</b> Zenon's second clue. The post carried the hashtag #Taproot."];
 /* the right word opens the envelope at once. A wrong one is judged when the visitor stops typing or presses Enter: half a word is no attempt */
 async function attempt(done){const w=$("#key").value.trim(),my=++seq,k=await sha256(te.encode(w));let pt=null;try{const key=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);pt=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:NONCE,tagLength:128},key,cat(CT,TAG)))}catch(e){}
-if(my!==seq)return;if(!w){$("#res").innerHTML=`<div class="h">Type a word. This page tries it as the key.</div>`;$("#near").hidden=true;return}
-if(pt)later.forEach(clearTimeout);if(pt||done){tries.add(w);$("#tries").textContent=tries.size===1?"1 word tried.":`${tries.size} different words tried.`}
-$("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":done?"bad":"h"}">${pt?"✓ Right key: the tag is verified and the envelope is open.":done?"✗ Wrong key: the tag doesn't match, and the envelope stays shut.":"…"}</div>${pt?`<div class="pt" translate="no">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
-$("#near").hidden=!(done&&!pt&&w.toLowerCase()==="taproot");if(pt)solved(pt.split(" "))}
+if(my!==seq)return;const bare=w.replace(/[^a-z]/gi,""),close=done&&!pt&&bare.toLowerCase()==="taproot";if(pt)later.forEach(clearTimeout);if(w&&(pt||done))tries.add(w);
+/* the verdict also stands right below the box: on a phone the rest lies under the keyboard */
+$("#tries").innerHTML=(!w?"":pt?"<b>Right.</b> The envelope is open. ":close?`<b>Very close!</b> ${bare==="Taproot"?"Type the bare word.":"Look at the capital letters."} `:done?"<b>That isn't it.</b> ":"")+(!tries.size?"":tries.size===1?"1 word tried.":`${tries.size} different words tried.`);
+$("#near").hidden=!close;if(close)$("#near").innerHTML=bare==="Taproot"?"<b>Very close.</b> The key is the bare word, with nothing around it.":NEAR;
+if(!w){$("#res").innerHTML=`<div class="h">Type a word. This page tries it as the key.</div>`;return}
+$("#res").innerHTML=`<div>SHA-256(“${esc(w)}”)</div><div class="h">${H(k)}</div><div class="st ${pt?"":done?"bad":"h"}">${pt?"✓ Right key. The seal fits, and the envelope is open.":close?"✗ Wrong key, but very close.":done?"✗ Wrong key. The seal doesn't fit, and the envelope stays shut.":"…"}</div>${pt?`<div class="pt" translate="no">${esc(pt)}</div><a class="go" href="#treasure">Take the words to the treasure</a>`:""}`;
+if(pt){solved(pt.split(" "));near($("#res"))}}
+const tryKey=()=>{later.forEach(clearTimeout);attempt(true).then(()=>{if(!$("#key").value.trim())$("#key").focus();else near($("#near").hidden?$("#res"):$("#near"))})};$("#keyBtn").onclick=tryKey;
+$("#res").addEventListener("click",e=>{if(e.target.closest(".go"))take()});
 $("#key").addEventListener("input",()=>{later.forEach(clearTimeout);later=[setTimeout(attempt,110),setTimeout(attempt,900,true)]});
 $("#hintBtn").onclick=()=>{if(hi<HINTS.length){$("#hintBtn").insertAdjacentHTML("beforebegin",`<div class="hint">${HINTS[hi++]}</div>`);if(hi===HINTS.length)$("#hintBtn").textContent="Show the answer";near($("#hintBtn"))}else{$("#key").value="Taproot";attempt(true).then(()=>near($("#res")))}};
 
 /* treasure */
 $("#words").innerHTML=PREFIX.map((w,i)=>`<li><span class="n">${i+1}</span>${w}</li>`).join("")+[9,10,11,12].map(i=>`<li class="fresh"><span class="n">${i}</span><input id="w${i}" aria-label="Word ${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="locked"></li>`).join("");
-const wins=[9,10,11,12].map(i=>$("#w"+i));
+const wins=[9,10,11,12].map(i=>$("#w"+i));let opened=null;
 /* what is wrong with the words is said right below them. After a press on the button it says so, too, that nothing was derived */
-async function check(pressed){const w=wins.map(x=>x.value.trim().toLowerCase()),odd=w.filter(x=>x&&!WORDS.includes(x)),miss=w.filter(x=>!x).length,no=t=>{$("#cs").innerHTML=(pressed?"<b>Nothing to derive yet.</b> ":"")+t;return false};
+async function check(pressed){const w=wins.map(x=>x.value.trim().toLowerCase());$("#fill").hidden=!(opened&&opened.some((x,i)=>x!==w[i]));const odd=w.filter(x=>x&&!WORDS.includes(x)),miss=w.filter(x=>!x).length,no=t=>{$("#cs").innerHTML=(pressed?"<b>Nothing to derive yet.</b> ":"")+t;return false};
 wins.forEach((x,i)=>x.parentElement.classList.toggle("bad",odd.includes(w[i])));
 if(odd.length)return no(`<span style="color:var(--bad)">${listed(odd.map(x=>`“${esc(x)}”`))} ${odd.length>1?"aren't":"isn't"} on the list of 2,048 words that wallets use.</span>`);
-if(miss)return no(`${miss} ${miss===1?"word":"words"} missing. Open <a href="#lock">the lock</a> or type them yourself.`);
+if(miss)return no(`${miss} ${miss===1?"word":"words"} missing. ${opened?"The lock has given them.":'Open <a href="#lock">the lock</a> or type them yourself.'}`);
 const c=await checksum([...PREFIX,...w]),ok=c.have===c.want,said=`These twelve words ${ok?"fit":"don't fit"} together: checksum bits <b class="mono" translate="no">${c.have}</b>, expected <b class="mono" translate="no">${c.want}</b> <span class="badge ${ok?"b-ok":"b-no"}">${ok?"Valid":"Invalid"}</span>`;
 if(!ok)return no(said);$("#cs").innerHTML=said;return true}
 /* a changed word makes the last derivation worthless, so it goes */
 const unDerive=()=>{$$("#pipe li").forEach(li=>{li.classList.remove("done");li.querySelector("code").textContent="waiting"});$("#addr").textContent="No address derived yet";$("#match").className="note";$("#match").textContent=`Target: ${TARGET}`};
 wins.forEach(x=>x.addEventListener("input",()=>{unDerive();check()}));
-function solved(ws){if(solvedOnce)return;solvedOnce=true;unDerive();ws.forEach((w,i)=>{if(!wins[i].value)wins[i].value=w});check()}
+/* the open envelope fills in its words by itself while the boxes are empty. Other words stay until the visitor asks for the right ones */
+const take=()=>{opened.forEach((w,i)=>wins[i].value=w);unDerive();check()};$("#fill").onclick=()=>{take();near($("#words"))};
+function solved(ws){const first=!opened;opened=ws;if(first&&wins.every(x=>!x.value.trim()))take();else check()}
 /* treasure: words -> seed -> key -> address */
 async function wallet(ws,step=async()=>{},pass=""){const base=await crypto.subtle.importKey("raw",te.encode(ws.join(" ")),"PBKDF2",false,["deriveBits"]);
 const seed=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-512",salt:te.encode("mnemonic"+pass.normalize("NFKD")),iterations:2048},base,512));await step(0,"seed "+short(H(seed)));
@@ -779,7 +788,7 @@ const HIGH=[4,5,6,7],UPRAW=Object.fromEntries([3,...HIGH].map(r=>[r,run2(r)]));
 const rename=row=>row.replace(/[a-z]/gi,ch=>"it".includes(ch)?"q":"z"),LOW=[11,12,13,14,15,16,17,18],hits=(rs,out)=>rs.reduce((n,r)=>n+[...ROWS[r]].filter((ch,c)=>ch===out[r][c]).length,0);
 const cv={v:"chain",dx:0,dy:0,raw:null,out:null};
 function recast(){cv.raw=ROWS.map((row,r)=>UPRAW[r]||[...row].map((_,c)=>STOCK[Math.round(8*share(r,c,cv.dx,cv.dy))]).join(""));cv.out=cv.raw.map(rename);const all=LOW.length*38,ok=hits(LOW,cv.out),home=!cv.dx&&!cv.dy;
-$("#cvN").innerHTML=`<b>${ok}</b> of ${all} characters in rows 11 to 18 come out as they are on the chain when this page converts the emblem itself${home?`. The odd one out, marked red in row 17, is a close call: ${pct(share(17,20))} inked, just over the 68.75% where q ends and 1 begins. In rows 4 to 7, a second run gets <b>${hits(HIGH,cv.out)}</b> of ${HIGH.length*38}.`:", moved like this."}`;
+$("#cvN").innerHTML=`<b>${ok}</b> of ${all} characters in rows 11 to 18 come out as they are on the chain when this page converts the emblem itself${home?`. The odd one out, marked red in row 17, is a close call: ${pct(share(17,20))} inked, just over the 68.75% where q ends and 1 begins. In rows 4 to 7, a second run gets <b>${hits(HIGH,cv.out)}</b> of ${HIGH.length*38}.`:" and moves it like this. Rows 3 to 7 come from another run and stay."}`;
 $("#cvXo").textContent=`${cv.dx.toFixed(2)} columns`;$("#cvYo").textContent=`${cv.dy.toFixed(2)} rows`}
 /* the marks the converter prints exactly as they are on the chain, and the ones it doesn't. Row 3 counts as open: only its middle was kept */
 const PRINTS=(r,c)=>r>7?rename(STOCK[Math.round(8*share(r,c))]):HIGH.includes(r)?rename(UPRAW[r][c]):"",OWN=CTL.filter(([r,c])=>PRINTS(r,c)===ROWS[r][c]),OPEN=CTL.filter(([r,c])=>PRINTS(r,c)!==ROWS[r][c]),OWNQ1=OWN.filter(([r,c])=>"q1".includes(ROWS[r][c])).length;
@@ -806,11 +815,11 @@ t30:()=>`<p>T30(r, c) = (30 − r, 37 − c): a half-turn around (15, 18.5). ${i
 qzzq:()=>`<p>Shift the four characters in rows 12–15, column 15 (q z z q) by (+3, −3) and the two rooms merge. Regions before: ${sizes(R0.out)}; after: <b>${sizes(R1.out)}</b>. A ${TUN.length}-cell tunnel appears.</p><p>The move really works, but nothing in the drawing asks for it. Those four characters are where the N's diagonal crosses column 15.</p><p><span class="badge b-cond">Conditional</span></p>`,
 par:()=>`<div class="key4">${["00 :","01 ,","10 . and q","11 ; and 1"].map((t,i)=>`<span><i class="sw" style="background:${COL[i]}"></i>${t}</span>`).join("")}</div><p>The parity of each character's low nibble and of its whole byte gives two bits. ${CTL.length} control characters (punctuation, q, 1) make ${ctlBits.length} bits. The first four bits of the SHA-256 of the first 192 bits are <b class="mono" translate="no">${sha4}</b>; the last four bits are <b class="mono" translate="no">${ctlBits.slice(192)}</b>.</p><p>A real match, but only four bits long: the odds of a fluke are 1 in 16. On top of that, this reading can't tell z from a comma, q from a period, or 1 from a semicolon. And ${OWN.length} of the ${CTL.length} characters are the converter's own.</p><p><span class="badge b-mech">Mechanical</span></p>`,
 q1:()=>`<p>Read q as 0 and 1 as 1 and you get ${Q1.length} bits: <b class="mono" translate="no" style="overflow-wrap:anywhere">${Q1}</b> (0x${BigInt("0b"+Q1).toString(16)}). Count: ${cnt.q} q's and ${cnt["1"]} ones.</p><p>E's last byte is 0x1b, which is 27: the same as the number of q's. The museum below has more on that, and you can try it in the meter.</p><p>${OWNQ1} of the ${Q1.length} are the converter's own: shading along the edges of the two letters.</p><p><span class="badge b-mech">Mechanical</span></p>`,
-fields:()=>`<table><tr><th>String</th><th>Where</th><th>Bytes</th><th>Role</th></tr>${[["A",FA,"row 0","nonce"],["B",FB,"row 1","ciphertext"],["C",FC,"row 2","end of ciphertext"],["E",FE,"row 8","tag"]].map(([n,s,w,r])=>`<tr><td><b>${n}</b></td><td>${w}</td><td>${b64d(s).length}</td><td>${r}</td></tr>`).join("")}</table><p class="mono" translate="no" style="overflow-wrap:anywhere;font-size:14px">${H(NONCE)}<br>${H(CT)}<br>${H(TAG)}</p><p><span class="badge b-ok">Verified</span> The GCM tag proves these roles.</p>`,
+fields:()=>`<table><tr><th>String</th><th>Where</th><th>Bytes</th><th>Role</th></tr>${[["A",FA,"row 0","nonce"],["B",FB,"row 1","ciphertext"],["C",FC,"row 2","end of ciphertext"],["E",FE,"row 8","tag, the seal"]].map(([n,s,w,r])=>`<tr><td><b>${n}</b></td><td>${w}</td><td>${b64d(s).length}</td><td>${r}</td></tr>`).join("")}</table><p class="mono" translate="no" style="overflow-wrap:anywhere;font-size:14px">${H(NONCE)}<br>${H(CT)}<br>${H(TAG)}</p><p><span class="badge b-ok">Verified</span> The seal proves these roles: it fits only when the parts are put together like this.</p>`,
 greens:()=>`<div class="key4"><span><i class="sw" style="background:var(--gl)"></i>green 218</span><span><i class="sw" style="background:var(--or)"></i>green 212, shown here in orange and underlined</span></div><p>The picture Zenon posted on 15 November 2021 writes its letters in two greens, 218 and 212 out of 255. The eye can't tell them apart.</p><p>It looks like a code. It is a code editor: a letter or digit that belongs to a word gets one colour, everything else gets the other. That rule explains <b>${GR.filter(([r,c,w])=>w===inWord.has(r+","+c)).length}</b> of ${GR.length} characters, even the 4 at the start of string C.</p><p>So the picture is a tinted screenshot. The rest of it was checked pixel by pixel too, and nothing else is in there.</p><p>Of the 60 languages that editor came with, only JavaScript and TypeScript colour these rows like this, once something before them is left open, such as a bracket. So the picture was taken from code in one of the two.</p><p><span class="badge b-mech">Mechanical</span></p>`};
 let lt=null,cur="";
 /* converter: what the colours mean, on the chain's version and on the recreated ones */
-const CVKEY=v=>(v==="chain"?[["var(--gl)","from the converter"],["var(--or)","the four strings"],["#ff9cc4","not from the converter, underlined"],["#8b1f1f","the one miss in rows 11 to 18"]]:[["var(--gl)","as on the chain"],["#8b1f1f","differs from the chain"],["#3d5846","typed over later"]]).map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("");
+const CVKEY=v=>(v==="chain"?[["var(--gl)","from the converter"],["var(--or)","the four strings"],["#ff9cc4","not from the converter, underlined"],["#8b1f1f",(n=>n===1?"the one miss in rows 11 to 18":`${n} misses in rows 11 to 18`)(LOW.length*38-hits(LOW,cv.out))]]:[["var(--gl)","as on the chain"],["#8b1f1f","differs from the chain"],["#3d5846","typed over later"]]).map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("");
 function lens(name){const fresh=name!==cur;cur=name;const rows=name==="qzzq"?MV:name!=="conv"||cv.v==="chain"?ROWS:cv.v==="raw"?cv.raw:cv.out;$("#conv").hidden=name!=="conv";$("#cvKey").innerHTML=CVKEY(cv.v);$$("#conv .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===cv.v)));if(!lt||lt.rows!==rows)lt=tablet($("#lTab"),rows,20.93);$("#lTab").dataset.lens=name;$$("#lTab span").forEach(s=>s.className="");const paint=(cells,cls)=>cells.forEach(([r,c])=>{const s=lt.cell(r,c);if(s)s.classList.add(cls)});
 if(name==="conv")for(let r=0;r<19;r++)for(let c=0;c<38;c++){const s=lt.cell(r,c),same=cv.out[r][c]===ROWS[r][c],gap=rows[r][c]===" ";if((r>10||HIGH.includes(r)&&cv.v!=="chain")&&!same)s.classList.add("xx");else if(cv.v!=="chain"){if(!same)s.classList.add("dim")}else if(inField(r,c))s.classList.add("ps");else if(!gap&&(r<3||r<11&&!same))s.classList.add("hd")}
 if(name==="rooms"){paint(UP,"u");paint(LO,"lo")}
@@ -842,16 +851,19 @@ const PRE=[
 {id:"sel",t:"One selector byte",d:"E holds exactly one byte smaller than B's length (18). An early theory, the “G3 kernel”, rested on this.",f:u=>u.E.filter(b=>b<18).length===1},
 {id:"cnt",t:"Count match",d:"One of the drawing's counts (5, 8, 13, 19, 27, 32, 38, 40, 58, 98) equals the first or last byte of a string. In the original, E's last byte is 27, and so is the number of q's.",f:u=>[u.A,u.B,u.C,u.E].some(x=>COUNTS.has(x[0])||COUNTS.has(x[x.length-1]))},
 {id:"mean",t:"Puzzle word",d:`At least one word from a fixed list of “puzzle words” (${MEANW.length} words) shows up in the 40-word reading.`,f:u=>g40(u).some(w=>MEANS.has(w))},
-{id:"res",t:"Two words from the leftovers",d:"The 22 bits left over from the strings give two BIP39 words. In the original: RAZOR NATURE.",f:()=>true},
-{id:"word",t:"Your own word",d:"Does the word you type appear in the 40-word reading?",f:u=>g40(u).includes(($("#cw").value||"").trim().toLowerCase())}];
-$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" value="gold" aria-label="Word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">`:""}</label>`).join("");
+{id:"res",t:"Two words from the leftovers",d:"The 22 bits left over from the strings give two more words from the wallets' list. In the original: RAZOR NATURE.",f:()=>true},
+{id:"word",t:"Your own word",d:"Type one of the 2,048 words that wallets use. Does it appear in the 40-word reading?",f:u=>g40(u).includes(myWord())}];
+/* an empty box counts as its example. For a word that isn't on the list the page names some that begin alike */
+const myWord=()=>($("#cw").value.trim()||$("#cw").placeholder).toLowerCase(),alike=w=>{const out=new Set();for(let n=Math.min(4,w.length);n>0&&out.size<3;n--)WORDS.filter(x=>x.startsWith(w.slice(0,n))).slice(0,3).forEach(x=>out.size<3&&out.add(x));return out.size?[...out]:["gold","moon","key"]};
+$("#presets").innerHTML=PRE.map((p,i)=>`<label><input type="radio" name="pre" value="${p.id}"${i===0?" checked":""}><span class="t">${p.t}</span><span class="ds">${p.d}</span>${p.id==="word"?`<input class="cw" id="cw" placeholder="gold" aria-label="Word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">`:""}</label>`).join("");
 /* a new choice makes the last figure worthless, and stops a run that is still counting */
 let turn=0;const blank=()=>{$("#pct").textContent="–";$("#rateBar").style.width="0"};
-const choose=()=>{turn++;$("#runBtn").disabled=false;blank();$("#mOut").textContent="Press “Run the meter” to test this pattern."};$("#presets").addEventListener("input",choose);$("#n").addEventListener("input",choose);
+const name=()=>{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value);$("#mName").textContent=p.id==="word"?`Your own word, “${myWord()}”`:p.t;return p};
+const choose=()=>{turn++;$("#runBtn").disabled=false;blank();name();$("#mOut").textContent="Press “Run the meter” to test this pattern."};$("#presets").addEventListener("input",choose);$("#n").addEventListener("input",choose);
 /* a click or a key in the box for a word of your own picks that pattern; a label doesn't do that for a box inside it */
 const own=()=>{const r=$("input[name=pre][value=word]");if(!r.checked){r.checked=true;choose()}};$("#cw").addEventListener("input",own);$("#cw").addEventListener("click",own);
-async function run(){const my=++turn,btn=$("#runBtn");btn.disabled=true;$("#mOut").textContent="Counting…";try{const p=PRE.find(x=>x.id===$("input[name=pre]:checked").value),n=+$("#n").value;
-if(p.id==="word"&&!WORDS.includes(($("#cw").value||"").trim().toLowerCase())){blank();$("#mOut").innerHTML=`<span style="color:var(--bad)">That word isn't on the BIP39 list. Type a word from the list, for example gold.</span>`;return}
+async function run(){const my=++turn,btn=$("#runBtn");btn.disabled=true;$("#mOut").textContent="Counting…";try{const p=name(),n=+$("#n").value;
+if(p.id==="word"&&!WORDS.includes(myWord())){blank();$("#mOut").innerHTML=`<span style="color:var(--bad)">“${esc(myWord())}” isn't one of the 2,048 words that wallets use.</span> Try ${listed(alike(myWord())).replace(/ and ([^ ]+)$/," or $1")}.`;return}
 const key=await crypto.subtle.importKey("raw",await sha256(te.encode("Taproot")),"AES-GCM",false,["encrypt"]),pt=te.encode("wall nation drive smoke");let hit=0,done=0;const ex=[];
 for(let i=0;i<n;i+=250){const m=Math.min(250,n-i),batch=await Promise.all(Array.from({length:m},()=>{const iv=crypto.getRandomValues(new Uint8Array(16));return crypto.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,pt).then(c=>{c=new Uint8Array(c);return{A:iv,B:c.slice(0,18),C:c.slice(18,23),E:c.slice(23)}})}));
 if(my!==turn)return;for(const u of batch){if(p.f(u))hit++;if(p.id==="res"&&ex.length<3)ex.push(resOf(u))}done+=m;$("#pct").textContent=pct(hit/done);$("#rateBar").style.width=(100*hit/done)+"%";await sleep(0)}
@@ -864,15 +876,15 @@ const MUS=[
 ["fourth-part","The drawing hides a fourth part of the treasure hunt.","Zenon's own wallet counted the parts in June and July 2021: “one of the three parts that will lead you to the treasure”. <a href='#hunt'>Two were quests in the wallet</a>, and <a href='https://t.me/zenonquest'>a log of its quests</a> has no other hunt. The third is this block, and all three are solved.","b-no","Rejected"],
 ["second-mark","Zenon made history a second time, in block 709,828.","An essay from 2024 matched that block to the minute of Zenon's second clue. The clue came an hour later: 13:35:49 UTC, against 12:35:39 for the block. None of its 3,310 transactions names Zenon or uses the puzzle's key.","b-no","Rejected"],
 ["rehearsal","Zenon rehearsed on Bitcoin's test network before the hunt began.","On 23 May 2021 someone wrote WINNER TAKES IT ALL there, the hunt's own line, six weeks before Zenon used it in public. No other text in 365,001 blocks has it. But it is a song title and a common saying, and nothing ties the writer to the puzzle. <a href='https://mempool.space/testnet/tx/55004f76f5dfb9935c7fee3575c780a4e70063072373811e80e40c5e443dafb0'>See the transaction</a>","b-cond","Conditional"],
-["timer","C is a separate control field that sets the timer and the row order.","C is the last 8 characters of the ciphertext, wrapped because they didn't fit in 24 columns. Joined with B it makes 23 bytes, and the GCM tag verifies it.","b-no","Rejected"],
+["timer","C is a separate control field that sets the timer and the row order.","C is the last 8 characters of the ciphertext, wrapped because they didn't fit in 24 columns. Joined with B it makes 23 bytes, and the envelope's seal covers both.","b-no","Rejected"],
 ["second-key","The envelope holds a second text, for another key.","Some sealed texts do open under two keys. But that takes 16 bytes that may turn into noise, and here the four words fill all 23. For a second text that anyone can read, somebody would have had to try nonces and keys for hundreds of millions of years, at the pace of all Bitcoin miners together.","b-no","Rejected"],
 ["row-order","The rows have no order on chain; the right order has to be decoded from the drawing.","Row N spends coin N of the funding transaction. The order is already written on chain.","b-no","Rejected"],
-["g3","The single small byte in E (0x09) selects a “G3 kernel” inside B.","Nearly four in ten random GCM tags have exactly one such byte, too.","b-mech","Consistent with chance","sel"],
+["g3","The single small byte in E (0x09) selects a “G3 kernel” inside B.","E is the envelope's seal, and nearly four in ten random seals have exactly one such byte, too.","b-mech","Consistent with chance","sel"],
 ["27","The number of q's (27) equals E's last byte (0x1b); that can't be chance.","A single match has a 1 in 256 chance. But compare ten counts with eight bytes and more than a quarter of random universes produce a match.","b-mech","Consistent with chance","cnt"],
-["ruled-out","Wallet derivation and SHA-256 paths were tried and ruled out; no need to look again.","The solution went exactly this way: SHA-256(“Taproot”), AES-256-GCM, BIP39 and a Zenon address.","b-no","Rejected"],
+["ruled-out","SHA-256 and wallet words lead nowhere: both were tried and ruled out.","The solution went exactly this way: SHA-256(“Taproot”), AES-256-GCM, BIP39 and a Zenon address.","b-no","Rejected"],
 ["passphrase","The twelve words open a second wallet, with a secret thirteenth.","Wallets do allow that: together with a passphrase, the same twelve words open another one. Some 6.8 million passphrases were tried, from the puzzle's own words to a whole dictionary, and none of the wallets was in use when Zenon's new chain began. But a passphrase can be anything, and nothing in the puzzle asks for one.<form id='ppForm'><label>Try one yourself<input id='pp' autocomplete='off' autocapitalize='off' autocorrect='off' spellcheck='false' enterkeyhint='go'></label><button>Look it up</button></form><p class='note'>The page asks a Zenon node about the address that comes out, and sends nothing else. Don't type a passphrase that protects a wallet of yours.</p><div id='ppOut' aria-live='polite'></div>","b-cond","Conditional"],
 ["art","There is a second hidden sentence: ART IS ABSTRACT BY NATURE.","The pieces are real: ART = 102, “qrn” = abstract, string A starts with “By”, the leftovers give NATURE. No rule joins them.","b-cond","Conditional"],
-["exit","The way out of the drawing is cell 639, EXIT on the BIP39 list, and the missing words are DRAFT, EDIT, ENTER and EXIT.","The GCM tag proves the missing words are <span translate=no>wall, nation, drive</span> and <span translate=no>smoke</span>. Type <span translate=no>DRAFT, EDIT, ENTER</span> and <span translate=no>EXIT</span> into <a href='#treasure'>boxes 9 to 12</a> and the checksum passes, as it does for 1 in 16 sets of words, but the derived address isn't the prize address. Cell 639 holds one of the ten commas down the right edge.","b-no","Rejected"],
+["exit","The way out of the drawing is cell 639, EXIT on the wallets' list of words, and the missing words are DRAFT, EDIT, ENTER and EXIT.","The envelope's seal proves that the missing words are <span translate=no>wall, nation, drive</span> and <span translate=no>smoke</span>. Type <span translate=no>DRAFT, EDIT, ENTER</span> and <span translate=no>EXIT</span> into <a href='#treasure'>boxes 9 to 12</a> and the checksum passes, as it does for 1 in 16 sets of words, but the derived address isn't the prize address. Cell 639 holds one of the ten commas down the right edge.","b-no","Rejected"],
 ["z1qq","Row 7 spells the start of a Zenon address: z1qq.","It does, and only because of one of the four characters that the converter doesn't print, so it may be a signature. But no address follows. Read by rows, columns, slants or fixed steps, forwards and backwards, nothing in the drawing passes an address checksum.","b-mech","Mechanical",null,"conv"],
 ["end","The puzzle's own address says that it's over: it ends in “end”.","It does, and it starts like the prize address: the same two letters, “rn”, follow the q that the format puts there. A random address ends in a word from the wallets' list once in "+WEND+" and has those two letters once in 1,024. You can search for a key until its address looks right. But the pattern was seen first and the odds came later, and it opens nothing.","b-cond","Conditional"],
 ["bits","The q's and 1's are a hidden bit stream.","They are two shades from a stock image-to-text converter, which reproduces "+OWNQ1+" of the "+Q1.length+" by itself. The "+(Q1.length-OWNQ1)+" that are left are too few to say anything. The four strings hold 40 words as well, one for each mark, and the first eight words leave exactly 40 bits of the seed open. But no wallet made either way was ever used. Rows 3 to 7 were also read in more than a thousand ways, and nothing that could be checked came out.","b-no","Rejected",null,"conv"],
@@ -887,7 +899,7 @@ const seen=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.b
 const near=(el,job)=>{const t=performance.now(),go=()=>show(el,"nearest");away();go();if(job)job.finally(()=>{if(performance.now()-t<1e3||seen(el))go()})};
 /* Enter in a box presses its button, as it does in a form */
 const enter=(box,f)=>box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f()}});
-enter($("#key"),()=>{later.forEach(clearTimeout);attempt(true).then(()=>near($("#res")))});wins.forEach(x=>enter(x,()=>$("#deriveBtn").click()));enter($("#cw"),()=>{own();$("#runBtn").click()});enter($("#aTry"),()=>$("#aDec").click());
+enter($("#key"),tryKey);wins.forEach(x=>enter(x,()=>$("#deriveBtn").click()));enter($("#cw"),()=>{own();$("#runBtn").click()});enter($("#aTry"),()=>$("#aDec").click());
 const tally={};for(const m of MUS)tally[m[4]]=(tally[m[4]]||0)+1;
 $("#musN").innerHTML=`${MUS.length} theories so far: ${listed(Object.keys(tally).sort((a,b)=>tally[b]-tally[a]).map(k=>`${tally[k]} ${k.toLowerCase()}`))}. None is verified. <span class="scr">The # behind a theory copies a link to it.</span>`;
 /* museum: on a phone each entry shows its claim and label, and opens with a tap */
@@ -896,10 +908,11 @@ const unfold=(li,on)=>{const b=li.querySelector(".more");li.classList.toggle("op
 const arrive=()=>{const li=D.getElementById(location.hash.slice(1));$$(".museum .here").forEach(x=>x.classList.remove("here"));if(li&&li.matches(".museum li")){unfold(li,true);li.classList.add("here")}};
 arrive();addEventListener("hashchange",arrive);
 /* a button that leads to another part leaves a step behind, so that a phone's Back returns to it and doesn't leave the site. The browser would go to the old height, but another lens has a longer or a shorter text above the museum. So the step remembers the theory, for one time: later on the same step may be left from elsewhere */
-const jump=(b,id,el)=>{try{history.replaceState({from:b.closest("li").id},"");history.pushState(null,"","#"+id)}catch(e){}show(el)};
-addEventListener("popstate",e=>{const li=e.state&&D.getElementById(e.state.from);if(!li)return;history.replaceState(null,"");for(const ms of[0,120])setTimeout(()=>li.querySelector("[data-q],[data-p]").scrollIntoView({block:"center"}),ms)});
+const mark=()=>{const s=history.state||{};if(!s.key){s.key="at"+Math.random();history.replaceState(s,"")}return s.key};
+const jump=(b,id,el)=>{try{mark();history.replaceState({...history.state,from:b.closest("li").id},"");history.pushState(null,"","#"+id);mark()}catch(e){}show(el)};
+addEventListener("popstate",e=>{const li=e.state&&D.getElementById(e.state.from);if(!li)return;history.replaceState({key:e.state.key},"");for(const ms of[0,120])setTimeout(()=>li.querySelector("[data-q],[data-p]").scrollIntoView({block:"center"}),ms)});
 const copyPin=a=>{const done=()=>{a.textContent="# link copied";$("#pinSay").textContent="Link copied.";setTimeout(()=>{a.textContent="#";$("#pinSay").textContent=""},2500)};try{navigator.clipboard.writeText($("link[rel=canonical]").href+a.hash).then(done,()=>{})}catch(e){}};
-$("#museum").addEventListener("click",e=>{const a=e.target.closest(".pin"),b=e.target.closest("button");if(a)copyPin(a);if(!b||b.form)return;if(b.classList.contains("more")){const li=b.closest("li"),on=!li.classList.contains("open");unfold(li,on);if(on)li.querySelector(".fact").focus({preventScroll:true});return}if(b.dataset.q){lens(b.dataset.q);jump(b,"lenses",narrow()?$("#lCap"):$(".tv"));return}$(`input[name=pre][value=${b.dataset.p}]`).checked=true;jump(b,"meter",narrow()?$("#pct"):$(".meter"));run()});
+$("#museum").addEventListener("click",e=>{const a=e.target.closest(".pin"),b=e.target.closest("button");if(a)copyPin(a);if(!b||b.form)return;if(b.classList.contains("more")){const li=b.closest("li"),on=!li.classList.contains("open");unfold(li,on);if(on)li.querySelector(".fact").focus({preventScroll:true});return}if(b.dataset.q){lens(b.dataset.q);jump(b,"lenses",narrow()?$("#lCap"):$(".tv"));return}$(`input[name=pre][value=${b.dataset.p}]`).checked=true;jump(b,"meter",narrow()?$("#mName"):$(".meter"));run()});
 
 /* museum: the twelve words with a visitor's passphrase. The first block of a wallet says since when it is in use */
 async function lookUp(){const o=$("#ppOut"),btn=$("#ppForm button"),pass=$("#pp").value;let out;btn.disabled=true;o.textContent="Waiting for an answer…";
@@ -936,7 +949,11 @@ $("#aCopy").onclick=async()=>{if(drawn!==last)paint(true);if(!last)return near($
 /* workshop: an engraving that comes as text. Chat programs cut the blanks at the ends of a line, so it goes by the borders and not by columns. The sealed text always ends in "=", and the z's after it only fill the row */
 const readArt=t=>{const rows=t.split("\n"),body=rows.flatMap(l=>(l.match(/;([\w+/=]{24});/)||[]).slice(1)),tag=rows.flatMap(l=>(l.match(/,([\w+/]{22}==)\./)||[]).slice(1))[0];if(body.length<2||!tag)return null;try{return{iv:b64d(body[0]),ct:b64d(body.slice(1).join("").replace(/=z*$/,"=")),tag:b64d(tag)}}catch(e){return null}};
 $("#aOrig").onclick=()=>{$("#aIn").value=ROWS.join("\n");$("#aTry").value="";$("#aOut").textContent="Now type the key word from the lock.";near($("#aOut"));$("#aTry").focus()};
-async function unseal(){const word=$("#aTry").value.trim(),sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=sent?`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`:"There is no engraving on this page to open.";return}if(!word){$("#aOut").textContent="Type the key word first.";return true}try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode(word)),"AES-GCM",false,["decrypt"]),p=td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag)));$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Tag verified:</span> <span translate="no">${esc(p.trim())}</span>`}catch(e){$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Tag mismatch.</span> Wrong key.`}}
+async function unseal(){const word=$("#aTry").value.trim(),sent=$("#aIn").value.trim(),art=sent?readArt(sent):last;if(!art){$("#aOut").innerHTML=sent?`<span style="color:var(--bad)">That doesn't look like an engraving.</span> It needs all its rows, borders included.`:"There is no engraving on this page to open.";return}if(!word){$("#aOut").textContent="Type the key word first.";return true}
+const open=async w=>{try{const key=await crypto.subtle.importKey("raw",await sha256(te.encode(w)),"AES-GCM",false,["decrypt"]);return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:art.iv,tagLength:128},key,cat(art.ct,art.tag))).trim()}catch(e){return null}},text=await open(word);
+if(text!==null){$("#aOut").innerHTML=`<span style="color:var(--ok)">✓ Right key:</span> <span translate="no">${esc(text)}</span>`;return}
+/* the word of somebody who types it in other letters is right but for these */
+const low=word.toLowerCase(),close=(await Promise.all([low,low.toUpperCase(),low.charAt(0).toUpperCase()+low.slice(1)].map(open))).some(t=>t!==null);$("#aOut").innerHTML=`<span style="color:var(--bad)">✗ Wrong key${close?", but very close.":"."}</span> ${close?"Look at the capital letters.":"The seal doesn't fit. Capital letters count."}`}
 $("#aDec").onclick=()=>unseal().then(wordless=>{near($("#aOut"));if(wordless)$("#aTry").focus({preventScroll:true})});
 
 /* the menu marks the section that is two fifths down the screen, and shows its name where the row is wider than the screen */
@@ -945,11 +962,11 @@ $$(".nav a").forEach(a=>{if(a.hash)spot.observe($(a.hash))});$("#tries").textCon
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
 started=true;fit(...fits);D.documentElement.classList.add("on");
-/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again whenever the page has grown, before the browser draws it, until the visitor moves. After a reload, or Back from the notes, the place counts where the visitor was, not the address. A phone reloads a tab by itself when it was away for long, and the browser would go to the old height before the page has filled up. So on leaving, the page notes which of its pieces was being read. That stays in the tab */
+/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again whenever the page has grown, before the browser draws it, until the visitor moves. After a reload, or Back from the notes, the place counts where the visitor was, not the address. A phone reloads a tab by itself when it was away for long, and the browser would go to the old height before the page has filled up. So on leaving, the page notes which of its pieces was being read. Every step of the history has a place of its own, and all that stays in the tab */
 const PIECES=$$("main>section,.qs>div,.console,.steps>li,.fate>li,.tv,main h3,.museum>li,.tl>li"),nav=performance.getEntriesByType("navigation")[0],came=nav?nav.type:["navigate","reload","back_forward"][(performance.navigation||{}).type];
-const leave=()=>{let at=null;PIECES.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight*.4)at=[i,Math.round(r.top)]});try{sessionStorage.at=JSON.stringify(at)}catch(e){}};
+const leave=()=>{let at=null;PIECES.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight*.4)at=[i,Math.round(r.top)]});try{sessionStorage[mark()]=JSON.stringify(at)}catch(e){}};
 addEventListener("pagehide",leave);D.addEventListener("visibilitychange",()=>{if(D.hidden)leave()});
-const again=came==="reload"||came==="back_forward";let at=null;try{if(again)at=JSON.parse(sessionStorage.at||"null")}catch(e){}
+const again=came==="reload"||came==="back_forward";let at=null;try{const here=mark();if(again)at=JSON.parse(sessionStorage[here]||"null")}catch(e){}addEventListener("hashchange",mark);
 const goal=at?PIECES[at[0]]:again?null:D.getElementById(location.hash.slice(1));let still=!!goal;for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
 const back=()=>{if(!still)return;if(at)scrollBy(0,goal.getBoundingClientRect().top-at[1]);else goal.scrollIntoView()};
 const keep=new ResizeObserver(back);if(still)keep.observe(D.body);

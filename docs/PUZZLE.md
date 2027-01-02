@@ -2,7 +2,7 @@
 
 What raw data can prove was re-derived from it (see `tools/crosscheck.py` and the page's own
 verification log). The rest comes from the sources listed at the end, or from one-off searches and
-fits whose scripts aren't in this repo; they are described so that others can repeat them. When a
+fits whose scripts aren't published; they are described so that others can repeat them. When a
 statement rests on a single secondary source, it says so.
 
 ## In short
@@ -445,8 +445,9 @@ So a change by hand is the simplest explanation left, and four things fit it. It
 row 4 down, the converter prints `zqq` in these four places and nowhere else (`tools/crosscheck.py`), so turning it
 into `qqq` reaches all four cells. Row 7 then needs one more change, from `q` to `1`. A single rule can do it all: put in place of each of these
 `z` the character below left of it, as the converter printed it. With both crops above that is `q`, `q`, `q` and `1` (an outside reader, [issue 5](https://github.com/edgepillar/709632/issues/5#issuecomment-8297029689)).
-It takes a lucky crop, though. Of the 30 whole-pixel cuts that print the other 148 with the program's own limits, 3 have a `1`
-below row 7, and 23 a `q`. Row 3 may end in `zqq` as well,
+Of the 30 whole-pixel cuts of nine rows or more that print the other 148 with the program's own limits, only three have that `1`, and 23
+have a `q`. But the three are the same that print the `:1` of row 3 as well, so the drawing itself speaks for them. The rule
+shows an order in which the changes could have been made, not that they were made that way. Row 3 may end in `zqq` as well,
 depending on the crop, but its end was changed in another way. With the three q's the right edge becomes an even
 staircase: `qqq`, `qqq`, `qqq` and `1qq` fill columns 15 to 26 without a gap, where the converter leaves one column
 between the rows. Rows 5, 6 and 7 now consist of the same twelve characters: row 7 is row 6 with its `1` and a `q`

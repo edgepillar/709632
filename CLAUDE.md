@@ -142,6 +142,16 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
     browser goes to the old height before the page has filled up: on a slow processor that was 1,300 to 10,800 px off. So the page
     notes on leaving which of its `PIECES` was being read (in `sessionStorage`, nothing else is stored), and goes there after every step.
   - A screen reader hears what a press did, not every pause in the typing.
+- These come from the third first-time visitor (2 January 2027, fifteen findings):
+  - The verdict on a key stands right below its box (`#tries`), since a phone's keyboard covers the rest. The right word opens the envelope while it is
+    typed, and the page brings that into view by itself. A near miss says so: small letters, or the `#` of the hashtag in the second hint.
+  - "Take the words to the treasure" puts them into the boxes whatever stands there. The envelope fills them in by itself only while all four are empty,
+    and otherwise a button offers them (`#fill`): the museum itself asks visitors to type other words there.
+  - Every step of the history has a place of its own (`mark()`), so that two steps back, over the notes and a second visit, also lead to it.
+  - A figure never stands without the name of what it measures (`#mName`), and a colour's explanation follows what is shown (`CVKEY`).
+  - A word that the meter can't test gets three others that begin alike.
+  - E is the envelope's "seal". The word "tag" stands only where its parts are introduced, since the first screen had orange "tags", too.
+  - Where there is nothing to solve, the page says where the hunt goes on.
 - A screen reader hears answers, not the start: everything with `aria-live` is switched off until the page has filled itself in.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter, and the
   engraving follows its boxes, so the text that is copied is never an older one.

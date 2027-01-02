@@ -150,10 +150,15 @@ async def main():
             for (const c of 'bitcoin') { k.value += c; k.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 200)) }
             return [document.querySelector('#tries').textContent, document.querySelector('#res').textContent.includes('Wrong')] })()""")
         await until(pg, "document.querySelector('#res').textContent.includes('Wrong key')", timeout=10000)
-        check("a wrong key is rejected, and half a word doesn't count as one", half == ["", False] and await pg.text_content("#tries") == "1 word tried.",
+        check("a wrong key is rejected, and half a word doesn't count as one", half == ["", False] and await pg.text_content("#tries") == "That isn't it. 1 word tried.",
               f"{half} {await pg.text_content('#tries')}")
         await pg.fill("#key", "taproot"); await pg.press("#key", "Enter"); await pg.wait_for_timeout(300)
-        check("'taproot' shows the near-miss note", await pg.is_visible("#near"))
+        check("'taproot' shows the near-miss note, and says so right below the box", await pg.is_visible("#near") and "capital T" in await pg.text_content("#near")
+              and (await pg.text_content("#tries")).startswith("Very close!"), await pg.text_content("#tries"))
+        await pg.fill("#key", "#Taproot"); await click("#keyBtn"); await pg.wait_for_timeout(300)
+        check("the hashtag as the hint writes it is a near miss, too", await pg.is_visible("#near") and "bare word" in await pg.text_content("#near"))
+        await pg.fill("#key", ""); await click("#keyBtn"); await pg.wait_for_timeout(300)
+        check("without a word the button puts the cursor into the box", await pg.evaluate("document.activeElement.id") == "key" and await pg.is_hidden("#near"))
         await pg.fill("#key", " Taproot "); await pg.wait_for_timeout(600)
         pt = (await pg.text_content("#res .pt")) or ""
         check("'Taproot' opens the envelope, also with a blank before and behind it", pt == "wall nation drive smoke", pt)
@@ -211,6 +216,13 @@ async def main():
         check("'draft edit enter exit' didn't sign the burn", other.startswith("no, another key did: 6c0acefcdd655294"), other)
         check("'draft edit enter exit' passes the checksum", "Valid" in cs, cs)
         check("'draft edit enter exit' misses the prize address", addr == "z1qqwlqfx4lqtgkrfaq2ezszw7r3dqhn0e6hg4m4", addr)
+        # ... and whoever typed them first still gets the right ones from the lock
+        four = "['#w9', '#w10', '#w11', '#w12'].map(s => document.querySelector(s).value).join(' ')"
+        offered = await pg.is_visible("#fill")
+        await click("#fill"); await pg.wait_for_timeout(200)
+        check("with other words in the boxes the page offers the lock's", offered and await pg.evaluate(four) == "wall nation drive smoke" and await pg.is_hidden("#fill"), await pg.evaluate(four))
+        await pg.fill("#w9", "moon"); await click("#res .go"); await pg.wait_for_timeout(200)
+        check("'Take the words to the treasure' takes them, whatever stood in the boxes", await pg.evaluate(four) == "wall nation drive smoke", await pg.evaluate(four))
         cs, addr = await derive("wall nation drive smoke", "Match")
         check("the solved words match again", addr == TARGET, addr)
 
@@ -268,8 +280,12 @@ async def main():
         await pg.evaluate("(() => { const x = document.querySelector('#cvX'); x.value = 0.3; x.dispatchEvent(new Event('input')) })()")
         moved = int((await pg.inner_text("#cvN")).split()[0])
         check("moving the emblem 0.3 columns breaks the match", moved < 270, str(moved))
+        await click("#conv button[data-v=chain]")
+        red = await pg.evaluate("[[...document.querySelectorAll('#lTab .xx')].filter(s => +s.dataset.r > 10).length, document.querySelector('#cvKey').textContent]")
+        check("the colours are explained as they are once the emblem is moved", red[0] == 304 - moved and f"{red[0]} misses in rows 11 to 18" in red[1], str(red))
         await click("#cv0")
-        check("'Put it back' restores the match", (await pg.inner_text("#cvN")).startswith("303 of 304"))
+        check("and as they are at its place", "the one miss in rows 11 to 18" in await pg.text_content("#cvKey"))
+        check("'Put the emblem back' restores the match", (await pg.inner_text("#cvN")).startswith("303 of 304"))
 
         ways = await pg.evaluate("""(() => { const q = s => [...document.querySelectorAll(s)];
             return [q('a[href^="#"]').filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash), q('.jump a').length, q('.nav a').pop().href] })()""")
@@ -410,13 +426,20 @@ async def main():
             await until(pg, "!document.querySelector('#runBtn').disabled", timeout=60000)
             pct = await pg.text_content("#pct")
             val = float(re.sub(r"[^0-9.]", "", pct) or -1)
-            check(f"meter '{pre}' rate {pct} within {lo}-{hi}%", lo <= val <= hi)
+            named = await pg.evaluate("[document.querySelector('#mName').textContent, document.querySelector('input[name=pre]:checked').parentElement.querySelector('.t').textContent]")
+            check(f"meter '{pre}' rate {pct} within {lo}-{hi}%, with its name above it", lo <= val <= hi and named[0].startswith(named[1]) and (pre != "word" or "“gold”" in named[0]), str(named))
 
         # A word of your own counts as soon as it is typed, whatever pattern was chosen before
         await pg.check("input[name=pre][value=sel]", force=not await frames(pg))
         await pg.fill("#cw", "zoo")
         picked = await pg.evaluate("[document.querySelector('input[name=pre]:checked').value, document.querySelector('#pct').textContent]")
         check("typing a word of your own picks its pattern", picked == ["word", "–"], str(picked))
+        await pg.fill("#cw", "treasure"); await pg.press("#cw", "Enter"); await pg.wait_for_timeout(200)
+        told = await pg.inner_text("#mOut")
+        tips = re.findall(r"[a-z]+", told.split("Try ")[-1].replace(" or ", " "))
+        check("for a word that wallets don't use the meter names three that begin alike", "“treasure” isn't one of the 2,048 words" in told and len(tips) == 3
+              and all(t in data["words"] and t.startswith("tre") for t in tips), told)
+        await pg.fill("#cw", "")
 
         # Lock: find register and envelope
         await click("#showAll"); await click("#mergeBtn")
@@ -426,9 +449,11 @@ async def main():
         # Workshop: engrave and decrypt
         await pg.fill("#aTry", "Engraved"); await pg.press("#aTry", "Enter"); await pg.wait_for_timeout(300)
         out = await pg.text_content("#aOut")
-        check("workshop decrypts with the right key", "Tag verified" in out and "meet me at the bazaar" in out, out)
+        check("workshop decrypts with the right key", "Right key" in out and "meet me at the bazaar" in out, out)
         await pg.fill("#aTry", "engraved"); await click("#aDec"); await pg.wait_for_timeout(300)
-        check("workshop rejects the wrong key", "Tag mismatch" in await pg.text_content("#aOut"))
+        check("the right word in small letters is called a near miss", "very close. Look at the capital letters" in await pg.text_content("#aOut"), await pg.text_content("#aOut"))
+        await pg.fill("#aTry", "banana"); await click("#aDec"); await pg.wait_for_timeout(300)
+        check("workshop rejects the wrong key", "Wrong key. The seal doesn't fit" in await pg.text_content("#aOut"), await pg.text_content("#aOut"))
         await pg.fill("#aTry", ""); await click("#aDec"); await pg.wait_for_timeout(200)
         check("workshop asks for the key word when there is none", (await pg.text_content("#aOut")).startswith("Type the key word"))
 
@@ -463,11 +488,11 @@ async def main():
         out = await opened("\n".join(chain["rows"]), "Taproot")
         check("the block's drawing opens in the workshop, too", "wall nation drive smoke" in out, out)
         out = await opened("\n".join(chain["rows"]), "taproot")
-        check("and it stays shut with the wrong word", "Tag mismatch" in out and "wall" not in out, out)
+        check("and it stays shut with the wrong word", "Wrong key" in out and "wall" not in out, out)
         out = await opened("hello", "Taproot")
         check("other text is no engraving", "doesn't look like an engraving" in out, out)
         out = await opened("", "Engraved")
-        check("an empty box goes back to the page's own engraving", "Tag mismatch" in out, out)
+        check("an empty box goes back to the page's own engraving", "Wrong key" in out, out)
 
         # Dig: row order toggle
         await click("#oV"); await pg.wait_for_timeout(1000)
@@ -558,8 +583,9 @@ async def main():
               "14 November 2021, 05:15 UTC"], str(early))
         env = await pg.text_content("#envOut")
         check("the envelope names the tools that make one like it", "PyCryptodome takes 16" in env and "Node.js" in env
-              and "text and the tag apart" in env, env[-300:])
+              and "text and the seal apart" in env, env[-300:])
         dig = await pg.inner_text("#dig")
+        check("after the riddles and in the dig the page says where the hunt goes on", await pg.locator("#hunt a[href='#lock']").count() == 1 and await pg.locator("#dig a[href='#lock']").count() == 1)
         check("the dig says who paid and when the drawing went out", "at 05:07 they saw it send" in dig and "asked the group" in dig and "more than 94%" in dig, dig[-900:])
         guess = [t for t in await pg.eval_on_selector_all("#timeline li", "els => els.map(e => e.innerText)") if "goes to bed" in t]
         check("timeline tells of the right guess on the first day", len(guess) == 1 and guess[0].startswith("14 November 2021, 10:31 UTC") and "AES" in guess[0], str(guess))
@@ -724,7 +750,7 @@ async def main():
         for button, answer, says in (("#quest1 button.solid", "#questOut1", "first."), ("#quest2 button[type=button]", "#questOut2", "one of the three parts"),
                                      ("#oV", "#tray", ""), ("#liveBtn", "#liveOut", "Couldn't reach"), ("#vBtn", "#vSum", "checks passed"), ("#hintBtn", "#hints .hint", ""),
                                      ("#nodeBtn", "#nodeOut", "No node answered"), (".lens button[data-l=par]", ".tv .stele", ""), (".lens button[data-l=rooms]", "#lCap", "two rooms"), ("#runBtn", "#mOut", "In random universes"),
-                                     ("#ppForm button", "#ppOut", "No node answered"), ("#atForm button.solid", ".at .stele", ""), ("#aDec", "#aOut", "Tag verified")):
+                                     ("#ppForm button", "#ppOut", "No node answered"), ("#atForm button.solid", ".at .stele", ""), ("#aDec", "#aOut", "Right key")):
             await tap(button, "end")
             try:
                 await until(hand, "([s, t]) => { const e = document.querySelector(s), r = e.getBoundingClientRect();"
@@ -852,6 +878,25 @@ async def main():
         await anew.wait_for_timeout(400)
         place = await anew.evaluate("document.querySelector('#workshop').getBoundingClientRect().top")
         check("Back from the notes keeps it, too", abs(place) < 120, str(place))
+        await anew.goto(URL + "notes.html"); await anew.goto(URL)  # the notes lead back to the page with a link, too, and then two steps back lie between
+        await until(anew, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+        for page in ("/notes.html", "/"):
+            await anew.go_back()
+            await anew.wait_for_url(lambda u, page=page: u.split("#")[0].endswith(page), timeout=30000)
+            await anew.wait_for_load_state("load")
+        await until(anew, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+        await anew.wait_for_timeout(400)
+        place = await anew.evaluate("document.querySelector('#workshop').getBoundingClientRect().top")
+        check("and so do two steps back, over a second visit to the page", abs(place) < 120, str(place))
+        # The right word opens the envelope while it is being typed: no press, so the answer has to come by itself
+        await anew.evaluate("(() => { const k = document.querySelector('#key'); k.scrollIntoView({block: 'end', behavior: 'instant'}); k.focus({preventScroll: true}) })()")
+        await anew.keyboard.type("Taproot", delay=50)
+        try:
+            await until(anew, "(() => { const e = document.querySelector('#res .pt'), r = e && e.getBoundingClientRect(); return !!r && r.top > 45 && r.bottom < innerHeight })()", timeout=10000)
+            there = True
+        except TimeoutError:
+            there = False
+        check("on a phone the open envelope comes into view while the word is typed", there, str(await anew.evaluate("[scrollY, (document.querySelector('#res .pt') || document.body).getBoundingClientRect().top]")))
         await anew.close()
 
         # Common laptops with and without the browser's bars, and a large phone on its side: the address and the end aren't cut off below the edge
