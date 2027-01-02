@@ -756,8 +756,9 @@ async def main():
             for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline", "theories", "open", "theory-second-key", "theory-exit"):
                 there = await led.new_page()
                 await there.goto(f"{URL}#{part}")
-                await ready(there)
-                for _ in range(20):  # the last step of the start goes there once more, a moment after the meter's answer
+                # the page goes there again after every step of its start; the last one is over when the places with answers may be read out
+                await until(there, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+                for _ in range(10):
                     await there.wait_for_timeout(200)
                     top = await ask(there, "s => document.getElementById(s).getBoundingClientRect().top", part)
                     if 0 <= top <= 100:
