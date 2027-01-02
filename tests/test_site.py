@@ -484,7 +484,7 @@ async def main():
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
             for _ in range(20):  # on a slow machine the drawings take a moment to follow
                 out = await pg.evaluate("""[...document.querySelectorAll('.stele')].filter(s => s.offsetParent).map(s => { const r = document.createRange(); r.selectNodeContents(s.querySelector('.r'));
-                    return Math.round(r.getBoundingClientRect().right - s.getBoundingClientRect().right) }).filter(x => x > 0)""")
+                    const b = r.getBoundingClientRect(), t = s.querySelector('.tab'); return [t.id, Math.round(b.right - s.getBoundingClientRect().right), t.style.fontSize, b.width / r.toString().length] }).filter(x => x[1] > 0)""")
                 if not out:
                     break
                 await pg.wait_for_timeout(200)

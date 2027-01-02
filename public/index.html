@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YpQY2z831Ls6ehREoeItORrSS2YYGZosq8QMY3Mbji0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F/82Qt00DfPIAUd3A3XEIFnd+ecToDh73ibjt3meMnc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -603,8 +603,8 @@ const wide=e=>{const t=D.createRange();t.selectNodeContents(e);return t.getBound
 const look=f=>{const p=f.probe(),x=wide(p);return{f,px:parseFloat(getComputedStyle(f.el).fontSize),x:x*(f.more?f.more():1),ch:x/p.textContent.length*devicePixelRatio}};
 function fit(...fs){const todo=fs.map(f=>[room(f),f]).filter(([w,f])=>w>0&&w!==f.w).map(([w,f])=>[w,look(f)]).filter(([,o])=>o.x>0),size=(f,px)=>{f.el.style.fontSize=Math.max(6,px).toFixed(2)+"px"};
 for(const[w,{f,px,x}]of todo){f.w=w;size(f,Math.min(f.max,w*px/x*.995))}
-/* on an ordinary screen some browsers round every character to whole pixels (Chromium and WebKit on Linux do), and 38 of them end up to 19 px wider than worked out. Only there, look again and take the next smaller width. The smallest and the largest sizes (15.61, 14.78, 20.93, 21.88) are odd on purpose: with them no character is a whole number of pixels wide by chance, and a phone is spared the second look */
-if(todo.every(([,o])=>Math.abs(o.ch-Math.round(o.ch))<.02))for(const[w,{f,px,x,ch}]of todo.map(([w,o])=>[w,look(o.f)]))if(x>w)size(f,px*Math.floor(w/x*ch)/ch)}
+/* on an ordinary screen some browsers round every character to whole pixels (Chromium and WebKit on Linux do), and 38 of them end up to 19 px wider than worked out. Only there, look again and take the next smaller width. One drawing is enough to tell, since WebKit in 2022 rounded plain rows and not the boxes of single characters. Those boxes lose up to 1/64 of a pixel each on a page that is zoomed in. The smallest and the largest sizes (15.61, 14.78, 20.93, 21.88) are odd on purpose: with them no character is a whole number of pixels wide by chance, and a phone is spared the second look */
+if(todo.some(([,o])=>Math.abs(o.ch-Math.round(o.ch))<(devicePixelRatio%1&&devicePixelRatio<2?.02:.001)))for(const[w,{f,px,x,ch}]of todo.map(([w,o])=>[w,look(o.f)]))if(x>w)size(f,px*Math.floor(w/x*ch)/ch)}
 /* the drawings that are there from the start are fitted together at the end of the script, later ones at once */
 function fitter(el,max,probe,box,pad,more){const f={el,max,probe,box,pad,more,w:0};fits.push(f);ro.observe(box);if(started)fit(f);return f}
 D.fonts&&D.fonts.ready.then(()=>{fits.forEach(f=>f.w=0);fit(...fits);back()});
