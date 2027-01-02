@@ -154,8 +154,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
 - The menu stays at the top: all of it from 700 px on, on a phone only the row with the sections (45 px), and nothing on a phone
   that lies on its side. It marks the section the visitor is in. On a phone the row sticks by itself: with the whole head sticky,
   the WebKit of 2022 crashed when the phone was turned, and only CI showed it.
-- A link to a section (`#lock`) lands there, although the page fills in above it while it starts. Safari doesn't keep its
-  place by itself, and measuring must not change sizes for a moment, or every browser ends up elsewhere.
+- A link to a section (`#lock`) lands there and stays at rest, although the page fills in above it while it starts. Safari doesn't keep its
+  place by itself, so the page goes there again whenever it has grown, before the browser draws that (`keep`). With a correction after each
+  step alone the text slid down by up to 438 px and jumped back. Measuring must not change sizes for a moment, or every browser ends up elsewhere.
 - Verification log: 9 green checks. Txids 19/19, row N spends funding output N, 38-byte payloads,
   BIP143 signatures 19/19 under Q, one-bit control fails, `bc1qrnldpdlq9dsfy946m4vqa5mrec8qhdrx363end`,
   canvas SHA-256 `869020c3…bfa618d7` (722 bytes) and `96534d9f…6c0c5607` (741 bytes with newlines).

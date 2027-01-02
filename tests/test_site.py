@@ -821,6 +821,20 @@ async def main():
             check(f"a link to a theory opens and marks it at {w} x {h}", not shut, str(shut))
             await led.close()
 
+        # Who comes with a link sees it at rest. The page grows above it while it starts, and Safari doesn't keep a visitor's place by itself: the others are told not to, either.
+        # An IntersectionObserver tells where things are when the frame is drawn
+        rest = await b.new_page(viewport={"width": 390, "height": 660}, reduced_motion="reduce")
+        await rest.add_init_script("""document.addEventListener('DOMContentLoaded', () => document.documentElement.style.overflowAnchor = 'none'); window.seen = [];
+            (function look() { const e = document.getElementById('theory-exit'); if (e) { const o = new IntersectionObserver(l => { seen.push(Math.round(l[0].boundingClientRect.top)); o.disconnect() }); o.observe(e) } requestAnimationFrame(look) })()""")
+        await rest.goto(URL + "#theory-exit")
+        await until(rest, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+        seen = await rest.evaluate("seen")
+        if len(seen) > 9:  # otherwise the browser draws nothing at the moment
+            there = seen.index(seen[-1])
+            moved = [x for x in seen[there:] if abs(x - seen[-1]) > 3]
+            check("the place a link leads to stays at rest while the page starts", 0 < seen[-1] < 120 and not moved, f"{len(moved)} of {len(seen)} frames, by up to {max([abs(x - seen[-1]) for x in moved] or [0])} px")
+        await rest.close()
+
         # A reload keeps the visitor's place, whatever the address says
         anew = await b.new_page(viewport={"width": 390, "height": 660}, reduced_motion="reduce")
         await anew.goto(URL + "#lenses")
