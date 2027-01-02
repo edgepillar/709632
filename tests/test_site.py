@@ -155,10 +155,17 @@ async def main():
         await pg.fill("#key", "taproot"); await pg.press("#key", "Enter"); await pg.wait_for_timeout(300)
         check("'taproot' shows the near-miss note, and says so right below the box", await pg.is_visible("#near") and "capital T" in await pg.text_content("#near")
               and (await pg.text_content("#tries")).startswith("Very close!"), await pg.text_content("#tries"))
+        heard = await pg.evaluate("""(async () => { const k = document.querySelector('#key'), r = document.querySelector('#res'), out = [r.getAttribute('aria-live')];
+            k.value = 'tap'; k.dispatchEvent(new Event('input')); await new Promise(f => setTimeout(f, 350)); out.push(r.getAttribute('aria-live')); return out })()""")
+        check("a screen reader hears the verdict on a key, not every pause in the typing, and not its 64 digits", heard == ["polite", "off"]
+              and await pg.get_attribute("#res .h", "aria-hidden") == "true", str(heard))
         await pg.fill("#key", "#Taproot"); await click("#keyBtn"); await pg.wait_for_timeout(300)
         check("the hashtag as the hint writes it is a near miss, too", await pg.is_visible("#near") and "bare word" in await pg.text_content("#near"))
-        await pg.fill("#key", ""); await click("#keyBtn"); await pg.wait_for_timeout(300)
-        check("without a word the button puts the cursor into the box", await pg.evaluate("document.activeElement.id") == "key" and await pg.is_hidden("#near"))
+        # An iPhone opens its keyboard only for a box that gets the cursor inside the press itself
+        inside = await pg.evaluate("""(() => { const k = document.querySelector('#key'); k.value = ''; k.dispatchEvent(new Event('input')); document.activeElement.blur();
+            document.querySelector('#keyBtn').click(); return document.activeElement.id })()""")
+        await pg.wait_for_timeout(300)
+        check("without a word the button puts the cursor into the box, and at once", inside == "key" and await pg.is_hidden("#near"), inside)
         await pg.fill("#key", " Taproot "); await pg.wait_for_timeout(600)
         pt = (await pg.text_content("#res .pt")) or ""
         check("'Taproot' opens the envelope, also with a blank before and behind it", pt == "wall nation drive smoke", pt)
@@ -220,11 +227,23 @@ async def main():
         four = "['#w9', '#w10', '#w11', '#w12'].map(s => document.querySelector(s).value).join(' ')"
         offered = await pg.is_visible("#fill")
         await click("#fill"); await pg.wait_for_timeout(200)
-        check("with other words in the boxes the page offers the lock's", offered and await pg.evaluate(four) == "wall nation drive smoke" and await pg.is_hidden("#fill"), await pg.evaluate(four))
+        check("with other words in the boxes the page offers the lock's, and the cursor goes on to the next button", offered and await pg.evaluate(four) == "wall nation drive smoke"
+              and await pg.is_hidden("#fill") and await pg.evaluate("document.activeElement.id") == "deriveBtn", await pg.evaluate(four))
+        for i, w in zip((9, 10, 11, 12), ("draft", "edit", "enter", "exit")):
+            await pg.fill(f"#w{i}", w)
+        quiet = await pg.get_attribute("#cs", "aria-live")
+        during = await pg.evaluate("""(async () => { const q = s => document.querySelector(s); q('#deriveBtn').click(); await new Promise(r => setTimeout(r, 250));
+            const held = q('#deriveBtn').disabled && q('#fill').disabled; q('#res .go').click(); return held })()""")
+        await until(pg, "!document.querySelector('#deriveBtn').disabled", timeout=30000)
+        told = await pg.evaluate("[document.querySelector('#match').textContent, document.querySelectorAll('#pipe .done').length]")
+        check("words that change while an address is derived don't get the verdict on the old ones", during and told == ["Target: " + TARGET, 0] and await pg.evaluate(four) == "wall nation drive smoke", f"{during} {told}")
+        check("a screen reader isn't told about every letter of a seed word", [quiet, await pg.get_attribute("#cs", "aria-live")] == ["off", "polite"], str(quiet))
         await pg.fill("#w9", "moon"); await click("#res .go"); await pg.wait_for_timeout(200)
         check("'Take the words to the treasure' takes them, whatever stood in the boxes", await pg.evaluate(four) == "wall nation drive smoke", await pg.evaluate(four))
         cs, addr = await derive("wall nation drive smoke", "Match")
         check("the solved words match again", addr == TARGET, addr)
+        await click("#res .go"); await pg.wait_for_timeout(200)
+        check("taking the same words again leaves the result alone", (await pg.text_content("#match")).startswith("Solved."), await pg.text_content("#match"))
 
         # Treasure: live lookup, with the nodes replaced by stand-ins so the test needs no network
         data = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
@@ -441,8 +460,19 @@ async def main():
               and all(t in data["words"] and t.startswith("tre") for t in tips), told)
         await pg.fill("#cw", "")
 
+        # Two presses in a row give one list
+        await pg.evaluate("document.querySelector('#vBtn').click(); setTimeout(() => document.querySelector('#vBtn').click(), 30)")
+        await pg.wait_for_timeout(300)
+        await until(pg, "document.querySelector('#vSum').textContent.includes('checks') && document.querySelector('#vLog').lastElementChild.textContent.startsWith('Took')", timeout=30000)
+        await pg.wait_for_timeout(700)
+        lines = await pg.locator("#vLog li").count()
+        check("two presses on the button for the checks give one list", lines == 10, str(lines))
+        check("the meter's figure in passing isn't read aloud", await pg.evaluate("!document.querySelector('#pct').closest('[aria-live]') && !!document.querySelector('#mOut').closest('[aria-live]')"))
+
         # Lock: find register and envelope
         await click("#showAll"); await click("#mergeBtn")
+        await click("#showAll")
+        check("what was joined can't be joined again", await pg.is_disabled("#mergeBtn"))
         check("all four strings found", (await pg.text_content("#kCount")).startswith("4/4 found"))
         check("envelope diagram appears after joining B and C", await pg.is_visible("#envOut"))
 
@@ -614,7 +644,7 @@ async def main():
         del errors[before:]  # the browser logs both refusals
 
         # A browser writes this once when sizes change while it tells of others, and tells of the rest in the next frame. A real loop comes again and again.
-        # Seen once, on 2 January 2027 in the WebKit of that day. 200 starts and 24 more runs there didn't show it again
+        # Seen twice, on 2 January 2027 in the WebKit of that day: once while the window went from 400 to 280 px. 200 starts didn't show it
         loops = [e for e in errors if "ResizeObserver loop" in e]
         if loops:
             print("NOTE " + loops[0])
@@ -900,6 +930,11 @@ async def main():
         await anew.wait_for_timeout(400)
         place = await anew.evaluate("document.querySelector('#workshop').getBoundingClientRect().top")
         check("and so do two steps back, over a second visit to the page", abs(place) < 120, str(place))
+        # A long word in the meter's own box stays on the screen
+        await anew.evaluate("(() => { const q = s => document.querySelector(s); q('input[name=pre][value=word]').click(); q('#cw').value = 'e943f7ddcf9ae051d98b9143365193ae8e60b8ffac522ff78f61cb7c3d1b9203'; q('#runBtn').click() })()")
+        await anew.wait_for_timeout(300)
+        wide = await anew.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth, document.querySelector('#mOut').textContent.slice(0, 12)]")
+        check("a long word in the meter doesn't widen the page", wide[0] <= wide[1] and wide[2].startswith("“e943"), str(wide))
         # The right word opens the envelope while it is being typed: no press, so the answer has to come by itself
         await anew.evaluate("(() => { const k = document.querySelector('#key'); k.scrollIntoView({block: 'end', behavior: 'instant'}); k.focus({preventScroll: true}) })()")
         await anew.keyboard.type("Taproot", delay=50)
@@ -909,6 +944,74 @@ async def main():
         except TimeoutError:
             there = False
         check("on a phone the open envelope comes into view while the word is typed", there, str(await anew.evaluate("[scrollY, (document.querySelector('#res .pt') || document.body).getBoundingClientRect().top]")))
+
+        async def filled(page):
+            await until(page, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+            await page.wait_for_timeout(400)
+
+        async def reload(page):  # in Firefox Playwright's own reload() counts as a new visit
+            async with page.expect_event("load"):
+                await page.evaluate("setTimeout(() => location.reload(), 0)")
+            await filled(page)
+
+        async def spot(page, selector):
+            return round(await page.evaluate("s => document.querySelector(s).getBoundingClientRect().top", selector))
+        # The link to the four characters changes the lens, and with it the length of everything above the link
+        desk = await b.new_page(viewport={"width": 1280, "height": 950}, reduced_motion="reduce")
+        await desk.goto(URL)
+        await filled(desk)
+        lost = []
+        for page in (anew, desk):
+            await page.evaluate("document.querySelector('.lens button[data-l=rooms]').click(); document.querySelector('#open').scrollIntoView({block: 'center', behavior: 'instant'})")
+            await page.wait_for_timeout(300)
+            await page.evaluate("document.querySelector('a[data-q]').click()")
+            await page.wait_for_timeout(400)
+            went = await spot(page, "#lenses")
+            await page.go_back()
+            await page.wait_for_timeout(600)
+            if not (abs(went) < 130 and 40 < await spot(page, "#open") < page.viewport_size["height"] - 60):
+                lost.append(f"{page.viewport_size['width']}: {went} {await spot(page, '#open')}")
+        check("Back after the link to the four characters returns to it", not lost, "; ".join(lost))
+        # In the treasure a column sticks beside the text, and says nothing about where the visitor is
+        off = []
+        for piece in (".fate li:nth-child(4)", "#burnOut", "#nodeBtn"):
+            await desk.evaluate("s => { document.querySelector(s).scrollIntoView({behavior: 'instant'}); scrollBy(0, -130) }", piece)
+            await desk.wait_for_timeout(300)
+            was = await spot(desk, piece)
+            await reload(desk)
+            off.append(await spot(desk, piece) - was)
+        check("a reload keeps the place beside a column that sticks", all(abs(x) < 30 for x in off), str(off))
+        # A second press on the same link gives no event, and takes the mark of the step away
+        for _ in range(2):
+            await desk.evaluate("document.querySelector('.nav a[href=\"#lock\"]').click()")
+            await desk.wait_for_timeout(250)
+        await desk.evaluate("document.querySelector('#timeline').scrollIntoView({behavior: 'instant'})")
+        await desk.wait_for_timeout(300)
+        was = await spot(desk, "#timeline")
+        await reload(desk)
+        check("a reload keeps the place after the same link was pressed twice", abs(await spot(desk, "#timeline") - was) < 30, f"{was} {await spot(desk, '#timeline')}")
+        await desk.close()
+        # On a slow line people reload before the page has run for the first time. The link still counts then
+        slow = await b.new_page(viewport={"width": 390, "height": 660}, reduced_motion="reduce")
+        bare = lambda u: u.split("#")[0] == URL
+        await slow.route(bare, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html[:html.index("<script>")]))
+        await slow.goto(URL + "#theory-exit")
+        await slow.unroute(bare)
+        await reload(slow)
+        check("who reloads before the page has run lands where the link leads", 40 < await spot(slow, "#theory-exit") < 120, str(await spot(slow, "#theory-exit")))
+        # ... and who starts to scroll before it has run would be thrown back to the top, if the page had noted the first screen as a place
+        await slow.evaluate("(() => { scrollTo(0, 0); dispatchEvent(new Event('pagehide')) })()")
+        noted = await slow.evaluate("Object.values(sessionStorage)")
+        check("the first screen isn't noted as a place to go back to", "0" in noted and not any(v.startswith("[0,") for v in noted), str(noted))
+        await slow.close()
+        # A tab in the background gets its timers once a second at most, so the verification mustn't wait for one after each signature
+        back = await b.new_page()
+        await back.add_init_script("Object.defineProperty(document, 'hidden', {get: () => true}); const real = setTimeout; window.setTimeout = (f, ms, ...a) => real(f, Math.max(ms || 0, 250), ...a)")
+        await back.goto(URL)
+        await filled(back)
+        took = int(re.search(r"Took (\d+) ms", await back.text_content("#vLog"))[1])
+        check("in the background the verification doesn't wait for timers", took < 3500, f"{took} ms")
+        await back.close()
         await anew.close()
 
         # Common laptops with and without the browser's bars, and a large phone on its side: the address and the end aren't cut off below the edge

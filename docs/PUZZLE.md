@@ -346,7 +346,8 @@ that do equally well: (4, 24), (5, 21), (6, 18) and (7, 15). They form a straigh
 right edge. The converter prints `z` there, the drawing has `q`, `q`, `q` and `1`. One-off controls: pushing each
 row left or right by up to a column at random leaves at least 9 misses in 30 tries, and row ends dealt out at random
 from those a converter makes leave at least 5. Flatter cells make the Z taller: its top bar is
-2.6 rows high instead of 2.4, its diagonal 5.3 instead of 4.7. Why there was a second run isn't known.
+2.6 rows high instead of 2.4, its diagonal 5.3 instead of 4.7. Why there was a second run isn't known, but the first one's own print
+shows a possible reason ([below](#jp2a-and-the-lower-half)).
 
 ### A real tool and a real file
 
@@ -582,22 +583,27 @@ explorer's small icon, and in the desktop wallet's vector drawing and its applic
 ### jp2a and the lower half
 
 jp2a is one of the best-known programs that turn pictures into text on a command line. Its own ramp is another one, so it was passed
-over until 2 January 2027. Its version 1.1.0 of October 2020 was the current one when the puzzle appeared, and prints the lower half
-without a miss from the last frame of the old homepage's animation:
+over until 2 January 2027. Its version 1.1.0 of October 2020 was the current one when the puzzle appeared. From the last frame of the old
+homepage's animation it prints the lower half without a miss, with nothing set but the characters:
 
 ```
-jp2a --background=dark --width=76 --chars=" .,:;i1tfLCG08@" emblem.png
+jp2a --chars=" .,:;i1tfLCG08@" emblem.png
 ```
 
-`emblem.png` is a cut of 1,180 x 648 pixels at (294, 237) from the frame, which has 1,920 x 1,080, on black. Nothing is recoloured, and the number of rows, 21, is jp2a's
-own. `tools/draw_with_jp2a.py` repeats it from your copy of the archived page.
+`emblem.png` is a cut of 1,212 x 746 pixels at (278, 107) from the frame, which has 1,920 x 1,080, on black. Nothing is recoloured. A width of 78 characters and a dark
+background are what jp2a takes when nobody says otherwise, and it works out the 24 rows by itself. More than 1,600 other whole-pixel cuts of
+the frame do the same. `tools/draw_with_jp2a.py` repeats it from your copy of the archived page.
+
+The print shows what else was done to the drawing. It has another row at the bottom, and a row of dots, where the N's feet end; both
+were left out. And its Z is uneven: from one row to the next it moves by three columns or by four, and its edges change. In the second
+run every row lies exactly three columns further left than the one above. That may be why there was a second run.
 
 The posted picture was taken on Windows, and a ready-made jp2a for Windows has existed since September 2006. That version, 1.0.6, reads JPEG files only, and
-neighbouring cells share the pixel on their border. Its way gets 343 of 344 from JPEG copies of the frame, at any usual quality (run with
+neighbouring cells share the pixel on their border. Its way gets 343 of 344 from JPEG copies of the frame, all but (17, 20) (run with
 1.1.0, whose code for JPEG files is the same), and all 344 from the emblem drawn in the green of 2019 (worked out, not run).
 
-The number of rows matters. The lower half's cells are 2.08 times as tall as wide, and in some 200 cuts of this frame that print it
-without a miss they lie between 2.06 and 2.10. Programs usually aim at 2. jp2a aims at 2 as well, but it spreads the picture over one row less than it prints, so
+The number of rows matters. The lower half's cells are 2.08 times as tall as wide, and in the cuts of this frame that print it
+without a miss they lie between 2.066 and 2.094. Programs usually aim at 2. jp2a aims at 2 as well, but it spreads the picture over one row less than it prints, so
 with n rows its cells come out 2 x n / (n - 1) times as tall, give or take the rounding: 2.07 to 2.09 for 23 to 30 rows. A script that cuts the number of rows down to a
 whole number ends up there often, too. So this speaks for jp2a and doesn't prove it.
 

@@ -2,8 +2,8 @@
 """Prints the lower half of the drawing without a miss with jp2a, a public program from 2006, out of a real picture.
 
 jp2a has a ramp of its own, but with --chars it takes any characters. It averages whole cells in the usual grey and picks
-the nearest step. Nothing else has to be set: it works out the number of rows by itself, and that gives the drawing's cells,
-which are 2.08 times as tall as wide.
+the nearest step. Nothing else has to be set: 78 columns and a dark background are its defaults, and it works out the number
+of rows by itself. That gives the drawing's cells, which are 2.08 times as tall as wide.
 
 The picture is the last frame of the animation on Zenon's old homepage, as a web archive kept it on 12 October 2021. Save the
 page as tools/homepage_frame.py says. jp2a reads PNG files since version 1.1.0 of October 2020, the current one when the puzzle
@@ -28,10 +28,10 @@ from PIL import Image
 
 from homepage_frame import FRAME, LOWER, ROWS
 
-CUT = (294, 237, 1474, 885)  # of the frame's 1920 x 1080 pixels: one of many cuts that do it
-COLUMNS = 76
+CUT = (278, 107, 1490, 853)  # of the frame's 1920 x 1080 pixels: one of more than 1,600 cuts that do it
+COLUMNS = 78                 # jp2a's default
 CHARACTERS = " .,:;i1tfLCG08@"
-LEFT, TOP = 24, 3  # the drawing's column 0 is the output's column 24, and the output's row 0 is the drawing's row 3
+LEFT, TOP = 25, -1  # the drawing's column 0 is the output's column 25, and the output's row 0 would be the drawing's row -1
 
 
 def main(page, program="jp2a"):
@@ -49,7 +49,7 @@ def main(page, program="jp2a"):
         black.convert("RGB").crop(CUT).save(cut)
         try:
             print(subprocess.run([program, "--version"], capture_output=True, text=True).stderr.strip().split("\n")[0] or program)
-            out = subprocess.run([program, "--background=dark", f"--width={COLUMNS}", f"--chars={CHARACTERS}", str(cut)],
+            out = subprocess.run([program, f"--chars={CHARACTERS}", str(cut)],
                                  capture_output=True, text=True, check=True).stdout.split("\n")
         except FileNotFoundError:
             sys.exit(f"{program} isn't installed.")

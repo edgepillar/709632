@@ -78,7 +78,7 @@ tools/draw_with_image2ascii.py  both halves from the real program image2ascii; a
 tools/edge_rule.py     tries to break the rule that rules out a converter for the four odd characters
 tools/every_crop.go    image2ascii's arithmetic over 353 million crops of the site's icon, for the four odd characters, also with a dithering pattern
 tools/homepage_frame.py  prints the lower half without a miss from a real picture, the old homepage's last frame
-tools/draw_with_jp2a.py  lets the real jp2a do it, with nothing set but the width and the characters
+tools/draw_with_jp2a.py  lets the real jp2a do it, with nothing set but the characters
 tools/official_picture.py  shows that the picture posted on 15 November 2021 holds the 19 rows and nothing else
 tools/editor_language.mjs  shows that its two greens are the colours of JavaScript or TypeScript code
 docs/PUZZLE.md         verified facts, sources, readings and their status. Starts with a summary and a table of contents; a new
@@ -144,7 +144,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   - A reload, or Back from the notes, keeps the visitor's place. Phones reload a tab by themselves when it was away for long, and the
     browser goes to the old height before the page has filled up: on a slow processor that was 1,300 to 10,800 px off. So the page
     notes on leaving which of its `PIECES` was being read (in `sessionStorage`, nothing else is stored), and goes there after every step.
-  - A screen reader hears what a press did, not every pause in the typing.
+  - A screen reader hears what a press did, not every pause in the typing: `#res`, `#cs` and `#aNote` are switched off while somebody types. Nor does it
+    hear figures in passing (`#pct`) or the 64 digits of a hash.
 - These come from the third first-time visitor (2 January 2027, fifteen findings):
   - The verdict on a key stands right below its box (`#tries`), since a phone's keyboard covers the rest. The right word opens the envelope while it is
     typed, and the page brings that into view by itself. A near miss says so: small letters, or the `#` of the hashtag in the second hint.
@@ -155,6 +156,14 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   - A word that the meter can't test gets three others that begin alike.
   - E is the envelope's "seal". The word "tag" stands only where its parts are introduced, since the first screen had orange "tags", too.
   - Where there is nothing to solve, the page says where the hunt goes on.
+- These come from a second review of the code (2 January 2027, ten findings, most of them in code of the same day):
+  - An answer belongs to the words it was worked out from. When they change meanwhile, it goes (`mine` in the derivation).
+  - A place is the piece whose top lies closest above the reading line, and never one in a column that sticks (`PIECES`). On the first screen no
+    place is noted: on a slow line people scroll before the script runs, and would be thrown back.
+  - A link that changes the length of the page above it (`a[data-q]`) goes through `jump()`, like the museum's buttons, so that Back finds it again.
+  - A second press on the same link clears the history's state without any event, so the place is kept under the address as well.
+  - Whatever takes more than one task, such as the verification, runs once at a time, and doesn't wait for timers in a tab in the background.
+  - On an iPhone a box gets the keyboard only when it gets the cursor inside the press itself.
 - A screen reader hears answers, not the start: everything with `aria-live` is switched off until the page has filled itself in.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter, and the
   engraving follows its boxes, so the text that is copied is never an older one.
