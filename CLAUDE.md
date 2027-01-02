@@ -94,7 +94,8 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   bech32, BIP39 checksum, Zenon block hashing and Ed25519 verification. WebCrypto supplies SHA-256/512, HMAC-SHA512, PBKDF2 and AES-GCM
   (16-byte IVs). The in-page Ed25519 result is compared with WebCrypto Ed25519 when the browser has it.
 - Section ids: `#intro`, `#hunt`, `#dig`, `#lock`, `#treasure`, `#rabbit-hole`, `#workshop`, `#timeline`. Inside the rabbit hole:
-  `#lenses`, `#readings`, `#meter`, `#theories`; the links at its start lead there.
+  `#lenses`, `#readings`, `#meter`, `#theories`, `#open`; the links at its start lead there. `https://709632.com/#open` is the short
+  address to hand on for the two open questions.
 - Find code by its comment: `/* hunt: the first two parts */` (the two riddles, re-enacted), `/* dig: order */` (FLIP animation between block order and funding
   output order), `/* dig: verification */` (`verify()`), `/* lock */` (find register, merge,
   `attempt()`, `HINTS`), `/* lock: keyboard cursor on the stele */`, `/* treasure */` (`check()`, `wallet()`,
@@ -339,7 +340,7 @@ Going live (done on 7 December 2026; each step needed the owner's go-ahead):
    of 152 (tools/draw_with_image2ascii.py). The posted picture shows JavaScript or TypeScript code, and the envelope
    and the rows fit a script for Node.js, or one in Python ("A hint from the tools"). And nobody has said why the four
    characters in rows 4-7 were changed. PUZZLE.md, "Where the drawing comes from", lists what has been ruled out. New
-   evidence would be the original file or word from its author; issue 5 asks for it, and the page links there twice. Another fit against the known logos won't be, nor
+   evidence would be the original file or word from its author; issue 5 asks for it, and so does `#open` on the page. Another fit against the known logos won't be, nor
    another search for programs: the wide ones of 31 December 2026 and 1 January 2027 (GitHub, gists, five package
    registries, Visual Studio Code extensions, online converters) found two more: a Python package that prints black as dots,
    and Filestack's image service, which has the options of image-to-ascii. Nor another search of what people wrote: the public

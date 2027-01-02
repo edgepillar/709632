@@ -267,7 +267,7 @@ async def main():
 
         ways = await pg.evaluate("""(() => { const q = s => [...document.querySelectorAll(s)];
             return [q('a[href^="#"]').filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash), q('.jump a').length, q('.nav a').pop().href] })()""")
-        check("every link inside the page leads somewhere, and the menu ends with the notes", ways == [[], 4, "https://709632.com/notes"], str(ways))
+        check("every link inside the page leads somewhere, and the menu ends with the notes", ways == [[], 5, "https://709632.com/notes"], str(ways))
 
         # Rabbit hole: every label in use is explained at the top of the section
         named = await pg.eval_on_selector_all(".labels .badge", "els => els.map(e => e.textContent)")
@@ -753,7 +753,7 @@ async def main():
         for w, h in ((1280, 800), (390, 844)):
             led = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
             off, shut = {}, []
-            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline", "theories", "theory-second-key", "theory-exit"):
+            for part in ("dig", "lock", "treasure", "rabbit-hole", "workshop", "timeline", "theories", "open", "theory-second-key", "theory-exit"):
                 there = await led.new_page()
                 await there.goto(f"{URL}#{part}")
                 await ready(there)
