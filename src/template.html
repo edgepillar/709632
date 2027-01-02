@@ -599,7 +599,7 @@ const inField=(r,c)=>FIELDS.find(([,fr,c0,c1])=>fr===r&&c>=c0&&c<c1);
 
 /* hero */
 /* hero: byte wall */
-$("#wall").textContent=RAW.join("").repeat(4);
+$("#wall").textContent=RAW.join("").repeat(Math.ceil(Math.max(innerWidth,innerHeight)/600));
 tablet($("#heroTab"),ROWS,20.93,(row,r)=>{const f=FIELDS.find(x=>x[1]===r);return f?esc(row.slice(0,f[2]))+`<span class="fd">${esc(row.slice(f[2],f[3]))}</span>`+esc(row.slice(f[3])):esc(row)});
 for(const[n,r]of FIELDS){$("#heroTab").insertAdjacentHTML("beforeend",`<b class="tag" style="top:${r*1.25}em;left:33ch">${n}</b>`)}
 
@@ -640,14 +640,15 @@ let same=0;for(let v=0;v<19;v++)if(H((await dsha(txs[v].legacy)).reverse())===TX
 const own=txs.filter((t,v)=>t.ins[0].prev===FUND&&t.ins[0].vout===v).length;line(own===19,`Row N spends coin N, output N, of the funding transaction (dd3bbc56…): ${own}/19.`);
 const pay=txs.filter((t,v)=>{const s=t.outs[0].spk;return s[0]===0x6a&&s[1]===38&&td.decode(s.slice(2))===ROWS[v]}).length;line(pay===19,`OP_RETURN payloads are exactly 38 bytes and match the drawing: ${pay}/19.`);
 const Qb=txs[0].wit[0][1],Q=lift(Qb),h160=rmd(await sha256(Qb));let good=0,z0=0n,rs0=null;
-for(const t of txs){const[op,seq]=[t.ins[0].op,t.ins[0].seq],pre=cat(t.ver,await dsha(op),await dsha(seq),op,U("1976a914"),h160,U("88ac"),AMT,seq,await dsha(t.outBytes),t.lock,U("01000000")),z=big(await dsha(pre)),[r,s]=der(t.wit[0][0]);if(H(t.wit[0][1])===H(Qb)&&ecdsa(z,r,s,Q))good++;if(!rs0){z0=z;rs0=[r,s]}}
+for(const t of txs){const[op,seq]=[t.ins[0].op,t.ins[0].seq],pre=cat(t.ver,await dsha(op),await dsha(seq),op,U("1976a914"),h160,U("88ac"),AMT,seq,await dsha(t.outBytes),t.lock,U("01000000")),z=big(await dsha(pre)),[r,s]=der(t.wit[0][0]);if(H(t.wit[0][1])===H(Qb)&&ecdsa(z,r,s,Q))good++;if(!rs0){z0=z;rs0=[r,s]}await sleep(0)}
 line(good===19,`Signatures are valid under key Q per BIP143 (input 75,000 sats): ${good}/19.`);
 line(!ecdsa(z0^1n,rs0[0],rs0[1],Q),"Control: flip one bit of the signed digest and the signature fails.");
 const addr=bech("bc",[0,...to5(h160)]),prog=txs.every(t=>H(t.outs[1].spk)==="0014"+H(h160));line(addr===BTCADDR&&prog,`hash160(Q) matches the program in the outputs; its address is ${addr}`);
 const flat=te.encode(ROWS.join("")),lf=te.encode(ROWS.map(r=>r+"\n").join("")),a=H(await sha256(flat)),b=H(await sha256(lf));
 line(a===ART722,`SHA-256 of the 722-byte canvas is ${short(a)}, the value earlier research published.`);line(b===ART741,`SHA-256 of the 741-byte version with line breaks is ${short(b)}.`);
 log.insertAdjacentHTML("beforeend",`<li class="note">Took ${Math.round(performance.now()-t0)} ms. The code lives in this page; no server was asked.</li>`);
-sum.innerHTML=fine===all?`<span class="y">✓ All ${all} checks passed</span> at ${new Date().toTimeString().slice(0,8)}. The drawing is exactly what the puzzle's key signed, row by row.`:`<span class="n">✗ ${all-fine} of ${all} checks failed.</span> The list says which.`}
+/* the running text's font has neither mark, and looking through the system's fonts for one costs a slow phone a sixth of a second */
+const sign=m=>`<span class="mono" translate="no">${m}</span>`;sum.innerHTML=fine===all?`<span class="y">${sign("✓")} All ${all} checks passed</span> at ${new Date().toTimeString().slice(0,8)}. The drawing is exactly what the puzzle's key signed, row by row.`:`<span class="n">${sign("✗")} ${all-fine} of ${all} checks failed.</span> The list says which.`}
 const recheck=()=>verify().catch(e=>{$("#vSum").textContent="The check stopped: "+e.message});
 $("#vBtn").onclick=()=>near($("#vSum"),recheck());
 /* dig: the comparison asks mempool.space and, when that doesn't answer, blockstream.info for the rest */
@@ -659,14 +660,15 @@ catch(e){o.textContent=`Couldn't reach ${EXPLORERS.join(" or ")} (${e.message||e
 $("#liveBtn").onclick=()=>near($("#liveOut"),live());
 
 /* lock */
-const kt=tablet($("#kTab"),ROWS,21.88),found=new Set(["A"]);
-function markFound(){for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++)kt.cell(r,c).classList.toggle("hit",found.has(n));$("#finds").innerHTML=FIELDS.map(([n,r,c0,c1])=>`<li class="${found.has(n)?"on":""}"><b>${n}</b><span class="s" translate="no">${found.has(n)?esc(ROWS[r].slice(c0,c1)):"· · · · · ·"}</span><span class="w">row ${r}, columns ${c0}–${c1-1}</span></li>`).join("");$("#kCount").textContent=found.size===4?"4/4 found. Now weigh the bytes.":`${found.size}/4 found`;$("#mergeBtn").disabled=found.size<4;$("#mergeWhy").hidden=found.size===4}
+/* a box for each of its 722 characters is a lot for the first look at the page, so the drawing starts as plain rows */
+let kt=tablet($("#kTab"),ROWS,21.88,esc);const found=new Set(["A"]),boxes=()=>{kt=tablet($("#kTab"),ROWS,21.88);markFound();kCell().classList.add("cur")};
+function markFound(){for(const[n,r,c0,c1]of FIELDS)for(let c=c0;c<c1;c++){const s=kt.cell(r,c);if(s)s.classList.toggle("hit",found.has(n))}$("#finds").innerHTML=FIELDS.map(([n,r,c0,c1])=>`<li class="${found.has(n)?"on":""}"><b>${n}</b><span class="s" translate="no">${found.has(n)?esc(ROWS[r].slice(c0,c1)):"· · · · · ·"}</span><span class="w">row ${r}, columns ${c0}–${c1-1}</span></li>`).join("");$("#kCount").textContent=found.size===4?"4/4 found. Now weigh the bytes.":`${found.size}/4 found`;$("#mergeBtn").disabled=found.size<4;$("#mergeWhy").hidden=found.size===4}
 const kSay=s=>{$("#kSay").textContent=s};
 function pick(s){const f=inField(+s.dataset.r,+s.dataset.c);if(f){found.add(f[0]);markFound();kSay(`String ${f[0]} found. ${found.size} of 4.`)}else{s.classList.add("miss");setTimeout(()=>s.classList.remove("miss"),350);kSay("Not part of a string. Capital letters give them away.")}}
 $("#kTab").addEventListener("click",e=>{const s=e.target.closest("span[data-r]");if(s)pick(s)});
 /* lock: keyboard cursor on the stele */
-const kc={r:1,c:7},kCell=()=>kt.cell(kc.r,kc.c);kCell().classList.add("cur");
-function kGo(r,c){const row=r!==kc.r;kCell().classList.remove("cur");kc.r=(r+19)%19;kc.c=(c+38)%38;kCell().classList.add("cur");const ch=ROWS[kc.r][kc.c];kSay(row?`Row ${kc.r}: ${ROWS[kc.r].trim()}`:`Column ${kc.c}: ${ch===" "?"blank":ch}`)}
+const kc={r:1,c:7},kCell=()=>kt.cell(kc.r,kc.c);
+function kGo(r,c){if(!kCell())return;const row=r!==kc.r;kCell().classList.remove("cur");kc.r=(r+19)%19;kc.c=(c+38)%38;kCell().classList.add("cur");const ch=ROWS[kc.r][kc.c];kSay(row?`Row ${kc.r}: ${ROWS[kc.r].trim()}`:`Column ${kc.c}: ${ch===" "?"blank":ch}`)}
 $("#kTab").addEventListener("keydown",e=>{const go={ArrowUp:[kc.r-1,kc.c],ArrowDown:[kc.r+1,kc.c],ArrowLeft:[kc.r,kc.c-1],ArrowRight:[kc.r,kc.c+1],Home:[kc.r,0],End:[kc.r,37]}[e.key];if(go){e.preventDefault();kGo(...go)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(kCell())}});
 $("#showAll").onclick=()=>{FIELDS.forEach(f=>found.add(f[0]));markFound();kSay("All four strings are marked.")};
 const chipData=[["A",FA],["B",FB],["C",FC],["E",FE]];
@@ -955,7 +957,7 @@ const back=()=>{if(!still)return;if(at)scrollBy(0,goal.getBoundingClientRect().t
 const keep=new ResizeObserver(back);if(still)keep.observe(D.body);
 (async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}back()};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
-await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
+await go(boxes);await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
 await go(recheck);await go(async()=>{await forge();paint()});await go(()=>{$("#n").value="2000";return run()});speak("polite");keep.disconnect()})();
 })();
 </script>

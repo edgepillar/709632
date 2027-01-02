@@ -38,7 +38,7 @@ async def main():
         # Without motion the page jumps to an answer. On a busy machine a smooth scroll can freeze halfway, and then nothing can be clicked
         pg = await b.new_page(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
         errors, asked = [], []
-        pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+        pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}, after '{results[-1][0] if results else 'the start'}'"))
         pg.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
         pg.on("request", lambda r: asked.append(r.url))
         await pg.add_init_script("window.refused = []; addEventListener('securitypolicyviolation', e => refused.push(e.effectiveDirective));"
@@ -499,6 +499,12 @@ async def main():
         first = await pg.eval_on_selector_all("#tray li", "els => els.slice(0,3).map(e => e.textContent.trim().slice(0,2))")
         check("funding output order starts 00, 01, 02", first == ["00", "01", "02"], str(first))
 
+        # A character that the running text's font lacks sends the browser through the system's fonts, which costs a slow phone a sixth of a second
+        rare = await pg.evaluate("""(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), out = new Set();
+            while (w.nextNode()) { const e = w.currentNode.parentElement; if (e.getClientRects().length && getComputedStyle(e).fontFamily.startsWith('Archivo')) for (const c of w.currentNode.textContent) if (c > '~') out.add(c) }
+            return [...out].join('') })()""")
+        check("the running text has no character that its font lacks", rare and not set(rare) - set("\u00a0·–—‘’“”…−×"), rare)
+
         # Layout: no horizontal overflow
         for w in (1280, 1000, 910, 720, 400, 280):
             await pg.set_viewport_size({"width": w, "height": 900}); await pg.wait_for_timeout(250)
@@ -607,6 +613,12 @@ async def main():
         check("an added script doesn't run and other sites can't be reached", not ran and not sent and refused == "connect,script", f"{ran} {sent} {refused}")
         del errors[before:]  # the browser logs both refusals
 
+        # A browser writes this once when sizes change while it tells of others, and tells of the rest in the next frame. A real loop comes again and again.
+        # Seen once, on 2 January 2027 in the WebKit of that day. 200 starts and 24 more runs there didn't show it again
+        loops = [e for e in errors if "ResizeObserver loop" in e]
+        if loops:
+            print("NOTE " + loops[0])
+        errors = [e for e in errors if e not in loops or len(loops) > 1]
         check("no script errors", not errors, "; ".join(errors[:5]))
         await b.close()
 

@@ -111,8 +111,11 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   ordinary screen Chromium and WebKit on Linux round every character to whole pixels, which made a drawing up to 19 px wider than worked
   out. So `fit()` measures a second time there, and only there. No browser on a Mac does that: only CI shows it.
 - The start must stay light: every look at the layout after a change costs a cheap phone a quarter of a second, and the
-  first `toLocaleString` a third. On a processor six times slower than a Mac's, the page doesn't block for more than half a
-  second at a time (measured on 1 January 2027; it was a whole second before).
+  first `toLocaleString` a third. A character that a text's font lacks sends the browser through the system's fonts: the ✓ of "All 9
+  checks passed" alone took a sixth of a second in Archivo, so it is set in Inconsolata. On a processor six times slower than a Mac's, the page
+  now blocks for 0.3 seconds at most, once, for the script and the first layout, and then never for more than 0.1 (2 January 2027). To find
+  out what takes long, record a trace and look for `Layout` with few dirty objects. The signatures are verified with a pause after each, and the
+  drawing of the lock gets its 722 boxes in a step of its own (`boxes()`).
 - With JavaScript off (Tor Browser's safest mode) the `<noscript>` styles hide the tools and a box says so, with the
   answer behind a click. The drawing is in the page itself. Give anything that needs the script the class `js`.
 - On load the page verifies the chain data, renders the lens, engraves a sample and runs the meter once, so these panels show
