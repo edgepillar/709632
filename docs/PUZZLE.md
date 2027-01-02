@@ -398,7 +398,7 @@ It isn't impossible: an outside reader picked a cell width that moves the diagon
 contrast that do it ([issue 2](https://github.com/edgepillar/709632/issues/2)). That is a narrow corner. Of 20,000 settings close
 to it, 15 do.
 
-Seven things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
+Eight things could bring the four out of a converter after all. No picture or program found with any of them gets past 148 of
 152, unless something is fitted to the drawing:
 
 - Shading. On the project's banners from 26 October 2021 the emblem fades towards the lower right, with lines of equal
@@ -431,6 +431,10 @@ Seven things could bring the four out of a converter after all. No picture or pr
   one for odd cells, as on a checkerboard, 832 of the 352,775,010 cuts can give all 152, and 3,406 with four sets in a 2 x 2 pattern. But
   then row 3 can't keep the seven z in its middle: no cut allows both ends of them, (3, 21) and (3, 27). An outside reader
   found this, too ([issue 2](https://github.com/edgepillar/709632/issues/2#issuecomment-8298377494)), and `tools/every_crop.go` says the same.
+- A letter of their own. Filters such as Lanczos overshoot just inside an edge, and image2ascii then prints `L` beside the `f` of
+  a full cell. Somebody who turned `f` into `z` and the other letters into `q` would have made a `q` of it without meaning to. But the three
+  q's would have to be the brightest cells of these rows, and they are in none of the 15,182 cuts (`tools/every_crop.go`). A search with both
+  logos, two such filters and fractions of a pixel brings them level with others at best.
 - Compression. Of 1,500 JPEG copies of both logos, 60 to 400 pixels wide and at any quality, the best miss the same four.
 - A flat colour right on the border between `t` and `f`, where a ripple can tip a full cell. A single row like 5 or 6
   can come out that way just above the middle bar, but not three in a row: with brightness, contrast curve and

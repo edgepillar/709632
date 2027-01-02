@@ -7,8 +7,13 @@
 //
 // The same is asked of a program that dithers by a fixed pattern, so that neighbouring cells have limits of their own: two sets of limits,
 // as on a checkerboard, or four in a 2 x 2 pattern. With those all 152 characters can come out, but then row 3 can't keep the seven z of its
-// middle, (3, 21) to (3, 27). An outside reader asked all of this first and found the same numbers (issue 2 of this repository). It takes a
-// few minutes and nothing but Go:
+// middle, (3, 21) to (3, 27). An outside reader asked all of this first and found the same numbers (issue 2 of this repository).
+//
+// And could the four have had a letter of their own? The filter overshoots just inside an edge, and the program then prints L beside the f of
+// a full cell. Somebody who renamed the letters by hand may have made q of a rare L. For that the three q's, at least, have to be brighter than
+// every other z of rows 4 to 7.
+//
+// It takes a few minutes and nothing but Go:
 //
 //	curl -L -o icon.png https://arquivo.pt/wayback/20211012141244id_/https://zenon.network/favicon/apple-touch-icon.png
 //	go run tools/every_crop.go icon.png data/data.json
@@ -203,7 +208,7 @@ func main() {
 	}
 	// how often the other 148 characters can come out, all 152, and all 152 with both ends in row 3
 	type count [3][3]int
-	tried, found, hits := 0, count{}, [4]int{}
+	tried, found, hits, brightest := 0, count{}, [4]int{}, 0
 	var lock sync.Mutex
 	var all sync.WaitGroup
 	heights := make(chan int)
@@ -212,7 +217,7 @@ func main() {
 		go func() {
 			defer all.Done()
 			for height := range heights {
-				n, good, hit := 0, count{}, [4]int{}
+				n, good, hit, most := 0, count{}, [4]int{}, 0
 				for rows := 8; rows <= height; rows++ {
 					var down [8]taps
 					for r := 3; r < 8; r++ {
@@ -246,6 +251,16 @@ func main() {
 											hit[i]++
 										}
 									}
+									dimmest, others := math.MaxInt, 0
+									for _, c := range odd[:3] {
+										dimmest = min(dimmest, bright(p, top, height, down[c.row], c.column))
+									}
+									for _, c := range cells {
+										if c.rank == 8 {
+											others = max(others, bright(p, top, height, down[c.row], c.column))
+										}
+									}
+									most += b2i(dimmest > others)
 								}
 								if fits(odd) {
 									good[k][1]++
@@ -267,6 +282,7 @@ func main() {
 				for i := range hits {
 					hits[i] += hit[i]
 				}
+				brightest += most
 				lock.Unlock()
 			}
 		}()
@@ -284,9 +300,10 @@ func main() {
 			for i, c := range odd {
 				fmt.Printf("  (%d, %d) can be the chain's %c in %d of these\n", c.row, c.column, data.Rows[c.row][c.column], hits[i])
 			}
+			fmt.Printf("  the three q's are brighter than every other z in %d of these\n", brightest)
 		}
 	}
-	if tried != 352775010 || hits != [4]int{} || found != (count{{105266, 3406, 0}, {70039, 832, 0}, {15182, 0, 0}}) {
+	if tried != 352775010 || hits != [4]int{} || brightest != 0 || found != (count{{105266, 3406, 0}, {70039, 832, 0}, {15182, 0, 0}}) {
 		log.Fatal("\nFAILED: other numbers were expected")
 	}
 	fmt.Println("\nALL PASS: not one of the four can come from this icon and this program, wherever the limits lie, nor can a fixed pattern give them together with row 3")
