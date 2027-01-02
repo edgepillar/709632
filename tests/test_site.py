@@ -481,8 +481,12 @@ async def main():
                 await pg.reload(); await ready(pg)
             sw, cw = await pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
             check(f"no horizontal overflow at {w}px", sw <= cw, f"{sw} > {cw}")
-            out = await pg.evaluate("""[...document.querySelectorAll('.stele')].filter(s => s.offsetParent).map(s => { const r = document.createRange(); r.selectNodeContents(s.querySelector('.r'));
-                return Math.round(r.getBoundingClientRect().right - s.getBoundingClientRect().right) }).filter(x => x > 0)""")
+            for _ in range(20):  # on a slow machine the drawings take a moment to follow
+                out = await pg.evaluate("""[...document.querySelectorAll('.stele')].filter(s => s.offsetParent).map(s => { const r = document.createRange(); r.selectNodeContents(s.querySelector('.r'));
+                    return Math.round(r.getBoundingClientRect().right - s.getBoundingClientRect().right) }).filter(x => x > 0)""")
+                if not out:
+                    break
+                await pg.wait_for_timeout(200)
             check(f"every drawing fits its box at {w}px", not out, str(out))
             if w == 720:
                 thin = await pg.evaluate("Math.min(...[...document.querySelectorAll('.tl li > span:not(.src)')].map(e => e.getBoundingClientRect().width))")
@@ -824,7 +828,13 @@ async def main():
         await until(anew, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
         await anew.wait_for_timeout(400)
         place = await anew.evaluate("document.querySelector('#workshop').getBoundingClientRect().top")
-        check("a reload keeps the visitor's place", abs(place) < 700, str(place))
+        check("a reload keeps the visitor's place", abs(place) < 120, str(place))
+        await anew.goto(URL + "notes.html")
+        await anew.go_back()
+        await until(anew, "document.querySelector('#vSum').getAttribute('aria-live') === 'polite'", timeout=90000)
+        await anew.wait_for_timeout(400)
+        place = await anew.evaluate("document.querySelector('#workshop').getBoundingClientRect().top")
+        check("Back from the notes keeps it, too", abs(place) < 120, str(place))
         await anew.close()
 
         # Common laptops with and without the browser's bars, and a large phone on its side: the address and the end aren't cut off below the edge

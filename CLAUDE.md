@@ -136,7 +136,9 @@ docs/PUZZLE.md         verified facts, sources, readings and their status. Start
   - No link leads to something inside a sticky column: where it lies depends on where the visitor comes from.
   - A column sticks only in windows that show all of it, also when its text has grown (`.hzr`: 900 px since "Solved.").
   - Safari copies only inside the press itself, so the text has to be ready by then. Nothing may be awaited before `writeText`.
-  - After a reload or Back the browser keeps the visitor's place, and the address doesn't overrule it (`came`).
+  - A reload, or Back from the notes, keeps the visitor's place. Phones reload a tab by themselves when it was away for long, and the
+    browser goes to the old height before the page has filled up: on a slow processor that was 1,300 to 10,800 px off. So the page
+    notes on leaving which of its `PIECES` was being read (in `sessionStorage`, nothing else is stored), and goes there after every step.
   - A screen reader hears what a press did, not every pause in the typing.
 - A screen reader hears answers, not the start: everything with `aria-live` is switched off until the page has filled itself in.
 - An old result never stands next to new input: a changed word clears the derivation, a new choice clears the meter, and the

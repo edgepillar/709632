@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ROqmjn4mCxKMSgPZQOkrwa71pnfks+a2gsNofV92wK0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K7TT8djULz67dJTJWylJSNOw6sGZCFyk4Wd7oZjspQU='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://mempool.space https://blockstream.info https://my.hc1node.com:35997 https://node.zenonhub.io:35997; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -939,9 +939,13 @@ $$(".nav a").forEach(a=>{if(a.hash)spot.observe($(a.hash))});$("#tries").textCon
 
 /* start in a working state, one step at a time so that the page can answer a touch in between */
 started=true;fit(...fits);D.documentElement.classList.add("on");
-/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again after every step, until the visitor moves. After a reload or Back the browser knows the place better than the address does */
-const goal=D.getElementById(location.hash.slice(1)),came=(performance.getEntriesByType("navigation")[0]||{}).type;let still=!!goal&&came!=="reload"&&came!=="back_forward";for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
-const back=()=>{if(still)goal.scrollIntoView()};
+/* a link to a section: the page fills in above it while it starts, and Safari doesn't keep its place. So go there again after every step, until the visitor moves. After a reload, or Back from the notes, the place counts where the visitor was, not the address. A phone reloads a tab by itself when it was away for long, and the browser would go to the old height before the page has filled up. So on leaving, the page notes which of its pieces was being read. That stays in the tab */
+const PIECES=$$("main>section,.qs>div,.console,.steps>li,.fate>li,.tv,main h3,.museum>li,.tl>li"),nav=performance.getEntriesByType("navigation")[0],came=nav?nav.type:["navigate","reload","back_forward"][(performance.navigation||{}).type];
+const leave=()=>{let at=null;PIECES.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight*.4)at=[i,Math.round(r.top)]});try{sessionStorage.at=JSON.stringify(at)}catch(e){}};
+addEventListener("pagehide",leave);D.addEventListener("visibilitychange",()=>{if(D.hidden)leave()});
+const again=came==="reload"||came==="back_forward";let at=null;try{if(again)at=JSON.parse(sessionStorage.at||"null")}catch(e){}
+const goal=at?PIECES[at[0]]:again?null:D.getElementById(location.hash.slice(1));let still=!!goal;for(const e of["wheel","touchstart","pointerdown","keydown"])addEventListener(e,()=>still=false,{once:true,passive:true});
+const back=()=>{if(!still)return;if(at)scrollBy(0,goal.getBoundingClientRect().top-at[1]);else goal.scrollIntoView()};
 (async()=>{const go=async(f)=>{await sleep(0);try{await f()}catch(e){console.error(e)}back()};
 await go(async()=>{sha4=((await sha256(body))[0]>>4).toString(2).padStart(4,"0")});
 await go(()=>{recast();lens("conv")});await go(artBox);await go(check);await go(attempt);await go(burnBox);
